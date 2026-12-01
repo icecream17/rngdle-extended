@@ -420,3 +420,6 @@ Author preference: Miku, Teto and Mesmerizer S; repeated Miku A. 727727, 2727, 7
 ## Divideslop
 
 All divisibility decisions, including accepted candidates and the consolidated rejected/unselected archive, are in [Divisibility Review](divisibility-review.md). The reference tiers above cover exact and contains (including slices) only.
+
+## Promotion-only reference review
+Final placement decisions are tracked separately in [Reference Decisions](reference-decisions.md). Tiers remain subjective assessment and provenance. Existing S stays in current placement; new S and existing A/B start Selective; other non-rejected proposals start Slop. Review by chunks and promote only. No gameplay migration or scoring changes yet.

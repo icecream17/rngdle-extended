@@ -44,6 +44,7 @@ h2{font-size:18px;margin:26px 0 8px;display:flex;justify-content:space-between;a
 #testForm{display:flex;gap:8px;align-items:center}#testNumber{min-width:0;width:180px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px}#testForm button{padding:8px 16px}#testResults .sup{opacity:1}#testResults .sup .t,#testResults .sup .ep{opacity:.55}
 .badge-group{min-width:0}.covered{margin:4px 0 10px 14px;padding-left:10px;border-left:2px solid var(--line)}.covered summary{cursor:pointer;color:var(--mut);font-size:12px;padding:5px 0}.covered .b{margin-top:6px}
 :root{--c6:#ffb6bb}.covered{margin-top:2px;margin-bottom:2px}
+.coverage-why{grid-column:1/-1;font-size:12px;color:var(--mut);line-height:1.45;margin:4px 0 0}.coverage-why strong{color:var(--fg,currentColor)}
 </style></head><body><main>
 <h1>RNG<span>dle</span>+</h1>
 <p class="sub">Roll a number from 0 to 999,999. Collect badges in series; only the best badge per series scores. EP = round(100 / chance).</p>
@@ -1340,7 +1341,7 @@ function badgeDetail(b,x){
  if(['missingvowel','missinge','missingboth','norepeats','longname'].includes(id)){const t=englishLetters(x);line(t);if(['missingvowel','missinge','missingboth'].includes(id))line('Missing vowels: '+[...'aeiou'].filter(v=>!t.includes(v)).join(', '));if(id==='longname')line(t.length+' letters')}
  if(id==='romanmirror'){let t=n,z='';for(const [v,c] of [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']])while(t>=v){z+=c;t-=v}line(z)}
  if(id==='unicodesoul')line('Code point: U+'+(((n>>>8&31)<<6)|(n&63)).toString(16).toUpperCase().padStart(4,'0'));
- if(id==='idempotent')line(n+'² = '+n);if(id==='vampire'){const [a,b]=VAMPIRE_WITNESS.get(n);line(a+' × '+b+' = '+n)}
+ if(id==='idempotent')line(n+'² = '+n);
  if(id==='readablebytes'||id==='meaningfulbytes'){let t=n,a=[];do{a.unshift(t&255);t>>>=8}while(t);line('Bytes: '+a.map(v=>v.toString(16).padStart(2,'0')).join(' '));line('Decoded: '+JSON.stringify(id!=='unicodesoul'?String.fromCharCode(...a):String.fromCharCode(((a[0]&31)<<6)|(a[1]&63))))}
  if(colorBadgeIds.includes(id)){const rgb=badgeRGB(n),lo=Math.min(...rgb),hi=Math.max(...rgb),sum=lo+hi;if(id!=='namedcolor')line('RGB ('+rgb.join(', ')+') · HSL lightness '+(sum/5.1).toFixed(2)+'%');if(id==='purehue')line('min RGB = 0 · max RGB = 255 · HSL saturation 100%');if(id==='colorless')line('R = G = B = '+lo);if(id==='namedcolor')line('CSS color name: '+CSS_COLOR_NAMES[badgeHexColor(n)])}
  if(b.fam==='primepermutations')line(primeSignatures.get(signature(x))+' distinct prime permutations');
@@ -1392,7 +1393,7 @@ function evidenceHTML(b,x){
  const addRow=(label,t,g,m=false)=>rows.push({label,t,g,indices:g.map((_,i)=>m?i%6:0)});
  const renderRow=({label,t,g,indices,palette})=>'<div class="evline">'+(label?'<span class="evlabel">'+esc(label)+'</span>':'')+chips(t,g,indices,palette)+'</div>';
  let extra='';
- if(b.id==='vampire'){const [a,bf]=VAMPIRE_WITNESS.get(x.n),t=String(a)+' × '+bf;addRow('Fangs',t,[Array.from(String(a),(_,i)=>i),Array.from(String(bf),(_,i)=>String(a).length+3+i)],true)}
+ if(b.id==='vampire'){const [a,bf]=VAMPIRE_WITNESS.get(x.n),t='= '+a+'×'+bf;addRow('',t,[Array.from(String(a),(_,i)=>2+i),Array.from(String(bf),(_,i)=>3+String(a).length+i)],true)}
  if(['meaningfulbytes','readablebytes','unicodesoul'].includes(b.id)){const h=x.n.toString(16).padStart(Math.ceil(x.n.toString(16).length/2)*2,'0'),a=h.match(/../g).map(v=>parseInt(v,16)),t=b.id==='unicodesoul'?String.fromCharCode(((a[0]&31)<<6)|(a[1]&63)):String.fromCharCode(...a);if(b.id==='unicodesoul'){addRow('Hex bytes',h,[[0,1,2,3]]);addRow('UTF-8',t,[[0]])}else{addRow('Hex bytes',h,a.map((_,i)=>[2*i,2*i+1]),true);addRow('ASCII',t,a.map((_,i)=>[i]),true)}}
  if(b.id==='romanmirror'){const t=badgeDetail(b,x)[0];addRow('Roman',t,halfGroups(t),true)}
  if(['binaryblaze','binaryinferno','binaryrainbow','binpal','fibbin'].includes(b.id)){const t=x.n.toString(2),g=[];if(b.id==='binaryblaze'||b.id==='binaryinferno'){const m=[...t.matchAll(/1+/g)].sort((a,b)=>b[0].length-a[0].length)[0];if(m)g.push(Array.from({length:m[0].length},(_,j)=>m.index+j))}else if(b.id==='fibbin')g.push([...t].flatMap((v,i)=>v==='1'?[i]:[]));else if(b.id==='binpal'){g.push(...halfGroups(t))}else g.push([...t].map((_,i)=>i));addRow('Binary',t,g,b.id==='binpal')}
@@ -1414,9 +1415,13 @@ function evidenceHTML(b,x){
  return '<div class="evidence" aria-label="Badge digit evidence">'+renderRow({label:'',t:x.s,g:groups,indices:decimalColors})+rows.map(renderRow).join('')+extra+'</div>';
 }
 
-function row(b,extra,cls,x){
+function coverageWhy(b,hits){
+ if(b.id==='deficient'&&hits.some(a=>a.id==='rough'))return 'Rough Number: 101³ exceeds 999,999, so there are at most two prime factors (counting multiplicity). With prime factors at least 101, the proper divisors sum to less than the number.';
+ return '';
+}
+function row(b,extra,cls,x,why=''){
   const e=ep[b.id],t=rarity(chance(b.id));
-  return `<div class="b ${cls||''}" style="--col:${tierCol(t)}"><div class="t"><strong>${esc(b.name)}${extra||''}</strong><small>${esc(b.desc)}</small></div><div class="ep"><span>${e?(cls==='sup'?'+0':'+'+fmt(e))+' EP':'…'}</span><small>${RNAME[t]} · ${oddsTxt(b.id)}</small></div>${x?evidenceHTML(b,x):''}</div>`;
+  return `<div class="b ${cls||''}" style="--col:${tierCol(t)}"><div class="t"><strong>${esc(b.name)}${extra||''}</strong><small>${esc(b.desc)}</small></div><div class="ep"><span>${e?(cls==='sup'?'+0':'+'+fmt(e))+' EP':'…'}</span><small>${RNAME[t]} · ${oddsTxt(b.id)}</small></div>${why?'<div class="evdetail coverage-why"><strong>Why:</strong> '+esc(why)+'</div>':''}${x?evidenceHTML(b,x):''}</div>`;
 }
 let filt='all';
 function render(){
@@ -1442,7 +1447,7 @@ function rollPreview(n,record=false){
   const total=cappedTotal(n,uncapped,digitCap);
   hits.sort((a,b)=>ep[b.id]-ep[a.id]);
   const cards=new Map(),roots=hits.filter(b=>winners[b.fam]===b.id),children=new Map(roots.map(b=>[b.id,[]]));
-  for(const b of hits){const fresh=record&&!st.found[b.id];if(record)st.found[b.id]=(st.found[b.id]||0)+1;cards.set(b.id,row(b,fresh?'<span class="new">NEW</span>':'',winners[b.fam]===b.id?'':'sup',x))}
+  for(const b of hits){const fresh=record&&!st.found[b.id];if(record)st.found[b.id]=(st.found[b.id]||0)+1;cards.set(b.id,row(b,fresh?'<span class="new">NEW</span>':'',winners[b.fam]===b.id?'':'sup',x,suppressed.has(b.id)?coverageWhy(b,hits):''))}
   const covers=(a,b)=>familyPrecedes(a,b,ep)||(SUPERSEDES[a.id]||[]).includes(b.id)||CONDITIONAL_SUPERSEDES.some(([u,v])=>a.id===u&&b.id===v)||WITNESS_SUPERSEDES.some(([u,v,test])=>a.id===u&&b.id===v&&test(x));
   const orphan=[];for(const b of hits){if(roots.includes(b))continue;const seen=new Set([b.id]);let frontier=[b],owner;while(frontier.length&&!owner){const next=[];for(const c of frontier)for(const a of hits)if(!seen.has(a.id)&&covers(a,c)){seen.add(a.id);next.push(a)}owner=roots.find(a=>seen.has(a.id));frontier=next}if(owner)children.get(owner.id).push(b);else orphan.push(b)}
   const fold=bs=>bs.map(b=>'<details class="covered"><summary>Covers '+esc(b.name)+'</summary>'+cards.get(b.id)+'</details>').join('');

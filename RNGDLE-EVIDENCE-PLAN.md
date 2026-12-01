@@ -1,8 +1,8 @@
 # Pending evidence and scoring suggestions
 Live backlog, plus explicitly labeled rejected/deferred ideas. Historical [implication review](RNGDLE-SUPERSESSION-REVIEW-2026-11-30.md) remains unchanged. Preserve uniform default, missing-vowel and base-palindrome presentation; no prime-permutation redesign.
 ## Next step — targeted visual regression and evidence improvements
-Retest 1260 and 108135 after compact vampire witness change; 0 and 1 for Trimorphic under Idempotent; 999999 for individual covered badge disclosures; 0 for Named Color without RGB/lightness detail. Transcendant is roll-only, above 33,367,743 EP (100 rolls at v28). Homogeneous→Even Spacing is conditional. Check both themes.
-## Priority 4 — pending scoring decisions
+Retest 1260 and 108135 after compact vampire witness change; 0 and 1 for Trimorphic under Idempotent; 999999 for individual covered badge disclosures; 0 for Named Color without RGB/lightness detail. Transcendant is roll-only, above 33,367,743 EP (100 rolls at v29). Homogeneous→Even Spacing is conditional. Check both themes.
+## Priority 4 — scoring decisions (current batch closed)
 Version 28: family suppression, explicit supersession and conditional supersession form one earned-badge graph. Higher EP in a family covers lower EP; ties use badge declaration order. All earned vertices propagate outgoing edges even when suppressed. Conditional edges activate only if both badges are earned. No upward family propagation. Prefer direct same-witness implications, retain independent properties and recognizable exact-number exceptions, and recalculate scores whenever scoring changes.
 
 ### P4 decisions complete for the current batch (v28)
@@ -81,22 +81,22 @@ Explicitly rejected: Deep Void (3) and Triple Nine → Contiguous Trips; Deep Vo
 ## Priority 3 — optional design improvements
 ### Missing-information candidates (additional P3)
 - Implemented Rough→Deficient coverage explanation (Why: inside the covered badge, before evidence); browser confirmation pending. Proof: in 0–999999 every prime factor of a Rough number is >=101, and 101³ exceeds the maximum roll. Therefore at most two prime factors counting multiplicity; for prime, prime square or product of two such primes the proper divisor sum is strictly less than the roll. Explicitly note the numerical-range dependence, not a universal implication for arbitrary Rough numbers.
-- Generic Consecutive Numbers and Contains variants: show the actual integer terms and their start/end positions; reuse the qualification witness and distinguish single-digit from multidigit sequences. Existing Two-Digit Consecutive Numbers detail remains.
+- E1 rejected: existing Consecutive Numbers highlighting is sufficient; do not add redundant term equations.
 - Gap One/Neighbors: show exact pair and absolute difference; Neighbors need not be adjacent positions. Include multiple witnesses only when useful.
 - Power of Two/Three/Five/Seven/Ten: add base representation with the single nonzero digit highlighted, alongside existing exponent equation; clarify exponent zero for roll 1.
-- Digit Quine: show a compact position/digit/count table, including zero counts; existing text lists counts.
-- Rotational: identify left/right direction and show original→rotated value, dropped leading zero if applicable, and multiplier. Existing definition alone does not identify a witness.
-- Cyclic Shift: identify direction and link corresponding digit positions across halves.
-- Four Squares: show reduced value after removing powers of 4 and its residue 7 mod 8, explaining why three squares are impossible (optional actual four-square representation later).
-- Base-N Palindrome: show qualifying base count and distinguish repdigit exception from at-least-three-base qualification, without changing existing rows.
+- E4 implemented: Digit Quine table with Digit and Occurrences rows.
+- E2 implemented: Rotational shows all qualifying directions, multipliers and leading-zero note.
+- E3 implemented: Cyclic Shift matching colors and direction.
+- E5 implemented: Four Squares reduction and Legendre theorem; actual four-square representation deferred.
+- E6 pending user decision: no extra rows/counts; proposed Why: any multi-digit repdigit qualifies for Base-N Palindrome even with fewer than three palindromic bases. 1466 of 1821 Base-N Repdigit rolls use this exception.
 - Exact/contained Hex Words: highlight the actual matched word for 4- and 5-character variants, rather than the whole hex value where it includes unrelated digits.
 - Named Color/RGB: explain six-digit zero padding, each channel's 00–99 input and rounded 0–255 mapping once in shared evidence/help; retain Named Color's concise swatch.
 - Palindrome/Mirror Bookends/Pocket Mirror: link actual corresponding mirrored digits; distinguish the witness from a separate repeated pair.
 - Covered badge explanations: optionally show why the badge is covered (direct, conditional, family or mixed path), especially when the covering root is not the immediate predecessor. Keep individual disclosures compact and avoid exposing all graph edges by default.
 ### High P3
 - Covered-badge explanations: user approved Rough→Deficient and prefers uniform “Why:” or accessible dotted-underlined information/question icon. Implemented plain Why: for Rough only. Other explanations remain proposals; prefer compact actual proof and show immediate source when different from visible covering root. No scoring changes.
-- Juggler design review: compare static throw/landing timeline, alternating-hand animation and single horizontally moving hand; preserve zero throws, long throws across period boundaries, correct odd-period hand alternation, reduced-motion and tap/keyboard controls. Not implemented.
-- Juggler visualization: show the actual periodic siteswap throws/landings, with an animated juggling visualization if feasible; retain ball count and landing-beat evidence. Prioritize over other optional witness enhancements.
+- Juggler implemented: static throw/landing timeline and opt-in two-hand animation. All 18967 qualifying rolls tested at 864600 sampled animation frames for ball count/bounds; browser controls and appearance pending.
+- Juggler browser regression: 531, 441, 120, 129; static timeline, play/pause, empty beats and long throws. One-ball siteswaps valid; OEIS A071160 explicitly includes 120 but is a restricted subset, original inspiration unconfirmed. Description cites it as supporting reference.
 ### Roll suspense idea (pending; not implemented)
 For Trash or higher, progressively reveal digits one by one while all remaining unrevealed digits continue scrambling. Treat leading zero positions as disappearing rather than showing zero: six scrambling digits become five, then four, etc. for shorter rolls, conveying the number's length through the reveal. Once the final digit is revealed, wait one second. Then reveal earned badges one by one from worst to best (Trash exception: show all badges together, not individually). Show final EP and roll rarity only at the end. Preserve the non-recording Test a number feature; exact animation timing and reduced-motion/skip behavior remain design decisions.
 
@@ -120,3 +120,8 @@ All million qualifications and scores recomputed; counts unchanged. Exact distri
 - Vampire evidence: original colored digit row followed by `= 21×60` (or `= 135×801`), colored fang digits; removed Fangs label and duplicate multiplication line. Rough coverage explanation implemented with Why: inside covered Deficient card. Scoring source unchanged; no recalibration required.
 - Palindrome already covers Pocket Mirror when both earned (same family, 50025 vs 2124 EP); tested 1221, 12321, 123321 and 1001. Pocket Mirror alone still earns EP e.g. 122134. No reversal or cycle introduced.
 - Rename scoring priority P2 to P4 in live docs. Browser tests previously marked passed by user include vampire witnesses, 999999, 15/25, 2047, 111/1111, 65, 1357, 2468 and first six interaction checks; 0/1, 1001, 910, 124 and keyboard/touch/reset remain unconfirmed, not failures. Vampire formatting changed afterward, retest both. 
+
+### Version 29 current state
+- Palindrome → Pocket Mirror (family) → Two Pair when the pocket itself has two distinct mirrored pairs. Direct Palindrome→Two Pair fallback for 81 palindromes whose pocket lacks both pairs (e.g. 100001). 42849 qualifying pocket witnesses; 23976 scores decrease exactly 377 EP. Exact histogram delta from exhaustive v28 distribution, all million candidates checked, affected scores recomputed; all 497 qualification counts unchanged. Cutoffs [3342,11927,23397,47853,88208,358369,33367743], 100 Transcendant, cap 477465312. CALC_VERSION=BAKED_VERSION=29, DEFER_ROLL_CALIBRATION=false. See [v29 report](docs/calibration-v29.json). 208 direct, 25 co-earned conditional, 8 witness edges. No full independent re-evaluation of unchanged scores.
+- E2–E5 and Juggler implemented; E1 rejected; E6 pending; E7–E15 and P3.1 A1–A12/B1–B8 still proposals except Rough→Deficient approved/implemented. No new scoring changes approved. For A1 use unequal positive square terms; A3 justify even divisor count (perfect numbers cannot be squares); A2/A8 may need expandable proofs. Prefer Why: inside expanded covered card before evidence; identify actual immediate source rather than invent direct root relationship. Consider lazy evidence only after regressions.
+- Contiguous Full House 444557 color bug fixed: odd-middle blending now explicitly limited to mirror evidence; generated HTML checks for 444557,44455,55444,445557,444455,554444 and palindrome 12321 passed. Browser retest pending. Juggler 120 valid per distinct landing residues [1,0,2], average 1; reference OEIS A071160 (subset only). Description updated, no predicate change. Original OEIS inspiration not recovered.

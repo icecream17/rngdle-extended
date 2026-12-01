@@ -45,6 +45,7 @@ h2{font-size:18px;margin:26px 0 8px;display:flex;justify-content:space-between;a
 .badge-group{min-width:0}.covered{margin:4px 0 10px 14px;padding-left:10px;border-left:2px solid var(--line)}.covered summary{cursor:pointer;color:var(--mut);font-size:12px;padding:5px 0}.covered .b{margin-top:6px}
 :root{--c6:#ffb6bb}.covered{margin-top:2px;margin-bottom:2px}
 .coverage-why{grid-column:1/-1;font-size:12px;color:var(--mut);line-height:1.45;margin:4px 0 0}.coverage-why strong{color:var(--fg,currentColor)}
+.evtable{border-collapse:collapse;font:12px monospace;margin:6px 0}.evtable th,.evtable td{padding:4px 7px;border:1px solid var(--line);text-align:center}.evtable th{text-align:left;color:var(--mut);font-weight:normal}.juggle-evidence{margin:6px 0;max-width:520px}.juggle-timeline,.juggle-demo svg{display:block;width:100%;height:auto;max-width:520px}.juggle-demo svg{max-width:300px}.juggle-play{font-size:12px;padding:5px 10px;margin:5px 0}.juggle-demo[hidden]{display:none}
 </style></head><body><main>
 <h1>RNG<span>dle</span>+</h1>
 <p class="sub">Roll a number from 0 to 999,999. Collect badges in series; only the best badge per series scores. EP = round(100 / chance).</p>
@@ -1309,7 +1310,8 @@ function badgeEvidence(b,x){
  else if(['sumpairs','complement'].includes(id)){for(let i=0;i<Math.ceil(L/2);i++)g.push([...new Set([i,L-1-i])])}
  else if(id==='zipper'){pick((v,i)=>i%2===0);pick((v,i)=>i%2===1)}
  else if(id==='echo'||id==='dstair'){add(0,L/2);add(L/2,L/2)}
- else if(['balanced','halfdiv','cshift'].includes(id)){add(0,L/2);add(L/2,L/2)}
+ else if(id==='cshift'){const h=L/2,A=s.slice(0,h),C=s.slice(h),left=C===A.slice(1)+A[0];for(let i=0;i<h;i++)g.push([i,h+(i+(left?h-1:1))%h])}
+ else if(['balanced','halfdiv'].includes(id)){add(0,L/2);add(L/2,L/2)}
  else if(id==='doubleidentity'){match(String(x.sum));match(String(d.reduce((a,b)=>a*b,1)))}
  else if(id==='funny2'){match('69');match('420')}
  else if(/^Ends in /.test(b.desc)){const t=b.desc.match(/^Ends in (\d+)/)?.[1];if(t)add(L-t.length,t.length)}
@@ -1387,11 +1389,41 @@ function badgeDetail(b,x){
  if(/^powersum\d+$/.test(id)){const k=+id.slice(8),[a,c]=POWER_SUMS.get(k).get(n);line(a+'^'+k+' + '+c+'^'+k+' = '+n)}
  if(id==='ternbalance'){const t=n.toString(3);line('Each ternary digit occurs '+t.length/3+' times')}
  if(['cascade','waterfall','neighborchain'].includes(id))line('Steps: '+d.slice(1).map((v,i)=>v-d[i]).join(', '));
- if(id==='digitquine')line(d.map((v,i)=>i+': '+v+' occurrence(s)').join(' · '));
+ if(id==='rotdiv'){for(const [dir,t] of [['Left',s.slice(1)+s[0]],['Right',s[L-1]+s.slice(0,-1)]]){const v=+t;if(v!==n&&v%n===0)line(dir+': '+n+' × '+v/n+' = '+v+(t[0]==='0'?' (leading zero dropped)':''))}}
+ if(id==='cshift'){const h=L/2,A=s.slice(0,h),C=s.slice(h),left=C===A.slice(1)+A[0],right=C===A[h-1]+A.slice(0,-1);line('Rotate first half one place '+(left&&right?'left or right':left?'left':'right')+': '+A+' → '+C)}
+ if(id==='foursq'){let m=n,k=0;while(m%4===0){m/=4;k++}line(n+' = 4^'+k+' × '+m);line(m+' ≡ 7 (mod 8)');line('Legendre’s three-square theorem rules out a sum of three squares, even allowing zero.')}
  return out;
 }
 
 function evidencePalette(b){const tier=rarity(chance(b.id)),orders=[[3,2,4,1,5],[3,2,4,5,0],[4,1,5,3,0],[1,4,2,5,0],[2,3,1,5,0],[2,1,3,4,0]];return ['var(--col)',...orders[tier].map(i=>'var(--c'+i+')'),'var(--mut)']}
+function jugglerTimeline(x,colors){
+ const d=x.d,L=d.length,max=Math.max(...d),last=Math.max(L-1,...d.map((v,i)=>i+v)),step=32,w=44+step*last,y=100,px=i=>22+step*i;
+ let svg='<svg class="juggle-timeline" role="img" aria-label="Throw and landing timeline for '+x.s+'" viewBox="0 0 '+w+' 132">';
+ for(let i=0;i<=last;i++)svg+='<line x1="'+px(i)+'" y1="8" x2="'+px(i)+'" y2="'+y+'" stroke="currentColor" opacity=".12" stroke-dasharray="3 3"/><text x="'+px(i)+'" y="116" text-anchor="middle" font-size="10" fill="currentColor">'+i+'</text>';
+ svg+='<line x1="'+px(0)+'" y1="'+y+'" x2="'+px(last)+'" y2="'+y+'" stroke="currentColor" opacity=".35"/>';
+ for(let i=0;i<L;i++){const h=d[i],col=colors[i%6],a=px(i),b=px(i+h);if(!h){svg+='<circle cx="'+a+'" cy="'+y+'" r="4" fill="var(--card)" stroke="'+col+'" stroke-width="2"/>';continue}const rise=18+72*h/max;svg+='<path d="M'+a+' '+y+' Q'+((a+b)/2)+' '+(y-2*rise/1.12)+' '+b+' '+y+'" stroke="'+col+'" stroke-width="2" fill="none"/><circle cx="'+a+'" cy="'+y+'" r="3" fill="'+col+'"/><circle cx="'+b+'" cy="'+y+'" r="3" fill="'+col+'"/>'}
+ for(let i=0;i<L;i++)svg+='<text x="'+px(i)+'" y="129" text-anchor="middle" font-size="11" font-weight="bold" fill="'+colors[i%6]+'">'+d[i]+'</text>';
+ svg+='</svg>';
+ return '<div class="juggle-evidence"><div class="evlabel">Throw → landing · beat numbers above, throw heights below</div>'+svg+'<button type="button" class="juggle-play" data-juggle="'+x.s+'" aria-pressed="false">Play juggling</button><div class="juggle-demo" hidden><svg viewBox="0 0 280 165" role="img" aria-label="Two alternating hands juggling"><path d="M44 139 Q65 151 86 139 M194 139 Q215 151 236 139" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><g class="juggle-balls"></g><g fill="currentColor" font-size="11" text-anchor="middle"><text x="65" y="160">Left</text><text x="215" y="160">Right</text></g></svg></div></div>';
+}
+// Continuous periodic siteswap: enumerate every active throw, including negative
+// beats from earlier periods. Odd heights cross hands; a height of 2 is held.
+function jugglingFrame(d,t){
+ const L=d.length,max=Math.max(...d),period=2*L;t=((t%period)+period)%period;
+ const mod=(n,k)=>((n%k)+k)%k,hand=i=>mod(i,2)?215:65,balls=[];
+ for(let i=Math.floor(t)-max+1;i<=Math.floor(t);i++){const h=d[mod(i,L)];if(h===0||t>=i+h)continue;const u=(t-i)/h,a=hand(i),b=hand(i+h),rise=h===2?3:Math.max(8,105*h*h/(max*max));balls.push([a+(b-a)*u,132-4*rise*u*(1-u)])}
+ return balls;
+}
+function toggleJuggling(e){
+ const btn=e.target.closest?.('button[data-juggle]');if(!btn)return;
+ if(btn._juggleStop){btn._juggleStop();return}
+ const demo=btn.nextElementSibling,group=demo.querySelector('.juggle-balls'),d=[...btn.dataset.juggle].map(Number);demo.hidden=false;
+ let frame=0,start=null,stopped=false;btn.textContent='Pause juggling';btn.setAttribute('aria-pressed','true');
+ const stop=()=>{if(stopped)return;stopped=true;cancelAnimationFrame(frame);btn._juggleStop=null;btn.textContent='Play juggling';btn.setAttribute('aria-pressed','false')};btn._juggleStop=stop;
+ const tick=now=>{if(!btn.isConnected||document.hidden||btn.closest('details:not([open])')){stop();return}if(start===null)start=now;const t=(now-start)/600;group.innerHTML=jugglingFrame(d,t).map(([a,b])=>'<circle cx="'+a.toFixed(2)+'" cy="'+b.toFixed(2)+'" r="7" fill="var(--col)" stroke="currentColor" stroke-width=".6"/>').join('');frame=requestAnimationFrame(tick)};
+ frame=requestAnimationFrame(tick);
+}
+
 function evidenceHTML(b,x){
  const groups=badgeEvidence(b,x), colors=evidencePalette(b);
  // Explicit substring witnesses use a single color for all occurrences.
@@ -1420,6 +1452,8 @@ function evidenceHTML(b,x){
  if(/^basestep\d+$/.test(b.id)){const k=+b.id.slice(8),t=x.n.toString(k);addRow('Base '+k,t,[[...t].map((_,i)=>i)],false)}
  if(b.id==='digitalfossil'){const t=String(x.n*x.n),g=[];for(let i=0;i+x.L<t.length;i++)if(t.startsWith(x.s,i))g.push(Array.from({length:x.L},(_,j)=>i+j));addRow('Square',t,g,false)}
  if(b.id==='pentomino'){const t=x.n.toString(2),g=[[...t].flatMap((v,i)=>v==='1'?[i]:[])],c=pentominoCells(x.n);addRow('Binary',t,g,false);extra+='<svg role="img" aria-label="Pentomino grid" viewBox="0 0 144 144" width="120" height="120">'+polyCells.map(([a,b],i)=>'<rect x="'+(a*24+1)+'" y="'+(b*24+1)+'" width="22" height="22" rx="2" fill="'+((x.n>>i)&1?'var(--col)':'currentColor')+'" opacity="'+((x.n>>i)&1?1:.12)+'"/>').join('')+'</svg>'}
+ if(b.id==='digitquine')extra+='<table class="evtable" aria-label="Digit occurrence counts"><tbody><tr><th scope="row">Digit</th>'+x.d.map((v,i)=>'<td>'+i+'</td>').join('')+'</tr><tr><th scope="row">Occurrences</th>'+x.d.map((v,i)=>'<td><strong>'+x.cnt[i]+'</strong></td>').join('')+'</tr></tbody></table>';
+ if(b.id==='juggler')extra+=jugglerTimeline(x,colors);
  for(const t of badgeDetail(b,x))extra+='<div class="evdetail">'+esc(t)+'</div>';
  return '<div class="evidence" aria-label="Badge digit evidence">'+renderRow({label:'',t:x.s,g:groups,indices:decimalColors})+rows.map(renderRow).join('')+extra+'</div>';
 }
@@ -1470,6 +1504,7 @@ function reveal(n){$('num').textContent=n;const result=rollPreview(n,true);st.ro
   render();busy=false;$('go').disabled=false;
 }
 $('go').onclick=roll;
+$('got').onclick=toggleJuggling;$('testResults').onclick=toggleJuggling;
 $('testForm').onsubmit=e=>{e.preventDefault();const t=$('testNumber').value.trim();if(!ready){$('testStatus').textContent='Odds are still calculating.';return}if(!/^\d{1,6}$/.test(t)){ $('testStatus').textContent='Enter an integer from 0 to 999999.';return}const n=Number(t);$('testStatus').textContent='Preview of '+n+' · progress unchanged';$('testResults').innerHTML=rollPreview(n).html};
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll('.tabs button').forEach(y=>y.classList.toggle('on',y===b));render()});
 $('reset').onclick=()=>{if(confirm('Reset all progress?')){if(rollTimer!==null)clearInterval(rollTimer);rollTimer=null;busy=false;$('go').disabled=!ready;st={rolls:0,ep:0,found:{}};save();$('got').innerHTML='';$('num').textContent='–';render()}};

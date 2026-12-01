@@ -1,6 +1,6 @@
 # Divisibility reference review
 
-Accepted strong candidates, checked against current index.html. Existing rules retained; new candidates implemented in v30; full calibration pending. Positive-roll counts exclude zero; existing div7/div11/div12/div13 include zero, Full Circle excludes it. New badges exclude zero, use independent families and have no new supersession edges pending review.
+Accepted strong candidates, checked against current index.html. Existing rules retained; new candidates implemented in v30; full calibration pending. Positive-roll counts exclude zero; existing div7/div11/div12/div13 include zero, Full Circle excludes it. New badges exclude zero and use independent families; v31 generates strict nested divisibility supersession automatically.
 
 ## Accepted
 
@@ -57,3 +57,6 @@ Consolidated archive, not approved for implementation. Includes all other review
 | 69420 | Hidden Funny Number | Thematic family extension only |
 | 80085 | Over 80085 | Original divideslop proposal |
 | 142857 | Cyclic | Multipliers 1–6 rotate digits; seventh is 999999 |
+
+## v31 nested supersession refactor
+Fixed-divisor badges use D(fam,id,name,desc,divisor,includeZero=false), sharing predicate metadata, multiplication evidence and automatic strict edges. A covers B when A's divisor is a proper multiple of B's and A's zero policy implies B's. Generate immediate edges only; intermediate badges are guaranteed earned, and all earned badges propagate outgoing edges even when suppressed. Incomparable divisors stack; no blanket family grouping. Never transitively reduce conditional/witness edges through potentially unearned intermediates. Full Circle→Clean remains explicit. Perfect powers, sums of powers (exponents 3–18 only; no square-sum edge), and power anagrams now share the same nested-edge generator; existing sum/anagram edges verified identical. No unrelated mathematical implications automated. Browser cache signature includes divisor metadata; adaptive qualification source changes conservatively invalidate cache. All 19 fixed-divisor counts re-enumerated and matched PRECALC; strict closure completeness, IDs, cycle check and sample scoring passed. Full calibration and browser regression pending; rarity remains deferred. Commit 3ff52091a53e3c09eddff41fa4b21f88346d1005fef10207faaf1f58e029575d.

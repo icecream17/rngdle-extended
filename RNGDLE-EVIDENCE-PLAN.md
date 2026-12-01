@@ -219,3 +219,5 @@ Pure Hue HSL bars replace RGB bars. P3.33 hybrid: exact triangular dots up to 10
 
 #### P3.40 decisions
 A3 Hexagonal→Triangular, A4 Dodecahedral→Tetrahedral, A5 Terminating→Humble and C1 conditional Homogeneous→Base-N Repdigit approved and implemented. C1 exact text: Base-10 repdigit is Base-N repdigit; only when no other base supplies a witness. A1 proposed special case of Brahmagupta–Fibonacci identity (a²+b²)²=(a²−b²)²+(2ab)² with unequal positive terms; A2 clarify divisor sum is twice n AND divisor count even; both awaiting wording confirmation. C4 tentative reject pending decision; A6, B1–B4, C2–C3, C5–C6 rejected. Syntax checked, browser untested. No scoring changes.
+
+P3.40 final decisions: A1, A2 and C4 approved and implemented (commit 484cd049b828195b3fbc50b84b469d6b8603b42590ba1f2fb059f097558e7040). This closes the current explanation decision batch. Syntax and isolated positive/negative coverageWhy checks passed; browser regression remains. Test 65, 28, 1024. Remaining: P1 browser checks, small figurate refinements, held P3 items, P4 consecutive-number conditional audit. New badge idea review may proceed; no scoring changes approved by this pass.

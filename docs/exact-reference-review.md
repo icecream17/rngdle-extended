@@ -297,3 +297,39 @@ Optional badge details: Suggested on original RNGdle Discord by [handle]; separa
 
 ## Matching recommendations
 Iconic memes: contains/exact; years and niche references: primarily exact; constants: slices; units: divisible only when multiples carry the meaning. Avoid adding independent two-digit contains badges indiscriminately. No new qualification or scoring rules approved.
+
+## Accepted direction and community evidence (2026-12-01)
+Hybrid separation accepted by developer: standalone flagship families plus grouped culture/math references; exact pool membership, scoring and migration still undecided.
+Credit priority: existing RNGdle+ badges absent from original RNGdle that were added because of Discord suggestions. Record causal attribution separately from mere overlap; do not credit every matching original-game badge automatically. Developer explicitly confirmed WYSI 727 was adopted from Discord (Avocat); 727727 proposal credit Certified Dogeball, adoption provenance for that variant not separately confirmed. Other candidates to verify against original game and developer history: Absolute Zero (Ed), 360 No Scope (dunce), Full Circle (lia), Xbox (SimStu), Fahrenheit (Connie C.C.C.), Moon Landing (muye), Speed of Light (MEEP of Faith), Avogadro (beens47 / MEEP of Faith), Fibonacci slices (TEON), 32-bit Limit (Kreuzameise), Anti-Fallacy (Zero (null)), Gamma (at5270), Gravitational (shatterstoned), ln(2) (Trèste), Planck (shatterstoned), Golden Ratio (beens47), Root Two (Waffler), Tau (Matthia). These are matching proposal credits, not confirmed causal adoption. Preserve variant-specific attribution and avoid crediting existing original RNGdle badges as new adaptations.
+
+User-supplied Discord reaction snapshot (not normalized; emoji meanings and exposure unknown): 114514: 8 ??; 255: 1 thumbs-up; divideslop: 51 !!, 2 ??, 2 skull; 436879: 30 !!; five stuff: 28 star, 8 thumbs-down, 5 ??; 1729: 6 thumbs-up. User reports younger audience and niche objections even to 1738; 727 has loyal following and author preference may influence S assignment. No further manual reaction collection required. Keep broad recognition separate from community resonance and mathematical/gameplay merit. Do not interpret ?? or !! as verified positive/negative votes.
+
+### Additional forum proposals (unapproved)
+Divideslop, original proposed EP retained for provenance only (not RNGdle+ scoring):
+| Name | Predicate | Proposed EP |
+|---|---|---:|
+| Fived Fives | divisible by 55 | 5500 |
+| Slice | divisible by 69 | 6900 |
+| Over Six Seven | divisible by 67 | 6700 |
+| Scattered Meaning | divisible by 42 | 4200 |
+| Classes | divisible by 101 | 10100 |
+| Annual | divisible by 365 | 36510 |
+| Glitch | divisible by 404 | 40404 |
+| Smuggled | divisible by 420 | 42017 |
+| Collapse | divisible by 618 | 61767 |
+| Hidden Devil | divisible by 666 | 66622 |
+| Fool's Jackpot | divisible by 777 | 77700 |
+| Hidden Alert | divisible by 911 | 91158 |
+| Body Zenith | divisible by 727 and >100000 | 80128 |
+| Spinal Zenith | divisible by 727 and <100000 | 729927 |
+| Deciphered | divisible by 1337 | 133869 |
+| Is Watching | divisible by 1984 | 198412 |
+| Crumbling Hell | divisible by 7734 | 775195 |
+| Over 8008 | divisible by 8008 | 806452 |
+| Hidden Funny Numbers | divisible by 420 and 69 | 970875 |
+| Over 80085 | divisible by 80085 | 8333342 |
+| Fool's Royal Flush | divisible by 56789 | 5882358 |
+| Hidden Funny Number | divisible by 69420 | 7142864 |
+| Daily | divisible by 86400 | 9090918 |
+
+Five stuff: Five Five contains 55 (2024 EP); Four Fives contains 5555 (334448); Five Fives contains 55555 (5263163); Wait, Fifty Five? exact 55 (100000100); High Fives exact 555555 (100000100). Forum authors not supplied. No new predicates or scoring changes. Consider family overlap, zero handling and actual probabilities before implementation.

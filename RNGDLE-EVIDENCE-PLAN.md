@@ -12,7 +12,7 @@ Version 28: family suppression, explicit supersession and conditional supersessi
 - No outstanding proposals from this decision batch. Future proposals follow [supersession guidelines](RNGDLE-SUPERSESSION-GUIDELINES.md).
 
 ### Next priority — fast exact calibration and validation
-1. Profile the current predicate and scoring passes separately on representative chunks. Establish a baseline before optimizing; do not infer browser performance from connector timings.
+1. Predicate/scoring profiling completed. The 33-badge adaptive cache and reference calibration CLI are implemented; see [cache guide](docs/adaptive-cache.md). Full-range cache memberships and counts verified in connector runtime; local Node integration/full calibration pending. Do not infer browser performance from connector timings.
 2. Build a developer-only exhaustive calibration harness. Reuse one context per roll; accumulate all 497 qualification counts and scores in a single pass if existing baked counts are used for EP, then require exact count equality before trusting any scores. If counts differ, recompute EP and repeat the score pass. Preserve the 0/1 cap.
 3. Benchmark an indexed scoring kernel (integer badge/family IDs, reusable typed arrays, outgoing edges indexed by source, no presentation objects). Compare its winners, suppressed set and totals to the current reference on deterministic samples, then full-range verification; retain reference for cross-checks. Benchmark predicates separately before optimizing them.
 4. Consider predicate indexing by signature or precomputed membership for expensive sets only if profiling warrants it. Avoid incremental histogram deltas until independently proven complete.

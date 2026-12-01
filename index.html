@@ -1325,7 +1325,7 @@ function badgeDetail(b,x){
  const {n,d,s,L,sum}=x,id=b.id,p=d.reduce((a,v)=>a*v,1),out=[];
  const line=t=>out.push(String(t));
  if(/^(prime|mersenne|fermat|wilson|twin|cousin|sexy|safe|sophie|cunn[34]|emirp|palprime|reptend|smith|terminating|sqfree|ppower|semi|sphenic|deficient|abundant|veryabundant|perfect|hcn|super|weird|practical|carmichael|euler2|powerful|humble|rough|primorial|totsq)$/.test(id)){
- let m=n,f=[];while(m>1){f.push(spf[m]);m/=spf[m]}if(!isP(n))line(n>1?n+' = '+f.join(' × '):'1 has no prime factors');if(id==='smith')line('Digit sum: '+sum+' = '+f.map(sd).join(' + '))}
+ let m=n,f=[];while(m>1){f.push(spf[m]);m/=spf[m]}if(['sqfree','ppower','powerful'].includes(id)&&n>1){const terms=[...new Set(f)].map(p=>p+'^'+f.filter(v=>v===p).length);line(n+' = '+terms.join(' × '))}else if(!isP(n))line(n>1?n+' = '+f.join(' × '):'1 has no prime factors');if(id==='smith')line('Digit sum: '+sum+' = '+f.map(sd).join(' + '))}
  if(['twin','cousin','sexy'].includes(id)){const k={twin:2,cousin:4,sexy:6}[id];line('Prime partners: '+[n-k,n+k].filter(isP8).join(', '))}
  if(id==='twinsand')line('Prime neighbors: '+(n-1)+', '+(n+1));
  if(id==='safe')line('(p − 1) / 2 = '+((n-1)/2)+' (prime)');
@@ -1404,23 +1404,23 @@ function jugglerTimeline(x,colors){
  for(let i=0;i<L;i++){const h=d[i],col=colors[i%6],a=px(i),b=px(i+h);if(!h){svg+='<circle cx="'+a+'" cy="'+y+'" r="4" fill="var(--card)" stroke="'+col+'" stroke-width="2"/>';continue}const rise=18+72*h/max;svg+='<path d="M'+a+' '+y+' Q'+((a+b)/2)+' '+(y-2*rise/1.12)+' '+b+' '+y+'" stroke="'+col+'" stroke-width="2" fill="none"/><circle cx="'+a+'" cy="'+y+'" r="3" fill="'+col+'"/><circle cx="'+b+'" cy="'+y+'" r="3" fill="'+col+'"/>'}
  for(let i=0;i<L;i++)svg+='<text x="'+px(i)+'" y="129" text-anchor="middle" font-size="11" font-weight="bold" fill="'+colors[i%6]+'">'+d[i]+'</text>';
  svg+='</svg>';
- return '<div class="juggle-evidence"><div class="evlabel">Throw → landing · beat numbers above, throw heights below</div>'+svg+'<button type="button" class="juggle-play" data-juggle="'+x.s+'" aria-pressed="false">Play juggling</button><div class="juggle-demo" hidden><svg viewBox="0 0 280 165" role="img" aria-label="Two alternating hands juggling"><path d="M44 139 Q65 151 86 139 M194 139 Q215 151 236 139" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><g class="juggle-balls"></g><g fill="currentColor" font-size="11" text-anchor="middle"><text x="65" y="160">Left</text><text x="215" y="160">Right</text></g></svg></div></div>';
+ return '<div class="juggle-evidence"><div class="evlabel">Throw → landing · beat numbers above, throw heights below</div>'+svg+'<button type="button" class="juggle-play" data-juggle="'+x.s+'" data-juggle-colors="'+colors.slice(0,6).join(',')+'" aria-pressed="false">Play juggling</button><div class="juggle-demo" hidden><svg viewBox="0 0 280 165" role="img" aria-label="Two alternating hands juggling"><path d="M44 139 Q65 151 86 139 M194 139 Q215 151 236 139" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><g class="juggle-balls"></g><g fill="currentColor" font-size="11" text-anchor="middle"><text x="65" y="160">Left</text><text x="215" y="160">Right</text></g></svg></div></div>';
 }
 // Continuous periodic siteswap: enumerate every active throw, including negative
 // beats from earlier periods. Odd heights cross hands; a height of 2 is held.
 function jugglingFrame(d,t){
  const L=d.length,max=Math.max(...d),period=2*L;t=((t%period)+period)%period;
  const mod=(n,k)=>((n%k)+k)%k,hand=i=>mod(i,2)?215:65,balls=[];
- for(let i=Math.floor(t)-max+1;i<=Math.floor(t);i++){const h=d[mod(i,L)];if(h===0||t>=i+h)continue;const u=(t-i)/h,a=hand(i),b=hand(i+h),rise=h===2?3:Math.max(8,105*h*h/(max*max));balls.push([a+(b-a)*u,132-4*rise*u*(1-u)])}
+ for(let i=Math.floor(t)-max+1;i<=Math.floor(t);i++){const h=d[mod(i,L)];if(h===0||t>=i+h)continue;const u=(t-i)/h,a=hand(i),b=hand(i+h),rise=h===2?12:Math.max(8,105*h*h/(max*max));balls.push([a+(b-a)*u,132-4*rise*u*(1-u),mod(i,L)])}
  return balls;
 }
 function toggleJuggling(e){
  const btn=e.target.closest?.('button[data-juggle]');if(!btn)return;
  if(btn._juggleStop){btn._juggleStop();return}
  const demo=btn.nextElementSibling,group=demo.querySelector('.juggle-balls'),d=[...btn.dataset.juggle].map(Number);demo.hidden=false;
- let frame=0,start=null,stopped=false;btn.textContent='Pause juggling';btn.setAttribute('aria-pressed','true');
- const stop=()=>{if(stopped)return;stopped=true;cancelAnimationFrame(frame);btn._juggleStop=null;btn.textContent='Play juggling';btn.setAttribute('aria-pressed','false')};btn._juggleStop=stop;
- const tick=now=>{if(!btn.isConnected||document.hidden||btn.closest('details:not([open])')){stop();return}if(start===null)start=now;const t=(now-start)/600;group.innerHTML=jugglingFrame(d,t).map(([a,b])=>'<circle cx="'+a.toFixed(2)+'" cy="'+b.toFixed(2)+'" r="7" fill="var(--col)" stroke="currentColor" stroke-width=".6"/>').join('');frame=requestAnimationFrame(tick)};
+ const colors=btn.dataset.juggleColors.split(',');let frame=0,start=null,stopped=false,elapsed=btn._juggleElapsed||0,last=elapsed;btn.textContent='Pause juggling';btn.setAttribute('aria-pressed','true');
+ const stop=()=>{if(stopped)return;stopped=true;cancelAnimationFrame(frame);btn._juggleElapsed=last;btn._juggleStop=null;btn.textContent='Play juggling';btn.setAttribute('aria-pressed','false')};btn._juggleStop=stop;
+ const tick=now=>{if(!btn.isConnected||document.hidden||btn.closest('details:not([open])')){stop();return}if(start===null)start=now;const t=last=elapsed+(now-start)/600;group.innerHTML=jugglingFrame(d,t).map(([a,b,k])=>'<circle cx="'+a.toFixed(2)+'" cy="'+b.toFixed(2)+'" r="7" fill="'+colors[k]+'" stroke="currentColor" stroke-width=".6"/>').join('');frame=requestAnimationFrame(tick)};
  frame=requestAnimationFrame(tick);
 }
 

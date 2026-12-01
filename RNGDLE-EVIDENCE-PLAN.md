@@ -190,3 +190,15 @@ Implemented gradient D using existing theme-aware rarity colors, separate mirror
 - P3.26 Smith: link digit-sum terms to corresponding prime factors, including repeated factors; replace plain equation.
 - P3.27 Reptend: show actual recurring decimal block with compact truncation and period length, expandable if long.
 - P3.28 Digital Fossil/Unearthed Fossil: link actual matching digits across square/root evidence, retain strict final-digit exclusion.
+
+#### P3 follow-up corrections
+Hue-only OKLCH relative colors (common gains chroma), decimal depth/2, longer strings normalized; blue toward green, split halves mix toward each other. Binary Rainbow now all windows simultaneously with eight rainbow colors and three hard-split bands, legend. Kaprekar fixed-point operator alignment. Rename Lychrel Escape to Lychrel Recoil, retain ID. P3.23–28 implemented: exact hex matches, static/animated strobogrammatic rotation, proportional triangle, Smith factor colors, full reptend preview/expand, fossil matching rows. Browser untested; relative CSS color syntax requires modern browser. Test 135902, 135918, 6174, 495, 619, 69, 5, 13, 666, 7, 97, 10, 100, 10677, hex 1cafe (117502). 
+#### P4 backlog (pending, no scoring changes)
+Audit conditional Four Consecutive Numbers → Sequence (4), and analogous longer/shorter consecutive-number and sequence witnesses not already covered. Verify actual shared witness, existing edges, cycles, exact counts and score deltas before approval/calibration.
+#### Further P3 proposals
+- P3.29 Amicable: two-node proper-divisor-sum loop, only if useful beyond existing text.
+- P3.30 Color badges: RGB channel bars with min/max or equal-channel marks; preserve swatch.
+- P3.31 Prime chains: show each doubling-plus-one link inline rather than bare arrows.
+- P3.32 Persistence: expandable digit operations per transition, retain concise chain.
+- P3.33 Figurate numbers: actual geometric arrangement for small indices, bounded preview for large indices.
+- P3.34 Harmonic divisor: show exact divisor pairs and reciprocal relationship when small, avoid huge lists.

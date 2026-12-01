@@ -1,6 +1,6 @@
 # Number reference review
 
-Hybrid system: S standalone flagship; A strong; B specialized; C niche; D deferred; Rejected explicitly declined. S means immediate recognition from the number alone, with explicit author-favored vocal-synth exceptions. Repeated variants usually rank lower. Matching column is recommendation only: exact, contains, divides. Blank means no recommended rule. Slice prefixes are listed individually; exact and contains indicate how each prefix would qualify, not a new independent family. Divides means roll divisible by token; conditional predicates are shown in token column. No padded exact matching. No changes to existing gameplay implied. Single digits and Maximum remain unchanged and are not new reference proposals.
+Hybrid system: S standalone flagship; A strong; B specialized; C niche; D deferred; Rejected explicitly declined. S means immediate recognition from the number alone, with explicit author-favored vocal-synth exceptions. Repeated variants usually rank lower. Matching column is recommendation only: exact, contains. Divisibility is reviewed separately in [divisibility review](divisibility-review.md). Blank means no recommended rule. Slice prefixes are listed individually; exact and contains indicate how each prefix would qualify, not a new independent family. Divides means roll divisible by token; conditional predicates are shown in token column. No padded exact matching. No changes to existing gameplay implied. Single digits and Maximum remain unchanged and are not new reference proposals.
 
 ## Tier S
 
@@ -11,7 +11,6 @@ Hybrid system: S standalone flagship; A strong; B specialized; C niche; D deferr
 | 42 | Meaning |  | exact, contains |
 | 69 | Nice |  | exact, contains |
 | 273 | Absolute zero | Ed | exact |
-| 360 | Perfect Circle | lia | divides |
 | 360 | No-Scope | dunce | exact |
 | 0401 | Teto | FurretWalk | contains |
 | 404 | Error |  | exact, contains |
@@ -46,10 +45,7 @@ Hybrid system: S standalone flagship; A strong; B specialized; C niche; D deferr
 | --- | --- | --- | --- |
 | 2 | Y |  | exact, contains |
 | 007 | Secret Agent |  | contains |
-| 7 | Lucky Seven |  | contains, divides |
-| 11 | Eleven |  | divides |
-| 12 | Dozen |  | divides |
-| 13 | Baker's Dozen | justin2357a | divides |
+| 7 | Lucky Seven |  | contains |
 | 21 | 9+10; Blackjack | The Guy Who's Here For No Reason; bri_bri102399 | exact |
 | 25 | SpongeBob funnier than 24 | hexa | exact |
 | 51 | Area |  | exact, contains |
@@ -72,7 +68,6 @@ Hybrid system: S standalone flagship; A strong; B specialized; C niche; D deferr
 | 350 | Tree Fiddy | TEON | exact |
 | 360 | Xbox | SimStu | contains |
 | 365 | Calendar |  | exact, contains |
-| 365 | Annual |  | divides |
 | 366 | Leap year | OneSevenTwo | exact |
 | 418 | Teapot | oofoo6666 | exact |
 | 451 | Fahrenheit | Connie C.C.C. | contains |
@@ -148,7 +143,6 @@ Hybrid system: S standalone flagship; A strong; B specialized; C niche; D deferr
 | 66743 | Gravitational slice | shatterstoned | exact, contains |
 | 69314 | ln(2) slice | Trèste | exact, contains |
 | 86400 | Seconds/day |  | exact |
-| 86400 | Daily |  | divides |
 | 90210 | Beverly Hills | dunce | exact |
 | 91021 | 9+10=21 | The Guy Who's Here For No Reason | exact |
 | 111111 | Skyrim release | DrToasterz | exact |
@@ -204,14 +198,12 @@ Hybrid system: S standalone flagship; A strong; B specialized; C niche; D deferr
 | 343 | Guilty Spark | ricardo | exact |
 | 411 | Phone code | slongo | exact |
 | 413 | SBURB | gremlin | exact |
-| 420 and 69 | Hidden Funny Numbers |  | divides |
 | 451 | Pop cadence | Jaffa123 | exact |
 | 456 | Gi-Hun | gremlin | exact |
 | 505 | Arctic Monkeys | Infinite | exact |
 | 612 | SGRUB | gremlin | exact |
 | 618 | TON 618 | ellipsis | exact |
 | 619 | Rey Mysterio | goodguygunther | exact |
-| 777 | Fool's Jackpot |  | divides |
 | 800 | Phone code; Boo | slongo; Acid | exact |
 | 831 | I love you | Mori | exact |
 | 867 | Jenny | Masquerain | exact |
@@ -247,7 +239,6 @@ Hybrid system: S standalone flagship; A strong; B specialized; C niche; D deferr
 | 51413 | Reverse Pi slice | Milo The Protogen | exact, contains |
 | 57721 | Gamma slice | at5270 | exact, contains |
 | 60221 | Avogadro |  | exact |
-| 69420 | Hidden Funny Number |  | divides |
 | 77777 | Jackpot |  | exact |
 | 112263 | JKF thriller series (as supplied) | Masquerain | exact |
 | 118118 | UK directory enquiry | Ewanvolution | exact |
@@ -284,20 +275,15 @@ Hybrid system: S standalone flagship; A strong; B specialized; C niche; D deferr
 | 14 | Hi | Acid | exact |
 | 36 | Anti-Fallacy slice | Zero (null) | exact |
 | 37 | Most picked numbers | Trèste | exact |
-| 42 | Scattered Meaning |  | divides |
 | 49 | San Francisco | Masquerain | exact |
 | 53 | Gomi | mechami | exact |
 | 55 | Five Five |  | contains |
-| 55 | Fived Fives |  | divides |
 | 61 | New Meme | dshfis8nyod | exact |
-| 67 | Over Six Seven |  | divides |
-| 69 | Slice |  | divides |
 | 71 | 7–1 loss | Masquerain | exact |
 | 73 | Most picked numbers | Trèste | exact |
 | 83 | :3 | shatterstoned | exact |
 | 88 | Serious Shit | Masquerain | exact |
 | 92 | vortrox | Polodo | exact |
-| 101 | Classes |  | divides |
 | 113 | French hip-hop group | K.Rick. | exact |
 | 141 | Sqrt(2) slice | Waffler | exact |
 | 142 | Cyclic slice | dshfis8nyod | exact |
@@ -313,39 +299,30 @@ Hybrid system: S standalone flagship; A strong; B specialized; C niche; D deferr
 | 353 | To Fill The Mouth Of Their Monster, Bull of Heaven | xpotential | exact |
 | 367 | Anti-Fallacy slice | Zero (null) | exact |
 | 387 | Karambit Blue Gem | kwaiv | exact |
-| 404 | Glitch |  | divides |
 | 413 | Reverse Pi slice | Milo The Protogen | exact |
-| 420 | Smuggled |  | divides |
 | 455 | Ass | AlphaToast | exact |
 | 521 | Geometry Dash list challenge | millennium | exact |
 | 577 | Gamma slice | at5270 | exact |
 | 602 | Molar slice | beens47 | exact |
 | 615 | @everyone | Kayzel | exact |
 | 617 | Mili | gremlin | exact |
-| 618 | Collapse |  | divides |
 | 628 | Tau slice | Matthia | exact |
 | 662 | Planck slice | shatterstoned | exact |
-| 666 | Hidden Devil |  | divides |
 | 667 | Gravitational slice | shatterstoned | exact |
 | 693 | ln(2) slice | Trèste | exact |
 | 707 | LOL | shatteredstone | exact |
 | 717 | Calendar emoji | Trèste | exact |
-| 727 and <100000 | Spinal Zenith |  | divides |
-| 727 and >100000 | Body Zenith |  | divides |
 | 776 | Fire Emblem Thracia | The Log | exact |
 | 800 | Boo | Acid | exact |
 | 833 | :33 | shatterstoned | exact |
-| 911 | Hidden Alert |  | divides |
 | 993 | Egg | shatterstoned | exact |
 | 1212 | Colorless Rainbow | nilsonlarper99 | exact |
 | 1300 | Reading Writing Hotline | Killerdropbears | exact |
 | 1313 | Cancelled Star Wars game | DrToasterz | exact |
-| 1337 | Deciphered |  | divides |
 | 1414 | Hi hi | Acid | exact |
 | 1707 | Calendar emoji | Trèste | exact |
 | 1738 | Trap Queen | daycrucial | exact |
 | 1759 | Trash | Sam :D | exact |
-| 1984 | Is Watching |  | divides |
 | 2121 | No I'm Not | shatterstoned | exact |
 | 3308 | e308 | Koren | exact |
 | 3343 | ΩΣPx0(2^18×5^18)p*k*k*k, Bull of Heaven | xpotential | exact |
@@ -358,8 +335,6 @@ Hybrid system: S standalone flagship; A strong; B specialized; C niche; D deferr
 | 6161 | Double New Meme | dshfis8nyod | exact |
 | 7143 | The Evil One | jb | exact |
 | 07734 | Hell |  | contains |
-| 7734 | Crumbling Hell |  | divides |
-| 8008 | Over 8008 |  | divides |
 | 8333 | Kitty Power | shatterstoned | exact |
 | 8383 | Kitty Power | shatterstoned | exact |
 | 8686 | Restaurant's Closed | shatterstoned | exact |
@@ -370,10 +345,8 @@ Hybrid system: S standalone flagship; A strong; B specialized; C niche; D deferr
 | 31718 | Baldi's basics | shatterstoned | exact |
 | 55555 | KingSammelot | CertifiedDogeball | exact |
 | 55555 | Five Fives |  | contains |
-| 56789 | Fool's Royal Flush |  | divides |
 | 58008 | Boob |  | exact |
 | 80085 | Boob |  | exact |
-| 80085 | Over 80085 |  | divides |
 | 83333 | :3333 | shatterstoned | exact |
 | 114514 | Asian meme number | WongTingHo05 | exact |
 | 121212 | Hawaii | nilsonlarper99 | exact |

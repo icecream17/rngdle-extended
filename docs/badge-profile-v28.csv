@@ -1,0 +1,498 @@
+id,name,count,sample_hits,cold_median_ms,warm_median_ms,cold_trials_ms,warm_trials_ms,adaptive_bytes
+weird,"Weird Number",1765,2,37,37,"44/37/37","37/37/36",5295
+fibchain,"Fibonacci Chain",119,1,139,29,"139/131/142","30/26/29",357
+metronome,"Metronome",5847,67,28,26,"28/26/29","25/26/28",17541
+miniscr,"Mini Scramble",172077,2033,26,23,"26/26/28","23/23/23",125000
+crescendo,"Crescendo",161,2,22,21,"22/22/24","21/21/24",483
+norepeats,"No Repeats",16,0,23,21,"28/23/23","21/21/23",48
+ladder,"Ladder",13830,161,126,19,"159/123/126","18/20/19",41490
+con2c,"2 Consecutive Numbers (Contains)",387897,4610,20,18,"20/20/21","18/18/25",125000
+ladderdown,"Ladder Down",2977,39,156,18,"126/156/202","18/18/18",8931
+basestep7,"Base 7 Staircase",16,1,10,15,"11/10/10","18/10/15",48
+con3c,"3 Consecutive Numbers (Contains)",29234,366,19,14,"21/18/19","14/16/14",87702
+amicable,"Amicable Number",82,0,14,14,"14/13/15","16/10/14",246
+basestep4,"Base 4 Staircase",1,0,14,14,"22/14/13","15/13/14",3
+euler2,"Euler Pseudoprime",114,2,14,13,"14/13/14","14/13/13",342
+pocket,"Pocket Mirror",47088,448,13,12,"13/13/14","12/12/14",125000
+ternbalance,"Ternary Balance",24284,195,12,12,"13/12/12","13/12/12",72852
+basestep6,"Base 6 Staircase",9,0,14,12,"19/12/14","18/12/10",27
+binpal,"Binary Palindrome",2000,43,11,11,"11/10/11","11/11/11",6000
+basestep5,"Base 5 Staircase",4,0,12,11,"12/13/12","11/11/12",12
+con4c,"4 Consecutive Numbers (Contains)",1900,16,12,10,"12/11/14","10/11/10",5700
+namedcolor,"Named Color",31,0,14,10,"14/16/11","10/10/11",93
+juggler,"Juggler",18967,276,15,10,"15/14/16","10/10/10",56901
+basestep8,"Base 8 Staircase",22,0,19,10,"19/34/14","10/10/11",66
+basestep9,"Base 9 Staircase",28,1,11,10,"11/11/12","10/9/10",84
+ctwopair,"Contiguous Two Pair",25272,97,8,9,"8/8/7","7/9/11",75816
+cthreepair,"Contiguous Three Pair",729,0,9,9,"10/9/9","8/9/10",2187
+basestep16,"Base 16 Staircase",47,2,10,9,"11/9/10","9/10/9",141
+dunes,"Dunes",285090,2933,11,8,"11/11/11","7/8/8",125000
+con3,"3 Consecutive Numbers",97,1,8,8,"8/8/8","8/10/6",291
+smith,"Smith Number",29928,337,13,8,"13/13/13","9/8/7",89784
+binaryrainbow,"Binary Rainbow",18548,223,10,8,"10/10/10","8/8/8",55644
+ctwotriples,"Two Contiguous Triples",81,0,8,8,"9/8/8","8/9/8",243
+con2,"2 Consecutive Numbers",998,12,10,7,"10/10/9","7/7/7",2994
+digitsymphony,"Digit Symphony",15250,252,9,7,"10/9/9","7/6/7",45750
+pentomino,"Pentomino",304,0,8,7,"8/8/9","7/7/6",912
+palbase3,"Base 3 Palindrome",2097,16,8,7,"8/7/8","7/7/6",6291
+rhyme,"Rhyme",53406,534,7,6,"7/7/7","6/5/6",125000
+canyon,"Canyon",84432,862,9,6,"9/9/8","5/6/6",125000
+aper3,"Root Climber",194445,2356,8,6,"8/9/7","6/6/5",125000
+doubleidentity,"Double Identity",140,1,6,6,"7/6/6","6/6/6",420
+munchausen,"Munchausen",1,0,6,6,"6/6/6","6/6/5",3
+con2two,"Two-Digit Consecutive Numbers",26452,314,8,6,"11/7/8","7/4/6",79356
+frameddouble,"Framed Double",6561,0,4,5,"5/4/4","4/5/5",19683
+cfullhouse,"Contiguous Full House",3321,0,5,5,"5/5/6","5/5/5",9963
+mountain,"Mountain",16992,305,5,5,"5/5/5","5/6/4",50976
+valley,"Valley",23817,419,8,5,"7/8/8","5/5/6",71451
+narc,"Narcissistic",21,1,5,5,"4/6/5","6/5/5",63
+sumpairs,"Sum Pairs",5585,60,7,5,"11/7/7","6/5/4",16755
+average,"Average",7492,79,7,5,"8/7/7","5/5/5",22476
+palbase4,"Base 4 Palindrome",1996,45,7,5,"7/7/6","5/5/5",5988
+palbase5,"Base 5 Palindrome",2219,23,8,5,"8/7/8","5/5/5",6657
+binecho,"Binary Echo",1048,52,6,5,"7/6/6","6/5/5",3144
+flush,"Flush",35145,437,6,4,"5/7/6","4/4/4",105435
+groundedextreme,"Deeply Grounded",10452,97,4,4,"5/4/4","4/4/2",31356
+framed3,"Framed Triple",15309,97,4,4,"4/4/3","4/3/4",45927
+framed4,"Framed Quad",729,0,4,4,"4/4/4","3/4/4",2187
+fullhouse,"Full House",41715,198,6,4,"6/6/5","4/4/4",125000
+hop3,"Double Hop",18810,100,5,4,"9/5/5","3/4/4",56430
+miniecho,"Mini Echo",27000,217,6,4,"7/6/6","3/4/4",81000
+mesa,"Mesa",63762,645,5,4,"5/5/7","4/4/4",125000
+hills,"Hills",136950,1906,6,4,"6/6/6","4/4/4",125000
+roller,"Rollercoaster",114381,1593,6,4,"6/7/6","4/4/7",125000
+sflush,"Straight Flush",69,2,4,4,"4/3/6","4/4/4",207
+evensp,"Even Spacing",116,0,6,4,"6/5/6","4/4/3",348
+evenabs,"Even Spacing (Absolute)",1099,0,7,4,"7/6/7","4/4/5",3297
+scramble,"Scramble",4401,99,6,4,"7/6/6","4/3/4",13203
+con4,"4 Consecutive Numbers",8,0,5,4,"5/5/6","4/4/4",24
+reptend,"Full Reptend Prime",29500,231,5,4,"5/4/5","4/4/3",88500
+cshift,"Cyclic Shift",1863,22,6,4,"6/4/6","5/2/4",5589
+almostpal,"Almost Palindrome",42930,539,4,4,"4/8/4","4/3/4",125000
+twotriples,"Two Triples",810,0,5,4,"5/4/5","4/6/2",2430
+digdiv,"Digit Divisor",29950,243,4,4,"4/3/4","5/4/4",89850
+humble,"Humble Number",1272,73,5,4,"6/5/5","4/4/4",3816
+purehue,"Pure Hue",594,2,5,4,"5/5/5","5/4/4",1782
+binaryblaze,"Binary Blaze",23787,293,6,4,"6/6/5","4/3/4",71361
+disarium,"Disarium",8,0,5,4,"5/5/4","4/4/4",24
+primarypseudo,"Primary Pseudoperfect",5,0,8,4,"8/8/8","4/4/6",15
+palbase6,"Base 6 Palindrome",2061,25,6,4,"6/5/6","4/4/4",6183
+palbase7,"Base 7 Palindrome",2809,20,4,4,"4/4/4","4/4/4",8427
+palbase8,"Base 8 Palindrome",2456,30,6,4,"6/4/6","4/4/4",7368
+palbase9,"Base 9 Palindrome",2090,14,5,4,"5/5/6","6/4/4",6270
+hexpal,"Hex Palindrome",4145,49,6,4,"6/6/5","4/4/5",12435
+alternator,"Alternator",35145,412,6,3,"6/6/7","3/3/3",105435
+spy,"Spy Number",99,1,4,3,"4/4/3","3/3/3",297
+balanced,"Balanced",51036,622,5,3,"4/5/7","4/3/3",125000
+neighbors,"Neighbors",896109,11440,2,3,"2/2/4","3/3/2",125000
+framedpair,"Framed Pair",227448,1944,4,3,"4/4/4","3/3/3",125000
+hop2,"Hopscotch",335700,3151,5,3,"8/5/5","3/3/3",125000
+pal,"Palindrome",1999,24,4,3,"4/4/5","3/3/3",5997
+steps,"Steps",4995,39,5,3,"5/5/4","3/3/2",14985
+quarter,"Quarter-Century",10000,2000,3,3,"4/3/3","3/2/3",30000
+bot,"Botanist",3999,122,4,3,"5/4/3","3/3/2",11997
+wysi4,"WYSI Twice",560,4,4,3,"4/5/3","4/2/3",1680
+cal,"Calendar",3999,22,3,3,"3/6/3","3/3/2",11997
+factorion,"Factorion",4,0,5,3,"5/4/5","3/3/2",12
+happy,"Happy Number",143070,1768,4,3,"5/4/4","3/3/3",125000
+boil,"Boiling Point",7956,153,3,3,"4/3/3","3/2/3",23868
+rotdiv,"Rotational",8,0,5,3,"6/4/5","4/3/3",24
+almostecho,"Almost Echo",25920,305,5,3,"5/4/5","3/3/3",77760
+sqprod,"Square Product",57240,421,4,3,"4/4/4","3/2/3",125000
+practical,"Practical Number",97384,610,7,3,"8/6/7","4/3/3",125000
+totsq,"Totient Square",9060,192,5,3,"6/4/5","3/3/2",27180
+powerful,"Powerful Number",2026,102,6,3,"6/5/6","4/3/3",6078
+hexwords,"Hex Words",269,6,5,3,"5/5/4","3/3/4",807
+hexwordx,"Exact Hex Word",17,0,4,3,"6/4/4","3/3/3",51
+hexword5,"Five-Letter Hex Word",7,0,4,3,"5/4/4","4/2/3",21
+lightmode,"Light Mode",7428,64,7,3,"8/7/7","3/3/3",22284
+primemosaic,"Prime Mosaic",7980,0,5,3,"5/5/4","3/6/3",23940
+colorless,"Colorless",100,0,7,3,"7/7/8","4/3/3",300
+binaryinferno,"Binary Inferno",1000,12,4,3,"4/4/4","4/3/3",3000
+digitalfossil,"Digital Fossil",37,0,4,3,"5/4/4","3/3/3",111
+polydiv4,"Polydivisible (4)",41625,498,5,3,"5/5/4","3/2/3",124875
+polydiv5,"Polydivisible (5)",8250,165,4,3,"4/4/5","3/3/5",24750
+polydiv6,"Polydivisible (6)",1200,0,5,3,"5/4/5","3/3/2",3600
+kaprekarfixed,"Kaprekar Fixed Point",4,0,4,3,"4/3/4","3/3/3",12
+trimorphic,"Trimorphic Number",61,14,4,3,"6/4/4","4/3/3",183
+harmonicdivisor,"Harmonic Divisor Number",30,0,4,3,"4/4/4","3/3/2",90
+zuckerman,"Zuckerman Number",467,0,2,3,"2/2/2","3/3/3",1401
+oddreflection,"Odd Reflection",18720,249,8,3,"8/8/9","3/3/3",56160
+hexrep,"Hex Repdigit",59,0,5,3,"5/5/5","3/3/3",177
+basepal3,"Base-N Palindrome",2814,38,5,3,"6/4/5","3/2/4",8442
+digitsdiv3,"Every Digit Divisible by 3",4096,0,3,2,"3/3/1","2/2/2",12288
+digitsdiv4,"Every Digit Divisible by 4",729,0,3,2,"2/3/3","2/2/2",2187
+lucky7,"Lucky Seven",468559,6168,3,2,"3/3/2","2/3/2",125000
+lowball,"Low Ball",15625,125,4,2,"4/4/2","2/1/2",46875
+highroller,"High Roller",19530,312,3,2,"3/2/4","2/2/1",58590
+binary,"Binary Soul",64,0,2,2,"4/2/2","1/2/2",192
+echo,"Echo",999,11,3,2,"3/3/4","2/2/2",2997
+liftoff,"Liftoff",499995,5779,4,2,"4/4/5","2/1/2",125000
+liftoffextreme,"Maximum Liftoff",20769,168,6,2,"6/6/5","2/2/3",62307
+gapone,"Gap One",188887,2224,4,2,"4/4/2","1/2/3",125000
+neighborchain,"Neighbor Chain",448,0,5,2,"6/5/5","2/2/2",1344
+bookends,"Bookends",9990,110,3,2,"3/4/3","2/2/1",29970
+mirrorbook,"Mirror Bookends",9990,132,3,2,"3/2/4","2/2/1",29970
+strobo,"Strobogrammatic",199,0,4,2,"4/4/2","2/2/2",597
+cascade,"Cascade",30,0,3,2,"3/3/5","2/2/2",90
+waterfall,"Waterfall",35,0,5,2,"5/5/4","2/1/2",105
+asc,"Ascension",456,9,5,2,"5/4/7","2/2/2",1368
+dec,"Decay",837,18,5,2,"5/7/5","3/2/2",2511
+slopes,"Slopes",7992,67,4,2,"4/4/6","2/2/2",23976
+royal,"Royal Flush",20,0,3,2,"3/3/3","2/2/2",60
+turtle,"Turtle",2773,0,4,2,"4/3/5","2/3/2",8319
+clean,"Clean",100000,0,3,2,"3/3/4","2/2/3",125000
+void2,"Deep Void",35919,198,4,2,"4/3/4","2/2/4",107757
+century,"Century",9999,0,3,2,"3/3/3","2/2/2",29997
+semicent,"Semi-Century",10000,0,4,2,"4/3/4","2/2/1",30000
+void3,"Deep Void (3)",2700,9,3,2,"3/3/4","2/2/3",8100
+millennium,"Millennium",999,0,3,2,"3/2/5","2/2/1",2997
+semimill,"Semi-Millennium",1000,0,3,2,"3/3/4","2/2/1",3000
+void4,"Deep Void (4)",180,0,4,2,"4/3/4","2/2/1",540
+epoch,"Epoch",99,0,3,2,"3/4/3","2/2/2",297
+semiepoch,"Semi-Epoch",100,0,4,2,"4/3/4","1/3/2",300
+void5,"Deep Void (5)",9,0,3,2,"3/4/3","2/2/2",27
+eon,"Eon",9,0,4,2,"4/2/6","1/2/2",27
+semiclean,"Semi-Clean",100000,4000,4,2,"4/3/4","2/2/2",125000
+threeq,"Three-Quarter Century",10000,2000,4,2,"5/3/4","2/2/1",30000
+nine2,"Double Nine",10000,0,4,2,"3/4/5","2/1/2",30000
+nine3,"Triple Nine",1000,0,3,2,"3/3/6","2/2/3",3000
+nine4,"Quad Nine",100,0,4,2,"3/4/4","2/2/3",300
+pi3,"Pi Slice (3)",3999,22,3,2,"3/4/3","2/1/3",11997
+pi4,"Pi Slice (4)",300,1,4,2,"4/3/6","2/2/3",900
+e3,"Euler’s Number Slice (3)",3999,22,3,2,"3/3/3","1/2/2",11997
+e4,"Euler’s Number Slice (4)",300,1,4,2,"4/3/4","2/2/1",900
+e5,"Euler’s Number Slice (5)",20,0,3,2,"3/4/3","2/2/2",60
+tau4,"Tau Slice (4)",300,1,3,2,"3/4/2","2/1/2",900
+tau5,"Tau Slice (5)",20,0,3,2,"3/2/4","2/2/2",60
+phi4,"Golden Ratio Slice (4)",300,1,4,2,"4/4/3","2/4/2",900
+phi5,"Golden Ratio Slice (5)",20,0,3,2,"3/6/3","2/3/2",60
+root24,"Root Two Slice (4)",299,1,3,2,"3/5/3","2/1/2",897
+root25,"Root Two Slice (5)",20,0,4,2,"4/3/4","2/2/1",60
+root2,"Root Two",3,0,3,2,"4/3/3","2/2/1",9
+nice,"Nice",49401,339,3,2,"4/3/3","2/2/2",125000
+nice4,"Very Nice",299,1,3,2,"3/4/2","2/2/2",897
+botx,"Exact Botanist",2,0,3,2,"4/3/3","1/2/2",6
+mean,"Meaning of Life",49401,438,3,2,"3/5/3","1/2/2",125000
+mean4,"Deeper Meaning",299,2,3,2,"5/3/3","1/2/2",897
+meanx,"Exact Meaning",3,0,3,2,"3/4/3","2/2/1",9
+wysi,"When You See It",3979,32,4,2,"4/3/4","2/2/2",11937
+wysix,"Exact WYSI",2,0,3,2,"3/3/3","2/2/1",6
+s67,"Six-Seven",49401,438,4,2,"4/3/4","2/2/2",125000
+s6767,"6767",299,2,3,2,"3/5/3","2/2/2",897
+s67x,"Exact Six-Seven",3,0,3,2,"4/3/3","1/2/2",9
+jp3,"Jackpot",3700,30,3,2,"3/5/3","2/2/1",11100
+jp4,"Jackpot Four",280,2,4,2,"4/4/4","2/2/2",840
+jp5,"Jackpot Five",19,0,4,2,"3/4/4","2/2/2",57
+devil,"Devil",3700,21,4,2,"4/5/4","2/3/2",11100
+leet,"Leet",300,12,3,2,"3/3/4","2/2/2",900
+hell,"Hell",300,1,4,2,"4/3/4","2/2/2",900
+hello,"Hello",9,0,4,2,"4/2/4","3/2/2",27
+boob,"Boob",300,1,3,2,"3/3/2","1/2/2",900
+boob85,"80085",20,0,4,2,"6/4/4","3/2/2",60
+boob58,"58008",20,0,4,2,"4/4/5","2/2/3",60
+em,"Emergency",3999,22,3,2,"3/4/3","2/2/2",11997
+emx,"Exact Emergency",2,0,3,2,"3/2/4","2/2/2",6
+err,"Error 404",3979,121,3,2,"2/4/3","2/1/2",11937
+ori,"Orientation",3979,22,2,2,"2/3/2","2/2/2",11937
+calx,"Exact Calendar",2,0,3,2,"3/4/2","1/2/2",6
+e86,"Eighty-Six",49401,339,3,2,"4/2/3","2/2/2",125000
+e86x,"Exact Eighty-Six",3,0,3,2,"3/3/3","2/2/2",9
+bb,"Big Brother",300,1,3,2,"5/2/3","1/2/2",900
+agent,"Secret Agent",2889,18,3,2,"4/3/3","2/2/2",8667
+funny2,"Funny Numbers",60,1,3,2,"3/6/2","1/2/3",180
+pow10,"10th Power",4,0,3,2,"3/1/3","2/2/1",12
+auto,"Automorphic",12,3,3,2,"3/3/3","2/2/1",36
+prime,"Prime Number",78498,784,3,2,"3/3/4","1/2/3",125000
+twin,"Twin Prime",16337,228,4,2,"4/4/4","2/1/2",49011
+sexy,"Sexy Prime",29872,216,2,2,"2/3/2","2/2/2",89616
+sophie,"Sophie Germain Prime",7746,102,2,2,"2/3/2","2/2/2",23238
+cunn3,"Cunningham Chain (3)",1187,25,3,2,"3/2/3","2/2/1",3561
+palprime,"Palindromic Prime",113,0,2,2,"2/4/2","2/1/2",339
+twinsand,"Twin Sandwich",8169,107,2,2,"2/3/2","2/2/1",24507
+sqfree,"Square-Free",607926,5067,4,2,"4/4/4","2/2/2",125000
+semi,"Semiprime",210035,1924,3,2,"2/3/3","2/1/2",125000
+deficient,"Deficient",752451,10143,4,2,"4/4/3","2/2/2",125000
+abundant,"Abundant",247544,1857,4,2,"4/2/4","2/2/1",125000
+y2k,"Y2K",300,1,3,2,"3/3/2","2/2/2",900
+moon,"Moon Landing",300,1,2,2,"2/3/2","2/2/2",900
+f451,"Fahrenheit 451",3999,22,3,2,"3/3/2","2/2/2",11997
+a51,"Area 51",49401,339,3,2,"3/3/2","2/2/2",125000
+avo,"Avogadro",300,2,3,2,"4/2/3","2/2/2",900
+abs0,"Absolute Zero",3999,22,3,2,"3/2/3","2/2/2",11997
+dstair,"Double Staircase",120,2,3,2,"3/3/3","2/2/2",360
+sandwich,"Sandwich",66420,1092,4,2,"7/3/4","2/2/2",125000
+complement,"Complement",999,14,3,2,"3/4/3","2/2/3",2997
+primedig,"Prime Digits",5460,85,3,2,"3/3/3","2/2/1",16380
+compdig,"Composite Digits",5460,0,3,2,"3/3/4","2/2/2",16380
+cubedig,"Cubic Digits",729,0,3,2,"2/3/3","2/1/3",2187
+halfdiv,"Half Divisor",6631,54,3,2,"3/4/3","2/2/2",19893
+powerdifference,"Difference of Like Powers",8472,226,3,2,"3/2/3","2/1/2",25416
+pyth,"Pythagorean",721371,9240,4,2,"4/4/4","2/2/1",125000
+carmichael,"Carmichael Number",43,2,4,2,"4/4/4","3/2/2",129
+revdiv,"Reverse Divisible",6,0,6,2,"7/6/6","2/1/2",18
+sqtwice,"Twice Squared",112267,1715,4,2,"5/4/4","2/2/2",125000
+rough,"Rough Number",120759,1211,4,2,"5/3/4","2/2/2",125000
+hexalpha,"All-Letter Hex",8034,94,3,2,"3/3/3","2/1/2",24102
+multilingual,"Multilingual",600,9,4,2,"4/4/4","2/2/2",1800
+darkmode,"Dark Mode",17152,217,7,2,"7/7/7","4/2/2",51456
+digitquine,"Digit Quine",3,0,2,2,"3/2/2","2/3/2",9
+xbox,"Xbox",3999,22,3,2,"4/2/3","2/2/2",11997
+primesum,"Prime Sum",546,7,2,2,"2/2/2","2/2/2",1638
+kaprekarnumber,"Kaprekar Number",49,1,3,2,"4/3/3","2/2/2",147
+icosahedral,"Icosahedral Number",73,0,2,2,"2/2/2","2/2/1",219
+limit325,"32-bit Limit Slice (5)",20,0,4,2,"5/4/4","2/2/2",60
+limit32,"32-bit Limit",2,0,3,2,"2/3/4","2/1/3",6
+antifallacy5,"Anti-Fallacy Slice (5)",20,1,4,2,"4/4/4","2/3/2",60
+fibslice4,"Fibonacci Slice (4)",300,1,4,2,"5/4/3","2/3/2",900
+fibslice5,"Fibonacci Slice (5)",20,0,3,2,"3/4/2","1/2/2",60
+fibslice,"Fibonacci",3,0,3,2,"3/3/2","1/3/2",9
+gamma5,"Gamma Slice (5)",20,0,3,2,"3/3/3","2/2/2",60
+grav4,"Gravitational Slice (4)",300,1,3,2,"3/2/3","2/2/2",900
+grav5,"Gravitational Slice (5)",20,0,4,2,"4/4/3","2/2/2",60
+ln24,"ln(2) Slice (4)",300,1,4,2,"5/4/4","2/2/1",900
+ln25,"ln(2) Slice (5)",20,0,3,2,"3/3/3","2/2/1",60
+planck4,"Planck Slice (4)",300,1,3,2,"3/3/3","2/2/1",900
+planck5,"Planck Slice (5)",20,0,3,2,"5/3/3","1/2/2",60
+reverseengineer,"Reverse Engineer",6,0,7,2,"7/7/7","2/2/2",18
+lychrelescape,"Lychrel Escape",3206,36,7,2,"7/8/7","3/2/2",9618
+mirrorsquare,"Mirror Square",1094,14,7,2,"7/6/7","2/2/1",3282
+hexnums,"All-Number Hex",100000,1202,4,2,"3/4/4","3/2/2",125000
+basepal4,"Base-N Palindrome (4)",271,3,4,2,"4/4/4","2/2/1",813
+tern01,"Ternary 0/1",8192,90,4,2,"5/4/4","2/2/2",24576
+base01_4,"Base 4 0/1",1024,14,4,2,"5/4/4","2/2/3",3072
+base01_5,"Base 5 0/1",512,32,4,2,"5/4/4","2/2/3",1536
+base01_6,"Base 6 0/1",256,2,4,2,"4/4/4","3/2/2",768
+base01_7,"Base 7 0/1",256,4,3,2,"3/3/3","2/2/2",768
+base01_8,"Base 8 0/1",128,1,4,2,"4/3/4","2/2/2",384
+base01_9,"Base 9 0/1",128,1,3,2,"3/3/3","3/2/2",384
+base01_16,"Base 16 0/1",32,0,4,2,"4/3/4","2/2/1",96
+missingvowel,"Missing I",30101,173,4,2,"5/4/4","2/2/2",90303
+powersum5,"Sum of 5th Powers",114,4,3,2,"3/3/2","1/2/2",342
+powersum6,"Sum of 6th Powers",43,2,1,2,"1/2/1","2/1/2",129
+powersum11,"Sum of 11th Powers",5,0,3,2,"3/3/3","2/1/2",15
+powersum16,"Sum of 16th Powers",2,0,2,2,"1/2/2","2/2/1",6
+missinge,"Missing E",380,0,5,2,"5/6/3","3/2/2",1140
+missingboth,"Missing Both",30,0,5,2,"6/5/4","3/2/2",90
+longname,"Long Name",6237,126,5,2,"5/4/5","2/2/2",18711
+primepermutations,"Prime Permutations",150660,2112,10,2,"10/10/10","2/1/2",125000
+primelegion,"Prime Legion",1440,18,10,2,"10/9/13","2/2/1",4320
+primesupreme,"Prime Supreme",720,12,11,2,"11/11/10","2/2/2",2160
+squareanagram,"Square Anagram",145819,1793,11,2,"12/10/11","2/2/3",125000
+cubeanagram,"Cube Anagram",17692,227,12,2,"12/12/11","3/2/2",53076
+poweranagram4,"4th Power Anagram",4749,68,11,2,"12/10/11","3/2/2",14247
+poweranagram5,"5th Power Anagram",1845,32,12,2,"12/12/10","3/2/2",5535
+poweranagram6,"6th Power Anagram",818,15,10,2,"11/10/10","2/2/2",2454
+poweranagram7,"7th Power Anagram",984,6,11,2,"12/11/10","2/2/2",2952
+poweranagram8,"8th Power Anagram",644,4,10,2,"11/10/8","2/2/2",1932
+poweranagram9,"9th Power Anagram",303,1,11,2,"11/11/9","3/2/2",909
+poweranagram10,"10th Power Anagram",64,1,9,2,"11/9/9","2/2/2",192
+poweranagram11,"11th Power Anagram",76,1,10,2,"9/12/10","2/3/2",228
+poweranagram12,"12th Power Anagram",196,6,10,2,"12/9/10","2/2/1",588
+poweranagram13,"13th Power Anagram",23,1,9,2,"10/8/9","2/2/4",69
+poweranagram14,"14th Power Anagram",119,0,10,2,"11/10/10","2/1/2",357
+poweranagram15,"15th Power Anagram",119,0,12,2,"12/9/12","2/2/2",357
+poweranagram16,"16th Power Anagram",29,0,10,2,"10/10/9","4/2/2",87
+poweranagram17,"17th Power Anagram",299,0,10,2,"10/10/11","2/2/2",897
+poweranagram18,"18th Power Anagram",179,0,10,2,"12/10/10","2/4/2",537
+poweranagram19,"19th Power Anagram",179,3,11,2,"9/11/12","2/2/2",537
+len1,"Single Digit",10,0,3,1,"3/3/3","1/1/1",30
+len2,"Two Digits",90,1,2,1,"2/2/2","1/1/1",270
+len3,"Three Digits",900,11,2,1,"3/2/2","0/1/1",2700
+len4,"Four Digits",9000,108,2,1,"2/2/2","1/0/1",27000
+len5,"Five Digits",90000,1080,2,1,"2/3/1","1/0/1",125000
+len6,"Six Digits",900000,10800,1,1,"1/1/2","1/1/1",125000
+dig0,"Zero",1,0,2,1,"3/2/1","1/1/1",3
+dig1,"One",1,0,1,1,"1/1/2","0/1/1",3
+dig2,"Two",1,0,2,1,"2/3/1","1/0/1",3
+dig3,"Three",1,0,1,1,"1/1/2","0/1/1",3
+dig4,"Four",1,0,2,1,"2/2/1","1/1/0",3
+dig5,"Five",1,0,2,1,"2/1/3","0/1/1",3
+dig6,"Six",1,0,2,1,"2/2/1","1/1/1",3
+dig8,"Eight",1,0,2,1,"3/2/1","1/1/1",3
+dig9,"Nine",1,0,2,1,"2/1/2","0/1/1",3
+colossal,"Colossal",999,12,2,1,"2/3/2","1/1/0",2997
+maximum,"Maximum",1,0,1,1,"1/1/2","1/1/1",3
+even,"Even",500000,4000,2,1,"3/2/1","1/1/1",125000
+odd,"Odd",500000,8000,1,1,"1/1/3","1/1/1",125000
+div3,"Divisible by Three",333334,3999,2,1,"2/3/1","1/1/1",125000
+div7,"Lucky Seven (Divisible)",142858,1713,1,1,"1/1/2","1/1/1",125000
+div9,"Divisible by Nine",111112,1332,2,1,"2/2/1","1/1/1",125000
+div11,"Eleven",90910,1090,2,1,"1/2/3","1/1/0",125000
+div12,"Dozen",83334,667,2,1,"2/3/1","1/1/1",125000
+div13,"Baker’s Dozen",76924,924,1,1,"1/1/2","1/1/1",125000
+void,"Void",597870,7381,3,1,"2/3/3","1/1/1",125000
+ghost,"Ghost",323848,3998,3,1,"3/3/2","1/1/1",125000
+el1,"Hydrogen (1)",354294,5346,2,1,"2/2/3","1/1/1",125000
+el2,"Helium (2)",354294,4860,3,1,"3/3/2","1/1/1",125000
+el3,"Lithium (3)",354294,3402,2,1,"2/1/3","1/2/1",125000
+el4,"Beryllium (4)",354294,4374,2,1,"3/2/1","1/1/1",125000
+el5,"Boron (5)",354294,6318,2,1,"2/2/3","1/1/1",125000
+el6,"Carbon (6)",354294,3402,3,1,"3/3/2","2/1/1",125000
+el7,"Nitrogen (7)",354294,4860,2,1,"2/2/2","1/1/2",125000
+el8,"Oxygen (8)",354294,5346,3,1,"3/3/2","1/1/1",125000
+el9,"Fluorine (9)",354294,4374,2,1,"2/2/3","1/1/1",125000
+repunit,"Repunit",6,0,2,1,"2/2/4","2/1/1",18
+feather,"Feather",37500,388,2,1,"3/2/2","1/3/1",112500
+blackjack,"Blackjack",39662,471,3,1,"2/3/3","1/0/1",118986
+heavy,"Heavy",5005,45,2,1,"2/2/2","1/0/1",15015
+heaviest,"Heaviest",1,0,2,1,"1/2/3","1/1/1",3
+grounded,"Grounded",399996,4889,4,1,"4/4/4","1/1/2",125000
+duality,"Duality",4617,1,2,1,"2/2/3","1/1/1",13851
+trinity,"Trinity",79056,440,2,1,"2/2/3","1/0/1",125000
+quartet,"Quartet",344736,3423,2,1,"2/2/2","1/1/0",125000
+hetero,"Heterogeneous",168561,2787,2,1,"1/2/3","1/1/1",125000
+firefly,"Firefly",1215,0,2,1,"3/2/1","0/1/1",3645
+zipper,"Zipper",405,1,1,1,"1/1/3","1/1/1",1215
+snake,"Snake Eyes",47139,781,3,1,"3/3/1","1/1/1",125000
+pair,"Pair",831429,9213,1,1,"1/1/3","1/1/1",125000
+cpair,"Contiguous Pair",402129,3143,2,1,"3/2/1","0/1/2",125000
+twopair,"Two Pair",265518,2385,1,1,"1/1/3","1/1/1",125000
+threepair,"Three Pair",9720,66,1,1,"1/1/4","1/1/1",29160
+kind3,"Three of a Kind",149886,1026,2,1,"2/2/3","1/0/1",125000
+kind4,"Four of a Kind",11853,33,2,1,"3/2/1","1/1/1",35559
+run4,"Contiguous Quads",2700,11,1,1,"1/1/2","1/1/1",8100
+run5,"Contiguous Fives",180,0,2,1,"3/2/1","1/1/1",540
+run6,"Contiguous Sixes",9,0,2,1,"1/2/3","1/1/1",27
+pairedbook,"Paired Bookends",8991,0,3,1,"3/3/2","1/1/1",26973
+seq3,"Sequence (3)",58287,738,9,1,"9/10/9","1/1/1",125000
+seq4,"Sequence (4)",3860,33,10,1,"10/10/8","1/0/1",11580
+straight,"Straight",220,2,9,1,"9/8/12","1/1/1",660
+seq6,"Sequence (6)",9,0,11,1,"16/11/10","2/1/1",27
+semieon,"Semi-Eon",10,0,3,1,"3/3/3","1/2/1",30
+nine5,"Quint Nine",10,0,5,1,"5/3/5","1/1/3",30
+pi5,"Pi Slice (5)",20,0,4,1,"4/4/3","1/1/2",60
+pi,"Pi",4,0,3,1,"3/2/3","1/1/1",12
+e,"Euler’s Number",4,0,3,1,"3/3/3","1/1/1",12
+tau,"Tau",3,0,3,1,"3/3/2","1/2/1",9
+phi,"Golden Ratio",3,0,3,1,"3/3/3","1/3/1",9
+nicex,"Exact Nice",3,0,3,1,"4/3/3","1/1/2",9
+exactmeme,"Exact Meme",26,0,2,1,"2/3/2","1/1/1",78
+jp6,"Jackpot Six",1,0,2,1,"3/2/2","1/1/1",3
+jpx,"Exact Jackpot",1,0,2,1,"2/3/1","1/1/1",3
+devilx,"Exact Devil",2,0,4,1,"4/4/3","2/1/1",6
+leetx,"Exact Leet",1,0,1,1,"1/3/1","1/1/1",3
+hellx,"Exact Hell",1,0,1,1,"1/3/1","1/1/1",3
+boobx,"Exact Boob",3,0,3,1,"3/2/4","1/1/1",9
+orix,"Exact Orientation",1,0,3,1,"3/2/3","1/1/0",3
+always,"Always",2,0,3,1,"3/2/3","1/1/1",6
+orwell,"Orwellian",1,0,2,1,"3/2/1","1/1/1",3
+funny1,"Funny Number",2,0,3,1,"3/2/3","1/1/1",6
+cyclic,"Cyclic",1,0,1,1,"1/3/1","1/1/0",3
+pow2,"2nd Power",1000,28,3,1,"3/1/3","1/1/1",3000
+pow3,"3rd Power",100,11,1,1,"1/3/1","1/1/1",300
+pow4,"4th Power",32,3,2,1,"3/2/2","1/1/1",96
+pow5,"5th Power",16,2,2,1,"2/3/2","1/2/1",48
+pow6,"6th Power",10,1,3,1,"3/2/3","1/1/1",30
+pow7,"7th Power",8,1,2,1,"1/3/2","1/1/1",24
+pow8,"8th Power",6,1,3,1,"3/1/3","1/1/1",18
+pow9,"9th Power",5,0,1,1,"1/3/1","1/1/1",15
+pow11,"11th Power",4,0,2,1,"2/4/1","1/2/1",12
+pow12,"12th Power",4,0,3,1,"3/1/3","1/1/1",12
+pow13,"13th Power",3,0,1,1,"1/3/1","1/1/1",9
+pow14,"14th Power",3,0,3,1,"3/2/3","1/1/1",9
+pow15,"15th Power",3,0,1,1,"1/3/1","1/1/2",9
+pow16,"16th Power",3,0,3,1,"3/2/3","1/1/1",9
+pow17,"17th Power",3,0,2,1,"1/3/2","1/1/1",9
+pow18,"18th Power",3,0,3,1,"3/2/3","1/1/1",9
+pow19,"19th Power",3,0,2,1,"1/3/2","1/1/1",9
+ouro,"Ouroboros",7,1,3,1,"3/1/3","1/1/1",21
+base2,"Power of Two",20,0,2,1,"2/3/1","1/2/1",60
+base3,"Power of Three",13,0,3,1,"3/2/3","1/1/1",39
+base5,"Power of Five",9,6,2,1,"2/3/1","1/1/1",27
+base7,"Power of Seven",8,0,3,1,"3/1/3","1/2/1",24
+base10,"Power of Ten",6,0,2,1,"2/4/1","1/1/1",18
+fib,"Fibonacci Number",30,0,2,1,"3/1/2","1/1/1",90
+lucas,"Lucas Number",29,0,2,1,"2/3/1","1/1/1",87
+catalan,"Catalan Number",13,0,3,1,"3/1/3","1/1/1",39
+factorial,"Factorial",9,0,2,1,"2/3/2","1/1/1",27
+primorial,"Primorial",8,0,3,1,"3/2/3","1/1/1",24
+tri,"Triangular",1414,24,2,1,"2/3/2","1/2/1",4242
+pronic,"Pronic Number",1000,0,2,1,"3/1/2","1/2/1",3000
+penta,"Pentagonal",817,7,1,1,"1/4/1","1/1/1",2451
+hexa,"Hexagonal",708,12,2,1,"3/1/2","1/1/2",2124
+tetra,"Tetrahedral",181,1,2,1,"1/3/2","2/1/1",543
+taxi,"Taxicab",43,2,3,1,"3/1/3","1/1/1",129
+mersenne,"Mersenne Prime",7,0,3,1,"3/2/3","1/1/2",21
+fermat,"Fermat Prime",5,0,2,1,"2/3/1","1/1/1",15
+wilson,"Wilson Prime",3,0,3,1,"3/2/3","1/1/0",9
+cousin,"Cousin Prime",16287,115,4,1,"4/3/4","2/1/1",48861
+safe,"Safe Prime",4324,0,3,1,"4/2/3","1/1/2",12972
+cunn4,"Cunningham Chain (4)",159,0,2,1,"2/3/2","2/1/1",477
+emirp,"Emirp",11184,128,4,1,"4/3/4","2/1/1",33552
+terminating,"Terminating Decimal",99,6,3,1,"4/3/3","1/1/2",297
+ppower,"Prime Power",236,12,3,1,"4/2/3","1/1/2",708
+sphenic,"Sphenic",206964,1668,4,1,"4/2/4","1/1/1",125000
+veryabundant,"Highly Abundant",20176,60,2,1,"2/3/2","1/1/1",60528
+perfect,"Perfect Number",4,0,2,1,"3/1/2","1/1/1",12
+y2kx,"Exact Y2K",1,0,2,1,"3/1/2","0/1/1",3
+moonx,"Exact Moon Landing",1,0,2,1,"2/2/1","1/0/1",3
+f451x,"Exact Fahrenheit 451",1,0,2,1,"2/1/3","1/1/0",3
+a51x,"Exact Area 51",1,0,2,1,"3/1/2","0/1/1",3
+konami,"Up Up Down Down",300,2,3,1,"2/3/3","2/1/1",900
+konamix,"Konami Code",1,0,2,1,"3/1/2","0/1/1",3
+lightspeed,"Speed of Light",1,0,2,1,"1/2/2","1/1/0",3
+avox,"Exact Avogadro",3,0,2,1,"2/3/1","1/2/1",9
+abs0x,"Exact Absolute Zero",1,0,2,1,"2/2/1","1/1/1",3
+oddone,"Odd One Out",1458,0,3,1,"3/2/3","1/1/1",4374
+sqdig,"Square Digits",4096,64,3,1,"3/3/4","1/1/3",12288
+heavymetal,"Heavy Metal",20,0,3,1,"3/3/3","2/1/1",60
+per3,"Persistent",222224,981,7,1,"7/7/9","1/0/1",125000
+per5,"Tenacious",31592,93,7,1,"7/7/6","1/1/1",94776
+per7,"Relentless",2450,0,7,1,"8/7/7","1/1/1",7350
+fibbin,"Fibbinary",17711,200,2,1,"2/1/2","1/0/1",53133
+cubesum,"Sum of Cubes",4354,139,3,1,"3/4/3","1/1/1",13062
+primitivepyth,"Primitive Pythagorean",87881,1561,3,1,"4/2/3","2/1/1",125000
+foursq,"Four Squares",166664,2334,2,1,"3/2/2","2/1/1",125000
+hcn,"Highly Composite",38,0,2,1,"2/2/2","1/1/1",114
+super,"Superabundant",31,0,3,1,"3/3/3","1/1/1",93
+readablebytes,"Readable Bytes",9120,110,3,1,"2/3/3","1/1/1",27360
+meaningfulbytes,"Meaningful Bytes",400,5,2,1,"2/2/2","1/1/1",1200
+idempotent,"Idempotent",2,0,3,1,"3/3/3","1/0/1",6
+vampire,"Vampire Number",155,1,3,1,"3/3/2","1/1/1",465
+unicodesoul,"Unicode Soul",1821,19,2,1,"2/2/2","1/1/1",5463
+romanmirror,"Roman Mirror",18,0,3,1,"2/3/3","1/1/1",54
+noscope,"No Scope",1,0,2,1,"2/2/3","1/1/1",3
+fullcircle,"Full Circle",2777,0,3,1,"3/3/4","1/0/1",8331
+starnumber,"Star Number",408,7,3,1,"4/2/3","1/2/1",1224
+leyland,"Leyland Number",35,0,3,1,"4/2/3","1/1/1",105
+dodecahedral,"Dodecahedral Number",59,0,2,1,"2/2/2","2/1/1",177
+octahedral,"Octahedral Number",113,1,3,1,"4/3/3","1/1/1",339
+subfactorial,"Subfactorial",8,0,3,1,"3/3/3","2/1/1",24
+partitionnumber,"Partition Number",60,1,3,1,"3/3/3","1/1/1",180
+antifallacy,"Anti-Fallacy",2,0,2,1,"3/2/2","1/1/1",6
+gamma,"Gamma",2,0,3,1,"3/3/3","1/2/1",6
+grav,"Gravitational",3,0,3,1,"3/3/3","1/1/1",9
+ln2,"ln(2)",3,0,3,1,"3/3/2","1/1/1",9
+planck,"Planck",3,0,2,1,"2/2/3","2/1/1",9
+mirrorcube,"Mirror Cube",20,0,7,1,"7/7/7","2/1/1",60
+mirrorpower,"Mirror Power",65,0,7,1,"7/7/7","1/1/1",195
+baserep,"Base-N Repdigit",1821,19,5,1,"5/4/5","1/1/1",5463
+basepal5,"Base-N Palindrome (5)",69,1,2,1,"2/3/2","1/1/2",207
+basepal6,"Base-N Palindrome (6)",6,0,3,1,"4/2/3","1/2/1",18
+basepal7,"Base-N Palindrome (7)",2,0,2,1,"2/1/3","1/2/1",6
+repdigitunlimited,"Repdigit Factor (Any Length)",830001,7500,3,1,"3/2/3","1/2/1",125000
+repdigitfactor,"Repdigit Factor",270,2,3,1,"3/3/2","1/1/1",810
+notrepdigitfactor,"Non-Repdigit Factor",169999,4500,3,1,"3/3/3","1/1/1",125000
+unearthedfossil,"Unearthed Fossil",8,0,3,1,"3/3/3","1/1/2",24
+powersum4,"Sum of 4th Powers",459,11,2,1,"2/2/2","1/2/1",1377
+powersum7,"Sum of 7th Powers",25,0,3,1,"4/3/3","1/1/1",75
+powersum8,"Sum of 8th Powers",14,0,2,1,"1/2/2","2/1/1",42
+powersum9,"Sum of 9th Powers",9,0,3,1,"3/3/3","1/2/1",27
+powersum10,"Sum of 10th Powers",5,0,2,1,"2/2/2","1/1/1",15
+powersum12,"Sum of 12th Powers",4,0,2,1,"2/2/1","1/1/1",12
+powersum13,"Sum of 13th Powers",2,0,3,1,"3/3/3","1/1/1",6
+powersum14,"Sum of 14th Powers",2,0,2,1,"2/2/2","1/2/1",6
+powersum15,"Sum of 15th Powers",2,0,4,1,"4/3/4","1/1/1",6
+powersum17,"Sum of 17th Powers",2,0,3,1,"3/3/3","1/1/1",6
+powersum18,"Sum of 18th Powers",2,0,2,1,"2/2/1","2/1/1",6
+primeassembly,"Prime Assembly",20760,279,10,1,"10/10/12","1/1/2",62280
+primeconvention,"Prime Convention",6360,94,10,1,"15/10/10","1/1/2",19080
+dig7,"Seven",1,0,2,0,"2/1/3","0/1/0",3
+tenner,"Perfect Ten",2997,29,3,0,"3/3/3","0/0/0",8991
+heavier,"Heavier",210,0,2,0,"3/2/2","0/1/0",630
+homog,"Homogeneous",45,0,3,0,"2/3/3","0/0/1",135
+kind5,"Five of a Kind",504,0,2,0,"2/1/3","0/1/0",1512
+run3,"Contiguous Trips",35919,216,3,0,"3/3/2","0/0/1",107757
+errx,"Not Found",1,0,2,0,"3/2/2","0/0/1",3
+harshad,"Harshad Number",95427,1015,3,0,"3/3/2","0/0/1",125000

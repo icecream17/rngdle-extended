@@ -1516,6 +1516,9 @@ function evidenceHTML(b,x){
 
 function coverageWhy(b,hits,x){
  const has=id=>hits.some(a=>a.id===id);
+ if(b.id==='pyth'&&has('sqtwice'))return 'Twice Squared: at least one of the two square-sum representations has unequal positive terms. Squaring that sum produces a Pythagorean triple by the Brahmagupta–Fibonacci identity: (a²+b²)² = (a²−b²)² + (2ab)².';
+ if(b.id==='harmonicdivisor'&&has('perfect'))return 'Perfect Number: a perfect number’s divisor sum is twice itself, and it has an even number of divisors. Therefore, the harmonic mean of its divisors is half the divisor count, an integer.';
+ if(b.id==='hexnums'&&has('base2'))return 'Power of Two: every power of two in hexadecimal is 1, 2, 4 or 8 followed by zero or more zeros.';
  if(b.id==='tri'&&has('hexa'))return 'Hexagonal: the kth hexagonal number is also the (2k−1)th triangular number.';
  if(b.id==='tetra'&&has('dodecahedral'))return 'Dodecahedral: the kth dodecahedral number is also the (3k−2)th tetrahedral number.';
  if(b.id==='humble'&&has('terminating'))return 'Terminating Decimal: a terminating reciprocal has only 2 and 5 as possible prime factors in its denominator, both allowed for Humble Number.';

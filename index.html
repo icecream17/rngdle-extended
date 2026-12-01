@@ -1325,7 +1325,7 @@ function badgeDetail(b,x){
  const {n,d,s,L,sum}=x,id=b.id,p=d.reduce((a,v)=>a*v,1),out=[];
  const line=t=>out.push(String(t));
  if(/^(prime|mersenne|fermat|wilson|twin|cousin|sexy|safe|sophie|cunn[34]|emirp|palprime|reptend|smith|terminating|sqfree|ppower|semi|sphenic|deficient|abundant|veryabundant|perfect|hcn|super|weird|practical|carmichael|euler2|powerful|humble|rough|primorial|totsq)$/.test(id)){
- let m=n,f=[];while(m>1){f.push(spf[m]);m/=spf[m]}if(['sqfree','ppower','powerful'].includes(id)&&n>1){const terms=[...new Set(f)].map(p=>p+'^'+f.filter(v=>v===p).length);line(n+' = '+terms.join(' × '))}else if(!isP(n))line(n>1?n+' = '+f.join(' × '):'1 has no prime factors');}
+ let m=n,f=[];while(m>1){f.push(spf[m]);m/=spf[m]}if(['sqfree','ppower','powerful'].includes(id)&&n>1){const terms=[...new Set(f)].map(p=>p+'^'+f.filter(v=>v===p).length);line(n+' = '+terms.join(' × '))}else if(!isP(n)&&id!=='smith')line(n>1?n+' = '+f.join(' × '):'1 has no prime factors');}
  if(['twin','cousin','sexy'].includes(id)){const k={twin:2,cousin:4,sexy:6}[id];line('Prime partners: '+[n-k,n+k].filter(isP8).join(', '))}
  if(id==='twinsand')line('Prime neighbors: '+(n-1)+', '+(n+1));
  if(id==='safe')line('(p − 1) / 2 = '+((n-1)/2)+' (prime)');
@@ -1441,7 +1441,7 @@ function evidenceHTML(b,x){
  const halfGroups=t=>[ [...t].flatMap((_,i)=>i<Math.ceil(t.length/2)?[i]:[]),[...t].flatMap((_,i)=>i>=Math.ceil(t.length/2)?[i]:[]) ];
  const chips=(s,gs,indices,palette=colors,blendMirror=false)=>[...s].map((v,i)=>{const k=gs.findIndex(g=>g.includes(i));if(/\s/.test(v)&&k<0)return ' ';const mirror=blendMirror&&gs.length===2&&gs[0].length===gs[1].length+1&&gs[0].every((v,j)=>v===j)&&gs[1].every((v,j)=>v===gs[0].length+j)&&indices[0]===0&&indices[1]===1,mid=mirror&&i===Math.floor(s.length/2),shade=indices[k]===6&&palette===colors?('color-mix(in srgb,var(--mut),var(--col) '+Math.round(8+12*(1-Math.abs(2*i/(s.length-1||1)-1)))+'%)'):mid?'color-mix(in srgb,'+palette[0]+','+palette[1]+')':palette[indices[k]??0];return '<span class="evdigit'+(k>=0?' active':'')+'"'+(k>=0?' style="--ev:'+shade+';--ev-strength:'+(indices[k]===6&&palette===colors?'5%;--ev-border:color-mix(in srgb,var(--mut) 25%,var(--card))':'23%')+'"':'')+'>'+esc(/\s/.test(v)?'␠':v)+'</span>'}).join('');
  const addRow=(label,t,g,m=false,blendMirror=false)=>rows.push({label,t,g,indices:g.map((_,i)=>m?i%6:0),blendMirror});
- const renderRow=({label,t,g,indices,palette,blendMirror=false})=>'<div class="evline">'+(label?'<span class="evlabel">'+esc(label)+'</span>':'')+chips(t,g,indices,palette,blendMirror)+'</div>';
+ const renderRow=({label,t,g,indices,palette,blendMirror=false})=>'<div class="evline">'+(label?'<span class="evlabel"'+(b.id==='kaprekarfixed'?' style="display:inline-block;width:12px;text-align:center"':'')+'>'+esc(label)+'</span>':'')+chips(t,g,indices,palette,blendMirror)+'</div>';
  let extra='';
  if(b.id==='strobo'){const t=x.s,draw=()=>'<div style="display:inline-flex;gap:4px">'+[...t].map((v,i)=>'<span class="evdigit active" style="--ev:'+colors[Math.min(i,t.length-1-i)%6]+'">'+v+'</span>').join('')+'</div>';extra+='<div style="text-align:center"><div>'+draw()+'</div><div aria-hidden="true">↻ 180°</div><div class="strobo-turn" style="display:inline-block">'+draw()+'</div><div></div><button type="button" data-rotate>Rotate</button></div>'}
  if(b.id==='pyth'||b.id==='primitivepyth'){const w=rightTriangleWitness(x.n,b.id==='primitivepyth');if(w){const [a,c]=w,scale=130/Math.max(a,c),h=a*scale,k=c*scale;extra+='<svg role="img" aria-label="Right triangle with legs '+a+', '+c+' and hypotenuse '+x.n+'" viewBox="0 0 220 180" width="220"><path d="M45 145 h'+k+' L45 '+(145-h)+' Z" fill="color-mix(in srgb,var(--col) 15%,transparent)" stroke="var(--col)" stroke-width="2"/><text x="'+(45+k/2)+'" y="163" text-anchor="middle" fill="currentColor" font-size="11">'+c+'</text><text x="40" y="'+(145-h/2)+'" text-anchor="end" fill="currentColor" font-size="11">'+a+'</text><text x="'+(52+k/2)+'" y="'+(137-h/2)+'" fill="currentColor" font-size="11">'+x.n+'</text></svg>'}}
@@ -1450,7 +1450,7 @@ function evidenceHTML(b,x){
  if(b.id==='unearthedfossil'){const t=String(Math.sqrt(x.n));addRow('Root',t,[[...t].map((_,i)=>i)])}
  const digitGroup=(t,digits)=>digits.map(d=>[...t].flatMap((v,i)=>v===d?[i]:[]));
  let fixedMain=null;
- if(b.id==='kaprekarfixed'){const [a,c]=kaprekarParts(x.s),digits=[...new Set(x.s)].sort();fixedMain=digitGroup(x.s,digits);addRow('＋',a,digitGroup(a,digits),true);addRow('−',c,digitGroup(c,digits),true);addRow('＝',x.s,fixedMain,true)}
+ if(b.id==='kaprekarfixed'){const [a,c]=kaprekarParts(x.s),digits=[...new Set(x.s)].sort();fixedMain=digitGroup(x.s,digits);addRow('　',a,digitGroup(a,digits),true);addRow('−',c,digitGroup(c,digits),true);addRow('=',x.s,fixedMain,true)}
  if(b.id==='auto'||b.id==='trimorphic'){const k=b.id==='auto'?2:3,t=String(BigInt(x.n)**BigInt(k));addRow(x.n+(k===2?'²':'³')+' =',t,[Array.from({length:x.L},(_,i)=>t.length-x.L+i)])}
  if(b.fam==='primepermutations'){const digits=[...x.s].sort(),found=[];function visit(prefix,rest){if(!rest.length){if(isP(+prefix))found.push(prefix);return}for(let i=0;i<rest.length;i++){if((i&&rest[i]===rest[i-1])||(!prefix&&rest[i]==='0'))continue;visit(prefix+rest[i],rest.slice(0,i).concat(rest.slice(i+1)))}}visit('',digits);extra+='<div class="evdetail">'+found.length+' distinct prime permutations: '+found.slice(0,8).join(', ')+'</div>'+(found.length>8?'<details><summary>Show remaining '+(found.length-8)+'</summary><div class="evdetail">'+found.slice(8).join(', ')+'</div></details>':'')}
  if(b.id==='lychrelescape'){const r=reverseAddResult(x.n);if(r){let v=BigInt(x.n),steps=[];for(let i=0;i<r.steps;i++){const a=String(v),c=[...a].reverse().join('');v+=BigInt(c);steps.push(a+' + '+c+' = '+v)}extra+='<div class="evdetail">'+steps[0]+' (first step)</div><div class="evdetail">First palindrome after '+r.steps+' iterations: '+r.value+'</div><details><summary>Show all '+r.steps+' iterations</summary>'+steps.map((t,i)=>'<div class="evdetail">'+(i+1)+'. '+t+'</div>').join('')+'</details>'}}
@@ -1493,6 +1493,7 @@ function evidenceHTML(b,x){
  for(const t of badgeDetail(b,x))extra+='<div class="evdetail">'+esc(t)+'</div>';
  const mirrorRow=(t,g,split=false)=>{const p=[...new Set(g.flat())].sort((a,b)=>a-b);return {g:p.map(i=>[i]),indices:p.map((_,i)=>i),palette:mirrorStyle(t,g,split)}};
  let main={label:'',t:x.s,g:groups,indices:decimalColors};
+ if(b.id==='unearthedfossil')main.indices=groups.map(()=>0);
  if(b.id==='digitalfossil')Object.assign(main,{g:[[...x.s].map((_,i)=>i)],indices:[0]});
  if(fixedMain)Object.assign(main,{g:fixedMain,indices:fixedMain.map((_,i)=>i)});
  if(anagramMain)Object.assign(main,{g:anagramMain,indices:anagramMain.map((_,i)=>i)});

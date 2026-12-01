@@ -1,0 +1,670 @@
+{
+  "individualTrials": [
+    {
+      "seed": 20261201,
+      "digits": [
+        1566,
+        1697,
+        1645,
+        1607,
+        1504,
+        1625,
+        1620,
+        1640,
+        1555,
+        1541
+      ],
+      "context": 32,
+      "full": 3896,
+      "sum": 341375
+    },
+    {
+      "seed": 1034165424,
+      "digits": [
+        1614,
+        1585,
+        1665,
+        1500,
+        1660,
+        1590,
+        1613,
+        1572,
+        1557,
+        1644
+      ],
+      "context": 45,
+      "full": 3782,
+      "sum": 340586
+    },
+    {
+      "seed": 2048069647,
+      "digits": [
+        1572,
+        1539,
+        1604,
+        1638,
+        1640,
+        1653,
+        1640,
+        1571,
+        1600,
+        1543
+      ],
+      "context": 54,
+      "full": 3774,
+      "sum": 340116
+    }
+  ],
+  "sampleOnly": [
+    {
+      "name": "partitions",
+      "ids": [
+        "ladder",
+        "ladderdown",
+        "fibchain"
+      ],
+      "rows": [
+        {
+          "full": {
+            "ms": 2805,
+            "h": 212356
+          },
+          "skip": {
+            "ms": 2229,
+            "h": 212177
+          },
+          "replace": {
+            "ms": 2362,
+            "h": 212356
+          }
+        },
+        {
+          "replace": {
+            "ms": 2288,
+            "h": 213103
+          },
+          "full": {
+            "ms": 2409,
+            "h": 213103
+          },
+          "skip": {
+            "ms": 2008,
+            "h": 212938
+          }
+        },
+        {
+          "skip": {
+            "ms": 2118,
+            "h": 212895
+          },
+          "replace": {
+            "ms": 2271,
+            "h": 213046
+          },
+          "full": {
+            "ms": 2690,
+            "h": 213046
+          }
+        }
+      ]
+    },
+    {
+      "name": "staircases",
+      "ids": [
+        "basestep4",
+        "basestep5",
+        "basestep6",
+        "basestep7",
+        "basestep8",
+        "basestep9",
+        "basestep16"
+      ],
+      "rows": [
+        {
+          "full": {
+            "ms": 2599,
+            "h": 212356
+          },
+          "skip": {
+            "ms": 2240,
+            "h": 212356
+          },
+          "replace": {
+            "ms": 2370,
+            "h": 212356
+          }
+        },
+        {
+          "replace": {
+            "ms": 2191,
+            "h": 213103
+          },
+          "full": {
+            "ms": 2326,
+            "h": 213103
+          },
+          "skip": {
+            "ms": 2375,
+            "h": 213101
+          }
+        },
+        {
+          "skip": {
+            "ms": 2508,
+            "h": 213045
+          },
+          "replace": {
+            "ms": 2396,
+            "h": 213046
+          },
+          "full": {
+            "ms": 2406,
+            "h": 213046
+          }
+        }
+      ]
+    },
+    {
+      "name": "weird",
+      "ids": [
+        "weird"
+      ],
+      "rows": [
+        {
+          "full": {
+            "ms": 2363,
+            "h": 212356
+          },
+          "skip": {
+            "ms": 2574,
+            "h": 212334
+          },
+          "replace": {
+            "ms": 2478,
+            "h": 212356
+          }
+        },
+        {
+          "replace": {
+            "ms": 2425,
+            "h": 213103
+          },
+          "full": {
+            "ms": 2467,
+            "h": 213103
+          },
+          "skip": {
+            "ms": 2230,
+            "h": 213085
+          }
+        },
+        {
+          "skip": {
+            "ms": 2543,
+            "h": 213024
+          },
+          "replace": {
+            "ms": 2366,
+            "h": 213046
+          },
+          "full": {
+            "ms": 2490,
+            "h": 213046
+          }
+        }
+      ]
+    },
+    {
+      "name": "english",
+      "ids": [
+        "norepeats",
+        "missingvowel",
+        "missinge",
+        "missingboth",
+        "longname"
+      ],
+      "rows": [
+        {
+          "full": {
+            "ms": 2359,
+            "h": 212356
+          },
+          "skip": {
+            "ms": 2208,
+            "h": 211992
+          },
+          "replace": {
+            "ms": 2322,
+            "h": 212356
+          }
+        },
+        {
+          "replace": {
+            "ms": 2103,
+            "h": 213103
+          },
+          "full": {
+            "ms": 2212,
+            "h": 213103
+          },
+          "skip": {
+            "ms": 2184,
+            "h": 212728
+          }
+        },
+        {
+          "skip": {
+            "ms": 2429,
+            "h": 212689
+          },
+          "replace": {
+            "ms": 2200,
+            "h": 213046
+          },
+          "full": {
+            "ms": 2362,
+            "h": 213046
+          }
+        }
+      ]
+    },
+    {
+      "name": "consecutive",
+      "ids": [
+        "con2",
+        "con2c",
+        "con3",
+        "con3c",
+        "con4",
+        "con4c",
+        "con2two"
+      ],
+      "rows": [
+        {
+          "full": {
+            "ms": 2265,
+            "h": 212356
+          },
+          "skip": {
+            "ms": 2020,
+            "h": 207831
+          },
+          "replace": {
+            "ms": 2157,
+            "h": 212356
+          }
+        },
+        {
+          "replace": {
+            "ms": 2156,
+            "h": 213103
+          },
+          "full": {
+            "ms": 2397,
+            "h": 213103
+          },
+          "skip": {
+            "ms": 2103,
+            "h": 208565
+          }
+        },
+        {
+          "skip": {
+            "ms": 2132,
+            "h": 208605
+          },
+          "replace": {
+            "ms": 2171,
+            "h": 213046
+          },
+          "full": {
+            "ms": 2215,
+            "h": 213046
+          }
+        }
+      ]
+    },
+    {
+      "name": "rare",
+      "ids": [
+        "crescendo",
+        "con3",
+        "narc",
+        "fibchain",
+        "euler2",
+        "doubleidentity",
+        "namedcolor",
+        "munchausen",
+        "pentomino",
+        "ctwotriples",
+        "amicable",
+        "hexrep",
+        "basestep4",
+        "basestep5",
+        "basestep6",
+        "basestep7",
+        "basestep8",
+        "basestep9",
+        "basestep16",
+        "norepeats"
+      ],
+      "rows": [
+        {
+          "full": {
+            "ms": 2224,
+            "h": 212356
+          },
+          "skip": {
+            "ms": 1894,
+            "h": 212346
+          },
+          "replace": {
+            "ms": 1997,
+            "h": 212356
+          }
+        },
+        {
+          "replace": {
+            "ms": 2058,
+            "h": 213103
+          },
+          "full": {
+            "ms": 2344,
+            "h": 213103
+          },
+          "skip": {
+            "ms": 2065,
+            "h": 213089
+          }
+        },
+        {
+          "skip": {
+            "ms": 2190,
+            "h": 213037
+          },
+          "replace": {
+            "ms": 2219,
+            "h": 213046
+          },
+          "full": {
+            "ms": 2518,
+            "h": 213046
+          }
+        }
+      ]
+    },
+    {
+      "name": "top25",
+      "ids": [
+        "weird",
+        "fibchain",
+        "metronome",
+        "miniscr",
+        "crescendo",
+        "ladder",
+        "ladderdown",
+        "con2c",
+        "amicable",
+        "norepeats",
+        "basestep4",
+        "pocket",
+        "con3c",
+        "basestep5",
+        "juggler",
+        "basestep7",
+        "namedcolor",
+        "basestep6",
+        "basestep8",
+        "con4c",
+        "smith",
+        "ternbalance",
+        "basestep9",
+        "basestep16",
+        "binpal"
+      ],
+      "rows": [
+        {
+          "full": {
+            "ms": 2320,
+            "h": 212356
+          },
+          "skip": {
+            "ms": 1636,
+            "h": 204924
+          },
+          "replace": {
+            "ms": 1703,
+            "h": 212356
+          }
+        },
+        {
+          "replace": {
+            "ms": 1835,
+            "h": 213103
+          },
+          "full": {
+            "ms": 2622,
+            "h": 213103
+          },
+          "skip": {
+            "ms": 1636,
+            "h": 205581
+          }
+        },
+        {
+          "skip": {
+            "ms": 1650,
+            "h": 205750
+          },
+          "replace": {
+            "ms": 1752,
+            "h": 213046
+          },
+          "full": {
+            "ms": 2521,
+            "h": 213046
+          }
+        }
+      ]
+    }
+  ],
+  "fullCache": {
+    "size": 16000,
+    "repeats": 3,
+    "buildMs": 77746,
+    "sizes": {
+      "pocket": 125000,
+      "miniscr": 125000,
+      "metronome": 17541,
+      "crescendo": 483,
+      "con2c": 125000,
+      "con3": 291,
+      "con3c": 87702,
+      "con4c": 5700,
+      "narc": 63,
+      "smith": 89784,
+      "ladder": 41490,
+      "ladderdown": 8931,
+      "fibchain": 357,
+      "binpal": 6000,
+      "weird": 5295,
+      "euler2": 342,
+      "doubleidentity": 420,
+      "namedcolor": 93,
+      "munchausen": 3,
+      "juggler": 56901,
+      "pentomino": 912,
+      "ctwotriples": 243,
+      "amicable": 246,
+      "hexrep": 177,
+      "ternbalance": 72852,
+      "basestep4": 3,
+      "basestep5": 12,
+      "basestep6": 27,
+      "basestep7": 48,
+      "basestep8": 66,
+      "basestep9": 84,
+      "basestep16": 141,
+      "norepeats": 48
+    },
+    "groups": {
+      "partitions": [
+        "ladder",
+        "ladderdown",
+        "fibchain"
+      ],
+      "rare": [
+        "crescendo",
+        "con3",
+        "narc",
+        "fibchain",
+        "euler2",
+        "doubleidentity",
+        "namedcolor",
+        "munchausen",
+        "pentomino",
+        "ctwotriples",
+        "amicable",
+        "hexrep",
+        "basestep4",
+        "basestep5",
+        "basestep6",
+        "basestep7",
+        "basestep8",
+        "basestep9",
+        "basestep16",
+        "norepeats"
+      ],
+      "top25": [
+        "weird",
+        "fibchain",
+        "metronome",
+        "miniscr",
+        "crescendo",
+        "ladder",
+        "ladderdown",
+        "con2c",
+        "amicable",
+        "norepeats",
+        "basestep4",
+        "pocket",
+        "con3c",
+        "basestep5",
+        "juggler",
+        "basestep7",
+        "namedcolor",
+        "basestep6",
+        "basestep8",
+        "con4c",
+        "smith",
+        "ternbalance",
+        "basestep9",
+        "basestep16",
+        "binpal"
+      ],
+      "combined": [
+        "ladder",
+        "ladderdown",
+        "fibchain",
+        "crescendo",
+        "con3",
+        "narc",
+        "euler2",
+        "doubleidentity",
+        "namedcolor",
+        "munchausen",
+        "pentomino",
+        "ctwotriples",
+        "amicable",
+        "hexrep",
+        "basestep4",
+        "basestep5",
+        "basestep6",
+        "basestep7",
+        "basestep8",
+        "basestep9",
+        "basestep16",
+        "norepeats",
+        "weird",
+        "metronome",
+        "miniscr",
+        "con2c",
+        "pocket",
+        "con3c",
+        "juggler",
+        "con4c",
+        "smith",
+        "ternbalance",
+        "binpal"
+      ]
+    },
+    "results": [
+      {
+        "full": {
+          "ms": 3957,
+          "h": 340648
+        },
+        "partitions": {
+          "ms": 3304,
+          "h": 340648
+        },
+        "rare": {
+          "ms": 3392,
+          "h": 340648
+        },
+        "top25": {
+          "ms": 2780,
+          "h": 340648
+        },
+        "combined": {
+          "ms": 2709,
+          "h": 340648
+        }
+      },
+      {
+        "partitions": {
+          "ms": 3412,
+          "h": 341374
+        },
+        "rare": {
+          "ms": 3297,
+          "h": 341374
+        },
+        "top25": {
+          "ms": 3010,
+          "h": 341374
+        },
+        "combined": {
+          "ms": 3229,
+          "h": 341374
+        },
+        "full": {
+          "ms": 4057,
+          "h": 341374
+        }
+      },
+      {
+        "rare": {
+          "ms": 3518,
+          "h": 340476
+        },
+        "top25": {
+          "ms": 2701,
+          "h": 340476
+        },
+        "combined": {
+          "ms": 2809,
+          "h": 340476
+        },
+        "full": {
+          "ms": 3544,
+          "h": 340476
+        },
+        "partitions": {
+          "ms": 3594,
+          "h": 340476
+        }
+      }
+    ]
+  }
+}

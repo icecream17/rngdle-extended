@@ -63,7 +63,7 @@ Mathematical predicate badges (e.g. Taxicab, prime types, Fibonacci Number) are 
 | 27 | 27 Club; worst poker hand | gremlin; at5270 | B |
 | 34 | Rule | brett hand | B |
 | 37 / 73 | Most picked numbers | Trèste | C |
-| 39 | Miku | FurretWalk | B |
+| 39 | Miku | FurretWalk | S |
 | 47 | Star Trek; Hitman | gremlin; Ganondwarf | B |
 | 49 | San Francisco | Masquerain | C |
 | 52 | Arrowverse; Solitaire | gremlin; shatterstoned | B |
@@ -150,7 +150,7 @@ Mathematical predicate badges (e.g. Taxicab, prime types, Fibonacci Number) are 
 | 993 | Egg | shatterstoned | C |
 | 999 | Emergency number | wergild | A |
 | 0101 | Happy New Year | Pixel | B |
-| 0401 | Teto | FurretWalk | B |
+| 0401 | Teto | FurretWalk | S |
 | 1212 | Colorless Rainbow | nilsonlarper99 | C |
 | 1225 | December holiday / Deltarune | gremlin | A |
 | 1273 | Rockefeller Street | Hallow | B |
@@ -192,7 +192,7 @@ Mathematical predicate badges (e.g. Taxicab, prime types, Fibonacci Number) are 
 | 3343 | ΩΣPx0(2^18×5^18)p*k*k*k, Bull of Heaven | xpotential | C |
 | 3456 | Minecraft double chest | Cyanberry | B |
 | 3475 | Eats | TEON | C |
-| 3939 | Double Miku | mechami | B |
+| 3939 | Double Miku | mechami | S |
 | 4040 | Tennis term | hiphopman1098 | B |
 | 4096 / 8192 | Shiny Pokémon | bridgette | A |
 | 4126 | Super Sonic | fafa00 | C |
@@ -243,8 +243,8 @@ Mathematical predicate badges (e.g. Taxicab, prime types, Fibonacci Number) are 
 | 331144 | Doubled Pi | Trèste | B |
 | 337402 | Pastaslop | Cosmical | C |
 | 348348 | Bye Bye | MapleIsNotAMapleLeaf | C |
-| 390401 | Mesmerized, Miku + Teto | FurretWalk | B |
-| 393939 | Triple Miku | mechami | B |
+| 390401 | Mesmerized, Miku + Teto | FurretWalk | S |
+| 393939 | Triple Miku | mechami | S |
 | 401000 | Retirement 401K | OneSevenTwo | B |
 | 436879 | GRIEF | 60hzduck | C |
 | 451451 | Double Fahrenheit | at5270 | B |
@@ -333,3 +333,5 @@ Divideslop, original proposed EP retained for provenance only (not RNGdle+ scori
 | Daily | divisible by 86400 | 9090918 |
 
 Five stuff: Five Five contains 55 (2024 EP); Four Fives contains 5555 (334448); Five Fives contains 55555 (5263163); Wait, Fifty Five? exact 55 (100000100); High Fives exact 555555 (100000100). Forum authors not supplied. No new predicates or scoring changes. Consider family overlap, zero handling and actual probabilities before implementation.
+
+Author preference decision: promote Miku 39, Double Miku 3939, Triple Miku 393939, Teto 0401 and Mesmerized 390401 to S (explicit positive author bias). Teto is UTAU/Synthesizer V rather than technically Vocaloid; grouped under vocal-synth culture. Preserve unselected proposals rather than reject solely on negative author bias. No gameplay changes.

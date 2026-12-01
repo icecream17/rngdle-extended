@@ -170,3 +170,13 @@ Browser tests: 120, 129, 441, 247908, 157869 (height, period, colors and resume)
 - P3.14 Highly Composite/Superabundant: show preceding record and current divisor count or exact ratio, rather than list all smaller numbers.
 - P3.15 Power Anagrams: use matching digit multiplicities between roll and actual power witness; same digit gets same restrained color, or use sorted rows if many colors.
 - P3.16 Digit Divisor: show one quotient per distinct nonzero digit; explicitly clarify zero treatment according to predicate.
+
+#### P3 next decisions
+P3.11 and P3.16 no extra presentation (existing text sufficient). P3.12 implemented colored inline square/addition text, no split divider. P3.13 counts rejected; propose selectable pattern highlights or two occurrence underline tracks instead. P3.14 implemented previous/current records with proportional bars and exact ratio fractions; first record special case. P3.15 implemented matched digit colors on actual power witness and removed duplicate equation. Browser tests 45, 99, 60, 1, 441, 512 (check actual earned anagram badges), 61 (fourth-power anagram of 16). Mirror gradient alternatives pending: restrained 20% step, neighboring hue, background strength, or secondary accent; no gradient change yet. Syntax checked, browser untested.
+#### New P3 proposals
+- P3.17 Binary Rainbow selectable 000–111 chips highlighting both/all occurrences, including overlaps, without count table.
+- P3.18 Automorphic/Trimorphic: color matching suffix of square/cube and roll, replace uncolored equation rather than duplicate.
+- P3.19 Pentomino: link binary bit positions to grid cells, with consistent orientation and accessible focus/hover if useful.
+- P3.20 Kaprekar Fixed Point: color corresponding digit occurrences across descending/ascending rows, retain subtraction equation.
+- P3.21 Prime permutations: optional compact list of actual distinct prime permutations, capped with expansion, rather than only count.
+- P3.22 Lychrel Escape: expandable full reverse-and-add witness, default first and last steps only.

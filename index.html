@@ -1522,7 +1522,7 @@ function coverageWhy(b,hits,x){
  if(b.id==='tri'&&has('hexa'))return 'Hexagonal: the kth hexagonal number is also the (2k−1)th triangular number.';
  if(b.id==='tetra'&&has('dodecahedral'))return 'Dodecahedral: the kth dodecahedral number is also the (3k−2)th tetrahedral number.';
  if(b.id==='humble'&&has('terminating'))return 'Terminating Decimal: a terminating reciprocal has only 2 and 5 as possible prime factors in its denominator, both allowed for Humble Number.';
- if(b.id==='baserep'&&has('homog')&&x.L>1&&new Set(x.s).size===1&&Array.from({length:35},(_,i)=>i+2).every(k=>k===10||!multiRepdigit(x.n.toString(k))))return 'Base-10 repdigit is Base-N repdigit.';
+ if(b.id==='baserep'&&has('homog')&&x.L>1&&new Set(x.s).size===1&&Array.from({length:35},(_,i)=>i+2).every(k=>k===10||!((t=>t.length>1&&new Set(t).size===1)(x.n.toString(k)))))return 'Base-10 repdigit is Base-N repdigit.';
  if(b.id==='twopair'&&hits.some(a=>a.id==='pocket')&&pocketDistinctPairs(x))return 'Pocket Mirror: a mirrored pocket already contains two distinct digit pairs.';
  if(b.id==='twopair'&&hits.some(a=>a.id==='pal')&&!pocketDistinctPairs(x))return 'Palindrome: the full palindrome contains two distinct mirrored digit pairs, even though no pocket contains both.';
  if(b.id==='deficient'&&hits.some(a=>a.id==='rough'))return 'Rough Number: 101³ exceeds 999,999, so there are at most two prime factors (counting multiplicity). With prime factors at least 101, the proper divisors sum to less than the number.';
@@ -1556,9 +1556,10 @@ function rollPreview(n,record=false){
   const total=cappedTotal(n,uncapped,digitCap);
   hits.sort((a,b)=>ep[b.id]-ep[a.id]);
   const cards=new Map(),roots=hits.filter(b=>winners[b.fam]===b.id),children=new Map(roots.map(b=>[b.id,[]]));
-  for(const b of hits){const fresh=record&&!st.found[b.id];if(record)st.found[b.id]=(st.found[b.id]||0)+1;cards.set(b.id,row(b,fresh?'<span class="new">NEW</span>':'',winners[b.fam]===b.id?'':'sup',x,suppressed.has(b.id)?coverageWhy(b,hits,x):''))}
+
   const covers=(a,b)=>familyPrecedes(a,b,ep)||(SUPERSEDES[a.id]||[]).includes(b.id)||CONDITIONAL_SUPERSEDES.some(([u,v])=>a.id===u&&b.id===v)||WITNESS_SUPERSEDES.some(([u,v,test])=>a.id===u&&b.id===v&&test(x));
   const orphan=[];for(const b of hits){if(roots.includes(b))continue;const seen=new Set([b.id]);let frontier=[b],owner;while(frontier.length&&!owner){const next=[];for(const c of frontier)for(const a of hits)if(!seen.has(a.id)&&covers(a,c)){seen.add(a.id);next.push(a)}owner=roots.find(a=>seen.has(a.id));frontier=next}if(owner)children.get(owner.id).push(b);else orphan.push(b)}
+  for(const b of hits){const fresh=record&&!st.found[b.id];if(record)st.found[b.id]=(st.found[b.id]||0)+1;cards.set(b.id,row(b,fresh?'<span class="new">NEW</span>':'',winners[b.fam]===b.id?'':'sup',x,suppressed.has(b.id)?coverageWhy(b,roots.filter(a=>children.get(a.id).includes(b)),x):''))}
   const fold=bs=>bs.map(b=>'<details class="covered"><summary>Covers '+esc(b.name)+'</summary>'+cards.get(b.id)+'</details>').join('');
   const html=roots.map(b=>'<div class="badge-group">'+cards.get(b.id)+fold(children.get(b.id))+'</div>').join('')+fold(orphan);
   let rar=DEFER_ROLL_CALIBRATION?' · rarity pending':'';if(cuts){let i=0;while(i<cuts.length&&total>cuts[i])i++;rar=` · <span style="${i===7?'color:#ffb6bb;text-shadow:1px 1px 2px pink,#ffcc00 1px 0 10px;':'color:'+tierCol(RC[i])}">${RN[i]}</span> roll`}

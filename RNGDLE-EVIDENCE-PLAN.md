@@ -97,6 +97,33 @@ Explicitly rejected: Deep Void (3) and Triple Nine → Contiguous Trips; Deep Vo
 - Covered-badge explanations: user approved Rough→Deficient and prefers uniform “Why:” or accessible dotted-underlined information/question icon. Implemented plain Why: for Rough only. Other explanations remain proposals; prefer compact actual proof and show immediate source when different from visible covering root. No scoring changes.
 - Juggler implemented: static throw/landing timeline and opt-in two-hand animation. All 18967 qualifying rolls tested at 864600 sampled animation frames for ball count/bounds; browser controls and appearance pending.
 - Juggler browser regression: 531, 441, 120, 129; static timeline, play/pause, empty beats and long throws. One-ball siteswaps valid; OEIS A071160 explicitly includes 120 but is a restricted subset, original inspiration unconfirmed. Description cites it as supporting reference.
+
+### Additional P3 proposals — evidence precision and Juggler stress tests
+Proposals only; no badge, scoring, calibration or UI changes approved here.
+- P3.2 Juggler timeline: explicitly distinguish absolute landing beats from residues (e.g. 157869 reaches beat 14 but period is 6); label period boundaries, optionally fold a second row into one period. Keep static view compact. Show ball count as sum of heights / period, not merely the result.
+- P3.3 Juggler animation: distinguish a height-1 handoff, height-2 hold and empty beat; consider optional beat/hand indicator. Current Pause cancels the frame loop but Play restarts at zero; decide whether to resume or relabel as Stop/Replay. Check reduced motion, keyboard focus and stopping when a disclosure closes, roll changes or tab hides.
+- P3.4 Juggler ball visibility: high-density patterns may overlap same-color circles; optional stable ball identity or subtle outlines, with no reliance on color alone. Test before changing the animation.
+- P3.5 Factor evidence: for prime powers, Square-Free and Powerful Number, show grouped prime exponents rather than only expanded factor list. For 1, explicitly distinguish empty factorization where qualifying. Avoid repeating the same equation in covered cards.
+- P3.6 Divisor evidence: add comparison sign to existing proper-divisor sum (e.g. 28: 28 = 28; 12: 16 > 12; 15: 9 < 15). For Very Abundant use the actual predicate threshold, not just abundance. Keep full divisor lists optional.
+- P3.7 Sequence witness: existing Terms/Common difference/ratio rows already explain Metronome/Crescendo; avoid duplicates. For Fibonacci Chain, optionally show one actual addition (or all if short), and for Ladder/Down link first and second differences to the existing term colors.
+- P3.8 Mirror Powers / reverse evidence: retain current equations and add positional links between original and reversed digits, including dropped leading zeros in the reversed integer. No change to predicate.
+- P3.9 Evidence audit: check whether Digital Fossil highlights every qualifying occurrence (current loop uses strict end bound); compare with its predicate before proposing a fix. Likewise check the occurrence table for Digit Quine labels and six-digit mobile wrapping. These are review candidates, not confirmed regressions.
+- P3.10 Covered path explanations: prioritize the v29 Palindrome/Pocket Mirror/Two Pair distinction; explain the actual pocket's two distinct mirrored pairs when present, and the direct palindrome fallback when absent (100001). Do not imply an edge merely because both badges qualify.
+
+#### Juggler browser stress shortlist (verified against current qualification rule)
+Exhaustive decimal scan reproduced 18,967 qualifiers. Maximum balls = 8; maximum absolute landing beat = 14; maximum empty beats = 5. Keep existing 531, 441, 120, 129.
+| Roll | Balls | Stress case |
+| --- | ---: | --- |
+| 689799 | 8 | maximum balls and timeline span |
+| 157869 | 6 | six distinct heights, final landing at beat 14 |
+| 247908 | 5 | six distinct heights, hold, empty beat, height 9 |
+| 68079 | 6 | odd period 5, hand orientation repeats after 10 beats |
+| 300900 | 2 | four empty beats, long throws and previous-period balls |
+| 600000 | 1 | five empty beats, single long throw |
+| 900900 | 3 | repeated subpattern, overlapping height-9 throws |
+| 120 | 1 | hold, handoff and empty beat |
+Verify both themes, narrow mobile width, all beat labels, ball visibility, two full hand cycles, play/pause/replay, close disclosure and roll replacement. Negative controls: 123 (landing collision), 333 (constant), 12 (too short). Preview must not record progress. No real browser testing performed in this pass.
+
 ### Roll suspense idea (pending; not implemented)
 For Trash or higher, progressively reveal digits one by one while all remaining unrevealed digits continue scrambling. Treat leading zero positions as disappearing rather than showing zero: six scrambling digits become five, then four, etc. for shorter rolls, conveying the number's length through the reveal. Once the final digit is revealed, wait one second. Then reveal earned badges one by one from worst to best (Trash exception: show all badges together, not individually). Show final EP and roll rarity only at the end. Preserve the non-recording Test a number feature; exact animation timing and reduced-motion/skip behavior remain design decisions.
 

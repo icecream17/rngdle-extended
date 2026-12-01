@@ -1331,7 +1331,7 @@ function badgeDetail(b,x){
  if(id==='safe')line('(p − 1) / 2 = '+((n-1)/2)+' (prime)');
  if(['sophie','cunn3','cunn4'].includes(id)){let t=n,a=[t];for(let i=1;i<(id==='sophie'?2:+id.slice(-1));i++){t=2*t+1;a.push(t)}line('Prime chain: '+a.join(' → '))}
  if(id==='emirp')line('Reversed prime: '+rev(n));
- if(['deficient','abundant','veryabundant','perfect','super','weird'].includes(id))line('Proper divisor sum: '+(sig[n]-n));
+ if(['deficient','abundant','veryabundant','perfect','weird'].includes(id))line('Proper divisor sum: '+(sig[n]-n));
  if(id==='totsq')line('φ('+n+') = '+phi[n]+' = '+Math.sqrt(phi[n])+'²');
  if(/^div\d+$/.test(id)){const k=+id.slice(3);line(n+' = '+k+' × '+n/k)}
  if(id==='harshad')line(n+' = '+sum+' × '+n/sum);
@@ -1356,7 +1356,7 @@ function badgeDetail(b,x){
  if(id==='readablebytes'||id==='meaningfulbytes'){let t=n,a=[];do{a.unshift(t&255);t>>>=8}while(t);line('Bytes: '+a.map(v=>v.toString(16).padStart(2,'0')).join(' '));line('Decoded: '+JSON.stringify(id!=='unicodesoul'?String.fromCharCode(...a):String.fromCharCode(((a[0]&31)<<6)|(a[1]&63))))}
  if(colorBadgeIds.includes(id)){const rgb=badgeRGB(n),lo=Math.min(...rgb),hi=Math.max(...rgb),sum=lo+hi;if(id!=='namedcolor')line('RGB ('+rgb.join(', ')+') · HSL lightness '+(sum/5.1).toFixed(2)+'%');if(id==='purehue')line('min RGB = 0 · max RGB = 255 · HSL saturation 100%');if(id==='colorless')line('R = G = B = '+lo);if(id==='namedcolor')line('CSS color name: '+CSS_COLOR_NAMES[badgeHexColor(n)])}
  if(b.fam==='primepermutations')line(primeSignatures.get(signature(x))+' distinct prime permutations');
- if(/^(squareanagram|cubeanagram|poweranagram\d+)$/.test(id)){const k=id==='squareanagram'?2:id==='cubeanagram'?3:+id.slice(12);for(let a=0;a**k<N;a++){const v=a**k;if(v!==n&&sortedDigits(String(v))===signature(x)){line(v+' = '+a+'^'+k);break}}}
+ 
  if(id==='powerdifference'){const [a,c,k]=POWER_DIFFERENCE_WITNESS.get(n);line(a+'^'+k+' − '+c+'^'+k+' = '+n)}
  if(id==='digitalfossil')line(n+'^2 = '+n*n);
  if(id==='disarium')line(d.map((v,i)=>v+'^'+(i+1)).join(' + ')+' = '+n);
@@ -1371,7 +1371,7 @@ function badgeDetail(b,x){
  if(id==='con2two'){const i=twoDigitConsecutiveAt(s);line(s.slice(i,i+2)+' → '+s.slice(i+2,i+4))}
  if(id==='amicable'){const p=amicablePartner(n);line('Proper divisor sums: '+n+' → '+p+' → '+n)}
  if(id==='trimorphic')line(n+'³ = '+BigInt(n)**3n);
- if(id==='kaprekarnumber'){const [a,b]=kaprekarSquare(x);line(n+'² = '+n*n+'; '+a+' + '+b+' = '+n)}
+ 
  if(id==='leyland'){const [a,b]=leylandWitness.get(n);line(a+'^'+b+' + '+b+'^'+a+' = '+n)}
  if(figurateNew.has(id))line('Figurate index: '+figurateNew.get(id).get(n));
  if(id==='subfactorial')line('!'+derangementIndex.get(n)+' = '+n);
@@ -1437,6 +1437,11 @@ function evidenceHTML(b,x){
  const addRow=(label,t,g,m=false,blendMirror=false)=>rows.push({label,t,g,indices:g.map((_,i)=>m?i%6:0),blendMirror});
  const renderRow=({label,t,g,indices,palette,blendMirror=false})=>'<div class="evline">'+(label?'<span class="evlabel">'+esc(label)+'</span>':'')+chips(t,g,indices,palette,blendMirror)+'</div>';
  let extra='';
+ const anagram=/^(squareanagram|cubeanagram|poweranagram\d+)$/.test(b.id);
+ let anagramMain=null;
+ if(anagram){const k=b.id==='squareanagram'?2:b.id==='cubeanagram'?3:+b.id.slice(12),digits=[...new Set(x.s)].sort(),group=t=>digits.map(d=>[...t].flatMap((v,i)=>v===d?[i]:[]));for(let a=0;a**k<N;a++){const v=a**k;if(v!==x.n&&sortedDigits(String(v))===signature(x)){anagramMain=group(x.s);addRow('= '+a+'^'+k,String(v),group(String(v)),true);break}}}
+ if(b.id==='kaprekarnumber'){const [a,c]=kaprekarSquare(x),t=String(x.n*x.n),cut=t.length-x.L,part=(v,i)=>'<span style="color:'+colors[i]+';font-weight:600">'+esc(String(v))+'</span>';extra+='<div class="evdetail">'+x.n+'² = '+part(t.slice(0,cut)||'0',0)+part(t.slice(cut),1)+'; '+part(a,0)+' + '+part(c,1)+' = '+x.n+'</div>'}
+ if(b.id==='hcn'||b.id==='super'){const h=b.id==='hcn',n=x.n,prev=[...(h?HCN:SUPER)].filter(v=>v<n).pop(),value=v=>h?dc[v]:sig[v]/v,label=v=>h?dc[v]+' divisors':sig[v]+'/'+v+' ≈ '+value(v).toFixed(6),bar=(v,i)=>'<div class="evdetail">'+(i?'Current: ':'Previous record: ')+v+' · '+label(v)+'<div style="height:8px;border-radius:4px;background:'+colors[i?0:6]+';width:'+100*value(v)/value(n)+'%"></div></div>';extra+=(prev?bar(prev,0):'<div class="evdetail">First positive integer; no previous record.</div>')+bar(n,1)}
  const reverseIds=['mirrorsquare','mirrorcube','mirrorpower','revdiv','reverseengineer','emirp'];
  if(reverseIds.includes(b.id)){const t=[...x.s].reverse().join(''),g=[...t].map((_,i)=>[i]);addRow('Reversed',t,g,true);rows[rows.length-1].palette=mirrorStyle(x.s,g).reverse();rows[rows.length-1].indices=g.map((_,i)=>i)}
  if(b.id==='vampire'){const [a,bf]=VAMPIRE_WITNESS.get(x.n),t='= '+a+'×'+bf;addRow('',t,[Array.from(String(a),(_,i)=>2+i),Array.from(String(bf),(_,i)=>3+String(a).length+i)],true)}
@@ -1470,6 +1475,7 @@ function evidenceHTML(b,x){
  for(const t of badgeDetail(b,x))extra+='<div class="evdetail">'+esc(t)+'</div>';
  const mirrorRow=(t,g,split=false)=>{const p=[...new Set(g.flat())].sort((a,b)=>a-b);return {g:p.map(i=>[i]),indices:p.map((_,i)=>i),palette:mirrorStyle(t,g,split)}};
  let main={label:'',t:x.s,g:groups,indices:decimalColors};
+ if(anagramMain)Object.assign(main,{g:anagramMain,indices:anagramMain.map((_,i)=>i)});
  if(mirrorIds.includes(b.id)&&groups.length)Object.assign(main,mirrorRow(x.s,groups,b.id==='mirrorbook'));
  if(reverseIds.includes(b.id))Object.assign(main,mirrorRow(x.s,[[...x.s].map((_,i)=>i)]));
  for(const row of rows)if(row.blendMirror)Object.assign(row,mirrorRow(row.t,row.g),{blendMirror:false});

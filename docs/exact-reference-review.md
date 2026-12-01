@@ -10,7 +10,7 @@ Review only; no new badges or scoring changes. S flagship, A strong, B specializ
 | Nice 69/6969/696969 | S | contains/exact |
 | Botanist 420/420420 | S | contains/exact |
 | Meaning 42/4242/424242 | S | contains/exact |
-| WYSI 727/727727; 7272/2727 | S | contains/exact |
+| WYSI 727 (S); 727727, 7272, 2727 (B) | S | contains/exact |
 | Six-Seven 67/6767/676767 | A | contains/exact |
 | Jackpot 777/7777/77777/777777 | S | contains/exact |
 | Devil 666/666666 | S | contains/exact |
@@ -52,242 +52,290 @@ Review only; no new badges or scoring changes. S flagship, A strong, B specializ
 Mathematical predicate badges (e.g. Taxicab, prime types, Fibonacci Number) are separate from arbitrary exact references, even if finite in range. Element-number badges Hydrogen through Fluorine are not exact references: each requires exactly one occurrence of its corresponding digit 1–9. Related symbolic badges: Baker’s Dozen (divisible by 13), Dozen (12), Eleven (11), Lucky Seven (contains 7 or divisible by 7). Suggested recognition A for these, B for element-digit family; preserve as existing predicates. Exact Meme-only entries 17776 (Football, B) and 86400 (seconds/day, A).
 
 ## Discord culture/symbolism proposals
-| Token(s) | Reference | Discord proposal credit | Tier |
-| --- | --- | --- | --- |
-| 07 | Salute | hamystat | B |
-| 13 | Baker's Dozen; Unlucky | justin2357a; Topaz | S |
-| 14 | Hi | Acid | C |
-| 21 | 9+10; Blackjack | The Guy Who's Here For No Reason; bri_bri102399 | A |
-| 23 | Impending Doom; Michael Jordan | gremlin; Masquerain | B |
-| 25 | SpongeBob funnier than 24 | hexa | A |
-| 27 | 27 Club; worst poker hand | gremlin; at5270 | B |
-| 34 | Rule | brett hand | B |
-| 37 / 73 | Most picked numbers | Trèste | C |
-| 39 | Miku | FurretWalk | S |
-| 47 | Star Trek; Hitman | gremlin; Ganondwarf | B |
-| 49 | San Francisco | Masquerain | C |
-| 52 | Arrowverse; Solitaire | gremlin; shatterstoned | B |
-| 53 | Gomi | mechami | C |
-| 55 | KingSammelot | potteryv2 | C |
-| 60 | Seconds/minutes | hiphopman1098 | A |
-| 61 | New Meme | dshfis8nyod | C |
-| 64 | Minecraft stack | Cyanberry | A |
-| 66 | Order 66 | Ganondwarf | A |
-| 68 | Standard deviation | Masquerain | B |
-| 71 | 7–1 loss | Masquerain | C |
-| 72 | Worst poker hand | at5270 | B |
-| 77 | Jackpot Two | RandomStuff | B |
-| 83 | :3 | shatterstoned | C |
-| 88 | Serious Shit | Masquerain | C |
-| 89 | Mihailescu's theorem | Trèste | B |
-| 005 | A Lovely Pear, Bull of Heaven | xpotential | C |
-| 92 | vortrox | Polodo | C |
-| 95 | McQueen | shatterstoned | B |
-| 008 / 800 | Boo | Acid | C |
-| 104 | 10-4 trucker code | slongo | B |
-| 112 | Phone code | slongo | A |
-| 113 | French hip-hop group | K.Rick. | C |
-| 115 | Black Ops Zombies | vykosis | B |
-| 117 | Master Chief | Ganondwarf | A |
-| 118 | Oganesson; UK directory enquiry | Limbo; Ewanvolution | B |
-| 127 / 255 | Integer limits | Koishi | A |
-| 137 | C-137 Rick & Morty | PumkinPi3 | A |
-| 143 / 831 | I love you | Mori | B |
-| 144 | Gross | Waffler | A |
-| 151 | Kanto; original Pokémon count | Ganondwarf; hiphopman1098 | A |
-| 177 / 717 / 1707 | Calendar emoji | Trèste | C |
-| 227 | Sitcom | Masquerain | C |
-| 238 | Uranium | I love cutie | B |
-| 247 | 24/7 | Ganondwarf | A |
-| 251 | Jazz cadence | Jaffa123 | B |
-| 273 | Absolute zero | Ed | S |
-| 299 | Self-Traitor, Bull of Heaven | xpotential | C |
-| 300 | This is SPARTA | Masquerain | A |
-| 303 | Entity 303 | CheesyChez | B |
-| 308 | Antimatter | Koren | C |
-| 310 | ΩΣPx0(2^18×5^18)p*k*k*k, Bull of Heaven | xpotential | C |
-| 322 | Dota 2 meme | hukutka94 | B |
-| 333 | Angel number | BloxFruitsPlayer | B |
-| 343 | Guilty Spark | ricardo | B |
-| 347 | Eat | TEON | C |
-| 348 | Farewell | MapleIsNotAMapleLeaf | C |
-| 350 | Tree Fiddy | TEON | A |
-| 353 | To Fill The Mouth Of Their Monster, Bull of Heaven | xpotential | C |
-| 360 | Perfect Circle; No-Scope; Xbox | lia; dunce; SimStu | S |
-| 366 | Leap year | OneSevenTwo | A |
-| 387 | Karambit Blue Gem | kwaiv | C |
-| 411 | Phone code | slongo | B |
-| 413 | SBURB | gremlin | B |
-| 418 | Teapot | oofoo6666 | A |
-| 451 | Fahrenheit; Pop cadence | Connie C.C.C.; Jaffa123 | S |
-| 455 | Ass | AlphaToast | C |
-| 456 | Gi-Hun | gremlin | B |
-| 500 | Call me it | Masquerain | D |
-| 505 | Arctic Monkeys | Infinite | B |
-| 521 | Geometry Dash list challenge | millennium | C |
-| 602 | Avogadro | macmac_0 | A |
-| 612 | SGRUB | gremlin | B |
-| 615 | @everyone | Kayzel | C |
-| 616 | Marvel Earth | Batsy | A |
-| 617 | Mili | gremlin | C |
-| 618 | TON 618 | ellipsis | B |
-| 619 | Rey Mysterio | goodguygunther | B |
-| 626 | Stitch | Damon The Gayman | A |
-| 707 | LOL | shatteredstone | C |
-| 711 | Convenience store | chye3mc | A |
-| 727 | WYSI | Avocat | S |
-| 737 | Boeing | Stormwolf | A |
-| 776 | Fire Emblem Thracia | The Log | C |
-| 789 | Why was 6 afraid of 7 | Fake Name | A |
-| 800 | Phone code; Boo | slongo; Acid | B |
-| 808 | Music | jerry | A |
-| 833 | :33 | shatterstoned | C |
-| 867 | Jenny | Masquerain | B |
-| 909 | Daft Punk | Nigel | B |
-| 925 | Job | Tadala | A |
-| 958 | Usain Bolt | Masquerain | A |
-| 981 | Gravitational acceleration (proposal says constant) | macmac_0 | B |
-| 993 | Egg | shatterstoned | C |
-| 999 | Emergency number | wergild | A |
-| 0101 | Happy New Year | Pixel | B |
-| 0401 | Teto | FurretWalk | S |
-| 1212 | Colorless Rainbow | nilsonlarper99 | C |
-| 1225 | December holiday / Deltarune | gremlin | A |
-| 1273 | Rockefeller Street | Hallow | B |
-| 1300 | Reading Writing Hotline | Killerdropbears | C |
-| 1312 | ACAB | Michmoule | B |
-| 1313 | Cancelled Star Wars game | DrToasterz | C |
-| 1414 | Hi hi | Acid | C |
-| 1440 | Minutes/day | Demi | A |
-| 1728 | Minecraft chest | Cyanberry | B |
-| 1729 | Ramanujan number | Trèste | S |
-| 1738 | Trap Queen | daycrucial | B |
-| 1759 | Trash | Sam :D | C |
-| 1776 | Independence | shatterstoned | A |
-| 1789 | French Revolution | muye | A |
-| 1800 | Phone code | slongo | B |
-| 1914 | WWI start | muye | A |
-| 1918 | WWI end | muye | A |
-| 1939 | WWII start | muye | A |
-| 1942 | Arcade cabinet | DrToasterz | B |
-| 1945 | WWII end | muye | A |
-| 1969 | Year of Love / Moon Landing | muye | S |
-| 1970 | Unix | muye | A |
-| 1987 | Bite of '87 | Latvanium | A |
-| 1997 | Spamton | Vitro888 | B |
-| 2012 | Doomsday | Person | A |
-| 2020 | COVID | muye | A |
-| 2038 | y2k38 | muye | A |
-| 2048 | Mobile game | katarynka8 | A |
-| 2077 | Cyberpunk | DrToasterz | A |
-| 2112 | Rush | gremlin | B |
-| 2121 | No I'm Not | shatterstoned | C |
-| 2137 | Polish funny number | MartaGab | B |
-| 2358 | 2 minutes to midnight | MarcElAcoplao | B |
-| 2425 | SpongeBob funnier than 24 | hiphopman1098 | B |
-| 2512 | Christmas | SudokuFan | A |
-| 2763 | Dream Island BFDI | The Guy Who's Here For No Reason | B |
-| 3301 | Cicada | Limex22 | A |
-| 3308 | e308 | Koren | C |
-| 3343 | ΩΣPx0(2^18×5^18)p*k*k*k, Bull of Heaven | xpotential | C |
-| 3456 | Minecraft double chest | Cyanberry | B |
-| 3475 | Eats | TEON | C |
-| 3939 | Double Miku | mechami | S |
-| 4040 | Tennis term | hiphopman1098 | B |
-| 4096 / 8192 | Shiny Pokémon | bridgette | A |
-| 4126 | Super Sonic | fafa00 | C |
-| 5252 | Two of Spades | shatterstoned | C |
-| 5280 | Feet/mile | Masquerain | A |
-| 5309 | Jenny | Masquerain | B |
-| 5353 | Double Gomi | mechami | C |
-| 5555 | KingSammelot | Certified Dogeball | C |
-| 6161 | Double New Meme | dshfis8nyod | C |
-| 7143 | The Evil One | jb | C |
-| 8333 / 8383 | Kitty Power | shatterstoned | C |
-| 8686 | Restaurant's Closed | shatterstoned | B |
-| 9001 | Over 9000 | Zero (null) | S |
-| 9595 | Kachow | shatterstoned | C |
-| 12359 | Self-Traitor, Bull of Heaven | xpotential | C |
-| 12525 / 25125 / 51225 | RNGdle Creation | Elhumilde | A |
-| 17776 / 20020 | Football | MapleIsNotAMapleLeaf | B |
-| 18308 | Infinity | Koren | C |
-| 24601 | Les Misérables | gremlin | A |
-| 27315 | 0 Kelvin | Pyro Shield | A |
-| 29032 | Mt. Everest | Masquerain | B |
-| 31718 | Baldi's basics | shatterstoned | C |
-| 32767 | Integer limit | Koishi | A |
-| 55555 | KingSammelot | CertifiedDogeball | C |
-| 83333 | :3333 | shatterstoned | C |
-| 90210 | Beverly Hills | dunce | A |
-| 91021 | 9+10=21 | The Guy Who's Here For No Reason | A |
-| 111111 | Skyrim release | DrToasterz | A |
-| 118118 | UK directory enquiry | Ewanvolution | B |
-| 112263 | JKF thriller series (as supplied) | Masquerain | B |
-| 112358 | Fibonacci Run | shatterstoned | S |
-| 114514 | Asian meme number | WongTingHo05 | B |
-| 121212 | Hawaii | nilsonlarper99 | C |
-| 120525 / 251205 | RNGdle Anniversary | SowaBeam | A |
-| 141414 | Eager Greeting | Acid | C |
-| 142143 / 214143 | Valentines Date | at5270 | B |
-| 143637 | Eternal Love | Mori | B |
-| 144144 | Super Gross | Waffler | B |
-| 179308 / 183308 | Big Crunch | Koren | C |
-| 179769 | Number.MAX_VALUE | dshfis8nyod | A |
-| 192168 | IP | ThriftyPiano | A |
-| 212121 | You stupid | shatterstoned | C |
-| 251331 | YMCA | TEON | C |
-| 251451 / 451251 | Double Cadence | Jaffa123 | B |
-| 299792 | Speed of Light | MEEP of Faith | S |
-| 308225 | Logarithmic Number.MAX_VALUE | dshfis8nyod | B |
-| 318008 / 800813 | Boobie | kinship | B |
-| 331144 | Doubled Pi | Trèste | B |
-| 337402 | Pastaslop | Cosmical | C |
-| 348348 | Bye Bye | MapleIsNotAMapleLeaf | C |
-| 390401 | Mesmerized, Miku + Teto | FurretWalk | S |
-| 393939 | Triple Miku | mechami | S |
-| 401000 | Retirement 401K | OneSevenTwo | B |
-| 436879 | GRIEF | 60hzduck | C |
-| 451451 | Double Fahrenheit | at5270 | B |
-| 451984 | Orwellian Arson | at5270 | A |
-| 456123 | Star Wars watch order | Ganondwarf | B |
-| 525252 | King of Hearts | shatterstoned | C |
-| 535353 | Triple Gomi | mechami | C |
-| 555555 | KingSammelot | Certified Dogeball | C |
-| 580085 | Stroboobgrammatic | TEON | B |
-| 600613 / 379009 | Google | shatterstoned | B |
-| 602214 / 602223 | Avogadro | MEEP of Faith | S |
-| 616161 | Triple New Meme | dshfis8nyod | C |
-| 618618 | Gargantua | at5270 | C |
-| 666777 / 777666 | Through Heaven or Hell | at5270 | A |
-| 675309 / 867530 | Jenny | slongo | B |
-| 707707 | LMAO | shatterstoned | C |
-| 727727 | When You See It | Certified Dogeball | S |
-| 833333 / 838383 | Felis Catus | shatterstoned | C |
-| 868686 | Ruby Tuesdays | shatterstoned | B |
-| 922337 | Integer limit | Koishi | A |
-| 959595 | Piston Cup | shatterstoned | C |
-| 993993 | Double Yolk | shatterstoned | C |
-| 999999 | Hexa Nine | Melvintnh327 | S |
+
+Sorted by tier; recommendations are provisional, not implementation approval.
+
+### Tier S
+
+| Token(s) | Reference | Discord proposal credit | Tier | Recommended matching |
+| --- | --- | --- | --- | --- |
+| 13 | Baker's Dozen; Unlucky | justin2357a; Topaz | S | Exact candidate; keep existing divisible |
+| 39 | Miku | FurretWalk | S | Contains / exact candidate |
+| 273 | Absolute zero | Ed | S | Keep existing contains / exact |
+| 360 | Perfect Circle; No-Scope; Xbox | lia; dunce; SimStu | S | Keep existing exact / contains / divisible |
+| 451 | Fahrenheit; Pop cadence | Connie C.C.C.; Jaffa123 | S | Keep existing contains / exact |
+| 727 | WYSI | Avocat | S | Keep existing contains / exact |
+| 0401 | Teto | FurretWalk | S | Contains only; no padded exact |
+| 1729 | Ramanujan number | Trèste | S | Exact standalone candidate |
+| 1969 | Year of Love / Moon Landing | muye | S | Keep existing contains / exact |
+| 9001 | Over 9000 | Zero (null) | S | Exact standalone candidate |
+| 112358 | Fibonacci Run | shatterstoned | S | Existing Fibonacci slice |
+| 299792 | Speed of Light | MEEP of Faith | S | Existing exact |
+| 390401 | Mesmerized, Miku + Teto | FurretWalk | S | Exact standalone candidate |
+| 602214 / 602223 | Avogadro | MEEP of Faith | S | Keep 602214; defer 602223 pending source |
+
+### Tier A
+
+| Token(s) | Reference | Discord proposal credit | Tier | Recommended matching |
+| --- | --- | --- | --- | --- |
+| 21 | 9+10; Blackjack | The Guy Who's Here For No Reason; bri_bri102399 | A | Exact (pool) |
+| 25 | SpongeBob funnier than 24 | hexa | A | Exact (pool) |
+| 60 | Seconds/minutes | hiphopman1098 | A | Exact (pool) |
+| 64 | Minecraft stack | Cyanberry | A | Exact (pool) |
+| 66 | Order 66 | Ganondwarf | A | Exact (pool) |
+| 112 | Phone code | slongo | A | Exact (pool) |
+| 117 | Master Chief | Ganondwarf | A | Exact (pool) |
+| 127 / 255 | Integer limits | Koishi | A | Exact (pool) |
+| 137 | C-137 Rick & Morty | PumkinPi3 | A | Exact (pool) |
+| 144 | Gross | Waffler | A | Exact (pool) |
+| 151 | Kanto; original Pokémon count | Ganondwarf; hiphopman1098 | A | Exact (pool) |
+| 247 | 24/7 | Ganondwarf | A | Exact (pool) |
+| 300 | This is SPARTA | Masquerain | A | Exact (pool) |
+| 350 | Tree Fiddy | TEON | A | Exact (pool) |
+| 366 | Leap year | OneSevenTwo | A | Exact (pool) |
+| 418 | Teapot | oofoo6666 | A | Exact (pool) |
+| 602 | Avogadro | macmac_0 | A | Exact (pool) |
+| 616 | Marvel Earth | Batsy | A | Exact (pool) |
+| 626 | Stitch | Damon The Gayman | A | Exact (pool) |
+| 711 | Convenience store | chye3mc | A | Exact (pool) |
+| 737 | Boeing | Stormwolf | A | Exact (pool) |
+| 789 | Why was 6 afraid of 7 | Fake Name | A | Exact (pool) |
+| 808 | Music | jerry | A | Exact (pool) |
+| 925 | Job | Tadala | A | Exact (pool) |
+| 958 | Usain Bolt | Masquerain | A | Exact (pool) |
+| 999 | Emergency number | wergild | A | Exact (pool) |
+| 1225 | December holiday / Deltarune | gremlin | A | Exact (pool) |
+| 1440 | Minutes/day | Demi | A | Exact (pool) |
+| 1776 | Independence | shatterstoned | A | Exact (pool) |
+| 1789 | French Revolution | muye | A | Exact (pool) |
+| 1914 | WWI start | muye | A | Exact (pool) |
+| 1918 | WWI end | muye | A | Exact (pool) |
+| 1939 | WWII start | muye | A | Exact (pool) |
+| 1945 | WWII end | muye | A | Exact (pool) |
+| 1970 | Unix | muye | A | Exact (pool) |
+| 1987 | Bite of '87 | Latvanium | A | Exact (pool) |
+| 2012 | Doomsday | Person | A | Exact (pool) |
+| 2020 | COVID | muye | A | Exact (pool) |
+| 2038 | y2k38 | muye | A | Exact (pool) |
+| 2048 | Mobile game | katarynka8 | A | Exact (pool) |
+| 2077 | Cyberpunk | DrToasterz | A | Exact (pool) |
+| 2512 | Christmas | SudokuFan | A | Exact (pool) |
+| 3301 | Cicada | Limex22 | A | Exact (pool) |
+| 3939 | Double Miku | mechami | A | Family variant; contains / exact candidate |
+| 4096 / 8192 | Shiny Pokémon | bridgette | A | Exact (pool) |
+| 5280 | Feet/mile | Masquerain | A | Exact (pool) |
+| 12525 / 25125 / 51225 | RNGdle Creation | Elhumilde | A | Exact (pool) |
+| 24601 | Les Misérables | gremlin | A | Exact (pool) |
+| 27315 | 0 Kelvin | Pyro Shield | A | Exact (pool) |
+| 32767 | Integer limit | Koishi | A | Exact (pool) |
+| 90210 | Beverly Hills | dunce | A | Exact (pool) |
+| 91021 | 9+10=21 | The Guy Who's Here For No Reason | A | Exact (pool) |
+| 111111 | Skyrim release | DrToasterz | A | Exact (pool) |
+| 120525 / 251205 | RNGdle Anniversary | SowaBeam | A | Exact (pool) |
+| 179769 | Number.MAX_VALUE | dshfis8nyod | A | Exact (pool) |
+| 192168 | IP | ThriftyPiano | A | Exact (pool) |
+| 393939 | Triple Miku | mechami | A | Family variant; contains / exact candidate |
+| 451984 | Orwellian Arson | at5270 | A | Exact (pool) |
+| 666777 / 777666 | Through Heaven or Hell | at5270 | A | Exact (pool) |
+| 922337 | Integer limit | Koishi | A | Exact (pool) |
+
+### Tier B
+
+| Token(s) | Reference | Discord proposal credit | Tier | Recommended matching |
+| --- | --- | --- | --- | --- |
+| 07 | Salute | hamystat | B | Contains only if selected |
+| 23 | Impending Doom; Michael Jordan | gremlin; Masquerain | B | Exact (pool) |
+| 27 | 27 Club; worst poker hand | gremlin; at5270 | B | Exact (pool) |
+| 34 | Rule | brett hand | B | Exact (pool) |
+| 47 | Star Trek; Hitman | gremlin; Ganondwarf | B | Exact (pool) |
+| 52 | Arrowverse; Solitaire | gremlin; shatterstoned | B | Exact (pool) |
+| 68 | Standard deviation | Masquerain | B | Exact (pool) |
+| 72 | Worst poker hand | at5270 | B | Exact (pool) |
+| 77 | Jackpot Two | RandomStuff | B | Exact (pool) |
+| 89 | Mihailescu's theorem | Trèste | B | Exact (pool) |
+| 95 | McQueen | shatterstoned | B | Exact (pool) |
+| 104 | 10-4 trucker code | slongo | B | Exact (pool) |
+| 115 | Black Ops Zombies | vykosis | B | Exact (pool) |
+| 118 | Oganesson; UK directory enquiry | Limbo; Ewanvolution | B | Exact (pool) |
+| 143 / 831 | I love you | Mori | B | Exact (pool) |
+| 238 | Uranium | I love cutie | B | Exact (pool) |
+| 251 | Jazz cadence | Jaffa123 | B | Exact (pool) |
+| 303 | Entity 303 | CheesyChez | B | Exact (pool) |
+| 322 | Dota 2 meme | hukutka94 | B | Exact (pool) |
+| 333 | Angel number | BloxFruitsPlayer | B | Exact (pool) |
+| 343 | Guilty Spark | ricardo | B | Exact (pool) |
+| 411 | Phone code | slongo | B | Exact (pool) |
+| 413 | SBURB | gremlin | B | Exact (pool) |
+| 456 | Gi-Hun | gremlin | B | Exact (pool) |
+| 505 | Arctic Monkeys | Infinite | B | Exact (pool) |
+| 612 | SGRUB | gremlin | B | Exact (pool) |
+| 618 | TON 618 | ellipsis | B | Exact (pool) |
+| 619 | Rey Mysterio | goodguygunther | B | Exact (pool) |
+| 800 | Phone code; Boo | slongo; Acid | B | Exact (pool) |
+| 867 | Jenny | Masquerain | B | Exact (pool) |
+| 909 | Daft Punk | Nigel | B | Exact (pool) |
+| 981 | Gravitational acceleration (proposal says constant) | macmac_0 | B | Exact (pool) |
+| 0101 | Happy New Year | Pixel | B | Contains only if selected |
+| 1273 | Rockefeller Street | Hallow | B | Exact (pool) |
+| 1312 | ACAB | Michmoule | B | Exact (pool) |
+| 1728 | Minecraft chest | Cyanberry | B | Exact (pool) |
+| 1738 | Trap Queen | daycrucial | B | Exact (pool) |
+| 1800 | Phone code | slongo | B | Exact (pool) |
+| 1942 | Arcade cabinet | DrToasterz | B | Exact (pool) |
+| 1997 | Spamton | Vitro888 | B | Exact (pool) |
+| 2112 | Rush | gremlin | B | Exact (pool) |
+| 2137 | Polish funny number | MartaGab | B | Exact (pool) |
+| 2358 | 2 minutes to midnight | MarcElAcoplao | B | Exact (pool) |
+| 2425 | SpongeBob funnier than 24 | hiphopman1098 | B | Exact (pool) |
+| 2763 | Dream Island BFDI | The Guy Who's Here For No Reason | B | Exact (pool) |
+| 3456 | Minecraft double chest | Cyanberry | B | Exact (pool) |
+| 4040 | Tennis term | hiphopman1098 | B | Exact (pool) |
+| 5309 | Jenny | Masquerain | B | Exact (pool) |
+| 8686 | Restaurant's Closed | shatterstoned | B | Exact (pool) |
+| 17776 / 20020 | Football | MapleIsNotAMapleLeaf | B | Exact (pool) |
+| 29032 | Mt. Everest | Masquerain | B | Exact (pool) |
+| 118118 | UK directory enquiry | Ewanvolution | B | Exact (pool) |
+| 112263 | JKF thriller series (as supplied) | Masquerain | B | Exact (pool) |
+| 114514 | Asian meme number | WongTingHo05 | B | Exact (pool) |
+| 142143 / 214143 | Valentines Date | at5270 | B | Exact (pool) |
+| 143637 | Eternal Love | Mori | B | Exact (pool) |
+| 144144 | Super Gross | Waffler | B | Exact family variant, not standalone |
+| 251451 / 451251 | Double Cadence | Jaffa123 | B | Exact family variant, not standalone |
+| 308225 | Logarithmic Number.MAX_VALUE | dshfis8nyod | B | Exact (pool) |
+| 318008 / 800813 | Boobie | kinship | B | Exact (pool) |
+| 331144 | Doubled Pi | Trèste | B | Exact family variant, not standalone |
+| 401000 | Retirement 401K | OneSevenTwo | B | Exact (pool) |
+| 451451 | Double Fahrenheit | at5270 | B | Exact family variant, not standalone |
+| 456123 | Star Wars watch order | Ganondwarf | B | Exact (pool) |
+| 580085 | Stroboobgrammatic | TEON | B | Exact (pool) |
+| 600613 / 379009 | Google | shatterstoned | B | Exact (pool) |
+| 675309 / 867530 | Jenny | slongo | B | Exact (pool) |
+| 727727 | When You See It | Certified Dogeball | B | Keep existing exact family variant |
+| 868686 | Ruby Tuesdays | shatterstoned | B | Exact (pool) |
+
+### Tier C
+
+| Token(s) | Reference | Discord proposal credit | Tier | Recommended matching |
+| --- | --- | --- | --- | --- |
+| 14 | Hi | Acid | C | Exact (pool) |
+| 37 / 73 | Most picked numbers | Trèste | C | Exact (pool) |
+| 49 | San Francisco | Masquerain | C | Exact (pool) |
+| 53 | Gomi | mechami | C | Exact (pool) |
+| 55 | KingSammelot | potteryv2 | C | Exact (pool) |
+| 61 | New Meme | dshfis8nyod | C | Exact (pool) |
+| 71 | 7–1 loss | Masquerain | C | Exact (pool) |
+| 83 | :3 | shatterstoned | C | Exact (pool) |
+| 88 | Serious Shit | Masquerain | C | Exact (pool) |
+| 005 | A Lovely Pear, Bull of Heaven | xpotential | C | Contains only if selected |
+| 92 | vortrox | Polodo | C | Exact (pool) |
+| 008 / 800 | Boo | Acid | C | Exact nonzero-leading aliases; leading-zero contains only |
+| 113 | French hip-hop group | K.Rick. | C | Exact (pool) |
+| 177 / 717 / 1707 | Calendar emoji | Trèste | C | Exact (pool) |
+| 227 | Sitcom | Masquerain | C | Exact (pool) |
+| 299 | Self-Traitor, Bull of Heaven | xpotential | C | Exact (pool) |
+| 308 | Antimatter | Koren | C | Exact (pool) |
+| 310 | ΩΣPx0(2^18×5^18)p*k*k*k, Bull of Heaven | xpotential | C | Exact (pool) |
+| 347 | Eat | TEON | C | Exact (pool) |
+| 348 | Farewell | MapleIsNotAMapleLeaf | C | Exact (pool) |
+| 353 | To Fill The Mouth Of Their Monster, Bull of Heaven | xpotential | C | Exact (pool) |
+| 387 | Karambit Blue Gem | kwaiv | C | Exact (pool) |
+| 455 | Ass | AlphaToast | C | Exact (pool) |
+| 521 | Geometry Dash list challenge | millennium | C | Exact (pool) |
+| 615 | @everyone | Kayzel | C | Exact (pool) |
+| 617 | Mili | gremlin | C | Exact (pool) |
+| 707 | LOL | shatteredstone | C | Exact (pool) |
+| 776 | Fire Emblem Thracia | The Log | C | Exact (pool) |
+| 833 | :33 | shatterstoned | C | Exact (pool) |
+| 993 | Egg | shatterstoned | C | Exact (pool) |
+| 1212 | Colorless Rainbow | nilsonlarper99 | C | Exact (pool) |
+| 1300 | Reading Writing Hotline | Killerdropbears | C | Exact (pool) |
+| 1313 | Cancelled Star Wars game | DrToasterz | C | Exact (pool) |
+| 1414 | Hi hi | Acid | C | Exact (pool) |
+| 1759 | Trash | Sam :D | C | Exact (pool) |
+| 2121 | No I'm Not | shatterstoned | C | Exact (pool) |
+| 3308 | e308 | Koren | C | Exact (pool) |
+| 3343 | ΩΣPx0(2^18×5^18)p*k*k*k, Bull of Heaven | xpotential | C | Exact (pool) |
+| 3475 | Eats | TEON | C | Exact (pool) |
+| 4126 | Super Sonic | fafa00 | C | Exact (pool) |
+| 5252 | Two of Spades | shatterstoned | C | Exact (pool) |
+| 5353 | Double Gomi | mechami | C | Exact family variant, not standalone |
+| 5555 | KingSammelot | Certified Dogeball | C | Exact (pool) |
+| 6161 | Double New Meme | dshfis8nyod | C | Exact family variant, not standalone |
+| 7143 | The Evil One | jb | C | Exact (pool) |
+| 8333 / 8383 | Kitty Power | shatterstoned | C | Exact (pool) |
+| 9595 | Kachow | shatterstoned | C | Exact (pool) |
+| 12359 | Self-Traitor, Bull of Heaven | xpotential | C | Exact (pool) |
+| 18308 | Infinity | Koren | C | Exact (pool) |
+| 31718 | Baldi's basics | shatterstoned | C | Exact (pool) |
+| 55555 | KingSammelot | CertifiedDogeball | C | Exact (pool) |
+| 83333 | :3333 | shatterstoned | C | Exact (pool) |
+| 121212 | Hawaii | nilsonlarper99 | C | Exact (pool) |
+| 141414 | Eager Greeting | Acid | C | Exact family variant, not standalone |
+| 179308 / 183308 | Big Crunch | Koren | C | Exact (pool) |
+| 212121 | You stupid | shatterstoned | C | Exact (pool) |
+| 251331 | YMCA | TEON | C | Exact (pool) |
+| 337402 | Pastaslop | Cosmical | C | Exact (pool) |
+| 348348 | Bye Bye | MapleIsNotAMapleLeaf | C | Exact (pool) |
+| 436879 | GRIEF | 60hzduck | C | Exact (pool) |
+| 525252 | King of Hearts | shatterstoned | C | Exact (pool) |
+| 535353 | Triple Gomi | mechami | C | Exact family variant, not standalone |
+| 555555 | KingSammelot | Certified Dogeball | C | Exact (pool) |
+| 616161 | Triple New Meme | dshfis8nyod | C | Exact family variant, not standalone |
+| 618618 | Gargantua | at5270 | C | Exact (pool) |
+| 707707 | LMAO | shatterstoned | C | Exact (pool) |
+| 833333 / 838383 | Felis Catus | shatterstoned | C | Exact (pool) |
+| 959595 | Piston Cup | shatterstoned | C | Exact (pool) |
+| 993993 | Double Yolk | shatterstoned | C | Exact family variant, not standalone |
+
+### Tier D
+
+| Token(s) | Reference | Discord proposal credit | Tier | Recommended matching |
+| --- | --- | --- | --- | --- |
+| 500 | Call me it | Masquerain | D | Defer |
+
+### Rejected
+
+| Token(s) | Reference | Discord proposal credit | Tier | Recommended matching |
+| --- | --- | --- | --- | --- |
+| 999999 | Hexa Nine | Melvintnh327 | Rejected | Reject new badge; Maximum unchanged |
 
 ## Discord slices
-| Family | Prefixes | Discord proposal credit | Tier |
-| --- | --- | --- | --- |
-| 32-bit Limit | 214, 2147, 21474, 214748 | Kreuzameise | A |
-| Alpha | 250, 2502, 25029, 250291 | shatterstoned | D |
-| Anti-Fallacy | 36, 367, 3678, 36787, 367879 | Zero (null) | B |
-| Cyclic | 142, 1428, 14285, 142857 | dshfis8nyod | A |
-| Fibonacci | 112, 1123, 11235, 112358 | TEON | S |
-| Gamma | 577, 5772, 57721, 577215 | at5270 | B |
-| Golden Ratio | 1618, 16180, 161803 | beens47 | S |
-| Gravitational | 667, 6674, 66743, 667430 | shatterstoned | A |
-| Light | 299, 2997, 29979, 299792 | at5270 | S |
-| ln(2) | 693, 6931, 69314, 693147 | Trèste | A |
-| Molar | 602, 6022, 60221, 602214 | beens47 | A |
-| Pi (2) | 265, 2653, 26535, 265358 | Pyro Shield | A |
-| Planck | 662, 6626, 66260, 662607 | shatterstoned | A |
-| Reverse Pi | 413, 1413, 51413, 951413 | Milo The Protogen | B |
-| Sqrt(2) | 141, 1414, 14142, 141421 | Waffler | A |
-| Tau | 628, 6283, 62831, 628318 | Matthia | A |
+
+### Tier S
+
+| Family | Prefixes | Discord proposal credit | Tier | Recommended matching |
+| --- | --- | --- | --- | --- |
+| Golden Ratio | 1618, 16180, 161803 | beens47 | S | Keep existing 1618+ slices |
+| Light | 299, 2997, 29979, 299792 | at5270 | S | Exact 299792; consider 2997+ slices, not 299 by default |
+
+### Tier A
+
+| Family | Prefixes | Discord proposal credit | Tier | Recommended matching |
+| --- | --- | --- | --- | --- |
+| 32-bit Limit | 214, 2147, 21474, 214748 | Kreuzameise | A | Slice; exact recognized prefixes only |
+| Cyclic | 142, 1428, 14285, 142857 | dshfis8nyod | A | Exact 142857; consider longer slices |
+| Fibonacci | 112, 1123, 11235, 112358 | TEON | A | Keep 1123+ existing; 112 not recommended |
+| Gravitational | 667, 6674, 66743, 667430 | shatterstoned | A | Slice; exact recognized prefixes only |
+| ln(2) | 693, 6931, 69314, 693147 | Trèste | A | Slice; exact recognized prefixes only |
+| Molar | 602, 6022, 60221, 602214 | beens47 | A | Slice; exact recognized prefixes only |
+| Pi (2) | 265, 2653, 26535, 265358 | Pyro Shield | A | Consider longer slices only; same Pi family |
+| Planck | 662, 6626, 66260, 662607 | shatterstoned | A | Slice; exact recognized prefixes only |
+| Sqrt(2) | 141, 1414, 14142, 141421 | Waffler | A | Slice; exact recognized prefixes only |
+| Tau | 628, 6283, 62831, 628318 | Matthia | A | Slice; exact recognized prefixes only |
+
+### Tier B
+
+| Family | Prefixes | Discord proposal credit | Tier | Recommended matching |
+| --- | --- | --- | --- | --- |
+| Anti-Fallacy | 36, 367, 3678, 36787, 367879 | Zero (null) | B | Slice; exact recognized prefixes only |
+| Gamma | 577, 5772, 57721, 577215 | at5270 | B | Slice; exact recognized prefixes only |
+| Reverse Pi | 413, 1413, 51413, 951413 | Milo The Protogen | B | Consider longer slices only; same Pi family |
+
+### Tier D
+
+| Family | Prefixes | Discord proposal credit | Tier | Recommended matching |
+| --- | --- | --- | --- | --- |
+| Alpha | 250, 2502, 25029, 250291 | shatterstoned | D | Defer: source unclear |
 
 ## Design options
 Prefer hybrid: keep flagship standalone families, pool other exact references by culture/math and recognition. Alternative two pools only, or reference collection separate from EP. Count unique numeric values per pool; aliases do not add probability or EP. Preserve existing badge IDs until migration/scoring approved. Existing overlap examples: 727 WYSI, 273 Absolute Zero, 360 family, 451 Fahrenheit, 1969 Moon Landing, 299792 Light, 602214 Avogadro, 112358 Fibonacci, 999999 Maximum, 17776 Exact Meme, 868686 Eighty-Six. 1729 already qualifies Taxicab but no dedicated reference badge. Leading zero tokens contain-only unless padded policy approved. Check 602223, Alpha, 37/73, 27 poker, 118 directory, 981 units before acceptance.
@@ -334,4 +382,7 @@ Divideslop, original proposed EP retained for provenance only (not RNGdle+ scori
 
 Five stuff: Five Five contains 55 (2024 EP); Four Fives contains 5555 (334448); Five Fives contains 55555 (5263163); Wait, Fifty Five? exact 55 (100000100); High Fives exact 555555 (100000100). Forum authors not supplied. No new predicates or scoring changes. Consider family overlap, zero handling and actual probabilities before implementation.
 
-Author preference decision: promote Miku 39, Double Miku 3939, Triple Miku 393939, Teto 0401 and Mesmerized 390401 to S (explicit positive author bias). Teto is UTAU/Synthesizer V rather than technically Vocaloid; grouped under vocal-synth culture. Preserve unselected proposals rather than reject solely on negative author bias. No gameplay changes.
+Author preference decision: initially promote Miku 39, Double Miku 3939, Triple Miku 393939, Teto 0401 and Mesmerized 390401 to S (later repeated variants revised to A) (explicit positive author bias). Teto is UTAU/Synthesizer V rather than technically Vocaloid; grouped under vocal-synth culture. Preserve unselected proposals rather than reject solely on negative author bias. No gameplay changes.
+
+## Latest recognition decisions
+S requires immediate recognition from the number alone, before reading the badge result; author-favored base vocal-synth references are explicit exceptions. Repeated variants are usually lower tier: 727727, 2727, 7272 B; 3939 and 393939 A (provisional choices). Hexa Nine 999999 rejected as a new badge, Maximum unchanged. Fibonacci 112 not recommended; existing 1123+ slices unchanged, 112358 remains S as a full reference. Other earlier S assignments remain provisional pending review. Repeated aliases elsewhere do not automatically inherit S from a family heading; audit individually before additions. Exact is default for pooled references; contains requires an intentional gameplay decision, slice requires recognizable prefix lengths, divisible requires separate approval. No scoring or predicate changes.

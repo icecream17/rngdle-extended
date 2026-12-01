@@ -49,7 +49,7 @@ Review only; no new badges or scoring changes. S flagship, A strong, B specializ
 | ln(2) 693147 (min 4) | A | slice |
 | Planck 662607 (min 4) | A | slice |
 
-Mathematical predicate badges (e.g. Taxicab, prime types, Fibonacci Number) are separate from arbitrary exact references, even if finite in range. Element-number badges and other generated exact families require a separate inventory audit.
+Mathematical predicate badges (e.g. Taxicab, prime types, Fibonacci Number) are separate from arbitrary exact references, even if finite in range. Element-number badges Hydrogen through Fluorine are not exact references: each requires exactly one occurrence of its corresponding digit 1–9. Related symbolic badges: Baker’s Dozen (divisible by 13), Dozen (12), Eleven (11), Lucky Seven (contains 7 or divisible by 7). Suggested recognition A for these, B for element-digit family; preserve as existing predicates. Exact Meme-only entries 17776 (Football, B) and 86400 (seconds/day, A).
 
 ## Discord culture/symbolism proposals
 | Token(s) | Reference | Discord proposal credit | Tier |
@@ -294,3 +294,6 @@ Prefer hybrid: keep flagship standalone families, pool other exact references by
 
 ## Credits
 Optional badge details: Suggested on original RNGdle Discord by [handle]; separate adaptation/implementation credit. Central credits page grouped by contributor and linked badge families; multiple contributors for same token retained. Store source/handle/meaning separately from predicates. Verify historical attribution and ask permission where appropriate; allow opt-out or anonymous credit. No claim that Discord suggestions originated in RNGdle+.
+
+## Matching recommendations
+Iconic memes: contains/exact; years and niche references: primarily exact; constants: slices; units: divisible only when multiples carry the meaning. Avoid adding independent two-digit contains badges indiscriminately. No new qualification or scoring rules approved.

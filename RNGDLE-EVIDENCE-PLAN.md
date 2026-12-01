@@ -202,3 +202,14 @@ Audit conditional Four Consecutive Numbers → Sequence (4), and analogous longe
 - P3.32 Persistence: expandable digit operations per transition, retain concise chain.
 - P3.33 Figurate numbers: actual geometric arrangement for small indices, bounded preview for large indices.
 - P3.34 Harmonic divisor: show exact divisor pairs and reciprocal relationship when small, avoid huge lists.
+
+#### Latest P3 decisions
+Rainbow cells fixed 19×51px, 14px digits; triangle bounds dynamic with longer leg horizontal; expanded reptend retains reciprocal prefix/color/overline. Strobogrammatic redesign on hold. P3.29 replaced with colored text ↔; P3.30 RGB bars implemented except Named Color (keep concise), redundant RGB/lightness/min/max/equality text removed; existing lightness track retained. P3.31 hold, P3.32 rejected, P3.33 pending choice (small exact dots, large side/index labels or schematic), P3.34 hold leaning reject. Syntax checked; browser tests 135902, 135918, 65, 10001 (thin triangle if qualifying), 97, 220, 284, 499900, 505050, 999999, 0. 
+#### Final candidate batch P3.35–40 (pending)
+- P3.35 Digit arithmetic: link Narcissistic/Disarium/Factorion/Munchausen input digits to actual terms, replace plain equation.
+- P3.36 Repdigit exception Why (E6): explain actual multi-digit repdigit witness when fewer than three palindromic bases.
+- P3.37 Monotone/turning-point graphs: compact digit-height plot only for badges where slope/plateau is defining.
+- P3.38 Practical Number: show prime-factor prefix bound checks, optional for long factorization.
+- P3.39 Repdigit factors: show shortest actual repdigit multiple or compact modular witness, avoid giant strings.
+- P3.40 Covered explanations: consolidate outstanding P3.1 A/B and E7–15 review into one decision pass; avoid duplicate proposals.
+Remaining P3 is not a fixed count of badges: seven current decision groups (P3.33 plus P3.35–40), historical unresolved E/P3.1 items need reconciliation, and browser regression. No need to invent visuals for every badge.

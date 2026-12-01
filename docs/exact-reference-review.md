@@ -1,6 +1,6 @@
 # Number reference review
 
-Hybrid system: S standalone flagship; A strong; B specialized; C niche; D deferred; Rejected explicitly declined. S means immediate recognition from the number alone, with explicit author-favored vocal-synth exceptions. Repeated variants usually rank lower. Matching column is recommendation only: exact, contains. Divisibility is reviewed separately in [divisibility review](divisibility-review.md). Blank means no recommended rule. Slice prefixes are listed individually; exact and contains indicate how each prefix would qualify, not a new independent family. Divides means roll divisible by token; conditional predicates are shown in token column. No padded exact matching. No changes to existing gameplay implied. Single digits and Maximum remain unchanged and are not new reference proposals.
+Hybrid system: S standalone flagship; A strong; B specialized; C niche; D deferred; Rejected explicitly declined. S means immediate recognition from the number alone, with explicit author-favored vocal-synth exceptions. Repeated variants usually rank lower. Matching column is recommendation only: exact, contains. Divisibility is reviewed separately in [divisibility review](divisibility-review.md). Blank means no recommended rule. Slice prefixes are listed individually; exact and contains indicate how each prefix would qualify, not a new independent family. No padded exact matching. No changes to existing gameplay implied. Single digits and Maximum remain unchanged and are not new reference proposals.
 
 ## Tier S
 
@@ -43,7 +43,7 @@ Hybrid system: S standalone flagship; A strong; B specialized; C niche; D deferr
 
 | Number | Reference | Credit | Matching |
 | --- | --- | --- | --- |
-| 2 | Y |  | exact, contains |
+| 2000 | Y2K |  | exact, contains |
 | 007 | Secret Agent |  | contains |
 | 7 | Lucky Seven |  | contains |
 | 21 | 9+10; Blackjack | The Guy Who's Here For No Reason; bri_bri102399 | exact |
@@ -216,7 +216,6 @@ Hybrid system: S standalone flagship; A strong; B specialized; C niche; D deferr
 | 1800 | Phone code | slongo | exact |
 | 1942 | Arcade cabinet | DrToasterz | exact |
 | 1997 | Spamton | Vitro888 | exact |
-| 2000 | Y |  | exact |
 | 2112 | Rush | gremlin | exact |
 | 2137 | Polish funny number | MartaGab | exact |
 | 2358 | 2 minutes to midnight | MarcElAcoplao | exact |
@@ -412,33 +411,12 @@ Credit priority: existing RNGdle+ badges absent from original RNGdle that were a
 User-supplied Discord reaction snapshot (not normalized; emoji meanings and exposure unknown): 114514: 8 ??; 255: 1 thumbs-up; divideslop: 51 !!, 2 ??, 2 skull; 436879: 30 !!; five stuff: 28 star, 8 thumbs-down, 5 ??; 1729: 6 thumbs-up. User reports younger audience and niche objections even to 1738; 727 has loyal following and author preference may influence S assignment. No further manual reaction collection required. Keep broad recognition separate from community resonance and mathematical/gameplay merit. Do not interpret ?? or !! as verified positive/negative votes.
 
 ### Additional forum proposals (unapproved)
-Divideslop, original proposed EP retained for provenance only (not RNGdle+ scoring):
-| Name | Predicate | Proposed EP |
-|---|---|---:|
-| Fived Fives | divisible by 55 | 5500 |
-| Slice | divisible by 69 | 6900 |
-| Over Six Seven | divisible by 67 | 6700 |
-| Scattered Meaning | divisible by 42 | 4200 |
-| Classes | divisible by 101 | 10100 |
-| Annual | divisible by 365 | 36510 |
-| Glitch | divisible by 404 | 40404 |
-| Smuggled | divisible by 420 | 42017 |
-| Collapse | divisible by 618 | 61767 |
-| Hidden Devil | divisible by 666 | 66622 |
-| Fool's Jackpot | divisible by 777 | 77700 |
-| Hidden Alert | divisible by 911 | 91158 |
-| Body Zenith | divisible by 727 and >100000 | 80128 |
-| Spinal Zenith | divisible by 727 and <100000 | 729927 |
-| Deciphered | divisible by 1337 | 133869 |
-| Is Watching | divisible by 1984 | 198412 |
-| Crumbling Hell | divisible by 7734 | 775195 |
-| Over 8008 | divisible by 8008 | 806452 |
-| Hidden Funny Numbers | divisible by 420 and 69 | 970875 |
-| Over 80085 | divisible by 80085 | 8333342 |
-| Fool's Royal Flush | divisible by 56789 | 5882358 |
-| Hidden Funny Number | divisible by 69420 | 7142864 |
-| Daily | divisible by 86400 | 9090918 |
+Divideslop proposals are consolidated in [divisibility review](divisibility-review.md).
 
 Five stuff: Five Five contains 55 (2024 EP); Four Fives contains 5555 (334448); Five Fives contains 55555 (5263163); Wait, Fifty Five? exact 55 (100000100); High Fives exact 555555 (100000100). Forum authors not supplied. No new predicates or scoring changes. Consider family overlap, zero handling and actual probabilities before implementation.
 
 Author preference: Miku, Teto and Mesmerizer S; repeated Miku A. 727727, 2727, 7272 B. Hexa Nine rejected, Maximum unchanged. Fibonacci 112 rejected as a new slice. Existing predicates are not being removed. Forum EP and original proposals above are archival, not recommendations.
+
+## Divideslop
+
+All divisibility decisions, including accepted candidates and the consolidated rejected/unselected archive, are in [Divisibility Review](divisibility-review.md). The reference tiers above cover exact and contains (including slices) only.

@@ -4,8 +4,8 @@ Use Test a number; no rolls, EP or discovery counters should change. Run in both
 
 | Roll | EP | Rarity | Check |
 |---:|---:|---|---|
-| 1260 | 6,738,211 | Mythic | Vampire fangs 21 × 60; ordinary separator space remains readable. |
-| 108135 | 669,402 | Mythic | Vampire fangs 135 × 801; whitespace and colored digits remain aligned. |
+| 1260 | 6,738,211 | Mythic | Vampire evidence: original colored roll, then = 21×60 with colored fang digits; no Fangs label or duplicate multiplication line. |
+| 108135 | 669,402 | Mythic | Vampire evidence: = 135×801; no duplicate line, check alignment. |
 | 0 | 189,032,926 | Transcendant | Trimorphic under Idempotent; Named Color swatch without misleading RGB/lightness detail. |
 | 1 | 347,567,182 | Transcendant | Trimorphic under Idempotent; single-digit cap behavior. |
 | 999999 | 129,387,048 | Transcendant | Maximum covers Heaviest; expand all individual covered badges; no duplicate/missing discoveries. |
@@ -32,6 +32,10 @@ Use Test a number; no rolls, EP or discovery counters should change. Run in both
 | 277185 | 96,005 | Anomaly |
 | 771714 | 1,337,362 | Mythic |
 | 214748 | 50,007,321 | Transcendant |
+
+## Additional regression
+- 10403 and 10201: expand covered Deficient and read the Why: Rough Number explanation. Check contrast, wrapping and collapsed behavior in both themes.
+- 1221, 12321, 123321: Palindrome scores, Pocket Mirror is covered. 122134: Pocket Mirror scores without Palindrome.
 
 ## Interactions
 - Open old URL and confirm redirect and existing saved progress; reload new page, test both themes.

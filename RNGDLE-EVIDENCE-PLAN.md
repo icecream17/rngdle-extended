@@ -1,11 +1,11 @@
 # Pending evidence and scoring suggestions
 Live backlog, plus explicitly labeled rejected/deferred ideas. Historical [implication review](RNGDLE-SUPERSESSION-REVIEW-2026-11-30.md) remains unchanged. Preserve uniform default, missing-vowel and base-palindrome presentation; no prime-permutation redesign.
 ## Next step — targeted visual regression and evidence improvements
-Test 1260 and 108135 for fang whitespace; 0 and 1 for Trimorphic under Idempotent; 999999 for individual covered badge disclosures; 0 for Named Color without RGB/lightness detail. Transcendant is roll-only, above 33,367,743 EP (100 rolls at v28). Homogeneous→Even Spacing is conditional. Check both themes.
-## Priority 2 — pending scoring decisions
+Retest 1260 and 108135 after compact vampire witness change; 0 and 1 for Trimorphic under Idempotent; 999999 for individual covered badge disclosures; 0 for Named Color without RGB/lightness detail. Transcendant is roll-only, above 33,367,743 EP (100 rolls at v28). Homogeneous→Even Spacing is conditional. Check both themes.
+## Priority 4 — pending scoring decisions
 Version 28: family suppression, explicit supersession and conditional supersession form one earned-badge graph. Higher EP in a family covers lower EP; ties use badge declaration order. All earned vertices propagate outgoing edges even when suppressed. Conditional edges activate only if both badges are earned. No upward family propagation. Prefer direct same-witness implications, retain independent properties and recognizable exact-number exceptions, and recalculate scores whenever scoring changes.
 
-### P2 decisions complete for the current batch (v28)
+### P4 decisions complete for the current batch (v28)
 - Added conditional Palindrome→Two Pair; all 1782 qualifying palindromes have distinct mirrored pairs. All 1863 Cyclic Shift rolls now cover Two Pair without a new direct edge.
 - Added conditional Practical→Even (97383 of 97384; exception 1). Removed Semiprime→Square-Free; retained Semiprime→Deficient.
 - Removed Carmichael/Euler Pseudoprime/Rough→Odd; rejected Factorial→Even, Prime→Odd, Flush→Even/Odd, and two-digit Neighbor Chain→Gap One. All other reviewed groups I–IV retained.
@@ -49,7 +49,7 @@ CALC_VERSION=23, BAKED_VERSION=22, DEFER_ROLL_CALIBRATION=true. User explicitly 
 Divisor sum/count/totient initialization replaced with smallest-prime-factor recurrence. Compared all three arrays against prior implementation at all million indices: zero differences. Four local JS timings averaged ~788 ms old vs ~174 ms new, excluding shared sieve; not a browser benchmark. No qualification change. Syntax validated; targeted rule examples checked, not exhaustive v23 scoring or browser testing.
 
 ### Version 24 accepted decisions
-Implemented snake→pair, kind5→pocket, run4→miniecho/pocket, sqtwice→pyth, base2/base5/base10→terminating, base3/base7→humble, terminating→humble, perfect→harmonicdivisor; conditional evensp→metronome. All twelve unconditional implications verified across all million rolls; Even Spacing overlaps Metronome on 80 of 116 rolls. Twice Squared implies a nondegenerate right triangle: at least one of the two distinct positive-square representations has unequal terms; (a²-b²,2ab,a²+b²). CALC_VERSION=24, BAKED_VERSION=22, DEFER_ROLL_CALIBRATION=true. 169 direct, 20 co-earned conditional, 1 witness-conditioned edge. Syntax checked. No score recalibration or browser testing. Remaining P2 focus above is not approved. Preserve the previous rejected iconic badges and retained families.
+Implemented snake→pair, kind5→pocket, run4→miniecho/pocket, sqtwice→pyth, base2/base5/base10→terminating, base3/base7→humble, terminating→humble, perfect→harmonicdivisor; conditional evensp→metronome. All twelve unconditional implications verified across all million rolls; Even Spacing overlaps Metronome on 80 of 116 rolls. Twice Squared implies a nondegenerate right triangle: at least one of the two distinct positive-square representations has unequal terms; (a²-b²,2ab,a²+b²). CALC_VERSION=24, BAKED_VERSION=22, DEFER_ROLL_CALIBRATION=true. 169 direct, 20 co-earned conditional, 1 witness-conditioned edge. Syntax checked. No score recalibration or browser testing. Remaining P4 focus above is not approved. Preserve the previous rejected iconic badges and retained families.
 
 ### Version 25 accepted decisions
 Added A1–A4, B except B9/B10, all C, unconditional D, unconditional E1–E11, all F and G1/G2. Full Circle→Clean supplies F6 transitively through conditional Clean→Non-Repdigit Factor; no duplicate direct edge. G1 uses even decimal length, G2 odd half length; 999 and 909 qualifying rolls respectively, all imply Eleven. 44 new direct implications checked over 0–999999, no failures. 213 direct, 23 co-earned conditional, 3 witness-conditioned edges. CALC_VERSION=25, BAKED_VERSION=22, DEFER_ROLL_CALIBRATION=true. No full score recalibration or browser testing. Syntax passed. All non-family edges descend EP except existing equal-EP Heaviest→Maximum.
@@ -80,7 +80,7 @@ Explicitly rejected: Deep Void (3) and Triple Nine → Contiguous Trips; Deep Vo
 
 ## Priority 3 — optional design improvements
 ### Missing-information candidates (additional P3)
-- Rough→Deficient coverage explanation: in 0–999999 every prime factor of a Rough number is >=101, and 101³ exceeds the maximum roll. Therefore at most two prime factors counting multiplicity; for prime, prime square or product of two such primes the proper divisor sum is strictly less than the roll. Explicitly note the numerical-range dependence, not a universal implication for arbitrary Rough numbers.
+- Implemented Rough→Deficient coverage explanation (Why: inside the covered badge, before evidence); browser confirmation pending. Proof: in 0–999999 every prime factor of a Rough number is >=101, and 101³ exceeds the maximum roll. Therefore at most two prime factors counting multiplicity; for prime, prime square or product of two such primes the proper divisor sum is strictly less than the roll. Explicitly note the numerical-range dependence, not a universal implication for arbitrary Rough numbers.
 - Generic Consecutive Numbers and Contains variants: show the actual integer terms and their start/end positions; reuse the qualification witness and distinguish single-digit from multidigit sequences. Existing Two-Digit Consecutive Numbers detail remains.
 - Gap One/Neighbors: show exact pair and absolute difference; Neighbors need not be adjacent positions. Include multiple witnesses only when useful.
 - Power of Two/Three/Five/Seven/Ten: add base representation with the single nonzero digit highlighted, alongside existing exponent equation; clarify exponent zero for roll 1.
@@ -94,6 +94,8 @@ Explicitly rejected: Deep Void (3) and Triple Nine → Contiguous Trips; Deep Vo
 - Palindrome/Mirror Bookends/Pocket Mirror: link actual corresponding mirrored digits; distinguish the witness from a separate repeated pair.
 - Covered badge explanations: optionally show why the badge is covered (direct, conditional, family or mixed path), especially when the covering root is not the immediate predecessor. Keep individual disclosures compact and avoid exposing all graph edges by default.
 ### High P3
+- Covered-badge explanations: user approved Rough→Deficient and prefers uniform “Why:” or accessible dotted-underlined information/question icon. Implemented plain Why: for Rough only. Other explanations remain proposals; prefer compact actual proof and show immediate source when different from visible covering root. No scoring changes.
+- Juggler design review: compare static throw/landing timeline, alternating-hand animation and single horizontally moving hand; preserve zero throws, long throws across period boundaries, correct odd-period hand alternation, reduced-motion and tap/keyboard controls. Not implemented.
 - Juggler visualization: show the actual periodic siteswap throws/landings, with an animated juggling visualization if feasible; retain ball count and landing-beat evidence. Prioritize over other optional witness enhancements.
 ### Roll suspense idea (pending; not implemented)
 For Trash or higher, progressively reveal digits one by one while all remaining unrevealed digits continue scrambling. Treat leading zero positions as disappearing rather than showing zero: six scrambling digits become five, then four, etc. for shorter rolls, conveying the number's length through the reveal. Once the final digit is revealed, wait one second. Then reveal earned badges one by one from worst to best (Trash exception: show all badges together, not individually). Show final EP and roll rarity only at the end. Preserve the non-recording Test a number feature; exact animation timing and reduced-motion/skip behavior remain design decisions.
@@ -113,3 +115,8 @@ Only the incremental improvements beyond existing text/graphics are listed; do n
 
 ### Version 28 calibration restored
 All million qualifications and scores recomputed; counts unchanged. Exact distribution and top 100 saved in `docs/calibration-v28.json`. Rarity labels restored, no change to badges, scoring rules or saved progress keys.
+
+### Presentation-only update after v28 calibration
+- Vampire evidence: original colored digit row followed by `= 21×60` (or `= 135×801`), colored fang digits; removed Fangs label and duplicate multiplication line. Rough coverage explanation implemented with Why: inside covered Deficient card. Scoring source unchanged; no recalibration required.
+- Palindrome already covers Pocket Mirror when both earned (same family, 50025 vs 2124 EP); tested 1221, 12321, 123321 and 1001. Pocket Mirror alone still earns EP e.g. 122134. No reversal or cycle introduced.
+- Rename scoring priority P2 to P4 in live docs. Browser tests previously marked passed by user include vampire witnesses, 999999, 15/25, 2047, 111/1111, 65, 1357, 2468 and first six interaction checks; 0/1, 1001, 910, 124 and keyboard/touch/reset remain unconfirmed, not failures. Vampire formatting changed afterward, retest both. 

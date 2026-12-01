@@ -1,6 +1,6 @@
 # Divisibility reference review
 
-Accepted strong candidates, checked against current index.html. Existing rules retained; new candidates approved for design, implementation and calibration pending. Positive-roll counts exclude zero; existing div7/div11/div12/div13 include zero, Full Circle excludes it. New zero policy and supersession decisions remain pending.
+Accepted strong candidates, checked against current index.html. Existing rules retained; new candidates implemented in v30; full calibration pending. Positive-roll counts exclude zero; existing div7/div11/div12/div13 include zero, Full Circle excludes it. New badges exclude zero, use independent families and have no new supersession edges pending review.
 
 ## Accepted
 
@@ -10,18 +10,18 @@ Accepted strong candidates, checked against current index.html. Existing rules r
 | 11 | Eleven | Existing: Eleven, div11 | 90909 |
 | 12 | Dozen | Existing: Dozen, div12 | 83333 |
 | 13 | Baker's Dozen | Existing: Baker’s Dozen, div13 | 76923 |
-| 52 | Full Deck | Approved candidate | 19230 |
-| 60 | Sexagesimal | Approved candidate | 16666 |
-| 64 | Full Stack | Approved candidate | 15624 |
-| 144 | Gross | Approved candidate | 6944 |
+| 52 | Full Deck | Implemented v30 | 19230 |
+| 60 | Sexagesimal | Implemented v30 | 16666 |
+| 64 | Full Stack | Implemented v30 | 15624 |
+| 144 | Gross | Implemented v30 | 6944 |
 | 360 | Full Circle | Existing: Full Circle, fullcircle | 2777 |
-| 365 | Annual | Approved candidate | 2739 |
-| 1440 | Full Day | Approved candidate | 694 |
-| 1728 | Full Chest | Approved candidate | 578 |
-| 3456 | Double Chest | Approved candidate | 289 |
-| 5280 | Mile | Approved candidate | 189 |
-| 86400 | Daily | Approved candidate | 11 |
-| 256 | Byte boundary | Approved candidate | 3906 |
+| 365 | Annual | Implemented v30 | 2739 |
+| 1440 | Full Day | Implemented v30 | 694 |
+| 1728 | Full Chest | Implemented v30 | 578 |
+| 3456 | Double Chest | Implemented v30 | 289 |
+| 5280 | Mile | Implemented v30 | 189 |
+| 86400 | Daily | Implemented v30 | 11 |
+| 256 | Byte boundary | Implemented v30 | 3906 |
 
 ## Divideslop — rejected or not selected
 

@@ -159,3 +159,14 @@ All million qualifications and scores recomputed; counts unchanged. Exact distri
 - P3.5 implemented grouped prime exponents for Square-Free, Prime Power and Powerful Number. P3.6 on hold (potentially redundant with descriptions). P3.7 illustrated Fibonacci addition and Ladder second differences; leaning accept, not implemented. P3.8 gradient/two-side options pending selection. P3.10 proposed Why text pending approval: Pocket Mirror already contains two different mirrored digit pairs; fallback Palindrome has two different mirrored pairs across the whole number even though the pocket does not.
 - P3.9 Digital Fossil strict end bound is intentional: predicate searches square with final digit removed, evidence loop uses exactly the same bound. No fix needed. Digit Quine mobile review remains pending.
 - JavaScript syntax checked; real browser playback, colors and factor formatting not tested. No qualification/scoring changes.
+
+#### Approved P3 implementation follow-up
+P3.2, P3.7, P3.8 and P3.10 implemented. Height 1 and 2 now both rise 12 units; higher throws strictly increase within each pattern. Timeline alternating period shading, boundaries, absolute landings and ball-count equation. Sequence diagrams reuse actual split witness. Symmetric single-hue depth gradient for mirror evidence; two hues for Mirror Bookends; reversal rows preserve zero padding. Two Pair Why text distinguishes pocket and palindrome fallback. Syntax checked only; no browser or scoring changes.
+Browser tests: 120, 129, 441, 247908, 157869 (height, period, colors and resume); 112358 (Fibonacci), 1247 (Ladder), 7641 (Ladder Down); 12321, 122134, 123421 (Mirror Bookends), 100001, 123321 (covered Two Pair), 1089 (Reverse Engineer), 9801 (Reverse Divisible), 9 (binary palindrome), 65535 (long binary palindrome). Check narrow widths, both themes, and whether diagrams duplicate existing detail unnecessarily.
+#### Further P3 proposals (not approved)
+- P3.11 Polydivisible: compact prefix/divisor/quotient table, e.g. 1236; use only qualifying prefix lengths.
+- P3.12 Kaprekar Number: mark square split and show addition, e.g. 45²=2025, 20+25=45; distinguish from fixed-point routine.
+- P3.13 Binary Rainbow: show eight three-bit patterns with actual occurrence counts, including overlaps, and highlight a selected witness only if needed.
+- P3.14 Highly Composite/Superabundant: show preceding record and current divisor count or exact ratio, rather than list all smaller numbers.
+- P3.15 Power Anagrams: use matching digit multiplicities between roll and actual power witness; same digit gets same restrained color, or use sorted rows if many colors.
+- P3.16 Digit Divisor: show one quotient per distinct nonzero digit; explicitly clarify zero treatment according to predicate.

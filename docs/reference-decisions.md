@@ -12,389 +12,489 @@ This is the decision ledger, separate from [subjective tiers and provenance](exa
 
 Initial tables use token-level existing-reference matching against source families as a conservative review aid, not proof that every alias or proposed matching mode already exists. Verify reference identity and exact/contains mode before implementation. Existing mathematical predicates alone (e.g. Taxicab) do not make a proposed cultural reference existing. Blank matching remains unresolved; leading zeros never become padded exact. Existing non-reference badges and divisibility are outside scope.
 
-## Retain current placement
+## Matching categories
 
-| Number | Reference | Tier | Matching | Existing token family |
+Exact = whole token; Contains = fixed substring; Slice = progressive canonical sequence (internally exact prefixes and/or embedded prefixes). Split matching modes before assigning starting placement. Slice rows use existing progressive family membership, not merely an existing exact endpoint. Existing identity checks are provisional; aliases can share a token without sharing a reference. Explicit rejections remain excluded.
+
+## Exact
+
+### Retain
+
+| Number | Reference | Tier | Existing matching type |
+| --- | --- | --- | --- |
+| 42 | Meaning | S | yes |
+| 69 | Nice | S | yes |
+| 273 | Absolute zero | S | yes |
+| 360 | No-Scope | S | yes |
+| 404 | Error | S | yes |
+| 420 | Botanist | S | yes |
+| 451 | Fahrenheit | S | yes |
+| 666 | Devil | S | yes |
+| 727 | WYSI | S | yes |
+| 777 | Jackpot | S | yes |
+| 1337 | Leet | S | yes |
+| 1969 | Year of Love / Moon Landing | S | yes |
+| 1984 | Big Brother | S | yes |
+| 69420 | Funny Numbers | S | yes |
+| 112358 | Fibonacci Run | S | yes |
+| 142857 | Cyclic | S | yes |
+| 299792 | Speed of Light | S | yes |
+| 602214 | Avogadro | S | yes |
+
+### Selective
+
+| Number | Reference | Tier | Existing matching type |
+| --- | --- | --- | --- |
+| 13 | Unlucky | S | no |
+| 39 | Miku | S | no |
+| 1729 | Ramanujan number | S | no |
+| 9001 | Over 9000 | S | no |
+| 390401 | Mesmerized, Miku + Teto | S | no |
+| 2000 | Y2K | A | yes |
+| 51 | Area | A | yes |
+| 67 | Six-Seven | A | yes |
+| 365 | Calendar | A | yes |
+| 911 | Emergency | A | yes |
+| 4242 | Meaning | A | yes |
+| 6022 | Avogadro | A | yes |
+| 6969 | Nice | A | yes |
+| 42069 | Funny Numbers | A | yes |
+| 86400 | Seconds/day | A | yes |
+| 420420 | Botanist | A | yes |
+| 666666 | Devil | A | yes |
+| 86 | Eighty-Six | B | yes |
+| 101 | Orientation | B | yes |
+| 451 | Pop cadence | B | yes |
+| 6767 | Six-Seven | B | yes |
+| 7734 | Hell | B | yes |
+| 8008 | Boob | B | yes |
+| 17776 | Football | B | yes |
+| 60221 | Avogadro | B | yes |
+| 365365 | Calendar | B | yes |
+| 424242 | Meaning | B | yes |
+| 696969 | Nice | B | yes |
+| 727727 | When You See It | B | yes |
+| 777777 | Jackpot | B | yes |
+| 882246 | Konami | B | yes |
+| 911911 | Emergency | B | yes |
+
+### Slop
+
+| Number | Reference | Tier | Existing matching type |
+| --- | --- | --- | --- |
+| 7777 | Jackpot | A | no |
+| 8822 | Konami | A | no |
+| 77777 | Jackpot | B | no |
+| 21 | 9+10; Blackjack | A | no |
+| 25 | SpongeBob funnier than 24 | A | no |
+| 60 | Seconds/minutes | A | no |
+| 64 | Minecraft stack | A | no |
+| 66 | Order 66 | A | no |
+| 112 | Phone code | A | no |
+| 117 | Master Chief | A | no |
+| 127 | Integer limits | A | no |
+| 137 | C-137 Rick & Morty | A | no |
+| 144 | Gross | A | no |
+| 151 | Kanto; original Pokémon count | A | no |
+| 247 | 24/7 | A | no |
+| 255 | Integer limits | A | no |
+| 300 | This is SPARTA | A | no |
+| 350 | Tree Fiddy | A | no |
+| 366 | Leap year | A | no |
+| 418 | Teapot | A | no |
+| 602 | Avogadro | A | no |
+| 616 | Marvel Earth | A | no |
+| 626 | Stitch | A | no |
+| 711 | Convenience store | A | no |
+| 737 | Boeing | A | no |
+| 789 | Why was 6 afraid of 7 | A | no |
+| 808 | Music | A | no |
+| 925 | Job | A | no |
+| 958 | Usain Bolt | A | no |
+| 999 | Emergency number | A | no |
+| 1225 | December holiday / Deltarune | A | no |
+| 1440 | Minutes/day | A | no |
+| 1776 | Independence | A | no |
+| 1789 | French Revolution | A | no |
+| 1914 | WWI start | A | no |
+| 1918 | WWI end | A | no |
+| 1939 | WWII start | A | no |
+| 1945 | WWII end | A | no |
+| 1970 | Unix | A | no |
+| 1987 | Bite of '87 | A | no |
+| 2012 | Doomsday | A | no |
+| 2020 | COVID | A | no |
+| 2038 | y2k38 | A | no |
+| 2048 | Mobile game | A | no |
+| 2077 | Cyberpunk | A | no |
+| 2512 | Christmas | A | no |
+| 3301 | Cicada | A | no |
+| 3939 | Double Miku | A | no |
+| 4096 | Shiny Pokémon | A | no |
+| 5280 | Feet/mile | A | no |
+| 8192 | Shiny Pokémon | A | no |
+| 12525 | RNGdle Creation | A | no |
+| 24601 | Les Misérables | A | no |
+| 25125 | RNGdle Creation | A | no |
+| 27315 | 0 Kelvin | A | no |
+| 32767 | Integer limit | A | no |
+| 51225 | RNGdle Creation | A | no |
+| 90210 | Beverly Hills | A | no |
+| 91021 | 9+10=21 | A | no |
+| 111111 | Skyrim release | A | no |
+| 120525 | RNGdle Anniversary | A | no |
+| 179769 | Number.MAX_VALUE | A | no |
+| 192168 | IP | A | no |
+| 251205 | RNGdle Anniversary | A | no |
+| 393939 | Triple Miku | A | no |
+| 436879 | GRIEF | A | no |
+| 451984 | Orwellian Arson | A | no |
+| 666777 | Through Heaven or Hell | A | no |
+| 777666 | Through Heaven or Hell | A | no |
+| 922337 | Integer limit | A | no |
+| 23 | Impending Doom; Michael Jordan | B | no |
+| 27 | 27 Club; worst poker hand | B | no |
+| 34 | Rule | B | no |
+| 47 | Star Trek; Hitman | B | no |
+| 52 | Arrowverse; Solitaire | B | no |
+| 55 | KingSammelot | B | no |
+| 68 | Standard deviation | B | no |
+| 72 | Worst poker hand | B | no |
+| 77 | Jackpot Two | B | no |
+| 89 | Mihailescu's theorem | B | no |
+| 95 | McQueen | B | no |
+| 104 | 10-4 trucker code | B | no |
+| 115 | Black Ops Zombies | B | no |
+| 118 | Oganesson; UK directory enquiry | B | no |
+| 143 | I love you | B | no |
+| 238 | Uranium | B | no |
+| 251 | Jazz cadence | B | no |
+| 303 | Entity 303 | B | no |
+| 322 | Dota 2 meme | B | no |
+| 333 | Angel number | B | no |
+| 343 | Guilty Spark | B | no |
+| 411 | Phone code | B | no |
+| 413 | SBURB | B | no |
+| 456 | Gi-Hun | B | no |
+| 505 | Arctic Monkeys | B | no |
+| 612 | SGRUB | B | no |
+| 618 | TON 618 | B | no |
+| 619 | Rey Mysterio | B | no |
+| 800 | Phone code; Boo | B | no |
+| 831 | I love you | B | no |
+| 867 | Jenny | B | no |
+| 909 | Daft Punk | B | no |
+| 981 | Gravitational acceleration (proposal says constant) | B | no |
+| 1273 | Rockefeller Street | B | no |
+| 1312 | ACAB | B | no |
+| 1728 | Minecraft chest | B | no |
+| 1800 | Phone code | B | no |
+| 1942 | Arcade cabinet | B | no |
+| 1997 | Spamton | B | no |
+| 2112 | Rush | B | no |
+| 2137 | Polish funny number | B | no |
+| 2358 | 2 minutes to midnight | B | no |
+| 2425 | SpongeBob funnier than 24 | B | no |
+| 2763 | Dream Island BFDI | B | no |
+| 3456 | Minecraft double chest | B | no |
+| 4040 | Tennis term | B | no |
+| 5309 | Jenny | B | no |
+| 20020 | Football | B | no |
+| 29032 | Mt. Everest | B | no |
+| 112263 | JKF thriller series (as supplied) | B | no |
+| 118118 | UK directory enquiry | B | no |
+| 142143 | Valentines Date | B | no |
+| 143637 | Eternal Love | B | no |
+| 214143 | Valentines Date | B | no |
+| 308225 | Logarithmic Number.MAX_VALUE | B | no |
+| 318008 | Boobie | B | no |
+| 379009 | Google | B | no |
+| 401000 | Retirement 401K | B | no |
+| 456123 | Star Wars watch order | B | no |
+| 580085 | Stroboobgrammatic | B | no |
+| 600613 | Google | B | no |
+| 675309 | Jenny | B | no |
+| 800813 | Boobie | B | no |
+| 867530 | Jenny | B | no |
+| 14 | Hi | C | no |
+| 37 | Most picked numbers | C | no |
+| 49 | San Francisco | C | no |
+| 53 | Gomi | C | no |
+| 61 | New Meme | C | no |
+| 71 | 7–1 loss | C | no |
+| 73 | Most picked numbers | C | no |
+| 83 | :3 | C | no |
+| 88 | Serious Shit | C | no |
+| 92 | vortrox | C | no |
+| 113 | French hip-hop group | C | no |
+| 177 | Calendar emoji | C | no |
+| 227 | Sitcom | C | no |
+| 299 | Self-Traitor, Bull of Heaven | C | no |
+| 308 | Antimatter | C | no |
+| 310 | ΩΣPx0(2^18×5^18)p*k*k*k, Bull of Heaven | C | no |
+| 347 | Eat | C | no |
+| 348 | Farewell | C | no |
+| 353 | To Fill The Mouth Of Their Monster, Bull of Heaven | C | no |
+| 387 | Karambit Blue Gem | C | no |
+| 455 | Ass | C | no |
+| 521 | Geometry Dash list challenge | C | no |
+| 615 | @everyone | C | no |
+| 617 | Mili | C | no |
+| 707 | LOL | C | no |
+| 717 | Calendar emoji | C | no |
+| 776 | Fire Emblem Thracia | C | no |
+| 800 | Boo | C | no |
+| 833 | :33 | C | no |
+| 993 | Egg | C | no |
+| 1212 | Colorless Rainbow | C | no |
+| 1300 | Reading Writing Hotline | C | no |
+| 1313 | Cancelled Star Wars game | C | no |
+| 1414 | Hi hi | C | yes |
+| 1707 | Calendar emoji | C | no |
+| 1738 | Trap Queen | C | no |
+| 1759 | Trash | C | no |
+| 2121 | No I'm Not | C | no |
+| 3308 | e308 | C | no |
+| 3343 | ΩΣPx0(2^18×5^18)p*k*k*k, Bull of Heaven | C | no |
+| 3475 | Eats | C | no |
+| 4126 | Super Sonic | C | no |
+| 5252 | Two of Spades | C | no |
+| 5353 | Double Gomi | C | no |
+| 5555 | KingSammelot | C | no |
+| 6161 | Double New Meme | C | no |
+| 7143 | The Evil One | C | no |
+| 8333 | Kitty Power | C | no |
+| 8383 | Kitty Power | C | no |
+| 8686 | Restaurant's Closed | C | yes |
+| 8686 | Eighty-Six | C | yes |
+| 9595 | Kachow | C | no |
+| 12359 | Self-Traitor, Bull of Heaven | C | no |
+| 18308 | Infinity | C | no |
+| 31718 | Baldi's basics | C | no |
+| 55555 | KingSammelot | C | no |
+| 58008 | Boob | C | yes |
+| 80085 | Boob | C | yes |
+| 83333 | :3333 | C | no |
+| 114514 | Asian meme number | C | no |
+| 121212 | Hawaii | C | no |
+| 141414 | Eager Greeting | C | no |
+| 144144 | Super Gross | C | no |
+| 179308 | Big Crunch | C | no |
+| 183308 | Big Crunch | C | no |
+| 212121 | You stupid | C | no |
+| 247365 | Calendar | C | yes |
+| 251331 | YMCA | C | no |
+| 251451 | Double Cadence | C | no |
+| 331144 | Doubled Pi | C | no |
+| 337402 | Pastaslop | C | no |
+| 348348 | Bye Bye | C | no |
+| 365247 | Calendar | C | yes |
+| 451251 | Double Cadence | C | no |
+| 451451 | Double Fahrenheit | C | no |
+| 525252 | King of Hearts | C | no |
+| 535353 | Triple Gomi | C | no |
+| 555555 | KingSammelot | C | no |
+| 616161 | Triple New Meme | C | no |
+| 618618 | Gargantua | C | no |
+| 676767 | Six-Seven | C | yes |
+| 707707 | LMAO | C | no |
+| 833333 | Felis Catus | C | no |
+| 838383 | Felis Catus | C | no |
+| 868686 | Ruby Tuesdays | C | yes |
+| 868686 | Eighty-Six | C | yes |
+| 959595 | Piston Cup | C | no |
+| 993993 | Double Yolk | C | no |
+
+## Contains
+
+### Retain
+
+| Number | Reference | Tier | Existing matching type |
+| --- | --- | --- | --- |
+| 42 | Meaning | S | yes |
+| 69 | Nice | S | yes |
+| 404 | Error | S | yes |
+| 420 | Botanist | S | yes |
+| 666 | Devil | S | yes |
+| 727 | WYSI | S | yes |
+| 777 | Jackpot | S | yes |
+| 1337 | Leet | S | yes |
+| 1984 | Big Brother | S | yes |
+
+### Selective
+
+| Number | Reference | Tier | Existing matching type |
+| --- | --- | --- | --- |
+| 39 | Miku | S | no |
+| 0401 | Teto | S | no |
+| 2000 | Y2K | A | yes |
+| 007 | Secret Agent | A | yes |
+| 51 | Area | A | yes |
+| 67 | Six-Seven | A | yes |
+| 273 | Absolute zero | A | yes |
+| 360 | Xbox | A | yes |
+| 365 | Calendar | A | yes |
+| 451 | Fahrenheit | A | yes |
+| 911 | Emergency | A | yes |
+| 1969 | Year of Love / Moon Landing | A | yes |
+| 6022 | Avogadro | A | yes |
+| 8822 | Konami | A | yes |
+| 86 | Eighty-Six | B | yes |
+| 101 | Orientation | B | yes |
+| 2727 | WYSI | B | yes |
+| 7272 | WYSI | B | yes |
+| 7734 | Hell | B | yes |
+| 8008 | Boob | B | yes |
+
+### Slop
+
+| Number | Reference | Tier | Existing matching type |
+| --- | --- | --- | --- |
+| 7 | Lucky Seven | A | no |
+| 07 | Salute | B | no |
+| 0101 | Happy New Year | B | no |
+| 005 | A Lovely Pear, Bull of Heaven | C | no |
+| 008 | Boo | C | no |
+| 55 | Five Five | C | no |
+| 5555 | Four Fives | C | no |
+| 07734 | Hell | C | yes |
+| 55555 | Five Fives | C | no |
+
+## Slice
+
+### Retain
+
+| Number | Reference | Tier | Existing matching type |
+| --- | --- | --- | --- |
+| 27182 | Euler slice | S | yes |
+| 31415 | Pi slice | S | yes |
+| 112358 | Fibonacci slice | S | yes |
+| 161803 | Golden Ratio slice | S | yes |
+| 271828 | Euler slice | S | yes |
+| 314159 | Pi slice | S | yes |
+
+### Selective
+
+| Number | Reference | Tier | Existing matching type |
+| --- | --- | --- | --- |
+| 142857 | Cyclic slice | S | no |
+| 299792 | Light slice | S | no |
+| 271 | Euler slice | A | yes |
+| 314 | Pi slice | A | yes |
+| 1123 | Fibonacci slice | A | yes |
+| 1414 | Sqrt(2) slice | A | yes |
+| 1618 | Golden Ratio slice | A | yes |
+| 2718 | Euler slice | A | yes |
+| 3141 | Pi slice | A | yes |
+| 6022 | Molar slice | A | yes |
+| 6283 | Tau slice | A | yes |
+| 6626 | Planck slice | A | yes |
+| 6674 | Gravitational slice | A | yes |
+| 6931 | ln(2) slice | A | yes |
+| 11235 | Fibonacci slice | A | yes |
+| 14142 | Sqrt(2) slice | A | yes |
+| 16180 | Golden Ratio slice | A | yes |
+| 21474 | 32-bit Limit slice | A | yes |
+| 60221 | Molar slice | A | yes |
+| 62831 | Tau slice | A | yes |
+| 66260 | Planck slice | A | yes |
+| 66743 | Gravitational slice | A | yes |
+| 69314 | ln(2) slice | A | yes |
+| 141421 | Sqrt(2) slice | A | yes |
+| 214748 | 32-bit Limit slice | A | yes |
+| 602214 | Molar slice | A | yes |
+| 628318 | Tau slice | A | yes |
+| 662607 | Planck slice | A | yes |
+| 667430 | Gravitational slice | A | yes |
+| 693147 | ln(2) slice | A | yes |
+| 36787 | Anti-Fallacy slice | B | yes |
+| 57721 | Gamma slice | B | yes |
+| 367879 | Anti-Fallacy slice | B | yes |
+| 577215 | Gamma slice | B | yes |
+
+### Slop
+
+| Number | Reference | Tier | Existing matching type |
+| --- | --- | --- | --- |
+| 1428 | Cyclic slice | A | no |
+| 2147 | 32-bit Limit slice | A | no |
+| 2653 | Pi (2) slice | A | no |
+| 2997 | Light slice | A | no |
+| 14285 | Cyclic slice | A | no |
+| 26535 | Pi (2) slice | A | no |
+| 29979 | Light slice | A | no |
+| 265358 | Pi (2) slice | A | no |
+| 1413 | Reverse Pi slice | B | no |
+| 3678 | Anti-Fallacy slice | B | no |
+| 5772 | Gamma slice | B | no |
+| 51413 | Reverse Pi slice | B | no |
+| 951413 | Reverse Pi slice | B | no |
+| 36 | Anti-Fallacy slice | C | no |
+| 141 | Sqrt(2) slice | C | no |
+| 142 | Cyclic slice | C | no |
+| 214 | 32-bit Limit slice | C | no |
+| 265 | Pi (2) slice | C | no |
+| 367 | Anti-Fallacy slice | C | no |
+| 413 | Reverse Pi slice | C | no |
+| 577 | Gamma slice | C | no |
+| 602 | Molar slice | C | no |
+| 628 | Tau slice | C | no |
+| 662 | Planck slice | C | no |
+| 667 | Gravitational slice | C | no |
+| 693 | ln(2) slice | C | no |
+| 250 | Alpha slice | D | no |
+| 299 | Light slice | D | no |
+| 2502 | Alpha slice | D | no |
+| 25029 | Alpha slice | D | no |
+| 250291 | Alpha slice | D | no |
+
+### Excluded
+
+| Number | Reference | Tier | Existing matching type |
+| --- | --- | --- | --- |
+| 112 | Fibonacci slice | Rejected | no |
+
+## Unresolved
+
+### Slop
+
+| Number | Reference | Tier | Existing matching type |
+| --- | --- | --- | --- |
+| 500 | Call me it | D | no |
+| 602223 | Avogadro | D | no |
+
+### Excluded
+
+| Number | Reference | Tier | Existing matching type |
+| --- | --- | --- | --- |
+| 999999 | Hexa Nine | Rejected | no |
+
+## Slice family review — recommendations only
+
+Minimum lengths below are proposed, not applied. — means no proposed slice matching (7 is outside roll range). Existing exact endpoints remain independent of new slice proposals. Longer prefixes strengthen canonical representation, but not necessarily recognition; do not automatically promote every prefix.
+
+| Family | Sequence | Exact min | Contains min | Recommendation |
 | --- | --- | --- | --- | --- |
-| 42 | Meaning | S | exact, contains | meaning |
-| 69 | Nice | S | exact, contains | nice |
-| 273 | Absolute zero | S | exact | abszero |
-| 360 | No-Scope | S | exact | 360 |
-| 404 | Error | S | exact, contains | error |
-| 420 | Botanist | S | exact, contains | botanist |
-| 451 | Fahrenheit | S | exact | f451 |
-| 666 | Devil | S | exact, contains | devil |
-| 727 | WYSI | S | exact, contains | wysi |
-| 777 | Jackpot | S | exact, contains | jackpot |
-| 1337 | Leet | S | exact, contains | leet |
-| 1969 | Year of Love / Moon Landing | S | exact | moon |
-| 1984 | Big Brother | S | exact, contains | brother |
-| 27182 | Euler slice | S | exact, contains | e |
-| 31415 | Pi slice | S | exact, contains | pi |
-| 69420 | Funny Numbers | S | exact | ultimeme |
-| 112358 | Fibonacci Run | S | exact | fibslice |
-| 112358 | Fibonacci slice | S | exact | fibslice |
-| 142857 | Cyclic | S | exact | cyclic |
-| 142857 | Cyclic slice | S | exact | cyclic |
-| 161803 | Golden Ratio slice | S | exact | phi |
-| 271828 | Euler slice | S | exact | e |
-| 299792 | Speed of Light | S | exact | lightspeed |
-| 299792 | Light slice | S | exact | lightspeed |
-| 314159 | Pi slice | S | exact | pi |
-| 602214 | Avogadro | S | exact | avogadro |
+| Pi | 314159 | 3 | 3 | Retain standalone |
+| Euler | 271828 | 3 | 3 | Promote whole family to standalone |
+| Golden Ratio | 161803 | 4 | 4 | Promote whole family to standalone |
+| Fibonacci | 112358 | 4 | 4 | Promote whole family to standalone; exclude 112 |
+| Sqrt(2) | 141421 | 4 | 4 | Keep Selective |
+| Tau | 628318 | 4 | 4 | Keep Selective |
+| 32-bit Limit | 214748 | 5 | 5 | Keep Selective |
+| Anti-Fallacy | 367879 | 5 | 5 | Promote existing lengths to Selective |
+| Gamma | 577215 | 5 | 5 | Promote existing lengths to Selective |
+| Gravitational | 667430 | 4 | 4 | Keep Selective |
+| ln(2) | 693147 | 4 | 4 | Keep Selective |
+| Planck | 662607 | 4 | 4 | Keep Selective |
+| Molar | 602214 | 4 | 4 | Promote full family to standalone |
+| Light | 299792 | 6 | — | Keep exact standalone; do not promote shorter slices |
+| Cyclic | 142857 | 6 | — | Keep exact standalone; do not promote shorter slices |
+| Pi (2) | 265358 | — | — | Keep Slop; continuation not a prefix |
+| Reverse Pi | 951413 | — | — | Keep Slop; reversed prefixes, not canonical forward prefixes |
+| Alpha | 250291 | — | — | Keep Slop; meaning unverified |
 
-## Selective — starting candidates
-
-| Number | Reference | Tier | Matching | Existing token family |
-| --- | --- | --- | --- | --- |
-| 13 | Unlucky | S | exact |  |
-| 39 | Miku | S | exact, contains |  |
-| 0401 | Teto | S | contains |  |
-| 1729 | Ramanujan number | S | exact |  |
-| 9001 | Over 9000 | S | exact |  |
-| 390401 | Mesmerized, Miku + Teto | S | exact |  |
-| 2000 | Y2K | A | exact, contains | y2k |
-| 007 | Secret Agent | A | contains | agent |
-| 51 | Area | A | exact, contains | area51 |
-| 67 | Six-Seven | A | exact, contains | sixseven |
-| 271 | Euler slice | A | exact, contains | e |
-| 273 | Absolute zero | A | contains | abszero |
-| 314 | Pi slice | A | exact, contains | pi |
-| 360 | Xbox | A | contains | 360 |
-| 365 | Calendar | A | exact, contains | calendar |
-| 451 | Fahrenheit | A | contains | f451 |
-| 911 | Emergency | A | exact, contains | emergency |
-| 1123 | Fibonacci slice | A | exact, contains | fibslice |
-| 1414 | Sqrt(2) slice | A | exact, contains | root2 |
-| 1618 | Golden Ratio slice | A | exact, contains | phi |
-| 1969 | Year of Love / Moon Landing | A | contains | moon |
-| 2718 | Euler slice | A | exact, contains | e |
-| 3141 | Pi slice | A | exact, contains | pi |
-| 4242 | Meaning | A | exact | meaning |
-| 6022 | Avogadro | A | exact, contains | avogadro |
-| 6022 | Molar slice | A | exact, contains | avogadro |
-| 6283 | Tau slice | A | exact, contains | tau |
-| 6626 | Planck slice | A | exact, contains | planck |
-| 6674 | Gravitational slice | A | exact, contains | grav |
-| 6931 | ln(2) slice | A | exact, contains | ln2 |
-| 6969 | Nice | A | exact | nice |
-| 7777 | Jackpot | A | exact | jackpot |
-| 8822 | Konami | A | exact, contains | konami |
-| 11235 | Fibonacci slice | A | exact, contains | fibslice |
-| 14142 | Sqrt(2) slice | A | exact, contains | root2 |
-| 16180 | Golden Ratio slice | A | exact, contains | phi |
-| 21474 | 32-bit Limit slice | A | exact, contains | limit32 |
-| 42069 | Funny Numbers | A | exact | ultimeme |
-| 60221 | Molar slice | A | exact, contains | avogadro |
-| 62831 | Tau slice | A | exact, contains | tau |
-| 66260 | Planck slice | A | exact, contains | planck |
-| 66743 | Gravitational slice | A | exact, contains | grav |
-| 69314 | ln(2) slice | A | exact, contains | ln2 |
-| 86400 | Seconds/day | A | exact | exactmeme |
-| 141421 | Sqrt(2) slice | A | exact | root2 |
-| 214748 | 32-bit Limit slice | A | exact | limit32 |
-| 420420 | Botanist | A | exact | botanist |
-| 602214 | Molar slice | A | exact | avogadro |
-| 628318 | Tau slice | A | exact | tau |
-| 662607 | Planck slice | A | exact | planck |
-| 666666 | Devil | A | exact | devil |
-| 667430 | Gravitational slice | A | exact | grav |
-| 693147 | ln(2) slice | A | exact | ln2 |
-| 86 | Eighty-Six | B | exact, contains | eightysix |
-| 101 | Orientation | B | exact, contains | orientation |
-| 451 | Pop cadence | B | exact | f451 |
-| 2727 | WYSI | B | contains | wysi |
-| 6767 | Six-Seven | B | exact | sixseven |
-| 7272 | WYSI | B | contains | wysi |
-| 7734 | Hell | B | exact, contains | hell |
-| 8008 | Boob | B | exact, contains | boob |
-| 17776 | Football | B | exact | exactmeme |
-| 36787 | Anti-Fallacy slice | B | exact, contains | antifallacy |
-| 57721 | Gamma slice | B | exact, contains | gamma |
-| 60221 | Avogadro | B | exact | avogadro |
-| 77777 | Jackpot | B | exact | jackpot |
-| 365365 | Calendar | B | exact | calendar |
-| 367879 | Anti-Fallacy slice | B | exact | antifallacy |
-| 424242 | Meaning | B | exact | meaning |
-| 577215 | Gamma slice | B | exact | gamma |
-| 696969 | Nice | B | exact | nice |
-| 727727 | When You See It | B | exact | wysi |
-| 777777 | Jackpot | B | exact | jackpot |
-| 882246 | Konami | B | exact | konami |
-| 911911 | Emergency | B | exact | emergency |
-
-## Slop — promotion queue
-
-| Number | Reference | Tier | Matching | Existing token family |
-| --- | --- | --- | --- | --- |
-| 7 | Lucky Seven | A | contains |  |
-| 21 | 9+10; Blackjack | A | exact |  |
-| 25 | SpongeBob funnier than 24 | A | exact |  |
-| 60 | Seconds/minutes | A | exact |  |
-| 64 | Minecraft stack | A | exact |  |
-| 66 | Order 66 | A | exact |  |
-| 112 | Phone code | A | exact |  |
-| 117 | Master Chief | A | exact |  |
-| 127 | Integer limits | A | exact |  |
-| 137 | C-137 Rick & Morty | A | exact |  |
-| 144 | Gross | A | exact |  |
-| 151 | Kanto; original Pokémon count | A | exact |  |
-| 247 | 24/7 | A | exact |  |
-| 255 | Integer limits | A | exact |  |
-| 300 | This is SPARTA | A | exact |  |
-| 350 | Tree Fiddy | A | exact |  |
-| 366 | Leap year | A | exact |  |
-| 418 | Teapot | A | exact |  |
-| 602 | Avogadro | A | exact |  |
-| 616 | Marvel Earth | A | exact |  |
-| 626 | Stitch | A | exact |  |
-| 711 | Convenience store | A | exact |  |
-| 737 | Boeing | A | exact |  |
-| 789 | Why was 6 afraid of 7 | A | exact |  |
-| 808 | Music | A | exact |  |
-| 925 | Job | A | exact |  |
-| 958 | Usain Bolt | A | exact |  |
-| 999 | Emergency number | A | exact |  |
-| 1225 | December holiday / Deltarune | A | exact |  |
-| 1428 | Cyclic slice | A | exact, contains |  |
-| 1440 | Minutes/day | A | exact |  |
-| 1776 | Independence | A | exact |  |
-| 1789 | French Revolution | A | exact |  |
-| 1914 | WWI start | A | exact |  |
-| 1918 | WWI end | A | exact |  |
-| 1939 | WWII start | A | exact |  |
-| 1945 | WWII end | A | exact |  |
-| 1970 | Unix | A | exact |  |
-| 1987 | Bite of '87 | A | exact |  |
-| 2012 | Doomsday | A | exact |  |
-| 2020 | COVID | A | exact |  |
-| 2038 | y2k38 | A | exact |  |
-| 2048 | Mobile game | A | exact |  |
-| 2077 | Cyberpunk | A | exact |  |
-| 2147 | 32-bit Limit slice | A | exact, contains |  |
-| 2512 | Christmas | A | exact |  |
-| 2653 | Pi (2) slice | A | exact, contains |  |
-| 2997 | Light slice | A | exact, contains |  |
-| 3301 | Cicada | A | exact |  |
-| 3939 | Double Miku | A | exact |  |
-| 4096 | Shiny Pokémon | A | exact |  |
-| 5280 | Feet/mile | A | exact |  |
-| 8192 | Shiny Pokémon | A | exact |  |
-| 12525 | RNGdle Creation | A | exact |  |
-| 14285 | Cyclic slice | A | exact, contains |  |
-| 24601 | Les Misérables | A | exact |  |
-| 25125 | RNGdle Creation | A | exact |  |
-| 26535 | Pi (2) slice | A | exact, contains |  |
-| 27315 | 0 Kelvin | A | exact |  |
-| 29979 | Light slice | A | exact, contains |  |
-| 32767 | Integer limit | A | exact |  |
-| 51225 | RNGdle Creation | A | exact |  |
-| 90210 | Beverly Hills | A | exact |  |
-| 91021 | 9+10=21 | A | exact |  |
-| 111111 | Skyrim release | A | exact |  |
-| 120525 | RNGdle Anniversary | A | exact |  |
-| 179769 | Number.MAX_VALUE | A | exact |  |
-| 192168 | IP | A | exact |  |
-| 251205 | RNGdle Anniversary | A | exact |  |
-| 265358 | Pi (2) slice | A | exact |  |
-| 393939 | Triple Miku | A | exact |  |
-| 436879 | GRIEF | A | exact |  |
-| 451984 | Orwellian Arson | A | exact |  |
-| 666777 | Through Heaven or Hell | A | exact |  |
-| 777666 | Through Heaven or Hell | A | exact |  |
-| 922337 | Integer limit | A | exact |  |
-| 07 | Salute | B | contains |  |
-| 23 | Impending Doom; Michael Jordan | B | exact |  |
-| 27 | 27 Club; worst poker hand | B | exact |  |
-| 34 | Rule | B | exact |  |
-| 47 | Star Trek; Hitman | B | exact |  |
-| 52 | Arrowverse; Solitaire | B | exact |  |
-| 55 | KingSammelot | B | exact |  |
-| 68 | Standard deviation | B | exact |  |
-| 72 | Worst poker hand | B | exact |  |
-| 77 | Jackpot Two | B | exact |  |
-| 89 | Mihailescu's theorem | B | exact |  |
-| 95 | McQueen | B | exact |  |
-| 0101 | Happy New Year | B | contains |  |
-| 104 | 10-4 trucker code | B | exact |  |
-| 115 | Black Ops Zombies | B | exact |  |
-| 118 | Oganesson; UK directory enquiry | B | exact |  |
-| 143 | I love you | B | exact |  |
-| 238 | Uranium | B | exact |  |
-| 251 | Jazz cadence | B | exact |  |
-| 303 | Entity 303 | B | exact |  |
-| 322 | Dota 2 meme | B | exact |  |
-| 333 | Angel number | B | exact |  |
-| 343 | Guilty Spark | B | exact |  |
-| 411 | Phone code | B | exact |  |
-| 413 | SBURB | B | exact |  |
-| 456 | Gi-Hun | B | exact |  |
-| 505 | Arctic Monkeys | B | exact |  |
-| 612 | SGRUB | B | exact |  |
-| 618 | TON 618 | B | exact |  |
-| 619 | Rey Mysterio | B | exact |  |
-| 800 | Phone code; Boo | B | exact |  |
-| 831 | I love you | B | exact |  |
-| 867 | Jenny | B | exact |  |
-| 909 | Daft Punk | B | exact |  |
-| 981 | Gravitational acceleration (proposal says constant) | B | exact |  |
-| 1273 | Rockefeller Street | B | exact |  |
-| 1312 | ACAB | B | exact |  |
-| 1413 | Reverse Pi slice | B | exact, contains |  |
-| 1728 | Minecraft chest | B | exact |  |
-| 1800 | Phone code | B | exact |  |
-| 1942 | Arcade cabinet | B | exact |  |
-| 1997 | Spamton | B | exact |  |
-| 2112 | Rush | B | exact |  |
-| 2137 | Polish funny number | B | exact |  |
-| 2358 | 2 minutes to midnight | B | exact |  |
-| 2425 | SpongeBob funnier than 24 | B | exact |  |
-| 2763 | Dream Island BFDI | B | exact |  |
-| 3456 | Minecraft double chest | B | exact |  |
-| 3678 | Anti-Fallacy slice | B | exact, contains |  |
-| 4040 | Tennis term | B | exact |  |
-| 5309 | Jenny | B | exact |  |
-| 5772 | Gamma slice | B | exact, contains |  |
-| 20020 | Football | B | exact |  |
-| 29032 | Mt. Everest | B | exact |  |
-| 51413 | Reverse Pi slice | B | exact, contains |  |
-| 112263 | JKF thriller series (as supplied) | B | exact |  |
-| 118118 | UK directory enquiry | B | exact |  |
-| 142143 | Valentines Date | B | exact |  |
-| 143637 | Eternal Love | B | exact |  |
-| 214143 | Valentines Date | B | exact |  |
-| 308225 | Logarithmic Number.MAX_VALUE | B | exact |  |
-| 318008 | Boobie | B | exact |  |
-| 379009 | Google | B | exact |  |
-| 401000 | Retirement 401K | B | exact |  |
-| 456123 | Star Wars watch order | B | exact |  |
-| 580085 | Stroboobgrammatic | B | exact |  |
-| 600613 | Google | B | exact |  |
-| 675309 | Jenny | B | exact |  |
-| 800813 | Boobie | B | exact |  |
-| 867530 | Jenny | B | exact |  |
-| 951413 | Reverse Pi slice | B | exact |  |
-| 005 | A Lovely Pear, Bull of Heaven | C | contains |  |
-| 008 | Boo | C | contains |  |
-| 14 | Hi | C | exact |  |
-| 36 | Anti-Fallacy slice | C | exact |  |
-| 37 | Most picked numbers | C | exact |  |
-| 49 | San Francisco | C | exact |  |
-| 53 | Gomi | C | exact |  |
-| 55 | Five Five | C | contains |  |
-| 61 | New Meme | C | exact |  |
-| 71 | 7–1 loss | C | exact |  |
-| 73 | Most picked numbers | C | exact |  |
-| 83 | :3 | C | exact |  |
-| 88 | Serious Shit | C | exact |  |
-| 92 | vortrox | C | exact |  |
-| 113 | French hip-hop group | C | exact |  |
-| 141 | Sqrt(2) slice | C | exact |  |
-| 142 | Cyclic slice | C | exact |  |
-| 177 | Calendar emoji | C | exact |  |
-| 214 | 32-bit Limit slice | C | exact |  |
-| 227 | Sitcom | C | exact |  |
-| 265 | Pi (2) slice | C | exact |  |
-| 299 | Self-Traitor, Bull of Heaven | C | exact |  |
-| 308 | Antimatter | C | exact |  |
-| 310 | ΩΣPx0(2^18×5^18)p*k*k*k, Bull of Heaven | C | exact |  |
-| 347 | Eat | C | exact |  |
-| 348 | Farewell | C | exact |  |
-| 353 | To Fill The Mouth Of Their Monster, Bull of Heaven | C | exact |  |
-| 367 | Anti-Fallacy slice | C | exact |  |
-| 387 | Karambit Blue Gem | C | exact |  |
-| 413 | Reverse Pi slice | C | exact |  |
-| 455 | Ass | C | exact |  |
-| 521 | Geometry Dash list challenge | C | exact |  |
-| 577 | Gamma slice | C | exact |  |
-| 602 | Molar slice | C | exact |  |
-| 615 | @everyone | C | exact |  |
-| 617 | Mili | C | exact |  |
-| 628 | Tau slice | C | exact |  |
-| 662 | Planck slice | C | exact |  |
-| 667 | Gravitational slice | C | exact |  |
-| 693 | ln(2) slice | C | exact |  |
-| 707 | LOL | C | exact |  |
-| 717 | Calendar emoji | C | exact |  |
-| 776 | Fire Emblem Thracia | C | exact |  |
-| 800 | Boo | C | exact |  |
-| 833 | :33 | C | exact |  |
-| 993 | Egg | C | exact |  |
-| 1212 | Colorless Rainbow | C | exact |  |
-| 1300 | Reading Writing Hotline | C | exact |  |
-| 1313 | Cancelled Star Wars game | C | exact |  |
-| 1414 | Hi hi | C | exact | root2 |
-| 1707 | Calendar emoji | C | exact |  |
-| 1738 | Trap Queen | C | exact |  |
-| 1759 | Trash | C | exact |  |
-| 2121 | No I'm Not | C | exact |  |
-| 3308 | e308 | C | exact |  |
-| 3343 | ΩΣPx0(2^18×5^18)p*k*k*k, Bull of Heaven | C | exact |  |
-| 3475 | Eats | C | exact |  |
-| 4126 | Super Sonic | C | exact |  |
-| 5252 | Two of Spades | C | exact |  |
-| 5353 | Double Gomi | C | exact |  |
-| 5555 | KingSammelot | C | exact |  |
-| 5555 | Four Fives | C | contains |  |
-| 6161 | Double New Meme | C | exact |  |
-| 7143 | The Evil One | C | exact |  |
-| 07734 | Hell | C | contains | hell |
-| 8333 | Kitty Power | C | exact |  |
-| 8383 | Kitty Power | C | exact |  |
-| 8686 | Restaurant's Closed | C | exact | eightysix |
-| 8686 | Eighty-Six | C | exact | eightysix |
-| 9595 | Kachow | C | exact |  |
-| 12359 | Self-Traitor, Bull of Heaven | C | exact |  |
-| 18308 | Infinity | C | exact |  |
-| 31718 | Baldi's basics | C | exact |  |
-| 55555 | KingSammelot | C | exact |  |
-| 55555 | Five Fives | C | contains |  |
-| 58008 | Boob | C | exact | boob |
-| 80085 | Boob | C | exact | boob |
-| 83333 | :3333 | C | exact |  |
-| 114514 | Asian meme number | C | exact |  |
-| 121212 | Hawaii | C | exact |  |
-| 141414 | Eager Greeting | C | exact |  |
-| 144144 | Super Gross | C | exact |  |
-| 179308 | Big Crunch | C | exact |  |
-| 183308 | Big Crunch | C | exact |  |
-| 212121 | You stupid | C | exact |  |
-| 247365 | Calendar | C | exact | calendar |
-| 251331 | YMCA | C | exact |  |
-| 251451 | Double Cadence | C | exact |  |
-| 331144 | Doubled Pi | C | exact |  |
-| 337402 | Pastaslop | C | exact |  |
-| 348348 | Bye Bye | C | exact |  |
-| 365247 | Calendar | C | exact | calendar |
-| 451251 | Double Cadence | C | exact |  |
-| 451451 | Double Fahrenheit | C | exact |  |
-| 525252 | King of Hearts | C | exact |  |
-| 535353 | Triple Gomi | C | exact |  |
-| 555555 | KingSammelot | C | exact |  |
-| 616161 | Triple New Meme | C | exact |  |
-| 618618 | Gargantua | C | exact |  |
-| 676767 | Six-Seven | C | exact | sixseven |
-| 707707 | LMAO | C | exact |  |
-| 833333 | Felis Catus | C | exact |  |
-| 838383 | Felis Catus | C | exact |  |
-| 868686 | Ruby Tuesdays | C | exact | eightysix |
-| 868686 | Eighty-Six | C | exact | eightysix |
-| 959595 | Piston Cup | C | exact |  |
-| 993993 | Double Yolk | C | exact |  |
-| 250 | Alpha slice | D |  |  |
-| 299 | Light slice | D |  |  |
-| 500 | Call me it | D |  |  |
-| 2502 | Alpha slice | D |  |  |
-| 25029 | Alpha slice | D |  |  |
-| 250291 | Alpha slice | D |  |  |
-| 602223 | Avogadro | D |  |  |
-
-## Excluded — explicit rejection
-
-| Number | Reference | Tier | Matching | Existing token family |
-| --- | --- | --- | --- | --- |
-| 112 | Fibonacci slice | Rejected |  |  |
-| 999999 | Hexa Nine | Rejected |  |  |
+Pi (2) is a continuation (265358), Reverse Pi reverses prefixes, and Alpha has no verified meaning; these are borderline/noncanonical rather than true forward slices. Avogadro/Molar is one reference; merge aliases in eventual migration. Existing standalone endpoints for Light and Cyclic are not evidence that shorter prefixes exist. No promotions applied.
 
 ## Review chunks
 

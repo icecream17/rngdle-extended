@@ -1,0 +1,1004 @@
+{
+  "sourceBlob": "e75ca942a3f48bc79fc1163a970e487fadea5bdf8ec9101b8341b2b1303d9d07",
+  "version": 28,
+  "total": 1000000,
+  "badgeCount": 497,
+  "changedCounts": [],
+  "cuts": [
+    3342,
+    11940,
+    23410,
+    47864,
+    88212,
+    358369,
+    33367743
+  ],
+  "bounds": [
+    {
+      "p": 0.01,
+      "rank": 9999,
+      "cut": 3342,
+      "less": 9992,
+      "equal": 33,
+      "greater": 989975
+    },
+    {
+      "p": 0.5,
+      "rank": 499999,
+      "cut": 11940,
+      "less": 499983,
+      "equal": 31,
+      "greater": 499986
+    },
+    {
+      "p": 0.75,
+      "rank": 749999,
+      "cut": 23410,
+      "less": 749993,
+      "equal": 13,
+      "greater": 249994
+    },
+    {
+      "p": 0.9,
+      "rank": 899999,
+      "cut": 47864,
+      "less": 899999,
+      "equal": 2,
+      "greater": 99999
+    },
+    {
+      "p": 0.95,
+      "rank": 949999,
+      "cut": 88212,
+      "less": 949999,
+      "equal": 1,
+      "greater": 50000
+    },
+    {
+      "p": 0.99,
+      "rank": 989999,
+      "cut": 358369,
+      "less": 989999,
+      "equal": 1,
+      "greater": 10000
+    },
+    {
+      "p": 0.9999,
+      "rank": 999899,
+      "cut": 33367743,
+      "less": 999899,
+      "equal": 1,
+      "greater": 100
+    }
+  ],
+  "tierCounts": [
+    10025,
+    489989,
+    249992,
+    149995,
+    49999,
+    40000,
+    9900,
+    100
+  ],
+  "cap": 477465312,
+  "sum": 45191171443,
+  "mean": 45191.171443,
+  "uniqueScores": 115355,
+  "refChecks": 10319,
+  "strictChecks": 4630414,
+  "edgeChecks": 5607643,
+  "top": [
+    [
+      1,
+      347567182
+    ],
+    [
+      2,
+      238732656
+    ],
+    [
+      6,
+      209564352
+    ],
+    [
+      5,
+      197926127
+    ],
+    [
+      0,
+      189032926
+    ],
+    [
+      3,
+      159797480
+    ],
+    [
+      4,
+      159373002
+    ],
+    [
+      7,
+      150375485
+    ],
+    [
+      9,
+      141917756
+    ],
+    [
+      8,
+      135382836
+    ],
+    [
+      999999,
+      129387048
+    ],
+    [
+      777777,
+      116170838
+    ],
+    [
+      142857,
+      114955010
+    ],
+    [
+      2000,
+      111813966
+    ],
+    [
+      101,
+      109705381
+    ],
+    [
+      273,
+      106958527
+    ],
+    [
+      360,
+      106538836
+    ],
+    [
+      777,
+      106322212
+    ],
+    [
+      51,
+      105053864
+    ],
+    [
+      404,
+      104974807
+    ],
+    [
+      1984,
+      103904815
+    ],
+    [
+      1337,
+      103900772
+    ],
+    [
+      7734,
+      103865866
+    ],
+    [
+      882246,
+      101384645
+    ],
+    [
+      228,
+      100326164
+    ],
+    [
+      299792,
+      100240347
+    ],
+    [
+      451,
+      100174679
+    ],
+    [
+      3435,
+      100172108
+    ],
+    [
+      1969,
+      100022610
+    ],
+    [
+      16384,
+      88362408
+    ],
+    [
+      131072,
+      88353781
+    ],
+    [
+      32768,
+      88353230
+    ],
+    [
+      524288,
+      88351293
+    ],
+    [
+      65536,
+      88343721
+    ],
+    [
+      262144,
+      88340878
+    ],
+    [
+      65537,
+      73315442
+    ],
+    [
+      42,
+      69216545
+    ],
+    [
+      666666,
+      66201807
+    ],
+    [
+      8192,
+      63421061
+    ],
+    [
+      666,
+      62868624
+    ],
+    [
+      300,
+      56140845
+    ],
+    [
+      727,
+      55290720
+    ],
+    [
+      420,
+      55231473
+    ],
+    [
+      911,
+      54861078
+    ],
+    [
+      365,
+      54220494
+    ],
+    [
+      420420,
+      54027766
+    ],
+    [
+      911911,
+      54014633
+    ],
+    [
+      365365,
+      53968299
+    ],
+    [
+      262145,
+      51075914
+    ],
+    [
+      32769,
+      50934332
+    ],
+    [
+      4096,
+      50422247
+    ],
+    [
+      16385,
+      50255314
+    ],
+    [
+      727727,
+      50226804
+    ],
+    [
+      1477,
+      50168925
+    ],
+    [
+      8193,
+      50074741
+    ],
+    [
+      131073,
+      50059935
+    ],
+    [
+      2048,
+      50041504
+    ],
+    [
+      36787,
+      50031162
+    ],
+    [
+      367879,
+      50028353
+    ],
+    [
+      247365,
+      50027794
+    ],
+    [
+      365247,
+      50027594
+    ],
+    [
+      69420,
+      50023254
+    ],
+    [
+      42069,
+      50018856
+    ],
+    [
+      21474,
+      50013720
+    ],
+    [
+      57721,
+      50008444
+    ],
+    [
+      214748,
+      50007321
+    ],
+    [
+      577215,
+      50006533
+    ],
+    [
+      100,
+      44093473
+    ],
+    [
+      67,
+      42095163
+    ],
+    [
+      1024,
+      41247059
+    ],
+    [
+      256,
+      40382961
+    ],
+    [
+      1210,
+      39925987
+    ],
+    [
+      69,
+      39475527
+    ],
+    [
+      823543,
+      39302838
+    ],
+    [
+      696969,
+      39273723
+    ],
+    [
+      100000,
+      39193660
+    ],
+    [
+      10,
+      39058313
+    ],
+    [
+      13,
+      39032873
+    ],
+    [
+      676767,
+      38837485
+    ],
+    [
+      86,
+      38804006
+    ],
+    [
+      424242,
+      38719854
+    ],
+    [
+      10000,
+      37969001
+    ],
+    [
+      80085,
+      37192359
+    ],
+    [
+      6969,
+      35150427
+    ],
+    [
+      868686,
+      34884475
+    ],
+    [
+      6767,
+      34692919
+    ],
+    [
+      8008,
+      34685565
+    ],
+    [
+      1414,
+      34632557
+    ],
+    [
+      1123,
+      34329125
+    ],
+    [
+      11235,
+      34208944
+    ],
+    [
+      112358,
+      34204476
+    ],
+    [
+      8686,
+      33893300
+    ],
+    [
+      4242,
+      33853982
+    ],
+    [
+      2020,
+      33843583
+    ],
+    [
+      563,
+      33491431
+    ],
+    [
+      6626,
+      33444966
+    ],
+    [
+      6022,
+      33389822
+    ],
+    [
+      21200,
+      33385803
+    ],
+    [
+      14142,
+      33374504
+    ],
+    [
+      1618,
+      33370782
+    ]
+  ],
+  "counts": {
+    "len1": 10,
+    "len2": 90,
+    "len3": 900,
+    "len4": 9000,
+    "len5": 90000,
+    "len6": 900000,
+    "dig0": 1,
+    "dig1": 1,
+    "dig2": 1,
+    "dig3": 1,
+    "dig4": 1,
+    "dig5": 1,
+    "dig6": 1,
+    "dig7": 1,
+    "dig8": 1,
+    "dig9": 1,
+    "colossal": 999,
+    "maximum": 1,
+    "even": 500000,
+    "odd": 500000,
+    "div3": 333334,
+    "div7": 142858,
+    "div9": 111112,
+    "div11": 90910,
+    "div12": 83334,
+    "div13": 76924,
+    "digitsdiv3": 4096,
+    "digitsdiv4": 729,
+    "lucky7": 468559,
+    "void": 597870,
+    "ghost": 323848,
+    "el1": 354294,
+    "el2": 354294,
+    "el3": 354294,
+    "el4": 354294,
+    "el5": 354294,
+    "el6": 354294,
+    "el7": 354294,
+    "el8": 354294,
+    "el9": 354294,
+    "lowball": 15625,
+    "highroller": 19530,
+    "binary": 64,
+    "repunit": 6,
+    "flush": 35145,
+    "alternator": 35145,
+    "feather": 37500,
+    "blackjack": 39662,
+    "tenner": 2997,
+    "heavy": 5005,
+    "heavier": 210,
+    "heaviest": 1,
+    "spy": 99,
+    "balanced": 51036,
+    "echo": 999,
+    "grounded": 399996,
+    "groundedextreme": 10452,
+    "liftoff": 499995,
+    "liftoffextreme": 20769,
+    "gapone": 188887,
+    "neighbors": 896109,
+    "neighborchain": 448,
+    "homog": 45,
+    "duality": 4617,
+    "trinity": 79056,
+    "quartet": 344736,
+    "hetero": 168561,
+    "firefly": 1215,
+    "zipper": 405,
+    "snake": 47139,
+    "pair": 831429,
+    "cpair": 402129,
+    "twopair": 265518,
+    "ctwopair": 25272,
+    "threepair": 9720,
+    "cthreepair": 729,
+    "framedpair": 227448,
+    "frameddouble": 6561,
+    "kind3": 149886,
+    "kind4": 11853,
+    "kind5": 504,
+    "framed3": 15309,
+    "framed4": 729,
+    "run3": 35919,
+    "run4": 2700,
+    "run5": 180,
+    "run6": 9,
+    "fullhouse": 41715,
+    "cfullhouse": 3321,
+    "hop2": 335700,
+    "hop3": 18810,
+    "miniecho": 27000,
+    "rhyme": 53406,
+    "bookends": 9990,
+    "mirrorbook": 9990,
+    "pairedbook": 8991,
+    "pocket": 47088,
+    "pal": 1999,
+    "strobo": 199,
+    "cascade": 30,
+    "waterfall": 35,
+    "asc": 456,
+    "dec": 837,
+    "steps": 4995,
+    "slopes": 7992,
+    "mountain": 16992,
+    "valley": 23817,
+    "mesa": 63762,
+    "canyon": 84432,
+    "hills": 136950,
+    "roller": 114381,
+    "dunes": 285090,
+    "seq3": 58287,
+    "seq4": 3860,
+    "straight": 220,
+    "seq6": 9,
+    "royal": 20,
+    "sflush": 69,
+    "evensp": 116,
+    "evenabs": 1099,
+    "turtle": 2773,
+    "scramble": 4401,
+    "miniscr": 172077,
+    "metronome": 5847,
+    "crescendo": 161,
+    "con2": 998,
+    "con2c": 387897,
+    "con3": 97,
+    "con3c": 29234,
+    "con4": 8,
+    "con4c": 1900,
+    "clean": 100000,
+    "void2": 35919,
+    "century": 9999,
+    "semicent": 10000,
+    "void3": 2700,
+    "millennium": 999,
+    "semimill": 1000,
+    "void4": 180,
+    "epoch": 99,
+    "semiepoch": 100,
+    "void5": 9,
+    "eon": 9,
+    "semieon": 10,
+    "semiclean": 100000,
+    "quarter": 10000,
+    "threeq": 10000,
+    "nine2": 10000,
+    "nine3": 1000,
+    "nine4": 100,
+    "nine5": 10,
+    "pi3": 3999,
+    "pi4": 300,
+    "pi5": 20,
+    "pi": 4,
+    "e3": 3999,
+    "e4": 300,
+    "e5": 20,
+    "e": 4,
+    "tau4": 300,
+    "tau5": 20,
+    "tau": 3,
+    "phi4": 300,
+    "phi5": 20,
+    "phi": 3,
+    "root24": 299,
+    "root25": 20,
+    "root2": 3,
+    "nice": 49401,
+    "nice4": 299,
+    "nicex": 3,
+    "bot": 3999,
+    "botx": 2,
+    "mean": 49401,
+    "mean4": 299,
+    "meanx": 3,
+    "wysi": 3979,
+    "wysi4": 560,
+    "wysix": 2,
+    "exactmeme": 26,
+    "s67": 49401,
+    "s6767": 299,
+    "s67x": 3,
+    "jp3": 3700,
+    "jp4": 280,
+    "jp5": 19,
+    "jp6": 1,
+    "jpx": 1,
+    "devil": 3700,
+    "devilx": 2,
+    "leet": 300,
+    "leetx": 1,
+    "hell": 300,
+    "hellx": 1,
+    "hello": 9,
+    "boob": 300,
+    "boob85": 20,
+    "boob58": 20,
+    "boobx": 3,
+    "em": 3999,
+    "emx": 2,
+    "err": 3979,
+    "errx": 1,
+    "ori": 3979,
+    "orix": 1,
+    "cal": 3999,
+    "always": 2,
+    "calx": 2,
+    "e86": 49401,
+    "e86x": 3,
+    "bb": 300,
+    "orwell": 1,
+    "agent": 2889,
+    "funny2": 60,
+    "funny1": 2,
+    "cyclic": 1,
+    "pow2": 1000,
+    "pow3": 100,
+    "pow4": 32,
+    "pow5": 16,
+    "pow6": 10,
+    "pow7": 8,
+    "pow8": 6,
+    "pow9": 5,
+    "pow10": 4,
+    "pow11": 4,
+    "pow12": 4,
+    "pow13": 3,
+    "pow14": 3,
+    "pow15": 3,
+    "pow16": 3,
+    "pow17": 3,
+    "pow18": 3,
+    "pow19": 3,
+    "ouro": 7,
+    "base2": 20,
+    "base3": 13,
+    "base5": 9,
+    "base7": 8,
+    "base10": 6,
+    "fib": 30,
+    "lucas": 29,
+    "catalan": 13,
+    "factorial": 9,
+    "primorial": 8,
+    "tri": 1414,
+    "pronic": 1000,
+    "penta": 817,
+    "hexa": 708,
+    "tetra": 181,
+    "taxi": 43,
+    "narc": 21,
+    "factorion": 4,
+    "auto": 12,
+    "happy": 143070,
+    "harshad": 95427,
+    "smith": 29928,
+    "prime": 78498,
+    "mersenne": 7,
+    "fermat": 5,
+    "wilson": 3,
+    "twin": 16337,
+    "cousin": 16287,
+    "sexy": 29872,
+    "safe": 4324,
+    "sophie": 7746,
+    "cunn3": 1187,
+    "cunn4": 159,
+    "emirp": 11184,
+    "palprime": 113,
+    "reptend": 29500,
+    "twinsand": 8169,
+    "terminating": 99,
+    "sqfree": 607926,
+    "ppower": 236,
+    "semi": 210035,
+    "sphenic": 206964,
+    "deficient": 752451,
+    "abundant": 247544,
+    "veryabundant": 20176,
+    "perfect": 4,
+    "y2k": 300,
+    "y2kx": 1,
+    "moon": 300,
+    "moonx": 1,
+    "f451": 3999,
+    "f451x": 1,
+    "a51": 49401,
+    "a51x": 1,
+    "konami": 300,
+    "konamix": 1,
+    "lightspeed": 1,
+    "avo": 300,
+    "avox": 3,
+    "abs0": 3999,
+    "abs0x": 1,
+    "boil": 7956,
+    "dstair": 120,
+    "sandwich": 66420,
+    "cshift": 1863,
+    "rotdiv": 8,
+    "sumpairs": 5585,
+    "complement": 999,
+    "oddone": 1458,
+    "almostpal": 42930,
+    "almostecho": 25920,
+    "primedig": 5460,
+    "compdig": 5460,
+    "cubedig": 729,
+    "sqdig": 4096,
+    "halfdiv": 6631,
+    "ladder": 13830,
+    "ladderdown": 2977,
+    "fibchain": 119,
+    "twotriples": 810,
+    "heavymetal": 20,
+    "sqprod": 57240,
+    "per3": 222224,
+    "per5": 31592,
+    "per7": 2450,
+    "aper3": 194445,
+    "binpal": 2000,
+    "fibbin": 17711,
+    "cubesum": 4354,
+    "powerdifference": 8472,
+    "pyth": 721371,
+    "primitivepyth": 87881,
+    "foursq": 166664,
+    "hcn": 38,
+    "super": 31,
+    "weird": 1765,
+    "practical": 97384,
+    "carmichael": 43,
+    "euler2": 114,
+    "revdiv": 6,
+    "digdiv": 29950,
+    "sqtwice": 112267,
+    "totsq": 9060,
+    "powerful": 2026,
+    "humble": 1272,
+    "rough": 120759,
+    "hexwords": 269,
+    "hexwordx": 17,
+    "hexword5": 7,
+    "hexalpha": 8034,
+    "readablebytes": 9120,
+    "meaningfulbytes": 400,
+    "lightmode": 7428,
+    "primemosaic": 7980,
+    "doubleidentity": 140,
+    "average": 7492,
+    "digitsymphony": 15250,
+    "multilingual": 600,
+    "binaryrainbow": 18548,
+    "colorless": 100,
+    "idempotent": 2,
+    "vampire": 155,
+    "namedcolor": 31,
+    "purehue": 594,
+    "binaryblaze": 23787,
+    "binaryinferno": 1000,
+    "darkmode": 17152,
+    "unicodesoul": 1821,
+    "romanmirror": 18,
+    "digitquine": 3,
+    "digitalfossil": 37,
+    "disarium": 8,
+    "munchausen": 1,
+    "polydiv4": 41625,
+    "polydiv5": 8250,
+    "polydiv6": 1200,
+    "juggler": 18967,
+    "pentomino": 304,
+    "kaprekarfixed": 4,
+    "ctwotriples": 81,
+    "noscope": 1,
+    "fullcircle": 2777,
+    "xbox": 3999,
+    "con2two": 26452,
+    "primesum": 546,
+    "starnumber": 408,
+    "amicable": 82,
+    "trimorphic": 61,
+    "kaprekarnumber": 49,
+    "leyland": 35,
+    "dodecahedral": 59,
+    "octahedral": 113,
+    "icosahedral": 73,
+    "subfactorial": 8,
+    "harmonicdivisor": 30,
+    "partitionnumber": 60,
+    "zuckerman": 467,
+    "limit325": 20,
+    "limit32": 2,
+    "antifallacy5": 20,
+    "antifallacy": 2,
+    "fibslice4": 300,
+    "fibslice5": 20,
+    "fibslice": 3,
+    "gamma5": 20,
+    "gamma": 2,
+    "grav4": 300,
+    "grav5": 20,
+    "grav": 3,
+    "ln24": 300,
+    "ln25": 20,
+    "ln2": 3,
+    "planck4": 300,
+    "planck5": 20,
+    "planck": 3,
+    "reverseengineer": 6,
+    "lychrelescape": 3206,
+    "oddreflection": 18720,
+    "mirrorsquare": 1094,
+    "mirrorcube": 20,
+    "mirrorpower": 65,
+    "primarypseudo": 5,
+    "hexnums": 100000,
+    "palbase3": 2097,
+    "palbase4": 1996,
+    "palbase5": 2219,
+    "palbase6": 2061,
+    "palbase7": 2809,
+    "palbase8": 2456,
+    "palbase9": 2090,
+    "hexpal": 4145,
+    "hexrep": 59,
+    "baserep": 1821,
+    "basepal3": 2814,
+    "basepal4": 271,
+    "basepal5": 69,
+    "basepal6": 6,
+    "basepal7": 2,
+    "ternbalance": 24284,
+    "tern01": 8192,
+    "base01_4": 1024,
+    "base01_5": 512,
+    "base01_6": 256,
+    "base01_7": 256,
+    "base01_8": 128,
+    "base01_9": 128,
+    "base01_16": 32,
+    "binecho": 1048,
+    "repdigitunlimited": 830001,
+    "repdigitfactor": 270,
+    "notrepdigitfactor": 169999,
+    "missingvowel": 30101,
+    "unearthedfossil": 8,
+    "powersum4": 459,
+    "powersum5": 114,
+    "powersum6": 43,
+    "powersum7": 25,
+    "powersum8": 14,
+    "powersum9": 9,
+    "powersum10": 5,
+    "powersum11": 5,
+    "powersum12": 4,
+    "powersum13": 2,
+    "powersum14": 2,
+    "powersum15": 2,
+    "powersum16": 2,
+    "powersum17": 2,
+    "powersum18": 2,
+    "basestep4": 1,
+    "basestep5": 4,
+    "basestep6": 9,
+    "basestep7": 16,
+    "basestep8": 22,
+    "basestep9": 28,
+    "basestep16": 47,
+    "missinge": 380,
+    "missingboth": 30,
+    "norepeats": 16,
+    "longname": 6237,
+    "primepermutations": 150660,
+    "primeassembly": 20760,
+    "primeconvention": 6360,
+    "primelegion": 1440,
+    "primesupreme": 720,
+    "squareanagram": 145819,
+    "cubeanagram": 17692,
+    "poweranagram4": 4749,
+    "poweranagram5": 1845,
+    "poweranagram6": 818,
+    "poweranagram7": 984,
+    "poweranagram8": 644,
+    "poweranagram9": 303,
+    "poweranagram10": 64,
+    "poweranagram11": 76,
+    "poweranagram12": 196,
+    "poweranagram13": 23,
+    "poweranagram14": 119,
+    "poweranagram15": 119,
+    "poweranagram16": 29,
+    "poweranagram17": 299,
+    "poweranagram18": 179,
+    "poweranagram19": 179
+  },
+  "chunks": [
+    "7ed7fe3c25baf4cd16d173e1a8bb782a1d2c6f8369144ed6e30356b9345bef1f",
+    "64fe515495415509f495d882577f26ebf892c03710b1ef9e85c638ad8ae7b2bd",
+    "b75188f40329cc7ecf49e774b9a6f5ad3ee146ef08c2bd176f33428042014cc2",
+    "a5c5529a85e9d8a5127257c2ef0b2be293325ff3a5288cbd19202c765aa82efe",
+    "80da9994a2a0f8615ae8dca68bb863c4fd175e8a4a4e72f8304198a75d8cfcf7",
+    "f50e72e18d661145bbf57db29cc9b224c3aba3344ebecbef327dfda07adfb896",
+    "275616ea669d3779f8bb916b898405f4775820f6114a95c9bf41648186f4328a",
+    "53d8ba06b832e8dc16281dc4ae2d6cf3bf25a4afd72784270467fa1a6cff49c0",
+    "c01c2527ef12fb3381dd7437ed14ae6eb95ab3dfb7d56b3b7c904332c459e86a",
+    "e6343847f85086f05bed1a24bb2fa766c3d420075d8e612cc7c74a0845ec3a61"
+  ]
+}

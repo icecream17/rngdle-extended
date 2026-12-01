@@ -1,2 +1,4 @@
 .rngdle-cache/
 badge-profile*.local.json
+
+*.local.json

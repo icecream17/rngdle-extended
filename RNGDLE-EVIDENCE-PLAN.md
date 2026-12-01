@@ -180,3 +180,13 @@ P3.11 and P3.16 no extra presentation (existing text sufficient). P3.12 implemen
 - P3.20 Kaprekar Fixed Point: color corresponding digit occurrences across descending/ascending rows, retain subtraction equation.
 - P3.21 Prime permutations: optional compact list of actual distinct prime permutations, capped with expansion, rather than only count.
 - P3.22 Lychrel Escape: expandable full reverse-and-add witness, default first and last steps only.
+
+#### P3 approved visual follow-up
+Implemented gradient D using existing theme-aware rarity colors, separate mirror partner mapping [3,2,3,2,5,4], 20% inward steps capped at 40%; categorical palette unchanged. Mirror Bookends blends toward opposite side. P3.17 selectable binary patterns with one row of three hard-split background bands (start index modulo 3, stronger start marker); P3.18 colored suffix equations; P3.19 padded 20-bit selectable row and numbered triangular grid, no nonexistent cells; P3.20 colored sorted subtraction; P3.21 first eight actual prime permutations plus expandable remainder; P3.22 expandable exact BigInt steps. Syntax checked, real browser untested. Tests: 12321, 123321, 65535, 123421; Binary Rainbow 135902,135918,135926; suffix 76,24; Pentomino 31,47,55; fixed point 6174,495; prime permutations 101267 (53),123479 (148); Lychrel 10677 (53 steps),10833 (54),10911 (55). Independent scans verified rainbow/pentomino/prime counts and reverse-add examples. No scoring changes.
+#### Further P3 proposals (pending)
+- P3.23 Hex word evidence: highlight exact matched word rather than surrounding hex digits; use actual predicate witness.
+- P3.24 Strobogrammatic: show rotation mapping 6↔9 and fixed digits, preferably rotated row with corresponding colors, not another plain equation.
+- P3.25 Right triangle: small proportional triangle with leg/hypotenuse labels; primitive case optional coprimality note only if not redundant.
+- P3.26 Smith: link digit-sum terms to corresponding prime factors, including repeated factors; replace plain equation.
+- P3.27 Reptend: show actual recurring decimal block with compact truncation and period length, expandable if long.
+- P3.28 Digital Fossil/Unearthed Fossil: link actual matching digits across square/root evidence, retain strict final-digit exclusion.

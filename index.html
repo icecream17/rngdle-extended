@@ -602,7 +602,7 @@ B('','zuckerman','Zuckerman Number','At least two digits, no zero digits, divisi
 ...slices('ln2','ln2','ln(2)','ln(2)','693147',4),
 ...slices('planck','planck','Planck','Planck constant (SI)','662607',4),
 B('','reverseengineer','Reverse Engineer','Multiplication by an integer greater than 1 reverses its decimal digits.',x=>x.n>0&&reversed(x)>x.n&&reversed(x)%x.n===0),
-B('','lychrelescape','Lychrel Escape','First reaches a palindrome after 50–100 reverse-and-add iterations.',x=>mirrorEscape(x)),
+B('','lychrelescape','Lychrel Recoil','First reaches a palindrome after 50–100 reverse-and-add iterations.',x=>mirrorEscape(x)),
 B('','oddreflection','Odd Reflection','No trailing zero; adding its decimal reversal produces only odd digits.',x=>x.n%10!==0&&/^[13579]+$/.test(String(mirrorSum(x)))),
 ...F('mirror powers',[
  ['mirrorsquare','Mirror Square','Adding its decimal reversal produces a perfect square greater than 1.',x=>MIRROR_POWERS[0].has(mirrorSum(x))],
@@ -1325,7 +1325,7 @@ function badgeDetail(b,x){
  const {n,d,s,L,sum}=x,id=b.id,p=d.reduce((a,v)=>a*v,1),out=[];
  const line=t=>out.push(String(t));
  if(/^(prime|mersenne|fermat|wilson|twin|cousin|sexy|safe|sophie|cunn[34]|emirp|palprime|reptend|smith|terminating|sqfree|ppower|semi|sphenic|deficient|abundant|veryabundant|perfect|hcn|super|weird|practical|carmichael|euler2|powerful|humble|rough|primorial|totsq)$/.test(id)){
- let m=n,f=[];while(m>1){f.push(spf[m]);m/=spf[m]}if(['sqfree','ppower','powerful'].includes(id)&&n>1){const terms=[...new Set(f)].map(p=>p+'^'+f.filter(v=>v===p).length);line(n+' = '+terms.join(' × '))}else if(!isP(n))line(n>1?n+' = '+f.join(' × '):'1 has no prime factors');if(id==='smith')line('Digit sum: '+sum+' = '+f.map(sd).join(' + '))}
+ let m=n,f=[];while(m>1){f.push(spf[m]);m/=spf[m]}if(['sqfree','ppower','powerful'].includes(id)&&n>1){const terms=[...new Set(f)].map(p=>p+'^'+f.filter(v=>v===p).length);line(n+' = '+terms.join(' × '))}else if(!isP(n))line(n>1?n+' = '+f.join(' × '):'1 has no prime factors');}
  if(['twin','cousin','sexy'].includes(id)){const k={twin:2,cousin:4,sexy:6}[id];line('Prime partners: '+[n-k,n+k].filter(isP8).join(', '))}
  if(id==='twinsand')line('Prime neighbors: '+(n-1)+', '+(n+1));
  if(id==='safe')line('(p − 1) / 2 = '+((n-1)/2)+' (prime)');
@@ -1358,7 +1358,7 @@ function badgeDetail(b,x){
 
  
  if(id==='powerdifference'){const [a,c,k]=POWER_DIFFERENCE_WITNESS.get(n);line(a+'^'+k+' − '+c+'^'+k+' = '+n)}
- if(id==='digitalfossil')line(n+'^2 = '+n*n);
+
  if(id==='disarium')line(d.map((v,i)=>v+'^'+(i+1)).join(' + ')+' = '+n);
  if(id==='munchausen')line(d.map(v=>v?v+'^'+v:'0').join(' + ')+' = '+n);
  if(/^polydiv[456]$/.test(id))for(let j=1;j<=+id.slice(-1);j++)line(s.slice(0,j)+' / '+j+' = '+(+s.slice(0,j)/j));
@@ -1385,7 +1385,7 @@ function badgeDetail(b,x){
  if(id==='primarypseudo'){let m=n,f=[];while(m>1){const p=spf[m];f.push(p);while(m%p===0)m/=p}line(f.map(p=>'1/'+p).concat('1/'+n).join(' + ')+' = 1')}
  if(id==='halfdiv'){const a=+s.slice(0,L/2),c=+s.slice(L/2);line(n+' / ('+a+' + '+c+') = '+n/(a+c))}
  if(['crescendo','metronome','ladder','ladderdown','fibchain','primemosaic'].includes(id)){const g=badgeEvidence(b,x),t=g.map(a=>+a.map(i=>s[i]).join(''));if(t.length>=3){line('Terms: '+t.join(', '));const ds=t.slice(1).map((v,i)=>v-t[i]);if(id==='crescendo')line('Common ratio: '+t[1]/t[0]);else if(id==='metronome')line('Common difference: '+ds[0]);else if(id==='ladder'||id==='ladderdown'){line('Differences: '+ds.join(', '));line('Second difference: '+(ds[1]-ds[0]))}else if(id==='fibchain')line('Each term is the sum of the preceding two');else line('Distinct primes: '+t.join(', '))}}
- if(id==='unearthedfossil')line(Math.sqrt(n)+'^2 = '+n);
+
  if(/^powersum\d+$/.test(id)){const k=+id.slice(8),[a,c]=POWER_SUMS.get(k).get(n);line(a+'^'+k+' + '+c+'^'+k+' = '+n)}
  if(id==='ternbalance'){const t=n.toString(3);line('Each ternary digit occurs '+t.length/3+' times')}
  if(['cascade','waterfall','neighborchain'].includes(id))line('Steps: '+d.slice(1).map((v,i)=>v-d[i]).join(', '));
@@ -1395,7 +1395,7 @@ function badgeDetail(b,x){
  return out;
 }
 
-const mirrorPartners=[3,2,3,2,5,4];
+const mirrorHueShift=[55,65,-85,-65,-45,-55];
 function evidencePalette(b){const tier=rarity(chance(b.id)),orders=[[3,2,4,1,5],[3,2,4,5,0],[4,1,5,3,0],[1,4,2,5,0],[2,3,1,5,0],[2,1,3,4,0]];return ['var(--col)',...orders[tier].map(i=>'var(--c'+i+')'),'var(--mut)']}
 function jugglerTimeline(x,colors){
  const d=x.d,L=d.length,max=Math.max(...d),last=Math.max(L-1,...d.map((v,i)=>i+v)),step=32,w=44+step*last,y=100,px=i=>22+step*i;
@@ -1416,9 +1416,10 @@ function jugglingFrame(d,t){
  for(let i=Math.floor(t)-max+1;i<=Math.floor(t);i++){const h=d[mod(i,L)];if(h===0||t>=i+h)continue;const u=(t-i)/h,a=hand(i),b=hand(i+h),rise=h<=2?12:12+93*(h*h-4)/(Math.max(3,max)**2-4);balls.push([a+(b-a)*u,132-4*rise*u*(1-u),mod(i,L)])}
  return balls;
 }
-function rainbowBits(t,p){const starts=[...t].flatMap((_,i)=>t.startsWith(p,i)?[i]:[]);return '<div class="evline" style="gap:1px">'+[...t].map((v,i)=>{const bands=[0,1,2].map(k=>{const j=starts.find(j=>j%3===k&&i>=j&&i<j+3);return j===undefined?'var(--card)':'color-mix(in srgb,var(--col) '+(i===j?65:35)+'%,var(--card))'});return '<span style="font:700 14px monospace;padding:6px 2px;border-radius:2px;background:linear-gradient(to bottom,'+bands.map((c,k)=>c+' '+(k*100/3)+'% '+((k+1)*100/3)+'%').join(',')+')" aria-label="Bit '+i+': '+v+'">'+v+'</span>'}).join('')+'</div>'}
+const rainbowColors=['#e5484d','#e88b25','#c3a600','#46a758','#12a6a6','#3984e8','#8559d9','#cf52a0'];
+function rainbowBits(t){const starts=Array.from({length:t.length-2},(_,i)=>i);return '<div style="display:flex;gap:1px;flex-wrap:nowrap;overflow-x:auto">'+[...t].map((v,i)=>{const bands=[0,1,2].map(k=>{const j=starts.find(j=>j%3===k&&i>=j&&i<j+3);return j===undefined?'var(--card)':rainbowColors[parseInt(t.slice(j,j+3),2)]});return '<span style="font:700 14px monospace;min-width:11px;text-align:center;padding:7px 1px;background:linear-gradient(to bottom,'+bands.map((c,k)=>c+' '+(k*100/3)+'% '+((k+1)*100/3)+'%').join(',')+');color:#fff;text-shadow:0 0 2px #000,0 1px 2px #000" aria-label="Bit '+i+': '+v+'">'+v+'</span>'}).join('')+'</div><div class="evline">'+rainbowColors.map((c,i)=>'<span style="border-bottom:4px solid '+c+';font:12px monospace">'+i.toString(2).padStart(3,'0')+'</span>').join('')+'</div>'}
 function toggleJuggling(e){
- const rb=e.target.closest?.('button[data-rainbow]');if(rb){const root=rb.closest('.rainbow-evidence');root.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===rb)));root.querySelector('.rainbow-bits').innerHTML=rainbowBits(root.dataset.bits,rb.dataset.rainbow);return}
+ const rot=e.target.closest?.('button[data-rotate]');if(rot){const target=rot.parentNode.querySelector('.strobo-turn');if(target.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)target.animate([{transform:'rotate(0deg)'},{transform:'rotate(180deg)'}],{duration:800,easing:'ease-in-out'});return}
  const pb=e.target.closest?.('button[data-pent]');if(pb){const root=pb.closest('.pent-evidence');root.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',String(b===pb));b.style.outline=b===pb?'2px solid var(--acc)':''});root.querySelectorAll('[data-pent-cell] rect').forEach(r=>{r.setAttribute('stroke',r.parentNode.dataset.pentCell===pb.dataset.pent?'var(--acc)':'none');r.setAttribute('stroke-width','3')});return}
 
  const btn=e.target.closest?.('button[data-juggle]');if(!btn)return;
@@ -1436,15 +1437,20 @@ function evidenceHTML(b,x){
  const decimalColors=b.fn.evidence?groups.map(()=>0):['almostpal','almostecho'].includes(b.id)?[6,1]:groups.map((_,i)=>i%6);
  const rows=[];
  const mirrorIds=['pal','strobo','pocket','mirrorbook','palprime'];
- const mirrorStyle=(t,g,split=false)=>{const p=[...new Set(g.flat())].sort((a,b)=>a-b),m=p.length;return p.map((v,j)=>{const depth=Math.min(j,m-1-j),strength=Math.min(40,20*depth),base=split&&j>=m/2?colors[1]:colors[0],partner=split?(j>=m/2?colors[0]:colors[1]):'var(--c'+mirrorPartners[rarity(chance(b.id))]+')';return 'color-mix(in srgb,'+base+' '+(100-strength)+'%,'+partner+')'})};
+ const mirrorStyle=(t,g,split=false)=>{const p=[...new Set(g.flat())].sort((a,b)=>a-b),m=p.length;return p.map((v,j)=>{const depth=Math.min(j,m-1-j),strength=t.length>6?depth/Math.max(1,Math.floor((m-1)/2)):depth/2,base=split&&j>=m/2?colors[1]:colors[0],tier=rarity(chance(b.id));if(split)return 'color-mix(in oklch,'+base+' '+(100-45*strength)+'%,'+(j>=m/2?colors[0]:colors[1])+')';return 'oklch(from '+base+' l '+(tier===0?'calc(c + '+(.08*strength)+')':'c')+' calc(h + '+(mirrorHueShift[tier]*strength)+'))'})};
  const halfGroups=t=>[ [...t].flatMap((_,i)=>i<Math.ceil(t.length/2)?[i]:[]),[...t].flatMap((_,i)=>i>=Math.ceil(t.length/2)?[i]:[]) ];
  const chips=(s,gs,indices,palette=colors,blendMirror=false)=>[...s].map((v,i)=>{const k=gs.findIndex(g=>g.includes(i));if(/\s/.test(v)&&k<0)return ' ';const mirror=blendMirror&&gs.length===2&&gs[0].length===gs[1].length+1&&gs[0].every((v,j)=>v===j)&&gs[1].every((v,j)=>v===gs[0].length+j)&&indices[0]===0&&indices[1]===1,mid=mirror&&i===Math.floor(s.length/2),shade=indices[k]===6&&palette===colors?('color-mix(in srgb,var(--mut),var(--col) '+Math.round(8+12*(1-Math.abs(2*i/(s.length-1||1)-1)))+'%)'):mid?'color-mix(in srgb,'+palette[0]+','+palette[1]+')':palette[indices[k]??0];return '<span class="evdigit'+(k>=0?' active':'')+'"'+(k>=0?' style="--ev:'+shade+';--ev-strength:'+(indices[k]===6&&palette===colors?'5%;--ev-border:color-mix(in srgb,var(--mut) 25%,var(--card))':'23%')+'"':'')+'>'+esc(/\s/.test(v)?'␠':v)+'</span>'}).join('');
  const addRow=(label,t,g,m=false,blendMirror=false)=>rows.push({label,t,g,indices:g.map((_,i)=>m?i%6:0),blendMirror});
  const renderRow=({label,t,g,indices,palette,blendMirror=false})=>'<div class="evline">'+(label?'<span class="evlabel">'+esc(label)+'</span>':'')+chips(t,g,indices,palette,blendMirror)+'</div>';
  let extra='';
+ if(b.id==='strobo'){const t=x.s,draw=()=>'<div style="display:inline-flex;gap:4px">'+[...t].map((v,i)=>'<span class="evdigit active" style="--ev:'+colors[Math.min(i,t.length-1-i)%6]+'">'+v+'</span>').join('')+'</div>';extra+='<div style="text-align:center"><div>'+draw()+'</div><div aria-hidden="true">↻ 180°</div><div class="strobo-turn" style="display:inline-block">'+draw()+'</div><div></div><button type="button" data-rotate>Rotate</button></div>'}
+ if(b.id==='pyth'||b.id==='primitivepyth'){const w=rightTriangleWitness(x.n,b.id==='primitivepyth');if(w){const [a,c]=w,scale=130/Math.max(a,c),h=a*scale,k=c*scale;extra+='<svg role="img" aria-label="Right triangle with legs '+a+', '+c+' and hypotenuse '+x.n+'" viewBox="0 0 220 180" width="220"><path d="M45 145 h'+k+' L45 '+(145-h)+' Z" fill="color-mix(in srgb,var(--col) 15%,transparent)" stroke="var(--col)" stroke-width="2"/><text x="'+(45+k/2)+'" y="163" text-anchor="middle" fill="currentColor" font-size="11">'+c+'</text><text x="40" y="'+(145-h/2)+'" text-anchor="end" fill="currentColor" font-size="11">'+a+'</text><text x="'+(52+k/2)+'" y="'+(137-h/2)+'" fill="currentColor" font-size="11">'+x.n+'</text></svg>'}}
+ if(b.id==='smith'){let m=x.n,f=[];while(m>1){f.push(spf[m]);m/=spf[m]}const distinct=[...new Set(f)],paint=(v,t)=>'<span style="color:'+colors[distinct.indexOf(v)%6]+';font-weight:600">'+t+'</span>';extra+='<div class="evdetail">'+x.n+' = '+f.map(v=>paint(v,v)).join(' × ')+'</div><div class="evdetail">'+f.map(v=>paint(v,String(v).split('').join('+'))).map((t,i)=>f[i]>=10?'('+t+')':t).join(' + ')+' = '+x.sum+'</div>'}
+ if(b.id==='reptend'){const p=x.n;let rem=1,block='';for(let i=0;i<p-1;i++){rem*=10;block+=Math.floor(rem/p);rem%=p}extra+='<div class="evdetail">1/'+p+' = 0.<span style="text-decoration:overline;color:var(--col)">'+block.slice(0,60)+'</span>'+(block.length>60?'…':'')+' · period '+block.length+'</div>'+(block.length>60?'<details><summary>Show full repeating block</summary><div class="evdetail" style="word-break:break-all">'+block+'</div></details>':'')}
+ if(b.id==='unearthedfossil'){const t=String(Math.sqrt(x.n));addRow('Root',t,[[...t].map((_,i)=>i)])}
  const digitGroup=(t,digits)=>digits.map(d=>[...t].flatMap((v,i)=>v===d?[i]:[]));
  let fixedMain=null;
- if(b.id==='kaprekarfixed'){const [a,c]=kaprekarParts(x.s),digits=[...new Set(x.s)].sort();fixedMain=digitGroup(x.s,digits);addRow('',a,digitGroup(a,digits),true);addRow('−',c,digitGroup(c,digits),true);addRow('=',x.s,fixedMain,true)}
+ if(b.id==='kaprekarfixed'){const [a,c]=kaprekarParts(x.s),digits=[...new Set(x.s)].sort();fixedMain=digitGroup(x.s,digits);addRow('＋',a,digitGroup(a,digits),true);addRow('−',c,digitGroup(c,digits),true);addRow('＝',x.s,fixedMain,true)}
  if(b.id==='auto'||b.id==='trimorphic'){const k=b.id==='auto'?2:3,t=String(BigInt(x.n)**BigInt(k));addRow(x.n+(k===2?'²':'³')+' =',t,[Array.from({length:x.L},(_,i)=>t.length-x.L+i)])}
  if(b.fam==='primepermutations'){const digits=[...x.s].sort(),found=[];function visit(prefix,rest){if(!rest.length){if(isP(+prefix))found.push(prefix);return}for(let i=0;i<rest.length;i++){if((i&&rest[i]===rest[i-1])||(!prefix&&rest[i]==='0'))continue;visit(prefix+rest[i],rest.slice(0,i).concat(rest.slice(i+1)))}}visit('',digits);extra+='<div class="evdetail">'+found.length+' distinct prime permutations: '+found.slice(0,8).join(', ')+'</div>'+(found.length>8?'<details><summary>Show remaining '+(found.length-8)+'</summary><div class="evdetail">'+found.slice(8).join(', ')+'</div></details>':'')}
  if(b.id==='lychrelescape'){const r=reverseAddResult(x.n);if(r){let v=BigInt(x.n),steps=[];for(let i=0;i<r.steps;i++){const a=String(v),c=[...a].reverse().join('');v+=BigInt(c);steps.push(a+' + '+c+' = '+v)}extra+='<div class="evdetail">'+steps[0]+' (first step)</div><div class="evdetail">First palindrome after '+r.steps+' iterations: '+r.value+'</div><details><summary>Show all '+r.steps+' iterations</summary>'+steps.map((t,i)=>'<div class="evdetail">'+(i+1)+'. '+t+'</div>').join('')+'</details>'}}
@@ -1459,7 +1465,7 @@ function evidenceHTML(b,x){
  if(['meaningfulbytes','readablebytes','unicodesoul'].includes(b.id)){const h=x.n.toString(16).padStart(Math.ceil(x.n.toString(16).length/2)*2,'0'),a=h.match(/../g).map(v=>parseInt(v,16)),t=b.id==='unicodesoul'?String.fromCharCode(((a[0]&31)<<6)|(a[1]&63)):String.fromCharCode(...a);if(b.id==='unicodesoul'){addRow('Hex bytes',h,[[0,1,2,3]]);addRow('UTF-8',t,[[0]])}else{addRow('Hex bytes',h,a.map((_,i)=>[2*i,2*i+1]),true);addRow('ASCII',t,a.map((_,i)=>[i]),true)}}
  if(b.id==='romanmirror'){const t=badgeDetail(b,x)[0];addRow('Roman',t,halfGroups(t),true,true)}
  if(['binaryblaze','binaryinferno','binaryrainbow','binpal','fibbin'].includes(b.id)){const t=x.n.toString(2),g=[];if(b.id==='binaryblaze'||b.id==='binaryinferno'){const m=[...t.matchAll(/1+/g)].sort((a,b)=>b[0].length-a[0].length)[0];if(m)g.push(Array.from({length:m[0].length},(_,j)=>m.index+j))}else if(b.id==='fibbin')g.push([...t].flatMap((v,i)=>v==='1'?[i]:[]));else if(b.id==='binpal'){g.push(...halfGroups(t))}else g.push([...t].map((_,i)=>i));if(b.id!=='binaryrainbow')addRow('Binary',t,g,b.id==='binpal',b.id==='binpal')}
- if(['multilingual','hexnums','hexalpha','hexwords','hexwordx','hexword5','hexpal','hexrep'].includes(b.id)){const t=x.n.toString(16),g=b.id==='hexwords'?[...t.matchAll(new RegExp(HEX_WORDS_4.source+'|'+HEX_WORDS_5.source,'g'))].map(m=>Array.from({length:m[0].length},(_,i)=>m.index+i)):b.id==='hexpal'?halfGroups(t):b.id==='multilingual'?[...new Set(t)].map(v=>[...t].flatMap((c,i)=>c===v?[i]:[])):[[...t].map((_,i)=>i)];addRow('Hex',t,g,['hexpal','multilingual'].includes(b.id),b.id==='hexpal')}
+ if(['multilingual','hexnums','hexalpha','hexwords','hexwordx','hexword5','hexpal','hexrep'].includes(b.id)){const t=x.n.toString(16),g=b.id==='hexwords'?[...t].flatMap((_,i)=>[HEX_WORDS_4,HEX_WORDS_5].flatMap(re=>{const m=t.slice(i).match(re);return m&&m.index===0?[Array.from({length:m[0].length},(_,j)=>i+j)]:[]})):b.id==='hexpal'?halfGroups(t):b.id==='multilingual'?[...new Set(t)].map(v=>[...t].flatMap((c,i)=>c===v?[i]:[])):[[...t].map((_,i)=>i)];addRow('Hex',t,g,['hexpal','multilingual'].includes(b.id),b.id==='hexpal')}
  if(/^palbase\d+$/.test(b.id)||/^basepal\d+$/.test(b.id)||b.id==='baserep'||['ternbalance','tern01','binecho'].includes(b.id)){
  const bases=b.id.startsWith('palbase')?[+b.id.slice(7)]:b.id.startsWith('tern')?[3]:b.id==='binecho'?[2]:Array.from({length:35},(_,i)=>i+2).filter(k=>{const t=x.n.toString(k);return b.id==='baserep'?multiRepdigit(t):multiPalindrome(t)});
  for(const k of bases){const t=x.n.toString(k),g=['ternbalance','tern01'].includes(b.id)?[...new Set(t)].map(v=>[...t].flatMap((c,i)=>c===v?[i]:[])):b.id==='binecho'?(()=>{let k=1;while(k<t.length&&(t.length%k||t.slice(0,k).repeat(t.length/k)!==t))k++;return [0,1].map(i=>[...t].flatMap((_,j)=>Math.floor(j/k)%2===i?[j]:[]))})():b.id==='baserep'?[[...t].map((_,i)=>i)]:halfGroups(t);addRow('Base '+k+'',t,g,b.id!=='baserep',b.id.startsWith('palbase')||b.id.startsWith('basepal'))}
@@ -1472,7 +1478,7 @@ function evidenceHTML(b,x){
  }
  if(/^basestep\d+$/.test(b.id)){const k=+b.id.slice(8),t=x.n.toString(k);addRow('Base '+k,t,[[...t].map((_,i)=>i)],false)}
  if(b.id==='digitalfossil'){const t=String(x.n*x.n),g=[];for(let i=0;i+x.L<t.length;i++)if(t.startsWith(x.s,i))g.push(Array.from({length:x.L},(_,j)=>i+j));addRow('Square',t,g,false)}
- if(b.id==='binaryrainbow'){const t=x.n.toString(2);extra+='<div class="rainbow-evidence" data-bits="'+t+'"><div class="evline">'+Array.from({length:8},(_,i)=>{const p=i.toString(2).padStart(3,'0');return '<button type="button" class="juggle-play" data-rainbow="'+p+'" aria-pressed="'+(!i)+'">'+p+'</button>'}).join('')+'</div><div class="rainbow-bits">'+rainbowBits(t,'000')+'</div></div>'}
+ if(b.id==='binaryrainbow')extra+=rainbowBits(x.n.toString(2));
  if(b.id==='pentomino'){const t=x.n.toString(2).padStart(20,'0');extra+='<div class="pent-evidence"><div class="evline">'+[...t].map((v,i)=>'<button type="button" class="evdigit'+(v==='1'?' active':'')+'" style="--ev:var(--col);min-width:15px;padding:0" data-pent="'+(19-i)+'" aria-label="Bit '+(19-i)+': '+v+'" aria-pressed="false">'+v+'</button>').join('')+'</div><svg role="img" aria-label="Pentomino grid, numbered bit positions" viewBox="0 0 144 144" width="144" height="144">'+polyCells.map(([a,b],i)=>'<g data-pent-cell="'+i+'"><rect x="'+(a*24+1)+'" y="'+(b*24+1)+'" width="22" height="22" rx="2" fill="'+((x.n>>i)&1?'var(--col)':'currentColor')+'" opacity="'+((x.n>>i)&1?1:.12)+'"/><text x="'+(a*24+12)+'" y="'+(b*24+16)+'" text-anchor="middle" font-size="9" fill="var(--ink)">'+i+'</text></g>').join('')+'</svg></div>'}
  if(b.id==='digitquine')extra+='<table class="evtable" aria-label="Digit occurrence counts"><tbody><tr><th scope="row">Digit</th>'+x.d.map((v,i)=>'<td>'+i+'</td>').join('')+'</tr><tr><th scope="row">Occurrences</th>'+x.d.map((v,i)=>'<td><strong>'+x.cnt[i]+'</strong></td>').join('')+'</tr></tbody></table>';
  if(b.id==='juggler')extra+=jugglerTimeline(x,colors);
@@ -1487,6 +1493,7 @@ function evidenceHTML(b,x){
  for(const t of badgeDetail(b,x))extra+='<div class="evdetail">'+esc(t)+'</div>';
  const mirrorRow=(t,g,split=false)=>{const p=[...new Set(g.flat())].sort((a,b)=>a-b);return {g:p.map(i=>[i]),indices:p.map((_,i)=>i),palette:mirrorStyle(t,g,split)}};
  let main={label:'',t:x.s,g:groups,indices:decimalColors};
+ if(b.id==='digitalfossil')Object.assign(main,{g:[[...x.s].map((_,i)=>i)],indices:[0]});
  if(fixedMain)Object.assign(main,{g:fixedMain,indices:fixedMain.map((_,i)=>i)});
  if(anagramMain)Object.assign(main,{g:anagramMain,indices:anagramMain.map((_,i)=>i)});
  if(mirrorIds.includes(b.id)&&groups.length)Object.assign(main,mirrorRow(x.s,groups,b.id==='mirrorbook'));

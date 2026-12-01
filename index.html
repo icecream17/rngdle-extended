@@ -1515,6 +1515,11 @@ function evidenceHTML(b,x){
 }
 
 function coverageWhy(b,hits,x){
+ const has=id=>hits.some(a=>a.id===id);
+ if(b.id==='tri'&&has('hexa'))return 'Hexagonal: the kth hexagonal number is also the (2k−1)th triangular number.';
+ if(b.id==='tetra'&&has('dodecahedral'))return 'Dodecahedral: the kth dodecahedral number is also the (3k−2)th tetrahedral number.';
+ if(b.id==='humble'&&has('terminating'))return 'Terminating Decimal: a terminating reciprocal has only 2 and 5 as possible prime factors in its denominator, both allowed for Humble Number.';
+ if(b.id==='baserep'&&has('homog')&&x.L>1&&new Set(x.s).size===1&&Array.from({length:35},(_,i)=>i+2).every(k=>k===10||!multiRepdigit(x.n.toString(k))))return 'Base-10 repdigit is Base-N repdigit.';
  if(b.id==='twopair'&&hits.some(a=>a.id==='pocket')&&pocketDistinctPairs(x))return 'Pocket Mirror: a mirrored pocket already contains two distinct digit pairs.';
  if(b.id==='twopair'&&hits.some(a=>a.id==='pal')&&!pocketDistinctPairs(x))return 'Palindrome: the full palindrome contains two distinct mirrored digit pairs, even though no pocket contains both.';
  if(b.id==='deficient'&&hits.some(a=>a.id==='rough'))return 'Rough Number: 101³ exceeds 999,999, so there are at most two prime factors (counting multiplicity). With prime factors at least 101, the proper divisors sum to less than the number.';

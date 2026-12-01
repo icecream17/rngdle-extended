@@ -2,7 +2,7 @@
 
 ## Current state
 - Source of truth: this repository, `index.html`, main branch. Live: https://icecream17.github.io/rngdle-extended/. The old personal-site URL redirects; do not edit its old source.
-- Version 29, 497 badges, uniform integer rolls 0–999999. Exact counts and rarity calibrated; see [v29 report](calibration-v29.json) and [v28 full baseline](calibration-v28.json). Cutoffs 3342,11927,23397,47853,88208,358369,33367743; 100 Transcendant, cap 477465312. Save key rngdle+v2; preserve existing progress.
+- Version 30, 508 badges, uniform integer rolls 0–999999. Exact counts available; roll rarity calibration pending (DEFER_ROLL_CALIBRATION=true, BAKED_VERSION=29). Historical v29 calibration: see [v29 report](calibration-v29.json) and [v28 full baseline](calibration-v28.json). Historical v29 cutoffs 3342,11927,23397,47853,88208,358369,33367743; 100 Transcendant, cap 477465312. Save key rngdle+v2; preserve existing progress.
 - [Live backlog](../RNGDLE-EVIDENCE-PLAN.md), [supersession guidelines](../RNGDLE-SUPERSESSION-GUIDELINES.md), [badge ideas](../RNGDLE-IDEAS.md). Historical audits are snapshots, not live tasks. Current P4 batch closed; latest change routes Two Pair through Pocket Mirror when its witness supplies both distinct pairs, with Palindrome fallback for 81 exceptions.
 - Read current source before changes. Keep badge discovery independent of EP suppression; family winner chosen before external suppression; all earned badges propagate outgoing edges. Maintain conditional witness parity between scoring and evidence. Do not automatically add mathematically valid implications; consult guidelines and user decisions.
 
@@ -29,3 +29,12 @@ See [v29 browser regression checklist](browser-regression-v29.md) and [historica
 v29 used exact histogram delta on v28 baseline: all million rolls scanned for distinct-pair pocket witnesses, 42849 candidates scored before/after, 23976 changed by −377 EP. Counts unchanged; rarity baked and available. Do not assume old unattached histogram blobs persist. Full CLI can regenerate exact distribution. Source-description edits may conservatively invalidate qualification cache even when predicates unchanged. User prefers direct GitHub commits, logically separated; read current source first; disclose untested browser/Node integration; no stale rarity labels. Link to this document when starting a new conversation.
 
 P3.40 final decisions: A1, A2 and C4 approved and implemented (commit 484cd049b828195b3fbc50b84b469d6b8603b42590ba1f2fb059f097558e7040). This closes the current explanation decision batch. Syntax and isolated positive/negative coverageWhy checks passed; browser regression remains. Test 65, 28, 1024. Remaining: P1 browser checks, small figurate refinements, held P3 items, P4 consecutive-number conditional audit. New badge idea review may proceed; no scoring changes approved by this pass.
+
+## Adding badges checklist
+- Check existing predicates and stable IDs; specify family, exact predicate, description, boundary cases (0/1), positive/negative examples and credits.
+- Review explicit, conditional and witness supersession, family precedence, coverageWhy, discovery independence and cycle safety. Do not add implications automatically.
+- Review badgeEvidence, badgeDetail, evidenceHTML, UI and saved progress; preserve IDs and save key.
+- Review adaptive cache dependencies and browser cache signature. Bump CALC_VERSION; recount PRECALC, EP, cap and CUTS; validate full score distribution and graph. Bake BAKED_VERSION only after calibration; explicitly defer rarity otherwise.
+- Run cache tests, CLI calibration and browser regression; update handoff/backlog and report limitations.
+
+v30 adds eleven approved positive-multiple badges (div52, div60, div64, div144, div256, div365, div1440, div1728, div3456, div5280, div86400). Independent families, no new supersession edges pending review; exact counts verified by enumeration, JS syntax checked, browser and full calibration pending. Existing zero behavior unchanged. See [divisibility review](divisibility-review.md).

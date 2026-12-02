@@ -51,6 +51,7 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 8008 | Boob | B | yes |
 | 255 | Integer limits | A | no |
 | 21 | 9+10; Blackjack | A | no |
+| 2048 | Mobile game | A | no |
 
 ### Selective
 
@@ -128,6 +129,20 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 71 | 7–1 loss | C | no |
 | 73 | Most picked numbers | C | no |
 | 707 | LOL | C | no |
+| 66 | Order 66 | A | no |
+| 117 | Master Chief | A | no |
+| 137 | C-137 Rick & Morty | A | no |
+| 151 | Kanto; original Pokémon count | A | no |
+| 300 | This is SPARTA | A | no |
+| 616 | Marvel Earth | A | no |
+| 626 | Stitch | A | no |
+| 808 | Music | A | no |
+| 2077 | Cyberpunk | A | no |
+| 24601 | Les Misérables | A | no |
+| 90210 | Beverly Hills | A | no |
+| 95 | McQueen | B | no |
+| 456 | Gi-Hun | B | no |
+| 505 | Arctic Monkeys | B | no |
 
 ### Slop
 
@@ -140,27 +155,15 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 8822 | Konami | A | no |
 | 25 | SpongeBob funnier than 24 | A | no |
 | 60 | Seconds/minutes | A | no |
-| 66 | Order 66 | A | no |
-| 117 | Master Chief | A | no |
-| 137 | C-137 Rick & Morty | A | no |
 | 144 | Gross | A | no |
-| 151 | Kanto; original Pokémon count | A | no |
-| 300 | This is SPARTA | A | no |
 | 602 | Avogadro | A | no |
-| 616 | Marvel Earth | A | no |
-| 626 | Stitch | A | no |
-| 808 | Music | A | no |
 | 925 | Job | A | no |
 | 958 | Usain Bolt | A | no |
 | 1440 | Minutes/day | A | no |
-| 2048 | Mobile game | A | no |
-| 2077 | Cyberpunk | A | no |
 | 3939 | Double Miku | A | no |
 | 4096 | Shiny Pokémon | A | no |
 | 5280 | Feet/mile | A | no |
 | 8192 | Shiny Pokémon | A | no |
-| 24601 | Les Misérables | A | no |
-| 90210 | Beverly Hills | A | no |
 | 111111 | Skyrim release | A | no |
 | 179769 | Number.MAX_VALUE | A | no |
 | 393939 | Triple Miku | A | no |
@@ -173,7 +176,6 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 72 | Worst poker hand | B | no |
 | 77 | Jackpot Two | B | no |
 | 89 | Mihailescu's theorem | B | no |
-| 95 | McQueen | B | no |
 | 104 | 10-4 trucker code | B | no |
 | 115 | Black Ops Zombies | B | no |
 | 118 | Oganesson; UK directory enquiry | B | no |
@@ -185,8 +187,6 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 343 | Guilty Spark | B | no |
 | 411 | Phone code | B | no |
 | 413 | SBURB | B | no |
-| 456 | Gi-Hun | B | no |
-| 505 | Arctic Monkeys | B | no |
 | 612 | SGRUB | B | no |
 | 618 | TON 618 | B | no |
 | 619 | Rey Mysterio | B | no |
@@ -552,3 +552,6 @@ All 18 recommended historical/date promotions approved to Selective. Verify orig
 
 ## Exact chunk 5 decisions
 Interpreted user's repeated chunk numbering as acceptance of memes/internet culture batch except 25 and 958, pending recognition review. 21 Standalone; 19 other recommended entries Selective. 25 and 958 remain Slop pending decision. No representative bare-number recognition survey found; SpongeBob meme circulation and Bolt's official 9.58 record establish reference validity, not recognition rates. Next batch games/music/media.
+
+## Exact games/music/media decisions
+2048 Standalone; 117,151,2077,66,137,300,616,626,95,24601,90210,456,808,505 Selective. Shiny odds 4096/8192 explicitly remain Slop. Other recommendations accepted. 25/958 recognition exceptions not explicitly resolved in this message. No gameplay changes.

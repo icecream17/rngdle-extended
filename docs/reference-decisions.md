@@ -143,6 +143,13 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 95 | McQueen | B | no |
 | 456 | Gi-Hun | B | no |
 | 505 | Arctic Monkeys | B | no |
+| 25 | SpongeBob funnier than 24 | A | no |
+| 23 | Impending Doom; Michael Jordan | B | no |
+| 27 | 27 Club; worst poker hand | B | no |
+| 238 | Uranium | B | no |
+| 618 | TON 618 | B | no |
+| 247365 | Calendar | C | yes |
+| 365247 | Calendar | C | yes |
 
 ### Slop
 
@@ -153,7 +160,6 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 689599 | Empirical 68–95–99.7 rule (abbreviated) | — | no |
 | 17776 | Football | B | yes |
 | 8822 | Konami | A | no |
-| 25 | SpongeBob funnier than 24 | A | no |
 | 60 | Seconds/minutes | A | no |
 | 144 | Gross | A | no |
 | 602 | Avogadro | A | no |
@@ -168,8 +174,6 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 179769 | Number.MAX_VALUE | A | no |
 | 393939 | Triple Miku | A | no |
 | 922337 | Integer limit | A | no |
-| 23 | Impending Doom; Michael Jordan | B | no |
-| 27 | 27 Club; worst poker hand | B | no |
 | 47 | Star Trek; Hitman | B | no |
 | 52 | Arrowverse; Solitaire | B | no |
 | 55 | KingSammelot | B | no |
@@ -179,7 +183,6 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 104 | 10-4 trucker code | B | no |
 | 115 | Black Ops Zombies | B | no |
 | 118 | Oganesson; UK directory enquiry | B | no |
-| 238 | Uranium | B | no |
 | 251 | Jazz cadence | B | no |
 | 303 | Entity 303 | B | no |
 | 322 | Dota 2 meme | B | no |
@@ -188,7 +191,6 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 411 | Phone code | B | no |
 | 413 | SBURB | B | no |
 | 612 | SGRUB | B | no |
-| 618 | TON 618 | B | no |
 | 619 | Rey Mysterio | B | no |
 | 800 | Phone code; Boo | B | no |
 | 831 | I love you | B | no |
@@ -281,13 +283,11 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 179308 | Big Crunch | C | no |
 | 183308 | Big Crunch | C | no |
 | 212121 | You stupid | C | no |
-| 247365 | Calendar | C | yes |
 | 251331 | YMCA | C | no |
 | 251451 | Double Cadence | C | no |
 | 331144 | Doubled Pi | C | no |
 | 337402 | Pastaslop | C | no |
 | 348348 | Bye Bye | C | no |
-| 365247 | Calendar | C | yes |
 | 451251 | Double Cadence | C | no |
 | 451451 | Double Fahrenheit | C | no |
 | 525252 | King of Hearts | C | no |
@@ -555,3 +555,6 @@ Interpreted user's repeated chunk numbering as acceptance of memes/internet cult
 
 ## Exact games/music/media decisions
 2048 Standalone; 117,151,2077,66,137,300,616,626,95,24601,90210,456,808,505 Selective. Shiny odds 4096/8192 explicitly remain Slop. Other recommendations accepted. 25/958 recognition exceptions not explicitly resolved in this message. No gameplay changes.
+
+## Final exact decisions
+23,27,238,618,247365,365247,25 Selective; 958 Slop. All remaining review recommendations accepted. Inventory reconciliation and pool design precede migration.

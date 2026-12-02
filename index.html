@@ -1474,8 +1474,6 @@ function evidenceHTML(b,x){
 
 function coverageWhy(b,hits,x){
  const has=id=>hits.some(a=>a.id===id);
- const owner=hits.find(a=>a.divisor!==undefined&&b.divisor!==undefined&&a.divisor>b.divisor&&a.divisor%b.divisor===0&&(!a.includeZero||b.includeZero));
- if(owner)return owner.name+': '+owner.divisor+' = '+b.divisor+' × '+owner.divisor/b.divisor+', so every qualifying multiple is divisible by '+b.divisor+'.';
  if(b.id==='pyth'&&has('sqtwice'))return 'Twice Squared: at least one of the two square-sum representations has unequal positive terms. Squaring that sum produces a Pythagorean triple by the Brahmagupta–Fibonacci identity: (a²+b²)² = (a²−b²)² + (2ab)².';
  if(b.id==='harmonicdivisor'&&has('perfect'))return 'Perfect Number: a perfect number’s divisor sum is twice itself, and it has an even number of divisors. Therefore, the harmonic mean of its divisors is half the divisor count, an integer.';
  if(b.id==='hexnums'&&has('base2'))return 'Power of Two: every power of two in hexadecimal is 1, 2, 4 or 8 followed by zero or more zeros.';

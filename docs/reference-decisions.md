@@ -75,6 +75,13 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 777777 | Jackpot | B | yes |
 | 882246 | Konami | B | yes |
 | 911911 | Emergency | B | yes |
+| 91021 | 9+10=21 | A | no |
+| 451984 | Orwellian Arson | A | no |
+| 666777 | Through Heaven or Hell | A | no |
+| 777666 | Through Heaven or Hell | A | no |
+| 580085 | Stroboobgrammatic | B | no |
+| 58008 | Boob | C | yes |
+| 80085 | Boob | C | yes |
 
 ### Slop
 
@@ -139,7 +146,6 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 32767 | Integer limit | A | no |
 | 51225 | RNGdle Creation | A | no |
 | 90210 | Beverly Hills | A | no |
-| 91021 | 9+10=21 | A | no |
 | 111111 | Skyrim release | A | no |
 | 120525 | RNGdle Anniversary | A | no |
 | 179769 | Number.MAX_VALUE | A | no |
@@ -147,9 +153,6 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 251205 | RNGdle Anniversary | A | no |
 | 393939 | Triple Miku | A | no |
 | 436879 | GRIEF | A | no |
-| 451984 | Orwellian Arson | A | no |
-| 666777 | Through Heaven or Hell | A | no |
-| 777666 | Through Heaven or Hell | A | no |
 | 922337 | Integer limit | A | no |
 | 23 | Impending Doom; Michael Jordan | B | no |
 | 27 | 27 Club; worst poker hand | B | no |
@@ -210,7 +213,6 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 379009 | Google | B | no |
 | 401000 | Retirement 401K | B | no |
 | 456123 | Star Wars watch order | B | no |
-| 580085 | Stroboobgrammatic | B | no |
 | 600613 | Google | B | no |
 | 675309 | Jenny | B | no |
 | 800813 | Boobie | B | no |
@@ -271,8 +273,6 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 18308 | Infinity | C | no |
 | 31718 | Baldi's basics | C | no |
 | 55555 | KingSammelot | C | no |
-| 58008 | Boob | C | yes |
-| 80085 | Boob | C | yes |
 | 83333 | :3333 | C | no |
 | 114514 | Asian meme number | C | no |
 | 121212 | Hawaii | C | no |
@@ -539,3 +539,6 @@ A single Selective pool may become too frequent relative to Slop, especially if 
 
 ## Exact chunk 1 decisions
 Standalone approved: 13 Unlucky (positive author bias for name), 39 Miku, 1729 Ramanujan number, 9001 Over 9000, 67 Six-Seven, 911 Emergency, 8008 Boob, 42069 Funny Numbers, 51 Area 51, 2000 Y2K. Mesmerized 390401 stays Selective. 17776 Football explicitly moved to Slop; duplicate 451 Pop cadence deleted (Fahrenheit remains). Other recommendations accepted. No gameplay changes.
+
+## Exact chunk 2 review
+Approved combinations: 451984, 666777, 777666, 58008, 80085, 580085, 91021 to Selective; other combination recommendations accepted. Boobie 318008/800813 reconsideration suggested but not approved. Repetition can deepen an iconic reference rather than automatically being Slop. Revised recommendations pending approval: Selective 4242/424242, 6969/696969, 420420, 666666, 6767/676767, 7777/77777/777777, 3939/393939; Slop 365365, 727727, 911911 and other weaker repeats. No gameplay changes.

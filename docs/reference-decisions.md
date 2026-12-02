@@ -50,6 +50,7 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 42069 | Funny Numbers | A | yes |
 | 8008 | Boob | B | yes |
 | 255 | Integer limits | A | no |
+| 21 | 9+10; Blackjack | A | no |
 
 ### Selective
 
@@ -108,6 +109,25 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 51225 | RNGdle Creation | A | no |
 | 120525 | RNGdle Anniversary | A | no |
 | 251205 | RNGdle Anniversary | A | no |
+| 112 | Phone code | A | no |
+| 247 | 24/7 | A | no |
+| 350 | Tree Fiddy | A | no |
+| 418 | Teapot | A | no |
+| 711 | Convenience store | A | no |
+| 737 | Boeing | A | no |
+| 789 | Why was 6 afraid of 7 | A | no |
+| 999 | Emergency number | A | no |
+| 3301 | Cicada | A | no |
+| 436879 | GRIEF | A | no |
+| 34 | Rule | B | no |
+| 143 | I love you | B | no |
+| 1312 | ACAB | B | no |
+| 379009 | Google | B | no |
+| 600613 | Google | B | no |
+| 37 | Most picked numbers | C | no |
+| 71 | 7–1 loss | C | no |
+| 73 | Most picked numbers | C | no |
+| 707 | LOL | C | no |
 
 ### Slop
 
@@ -118,33 +138,23 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 689599 | Empirical 68–95–99.7 rule (abbreviated) | — | no |
 | 17776 | Football | B | yes |
 | 8822 | Konami | A | no |
-| 21 | 9+10; Blackjack | A | no |
 | 25 | SpongeBob funnier than 24 | A | no |
 | 60 | Seconds/minutes | A | no |
 | 66 | Order 66 | A | no |
-| 112 | Phone code | A | no |
 | 117 | Master Chief | A | no |
 | 137 | C-137 Rick & Morty | A | no |
 | 144 | Gross | A | no |
 | 151 | Kanto; original Pokémon count | A | no |
-| 247 | 24/7 | A | no |
 | 300 | This is SPARTA | A | no |
-| 350 | Tree Fiddy | A | no |
-| 418 | Teapot | A | no |
 | 602 | Avogadro | A | no |
 | 616 | Marvel Earth | A | no |
 | 626 | Stitch | A | no |
-| 711 | Convenience store | A | no |
-| 737 | Boeing | A | no |
-| 789 | Why was 6 afraid of 7 | A | no |
 | 808 | Music | A | no |
 | 925 | Job | A | no |
 | 958 | Usain Bolt | A | no |
-| 999 | Emergency number | A | no |
 | 1440 | Minutes/day | A | no |
 | 2048 | Mobile game | A | no |
 | 2077 | Cyberpunk | A | no |
-| 3301 | Cicada | A | no |
 | 3939 | Double Miku | A | no |
 | 4096 | Shiny Pokémon | A | no |
 | 5280 | Feet/mile | A | no |
@@ -154,11 +164,9 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 111111 | Skyrim release | A | no |
 | 179769 | Number.MAX_VALUE | A | no |
 | 393939 | Triple Miku | A | no |
-| 436879 | GRIEF | A | no |
 | 922337 | Integer limit | A | no |
 | 23 | Impending Doom; Michael Jordan | B | no |
 | 27 | 27 Club; worst poker hand | B | no |
-| 34 | Rule | B | no |
 | 47 | Star Trek; Hitman | B | no |
 | 52 | Arrowverse; Solitaire | B | no |
 | 55 | KingSammelot | B | no |
@@ -169,7 +177,6 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 104 | 10-4 trucker code | B | no |
 | 115 | Black Ops Zombies | B | no |
 | 118 | Oganesson; UK directory enquiry | B | no |
-| 143 | I love you | B | no |
 | 238 | Uranium | B | no |
 | 251 | Jazz cadence | B | no |
 | 303 | Entity 303 | B | no |
@@ -188,7 +195,6 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 867 | Jenny | B | no |
 | 909 | Daft Punk | B | no |
 | 1273 | Rockefeller Street | B | no |
-| 1312 | ACAB | B | no |
 | 1728 | Minecraft chest | B | no |
 | 1800 | Phone code | B | no |
 | 1942 | Arcade cabinet | B | no |
@@ -210,20 +216,15 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 214143 | Valentines Date | B | no |
 | 308225 | Logarithmic Number.MAX_VALUE | B | no |
 | 318008 | Boobie | B | no |
-| 379009 | Google | B | no |
 | 401000 | Retirement 401K | B | no |
 | 456123 | Star Wars watch order | B | no |
-| 600613 | Google | B | no |
 | 675309 | Jenny | B | no |
 | 800813 | Boobie | B | no |
 | 867530 | Jenny | B | no |
 | 14 | Hi | C | no |
-| 37 | Most picked numbers | C | no |
 | 49 | San Francisco | C | no |
 | 53 | Gomi | C | no |
 | 61 | New Meme | C | no |
-| 71 | 7–1 loss | C | no |
-| 73 | Most picked numbers | C | no |
 | 83 | :3 | C | no |
 | 88 | Serious Shit | C | no |
 | 92 | vortrox | C | no |
@@ -241,7 +242,6 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 521 | Geometry Dash list challenge | C | no |
 | 615 | @everyone | C | no |
 | 617 | Mili | C | no |
-| 707 | LOL | C | no |
 | 717 | Calendar emoji | C | no |
 | 776 | Fire Emblem Thracia | C | no |
 | 800 | Boo | C | no |
@@ -549,3 +549,6 @@ Revised repeats accepted except Miku repeats remain Slop. WYSI 727727 and 72727 
 
 ## Exact chunk 4 decisions
 All 18 recommended historical/date promotions approved to Selective. Verify original RNGdle dates before implementation. Other dates remain at prior placements. No gameplay changes.
+
+## Exact chunk 5 decisions
+Interpreted user's repeated chunk numbering as acceptance of memes/internet culture batch except 25 and 958, pending recognition review. 21 Standalone; 19 other recommended entries Selective. 25 and 958 remain Slop pending decision. No representative bare-number recognition survey found; SpongeBob meme circulation and Bolt's official 9.58 record establish reference validity, not recognition rates. Next batch games/music/media.

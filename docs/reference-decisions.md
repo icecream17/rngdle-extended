@@ -39,7 +39,6 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 112358 | Fibonacci Run | S | yes |
 | 142857 | Cyclic | S | yes |
 | 299792 | Speed of Light | S | yes |
-| 602214 | Avogadro | S | yes |
 | 13 | Unlucky | S | no |
 | 39 | Miku | S | no |
 | 1729 | Ramanujan number | S | no |
@@ -50,6 +49,7 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 911 | Emergency | A | yes |
 | 42069 | Funny Numbers | A | yes |
 | 8008 | Boob | B | yes |
+| 255 | Integer limits | A | no |
 
 ### Selective
 
@@ -68,13 +68,10 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 6767 | Six-Seven | B | yes |
 | 7734 | Hell | B | yes |
 | 60221 | Avogadro | B | yes |
-| 365365 | Calendar | B | yes |
 | 424242 | Meaning | B | yes |
 | 696969 | Nice | B | yes |
-| 727727 | When You See It | B | yes |
 | 777777 | Jackpot | B | yes |
 | 882246 | Konami | B | yes |
-| 911911 | Emergency | B | yes |
 | 91021 | 9+10=21 | A | no |
 | 451984 | Orwellian Arson | A | no |
 | 666777 | Through Heaven or Hell | A | no |
@@ -82,31 +79,39 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 580085 | Stroboobgrammatic | B | no |
 | 58008 | Boob | C | yes |
 | 80085 | Boob | C | yes |
+| 602214 | Avogadro | S | yes |
+| 7777 | Jackpot | A | no |
+| 77777 | Jackpot | B | no |
+| 64 | Minecraft stack | A | no |
+| 127 | Integer limits | A | no |
+| 366 | Leap year | A | no |
+| 27315 | 0 Kelvin | A | no |
+| 32767 | Integer limit | A | no |
+| 192168 | IP | A | no |
+| 981 | Gravitational acceleration (proposal says constant) | B | no |
+| 676767 | Six-Seven | C | yes |
 
 ### Slop
 
 | Number | Reference | Tier | Existing matching type |
 | --- | --- | --- | --- |
+| 365365 | Calendar | B | yes |
+| 911911 | Emergency | B | yes |
+| 689599 | Empirical 68–95–99.7 rule (abbreviated) | — | no |
 | 17776 | Football | B | yes |
-| 7777 | Jackpot | A | no |
 | 8822 | Konami | A | no |
-| 77777 | Jackpot | B | no |
 | 21 | 9+10; Blackjack | A | no |
 | 25 | SpongeBob funnier than 24 | A | no |
 | 60 | Seconds/minutes | A | no |
-| 64 | Minecraft stack | A | no |
 | 66 | Order 66 | A | no |
 | 112 | Phone code | A | no |
 | 117 | Master Chief | A | no |
-| 127 | Integer limits | A | no |
 | 137 | C-137 Rick & Morty | A | no |
 | 144 | Gross | A | no |
 | 151 | Kanto; original Pokémon count | A | no |
 | 247 | 24/7 | A | no |
-| 255 | Integer limits | A | no |
 | 300 | This is SPARTA | A | no |
 | 350 | Tree Fiddy | A | no |
-| 366 | Leap year | A | no |
 | 418 | Teapot | A | no |
 | 602 | Avogadro | A | no |
 | 616 | Marvel Earth | A | no |
@@ -142,14 +147,11 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 12525 | RNGdle Creation | A | no |
 | 24601 | Les Misérables | A | no |
 | 25125 | RNGdle Creation | A | no |
-| 27315 | 0 Kelvin | A | no |
-| 32767 | Integer limit | A | no |
 | 51225 | RNGdle Creation | A | no |
 | 90210 | Beverly Hills | A | no |
 | 111111 | Skyrim release | A | no |
 | 120525 | RNGdle Anniversary | A | no |
 | 179769 | Number.MAX_VALUE | A | no |
-| 192168 | IP | A | no |
 | 251205 | RNGdle Anniversary | A | no |
 | 393939 | Triple Miku | A | no |
 | 436879 | GRIEF | A | no |
@@ -160,7 +162,6 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 47 | Star Trek; Hitman | B | no |
 | 52 | Arrowverse; Solitaire | B | no |
 | 55 | KingSammelot | B | no |
-| 68 | Standard deviation | B | no |
 | 72 | Worst poker hand | B | no |
 | 77 | Jackpot Two | B | no |
 | 89 | Mihailescu's theorem | B | no |
@@ -186,7 +187,6 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 831 | I love you | B | no |
 | 867 | Jenny | B | no |
 | 909 | Daft Punk | B | no |
-| 981 | Gravitational acceleration (proposal says constant) | B | no |
 | 1273 | Rockefeller Street | B | no |
 | 1312 | ACAB | B | no |
 | 1728 | Minecraft chest | B | no |
@@ -295,7 +295,6 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 555555 | KingSammelot | C | no |
 | 616161 | Triple New Meme | C | no |
 | 618618 | Gargantua | C | no |
-| 676767 | Six-Seven | C | yes |
 | 707707 | LMAO | C | no |
 | 833333 | Felis Catus | C | no |
 | 838383 | Felis Catus | C | no |
@@ -346,6 +345,8 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 07 | Salute | B | no |
 | 112 | Emergency | A | no |
 | 999 | Emergency | A | no |
+| 727727 | WYSI repetition | B | no |
+| 72727 | WYSI overlapping repetition | — | no |
 
 ### Slop
 
@@ -542,3 +543,6 @@ Standalone approved: 13 Unlucky (positive author bias for name), 39 Miku, 1729 R
 
 ## Exact chunk 2 review
 Approved combinations: 451984, 666777, 777666, 58008, 80085, 580085, 91021 to Selective; other combination recommendations accepted. Boobie 318008/800813 reconsideration suggested but not approved. Repetition can deepen an iconic reference rather than automatically being Slop. Revised recommendations pending approval: Selective 4242/424242, 6969/696969, 420420, 666666, 6767/676767, 7777/77777/777777, 3939/393939; Slop 365365, 727727, 911911 and other weaker repeats. No gameplay changes.
+
+## Exact chunks 2–3 decisions
+Revised repeats accepted except Miku repeats remain Slop. WYSI 727727 and 72727 approved Selective Contains; remove duplicate 727727 Exact row (six-digit Contains is identical). 2727/7272 remain Slop. 255 Standalone; 127, 32767, 192168, 64, 366, 981, 27315 Selective. Avogadro exact 602214 reconciled to Selective. Replace 68 standard deviation with 689599 in Slop: mnemonic is abbreviated and less recognizable than the actual 68–95–99.7 rule. Other chunk 3 recommendations accepted. Boobie variants remain Slop under the accepted combination decisions; no separate promotion inferred. No gameplay changes.

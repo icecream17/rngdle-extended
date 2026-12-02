@@ -320,12 +320,11 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 777 | Jackpot | S | yes |
 | 1337 | Leet | S | yes |
 | 1984 | Big Brother | S | yes |
-
 | 007 | Secret Agent | A | yes |
 | 67 | Six-Seven | A | yes |
 | 911 | Emergency | A | yes |
 | 8008 | Boob | B | yes |
-| 07734 | Hell | C | yes |
+| 07734 | Hello | C | yes |
 
 ### Selective
 

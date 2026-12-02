@@ -90,6 +90,24 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 192168 | IP | A | no |
 | 981 | Gravitational acceleration (proposal says constant) | B | no |
 | 676767 | Six-Seven | C | yes |
+| 1225 | December holiday / Deltarune | A | no |
+| 1776 | Independence | A | no |
+| 1789 | French Revolution | A | no |
+| 1914 | WWI start | A | no |
+| 1918 | WWI end | A | no |
+| 1939 | WWII start | A | no |
+| 1945 | WWII end | A | no |
+| 1970 | Unix | A | no |
+| 1987 | Bite of '87 | A | no |
+| 2012 | Doomsday | A | no |
+| 2020 | COVID | A | no |
+| 2038 | y2k38 | A | no |
+| 2512 | Christmas | A | no |
+| 12525 | RNGdle Creation | A | no |
+| 25125 | RNGdle Creation | A | no |
+| 51225 | RNGdle Creation | A | no |
+| 120525 | RNGdle Anniversary | A | no |
+| 251205 | RNGdle Anniversary | A | no |
 
 ### Slop
 
@@ -123,36 +141,18 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 925 | Job | A | no |
 | 958 | Usain Bolt | A | no |
 | 999 | Emergency number | A | no |
-| 1225 | December holiday / Deltarune | A | no |
 | 1440 | Minutes/day | A | no |
-| 1776 | Independence | A | no |
-| 1789 | French Revolution | A | no |
-| 1914 | WWI start | A | no |
-| 1918 | WWI end | A | no |
-| 1939 | WWII start | A | no |
-| 1945 | WWII end | A | no |
-| 1970 | Unix | A | no |
-| 1987 | Bite of '87 | A | no |
-| 2012 | Doomsday | A | no |
-| 2020 | COVID | A | no |
-| 2038 | y2k38 | A | no |
 | 2048 | Mobile game | A | no |
 | 2077 | Cyberpunk | A | no |
-| 2512 | Christmas | A | no |
 | 3301 | Cicada | A | no |
 | 3939 | Double Miku | A | no |
 | 4096 | Shiny Pokémon | A | no |
 | 5280 | Feet/mile | A | no |
 | 8192 | Shiny Pokémon | A | no |
-| 12525 | RNGdle Creation | A | no |
 | 24601 | Les Misérables | A | no |
-| 25125 | RNGdle Creation | A | no |
-| 51225 | RNGdle Creation | A | no |
 | 90210 | Beverly Hills | A | no |
 | 111111 | Skyrim release | A | no |
-| 120525 | RNGdle Anniversary | A | no |
 | 179769 | Number.MAX_VALUE | A | no |
-| 251205 | RNGdle Anniversary | A | no |
 | 393939 | Triple Miku | A | no |
 | 436879 | GRIEF | A | no |
 | 922337 | Integer limit | A | no |
@@ -546,3 +546,6 @@ Approved combinations: 451984, 666777, 777666, 58008, 80085, 580085, 91021 to Se
 
 ## Exact chunks 2–3 decisions
 Revised repeats accepted except Miku repeats remain Slop. WYSI 727727 and 72727 approved Selective Contains; remove duplicate 727727 Exact row (six-digit Contains is identical). 2727/7272 remain Slop. 255 Standalone; 127, 32767, 192168, 64, 366, 981, 27315 Selective. Avogadro exact 602214 reconciled to Selective. Replace 68 standard deviation with 689599 in Slop: mnemonic is abbreviated and less recognizable than the actual 68–95–99.7 rule. Other chunk 3 recommendations accepted. Boobie variants remain Slop under the accepted combination decisions; no separate promotion inferred. No gameplay changes.
+
+## Exact chunk 4 decisions
+All 18 recommended historical/date promotions approved to Selective. Verify original RNGdle dates before implementation. Other dates remain at prior placements. No gameplay changes.

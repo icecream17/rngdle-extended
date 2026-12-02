@@ -487,7 +487,7 @@ Minimum lengths below are proposed, not applied. — means no proposed slice mat
 | Gravitational | 667430 | 4 | 4 | Keep Selective |
 | ln(2) | 693147 | 4 | 4 | Keep Selective |
 | Planck | 662607 | 4 | 4 | Keep Selective |
-| Molar | 602214 | 4 | 4 | Promote full family to standalone |
+| Molar / Avogadro | 6022 | — | — | Selective fixed reference; not a slice family |
 | Light | 299792 | 6 | — | Keep exact standalone; do not promote shorter slices |
 | Cyclic | 142857 | 6 | — | Keep exact standalone; do not promote shorter slices |
 | Pi (2) | 265358 | — | — | Keep Slop; continuation not a prefix |
@@ -508,3 +508,6 @@ Pi (2) is a continuation (265358), Reverse Pi reverses prefixes, and Alpha has n
 ## Migration safeguards
 
 Keep existing IDs, saved discoveries and current predicates until a separate migration plan is approved. Preserve all credits in tier inventory; no claim of causal adoption from token matching. Existing predicates missing from tier inventory (e.g. Boiling Point, compound Funny Numbers, and some repeat/slice modes) must be reconciled before migration; no deletion by omission. Explicitly rejected 999999 proposal does not remove Maximum; rejected Fibonacci 112 does not alter current Fibonacci family.
+
+## Author decision: Avogadro and shortest-slice recognition
+Avogadro/Molar is Selective, not a progressive slice family. The recognizable fixed token is 6022 (exact and contains); retain longer existing exact values 60221 and 602214 in Selective pending migration, not as progressive slice rewards. Do not promote based on additional precision. The modern SI value is exactly 6.02214076×10^23; 6.022 is the familiar rounded teaching value. This decision overrides the initial Molar slice rows and any retain/standalone recommendation for Avogadro. Root Two (1414), Tau (6283), and 32-bit Limit (21474) are standalone promotion candidates, not yet approved. Judge recognition at the shortest qualifying prefix, not the full six-digit endpoint. No audience recognition survey is available.

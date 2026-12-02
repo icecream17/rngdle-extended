@@ -321,6 +321,12 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 1337 | Leet | S | yes |
 | 1984 | Big Brother | S | yes |
 
+| 007 | Secret Agent | A | yes |
+| 67 | Six-Seven | A | yes |
+| 911 | Emergency | A | yes |
+| 8008 | Boob | B | yes |
+| 07734 | Hell | C | yes |
+
 ### Selective
 
 | Number | Reference | Tier | Existing matching type |
@@ -328,14 +334,11 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 39 | Miku | S | no |
 | 0401 | Teto | S | no |
 | 2000 | Y2K | A | yes |
-| 007 | Secret Agent | A | yes |
 | 51 | Area | A | yes |
-| 67 | Six-Seven | A | yes |
 | 273 | Absolute zero | A | yes |
 | 360 | Xbox | A | yes |
 | 365 | Calendar | A | yes |
 | 451 | Fahrenheit | A | yes |
-| 911 | Emergency | A | yes |
 | 1969 | Year of Love / Moon Landing | A | yes |
 | 6022 | Avogadro | A | yes |
 | 8822 | Konami | A | yes |
@@ -344,7 +347,6 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 2727 | WYSI | B | yes |
 | 7272 | WYSI | B | yes |
 | 7734 | Hell | B | yes |
-| 8008 | Boob | B | yes |
 
 ### Slop
 
@@ -357,7 +359,6 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 008 | Boo | C | no |
 | 55 | Five Five | C | no |
 | 5555 | Four Fives | C | no |
-| 07734 | Hell | C | yes |
 | 55555 | Five Fives | C | no |
 
 ## Slice
@@ -520,3 +521,6 @@ Root Two and Tau retain their existing standalone slice families, minimum four d
 
 ## v31 calibration and slice review status (2026-12-02)
 Exhaustive calibration completed: 1,000,000 rolls, all 508 cached counts matched, 10,319 sampled reference score/suppression comparisons, 4,722,191 strict implication checks, 100 Transcendant, cap 477465312. CUTS=[3344,12262,24351,49238,91112,364739,33367743], BAKED_VERSION=31, DEFER_ROLL_CALIBRATION=false. Report docs/calibration-v31.json; bake commit a15da753bd81b0ec452a3b9dd9005b06e766083c0599e5fdd16d12334f637dcf. Direct predicates and independent indexed scorer used; Node filesystem/adaptive-cache integration and browser regression not run. Slice review established for now; preserve approved Root Two/Tau standalone, 32-bit Selective, Avogadro fixed Selective. Other slice recommendations are baseline pending migration, no new gameplay predicates approved here. Next review fixed contains patterns before exact pool promotions; evaluate frequency and overlap. 
+
+## Contains chunk 1 decisions
+Standalone approved: 007 Secret Agent, 67 Six-Seven, 911 Emergency, 8008 Boob, 07734 Hello (direct promotion from Slop). Hell 7734 remains Selective. Hello is a familiar calculator spelling and the leading zero is integral to its visual reference. Other entries retain starting placement. Review other emergency codes separately if present in exact proposals; no automatic promotion by analogy. Existing live predicates unchanged; no cache changes needed.

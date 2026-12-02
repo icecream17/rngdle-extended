@@ -325,12 +325,12 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 911 | Emergency | A | yes |
 | 8008 | Boob | B | yes |
 | 07734 | Hello | C | yes |
+| 39 | Miku | S | no |
 
 ### Selective
 
 | Number | Reference | Tier | Existing matching type |
 | --- | --- | --- | --- |
-| 39 | Miku | S | no |
 | 0401 | Teto | S | no |
 | 2000 | Y2K | A | yes |
 | 51 | Area | A | yes |
@@ -523,3 +523,6 @@ Exhaustive calibration completed: 1,000,000 rolls, all 508 cached counts matched
 
 ## Contains chunk 1 decisions
 Standalone approved: 007 Secret Agent, 67 Six-Seven, 911 Emergency, 8008 Boob, 07734 Hello (direct promotion from Slop). Hell 7734 remains Selective. Hello is a familiar calculator spelling and the leading zero is integral to its visual reference. Other entries retain starting placement. Review other emergency codes separately if present in exact proposals; no automatic promotion by analogy. Existing live predicates unchanged; no cache changes needed.
+
+## Contains chunk 2 decisions
+Miku (39) approved Standalone; Teto (0401) remains Selective. New predicates not implemented pending reference migration. Emergency extensions 112 and 999 remain under review; no approval inferred.

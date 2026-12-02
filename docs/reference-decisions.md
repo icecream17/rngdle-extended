@@ -40,35 +40,33 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 142857 | Cyclic | S | yes |
 | 299792 | Speed of Light | S | yes |
 | 602214 | Avogadro | S | yes |
+| 13 | Unlucky | S | no |
+| 39 | Miku | S | no |
+| 1729 | Ramanujan number | S | no |
+| 9001 | Over 9000 | S | no |
+| 2000 | Y2K | A | yes |
+| 51 | Area | A | yes |
+| 67 | Six-Seven | A | yes |
+| 911 | Emergency | A | yes |
+| 42069 | Funny Numbers | A | yes |
+| 8008 | Boob | B | yes |
 
 ### Selective
 
 | Number | Reference | Tier | Existing matching type |
 | --- | --- | --- | --- |
-| 13 | Unlucky | S | no |
-| 39 | Miku | S | no |
-| 1729 | Ramanujan number | S | no |
-| 9001 | Over 9000 | S | no |
 | 390401 | Mesmerized, Miku + Teto | S | no |
-| 2000 | Y2K | A | yes |
-| 51 | Area | A | yes |
-| 67 | Six-Seven | A | yes |
 | 365 | Calendar | A | yes |
-| 911 | Emergency | A | yes |
 | 4242 | Meaning | A | yes |
 | 6022 | Avogadro | A | yes |
 | 6969 | Nice | A | yes |
-| 42069 | Funny Numbers | A | yes |
 | 86400 | Seconds/day | A | yes |
 | 420420 | Botanist | A | yes |
 | 666666 | Devil | A | yes |
 | 86 | Eighty-Six | B | yes |
 | 101 | Orientation | B | yes |
-| 451 | Pop cadence | B | yes |
 | 6767 | Six-Seven | B | yes |
 | 7734 | Hell | B | yes |
-| 8008 | Boob | B | yes |
-| 17776 | Football | B | yes |
 | 60221 | Avogadro | B | yes |
 | 365365 | Calendar | B | yes |
 | 424242 | Meaning | B | yes |
@@ -82,6 +80,7 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 
 | Number | Reference | Tier | Existing matching type |
 | --- | --- | --- | --- |
+| 17776 | Football | B | yes |
 | 7777 | Jackpot | A | no |
 | 8822 | Konami | A | no |
 | 77777 | Jackpot | B | no |
@@ -537,3 +536,6 @@ Miku (39) approved Standalone; Teto (0401) remains Selective. New predicates not
 
 ## Selective pool sizing and EP (design proposal, not approved)
 A single Selective pool may become too frequent relative to Slop, especially if exact and contains predicates are mixed. Consider separate matching-mode pools first, then split Selective by meaningful recognition bands (High/Low, or themed groups) rather than arbitrary Part 1/Part 2 unless equal-sized parts are explicitly desired. For disjoint exact values, k distinct rolls qualify with probability k/1,000,000; smaller pools have higher EP under the existing rarity formula. Contains pools require exact union counts, not summed counts, and can overwhelm exact rarity. Splitting changes scoring and discovery: multiple pools can co-earn, so review family and supersession rules, overlap, and whether individual references remain collectible. Prefer a small High Selective exact pool and a larger Low Selective exact pool, with Slop larger still, if the final inventory supports those bands. Do not force equal counts or promote obscure references merely to balance sizes. Alternative: themed pools of comparable union frequency; numbered parts are mechanically transparent but arbitrary and less expressive. Before implementation compute union counts, EP, overlaps, and full roll distribution; compare candidate designs and preserve save compatibility. No pool architecture or scoring change approved yet.
+
+## Exact chunk 1 decisions
+Standalone approved: 13 Unlucky (positive author bias for name), 39 Miku, 1729 Ramanujan number, 9001 Over 9000, 67 Six-Seven, 911 Emergency, 8008 Boob, 42069 Funny Numbers, 51 Area 51, 2000 Y2K. Mesmerized 390401 stays Selective. 17776 Football explicitly moved to Slop; duplicate 451 Pop cadence deleted (Fahrenheit remains). Other recommendations accepted. No gameplay changes.

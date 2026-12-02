@@ -343,22 +343,27 @@ Exact = whole token; Contains = fixed substring; Slice = progressive canonical s
 | 8822 | Konami | A | yes |
 | 86 | Eighty-Six | B | yes |
 | 101 | Orientation | B | yes |
-| 2727 | WYSI | B | yes |
-| 7272 | WYSI | B | yes |
 | 7734 | Hell | B | yes |
+| 07 | Salute | B | no |
+| 112 | Emergency | A | no |
+| 999 | Emergency | A | no |
 
 ### Slop
 
 | Number | Reference | Tier | Existing matching type |
 | --- | --- | --- | --- |
 | 7 | Lucky Seven | A | no |
-| 07 | Salute | B | no |
 | 0101 | Happy New Year | B | no |
 | 005 | A Lovely Pear, Bull of Heaven | C | no |
 | 008 | Boo | C | no |
 | 55 | Five Five | C | no |
 | 5555 | Four Fives | C | no |
 | 55555 | Five Fives | C | no |
+| 2727 | WYSI | B | yes |
+| 7272 | WYSI | B | yes |
+| 000 | Emergency (Australia) | — | no |
+| 119 | Fire/ambulance emergency | — | no |
+| 110 | Police emergency | — | no |
 
 ## Slice
 
@@ -526,3 +531,6 @@ Standalone approved: 007 Secret Agent, 67 Six-Seven, 911 Emergency, 8008 Boob, 0
 
 ## Contains chunk 2 decisions
 Miku (39) approved Standalone; Teto (0401) remains Selective. New predicates not implemented pending reference migration. Emergency extensions 112 and 999 remain under review; no approval inferred.
+
+## Contains chunk 3 decisions
+07 Salute promoted to Selective. 112 and 999 emergency Contains start Selective; moderate-recognition emergency codes 000, 119 and 110 start Slop (interpretation of prior recognition table). WYSI variants 2727 and 7272 explicitly moved to Slop, overriding promotion-only baseline. All other chunk 3 recommendations accepted. Contains review established for now; next review Exact by reference families, beginning with new S and existing A/B Selective candidates, then Slop exceptions. No gameplay migration or cache change yet.

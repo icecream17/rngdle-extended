@@ -479,8 +479,8 @@ Minimum lengths below are proposed, not applied. — means no proposed slice mat
 | Euler | 271828 | 3 | 3 | Promote whole family to standalone |
 | Golden Ratio | 161803 | 4 | 4 | Promote whole family to standalone |
 | Fibonacci | 112358 | 4 | 4 | Promote whole family to standalone; exclude 112 |
-| Sqrt(2) | 141421 | 4 | 4 | Keep Selective |
-| Tau | 628318 | 4 | 4 | Keep Selective |
+| Sqrt(2) | 141421 | 4 | 4 | Approved standalone |
+| Tau | 628318 | 4 | 4 | Approved standalone |
 | 32-bit Limit | 214748 | 5 | 5 | Keep Selective |
 | Anti-Fallacy | 367879 | 5 | 5 | Promote existing lengths to Selective |
 | Gamma | 577215 | 5 | 5 | Promote existing lengths to Selective |
@@ -494,7 +494,7 @@ Minimum lengths below are proposed, not applied. — means no proposed slice mat
 | Reverse Pi | 951413 | — | — | Keep Slop; reversed prefixes, not canonical forward prefixes |
 | Alpha | 250291 | — | — | Keep Slop; meaning unverified |
 
-Pi (2) is a continuation (265358), Reverse Pi reverses prefixes, and Alpha has no verified meaning; these are borderline/noncanonical rather than true forward slices. Avogadro/Molar is one reference; merge aliases in eventual migration. Existing standalone endpoints for Light and Cyclic are not evidence that shorter prefixes exist. No promotions applied.
+Pi (2) is a continuation (265358), Reverse Pi reverses prefixes, and Alpha has no verified meaning; these are borderline/noncanonical rather than true forward slices. Avogadro/Molar is one reference; merge aliases in eventual migration. Existing standalone endpoints for Light and Cyclic are not evidence that shorter prefixes exist. Root Two and Tau promotions approved; other recommendations remain pending.
 
 ## Review chunks
 
@@ -510,7 +510,10 @@ Pi (2) is a continuation (265358), Reverse Pi reverses prefixes, and Alpha has n
 Keep existing IDs, saved discoveries and current predicates until a separate migration plan is approved. Preserve all credits in tier inventory; no claim of causal adoption from token matching. Existing predicates missing from tier inventory (e.g. Boiling Point, compound Funny Numbers, and some repeat/slice modes) must be reconciled before migration; no deletion by omission. Explicitly rejected 999999 proposal does not remove Maximum; rejected Fibonacci 112 does not alter current Fibonacci family.
 
 ## Author decision: Avogadro and shortest-slice recognition
-Avogadro/Molar is Selective, not a progressive slice family. The recognizable fixed token is 6022 (exact and contains); retain longer existing exact values 60221 and 602214 in Selective pending migration, not as progressive slice rewards. Do not promote based on additional precision. The modern SI value is exactly 6.02214076×10^23; 6.022 is the familiar rounded teaching value. This decision overrides the initial Molar slice rows and any retain/standalone recommendation for Avogadro. Root Two (1414) and Tau (6283) are standalone promotion candidates, not yet approved. 32-bit Limit remains Selective. Judge recognition at the shortest qualifying prefix, not the full six-digit endpoint. No audience recognition survey is available.
+Avogadro/Molar is Selective, not a progressive slice family. The recognizable fixed token is 6022 (exact and contains); retain longer existing exact values 60221 and 602214 in Selective pending migration, not as progressive slice rewards. Do not promote based on additional precision. The modern SI value is exactly 6.02214076×10^23; 6.022 is the familiar rounded teaching value. This decision overrides the initial Molar slice rows and any retain/standalone recommendation for Avogadro. Root Two (1414) and Tau (6283) are approved standalone. 32-bit Limit remains Selective. Judge recognition at the shortest qualifying prefix, not the full six-digit endpoint. No audience recognition survey is available.
 
 ## 32-bit Limit recognition (2026-12-02)
 Developer reports an informal Discord poll: 3 of 7 respondents recognized `21474...` as the 2^31 limit (43%). Small, nonrepresentative sample; the signed maximum is 2^31−1. Developer leans Selective, so retain Selective placement for the signed 32-bit slice family, with current five-digit minimum; no standalone promotion. No gameplay change.
+
+## Approved standalone promotions (2026-12-02)
+Root Two and Tau retain their existing standalone slice families, minimum four digits, unchanged IDs and predicates. This is a placement decision only: the live code already implements both families independently, so no cache invalidation or recalibration is needed for these promotions. Future gameplay changes must update qualification counts, scoring/cache signatures and full rarity calibration as applicable; do not publish stale cutoffs. v31 full rarity calibration remains outstanding from earlier scoring changes.

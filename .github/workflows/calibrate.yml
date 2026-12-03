@@ -5,6 +5,10 @@ on:
     paths: ['.github/calibration-request.txt']
   workflow_dispatch:
     inputs:
+      staged_request:
+        description: 'Use the current staged request file (otherwise calibrate main)'
+        type: boolean
+        default: false
       review:
         description: 'Optional reviewed change manifest JSON (base, target, changed, reviewHelpers, reviewGraph). Empty = conservative.'
         required: false
@@ -24,6 +28,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   calibrate:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -38,8 +43,14 @@ jobs:
       - name: Read staged source request
         id: target
         shell: bash
+        env:
+          USE_REQUEST: ${{ inputs.staged_request }}
         run: |
-          node tools/calibration-request.mjs .github/calibration-request.txt >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_EVENT_NAME" == push || "$USE_REQUEST" == true ]]; then
+            node tools/calibration-request.mjs .github/calibration-request.txt >> "$GITHUB_OUTPUT"
+          else
+            printf 'ref=\nsource_hash=\n' >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v4
         if: steps.target.outputs.ref != ''
         with:

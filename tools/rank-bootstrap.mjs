@@ -1,0 +1,35 @@
+// Bounded connector-friendly cold build of a rank summary, using the production indexed scorer.
+// Call from Node or load the pure exported functions in a connector runtime.
+import {rankAccumulator,rankWindows} from './rank-cache.mjs';
+import {indexedScorer} from './calibration-core.mjs';
+export function gameFromSource(html){
+ const start=html.indexOf('//=== BADGES_START'),end=html.indexOf('const CALC_VERSION',start);
+ if(start<0||end<0)throw Error('Missing calibration markers');
+ return new Function(html.slice(start,end)+'\nreturn {N,BADGES,ctx,PRECALC,CUTS,epOf,score,singleDigitCap,cappedTotal,cutsOf,familyPrecedes,SUPERSEDES,CONDITIONAL_SUPERSEDES,WITNESS_SUPERSEDES};')();
+}
+export function rankChunk(game,sourceIdentity,from,to,bounds=rankWindows(game.CUTS)){
+ if(typeof sourceIdentity!=='string'||!sourceIdentity||!Number.isInteger(from)||!Number.isInteger(to)||from<0||to>game.N||to<=from)throw Error('Invalid chunk');
+ const len=to-from,bits=new Map(game.BADGES.map(b=>[b.id,new Uint8Array(Math.ceil(len/8))])),counts=Object.fromEntries(game.BADGES.map(b=>[b.id,0]));
+ for(let i=0;i<len;i++){const x=game.ctx(from+i);for(const b of game.BADGES)if(b.fn(x)){bits.get(b.id)[i>>3]|=1<<(i&7);counts[b.id]++}}
+ const ep=Object.fromEntries(game.BADGES.map(b=>[b.id,game.epOf(game.PRECALC,b.id)])),cap=game.singleDigitCap(game.BADGES,ep);
+ // Local bit positions, global numeric predicates, global single-digit cap.
+ const chunk={...game,N:len,ctx:n=>game.ctx(n+from),singleDigitCap:()=>cap,cappedTotal:(n,total,c)=>game.cappedTotal(n+from,total,c)};
+ const kernel=indexedScorer(chunk,game.PRECALC,bits),a=rankAccumulator(bounds);
+ for(let i=0;i<len;i++)a.add(from+i,kernel.at(i,(from+i)%997===0||from+i<10));
+ return {sourceIdentity,from,to,N:game.N,counts,cap,summary:a.snapshot(),...kernel.stats()};
+}
+export function mergeRankChunks(game,sourceIdentity,chunks,bounds=rankWindows(game.CUTS)){
+ const ordered=[...chunks].sort((a,b)=>a.from-b.from),acc=rankAccumulator(bounds),counts=Object.fromEntries(game.BADGES.map(b=>[b.id,0])),stats={checks:0,cycleChecks:0,strictChecks:0,strictSubsetChecks:0};
+ const ep=Object.fromEntries(game.BADGES.map(b=>[b.id,game.epOf(game.PRECALC,b.id)])),cap=game.singleDigitCap(game.BADGES,ep);
+ let pos=0;
+ for(const c of ordered){
+  if(c.sourceIdentity!==sourceIdentity||c.N!==game.N||c.from!==pos||c.to<=c.from||c.to>game.N||c.summary.size!==c.to-c.from||c.cap!==cap||c.cycleChecks!==c.to-c.from)throw Error('Incomplete or mismatched chunk '+c.from);
+  if(c.summary.tail.some(([n])=>n<c.from||n>=c.to))throw Error('Tail outside chunk');
+  if(Object.keys(c.counts).length!==game.BADGES.length)throw Error('Missing badge count');
+  for(const id of Object.keys(counts)){const v=c.counts[id];if(!Number.isSafeInteger(v)||v<0||v>c.to-c.from)throw Error('Invalid count '+id);counts[id]+=v}
+  for(const k of Object.keys(stats)){if(!Number.isSafeInteger(c[k])||c[k]<0)throw Error('Missing validation '+k);stats[k]+=c[k]}
+  acc.merge(c.summary);pos=c.to;
+ }
+ if(pos!==game.N||Object.keys(counts).some(id=>counts[id]!==game.PRECALC[id]))throw Error('Incomplete universe or PRECALC mismatch; recount and rerun');
+ return {sourceIdentity,N:game.N,counts,cap,...acc.result(game.N),...stats,method:'exact indexed rank windows'};
+}

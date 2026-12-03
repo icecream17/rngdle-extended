@@ -10,7 +10,7 @@ export function loadGame(file='index.html'){
  const code=html.slice(start,end),boundary=code.indexOf('const rarity='),decl=code.indexOf('const BADGES='),core=code.indexOf('function familyPrecedes'),tail=code.indexOf('//=== BADGES_END');
  if(decl<0||boundary<decl||core<boundary||tail<core)throw Error('Missing calibration boundaries');
  const api=new Function(code+'\nreturn {N,BADGES,ctx,PRECALC,epOf,score,singleDigitCap,cappedTotal,cutsOf,familyPrecedes,SUPERSEDES,CONDITIONAL_SUPERSEDES,WITNESS_SUPERSEDES};')();
- return {...api,html,sourceHash:hash(html),qualificationHash:hash(code.slice(0,boundary)),helperHash:hash(code.slice(0,decl)),declarationHash:hash(code.slice(decl,boundary)),rulesHash:hash(code.slice(boundary,core)),coreHash:hash(code.slice(core,tail))};
+ return {...api,html,sourceHash:hash(html),qualificationHash:hash(code.slice(0,boundary)),helperHash:hash(code.slice(0,decl)),declarationHash:hash(code.slice(decl,boundary)),rulesHash:hash(code.slice(boundary,core)),coreHash:hash(JSON.stringify([String(api.epOf),code.slice(core,tail)]))};
 }
 export function atomic(file,data){fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file+'.tmp',data);fs.renameSync(file+'.tmp',file)}
 export function readJSON(file){return JSON.parse(fs.readFileSync(file,'utf8'))}
@@ -38,6 +38,7 @@ export function readMember(dir,id,entry,N){
  if(!/^[\w-]+$/.test(id)||!/^[a-f0-9]{64}$/.test(entry.key))throw Error('Bad membership key');
  const base=path.join(dir,'members',id,entry.key),meta=readJSON(base+'.json'),bytes=fs.readFileSync(base+'.bin');
  if(meta.id!==id||meta.key!==entry.key||meta.N!==N||meta.format!==FORMAT||meta.bytes!==bytes.length||meta.sha256!==hash(bytes)||meta.fingerprint!==entry.fingerprint)throw Error('Invalid cache '+id);
+ if(entry.sha256!==undefined&&entry.sha256!==meta.sha256)throw Error('Baseline payload mismatch '+id);
  if(entry.count!==undefined&&entry.count!==meta.count)throw Error('Count mismatch '+id);
  const get=decodeMembership({...meta,bytes},N);
  // Expand to compact O(1) bit lookups for the scoring pass, not for storage.

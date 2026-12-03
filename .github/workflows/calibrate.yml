@@ -1,0 +1,73 @@
+name: RNGdle+ calibration
+on:
+  workflow_dispatch:
+    inputs:
+      review:
+        description: 'Optional reviewed change manifest JSON (base, target, changed, reviewHelpers, reviewGraph). Empty = conservative.'
+        required: false
+        default: ''
+      compare_full:
+        description: 'Compare incremental results to a full cached scoring pass'
+        type: boolean
+        default: false
+      verify_cache:
+        description: 'Reevaluate cached predicates exhaustively (slow)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: rngdle-calibration-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  calibrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test tooling
+        run: |
+          node tools/test-adaptive-cache.mjs
+          node tools/test-incremental.mjs
+      - uses: actions/cache/restore@v4
+        with:
+          path: .rngdle-cache
+          key: rngdle-calibration-v2-${{ github.sha }}-${{ github.run_id }}
+          restore-keys: |
+            rngdle-calibration-v2-${{ github.sha }}-
+            rngdle-calibration-v2-
+      - name: Calibrate and bake in checkout
+        env:
+          REVIEW: ${{ inputs.review }}
+          COMPARE_FULL: ${{ inputs.compare_full }}
+          VERIFY_CACHE: ${{ inputs.verify_cache }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .rngdle-cache
+          node tools/calibrate.mjs --status
+          args=(--bake --prune --report .rngdle-cache/publish-report.json)
+          if [[ -n "$REVIEW" ]]; then
+            printf '%s\n' "$REVIEW" > .rngdle-cache/review.json
+            args+=(--review .rngdle-cache/review.json)
+          fi
+          if [[ "$COMPARE_FULL" == true ]]; then args+=(--compare-full); fi
+          if [[ "$VERIFY_CACHE" == true ]]; then args+=(--verify-cache); fi
+          node tools/calibrate.mjs "${args[@]}"
+          mkdir -p calibration-output
+          cp index.html calibration-output/
+          cp .rngdle-cache/publish-report.json calibration-output/report.json
+          # Logs are deliberately compact; no binary cache or score upload.
+          node -e 'const r=require("./calibration-output/report.json"); console.log(JSON.stringify(r))'
+      - uses: actions/cache/save@v4
+        with:
+          path: .rngdle-cache
+          key: rngdle-calibration-v2-${{ github.sha }}-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: calibration-output
+          path: calibration-output/
+          retention-days: 14

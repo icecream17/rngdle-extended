@@ -2,7 +2,7 @@
   "source": "https://github.com/YoannDev90/RNGdle/blob/master/data/scored_badges.json",
   "sourceSha": "9f5b1800e1de429b62b2b51a75e1d924317a215b",
   "originalGame": "https://www.rngdle.com/",
-  "method": "Name/alias and quoted-token comparison; shared concept does not certify predicate equality. Snapshot third-party extracted, not official. Unmatched and partial overlap require manual review.",
+  "method": "Name/alias and quoted-token comparison; shared concept does not certify predicate equality. Snapshot third-party extracted, not official. Unmatched and partial overlap require manual review.; revised explicit adaptation distinctions and restored missing original concepts. Discord proposal labels from review ledger, provisional transcription, matching exact label only where possible.",
   "badges": {
     "len1": {
       "original": "Single Digit",
@@ -114,11 +114,6 @@
       "id": "DOZEN",
       "kind": "shared concept"
     },
-    "div1440": {
-      "original": "Full Day",
-      "id": "FULL_DAY",
-      "kind": "shared concept"
-    },
     "digitsdiv3": {
       "original": "Divisible by Three",
       "id": "DIVISIBLE_BY_THREE",
@@ -202,12 +197,12 @@
     "flush": {
       "original": "Flush",
       "id": "FLUSH",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "alternator": {
       "original": "Alternator",
       "id": "ALTERNATOR",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "feather": {
       "original": "Feather",
@@ -222,7 +217,7 @@
     "heavy": {
       "original": "Heavy",
       "id": "HEAVY",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "spy": {
       "original": "Spy Number",
@@ -262,7 +257,7 @@
     "homog": {
       "original": "Homogeneous",
       "id": "HOMOGENEOUS",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "duality": {
       "original": "Duality",
@@ -282,12 +277,12 @@
     "hetero": {
       "original": "Heterogeneous",
       "id": "HETEROGENEOUS",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "firefly": {
       "original": "Firefly",
       "id": "FIREFLY",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "zipper": {
       "original": "Zipper",
@@ -327,17 +322,17 @@
     "cthreepair": {
       "original": "Contiguous Three Pair",
       "id": "CONTIGUOUS_THREE_PAIR",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "framedpair": {
       "original": "Framed Pair",
       "id": "FRAMED_PAIR",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "frameddouble": {
       "original": "Framed Double",
       "id": "FRAMED_DOUBLE",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "kind3": {
       "original": "Three of a Kind",
@@ -357,12 +352,12 @@
     "framed3": {
       "original": "Framed Triple",
       "id": "FRAMED_TRIPLE",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "framed4": {
       "original": "Framed Quad",
       "id": "FRAMED_QUAD",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "run3": {
       "original": "Contiguous Trips",
@@ -412,7 +407,7 @@
     "rhyme": {
       "original": "Rhyme",
       "id": "RHYME",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "bookends": {
       "original": "Bookends",
@@ -432,47 +427,47 @@
     "pocket": {
       "original": "Pocket Mirror",
       "id": "POCKET_MIRROR",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "pal": {
       "original": "Palindrome",
       "id": "PALINDROME",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "strobo": {
       "original": "Strobogrammatic",
       "id": "STROBOGRAMMATIC",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "cascade": {
       "original": "Cascade",
       "id": "CASCADE",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "waterfall": {
       "original": "Waterfall",
       "id": "WATERFALL",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "asc": {
       "original": "Ascension",
       "id": "ASCENSION",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "dec": {
       "original": "Decay",
       "id": "DECAY",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "steps": {
       "original": "Steps",
       "id": "STEPS",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "slopes": {
       "original": "Slopes",
       "id": "SLOPES",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "mountain": {
       "original": "Mountain",
@@ -522,7 +517,7 @@
     "seq6": {
       "original": "Sequence (6)",
       "id": "SEQUENCE_6",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "royal": {
       "original": "Royal Flush",
@@ -537,67 +532,67 @@
     "evensp": {
       "original": "Even Spacing",
       "id": "EVEN_SPACING",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "evenabs": {
       "original": "Even Spacing (Absolute)",
       "id": "EVEN_SPACING_ABS",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "turtle": {
       "original": "Turtle",
       "id": "TURTLE",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "scramble": {
       "original": "Scramble",
       "id": "SCRAMBLE",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "miniscr": {
       "original": "Mini Scramble",
       "id": "MINI_SCRAMBLE",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "metronome": {
       "original": "Metronome",
       "id": "ARITHMETIC",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "crescendo": {
       "original": "Crescendo",
       "id": "GEOMETRIC",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "con2": {
       "original": "2 Consecutive Numbers",
       "id": "CONSEC_PAIR_EXACT",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "con2c": {
       "original": "2 Consecutive Numbers (Contains)",
       "id": "CONSEC_PAIR_ADJACENT",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "con3": {
       "original": "3 Consecutive Numbers",
       "id": "CONSEC_TRIPLE_EXACT",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "con3c": {
       "original": "3 Consecutive Numbers (Contains)",
       "id": "CONSEC_TRIPLE_CONTAINS",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "con4": {
       "original": "4 Consecutive Numbers",
       "id": "CONSEC_QUAD_EXACT",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "con4c": {
       "original": "4 Consecutive Numbers (Contains)",
       "id": "CONSEC_QUAD_CONTAINS",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "clean": {
       "original": "Clean",
@@ -852,7 +847,7 @@
     "sandwich": {
       "original": "Sandwich",
       "id": "SANDWICH",
-      "kind": "shared concept"
+      "kind": "adapted"
     },
     "groundedextreme": {
       "original": "Grounded",
@@ -863,6 +858,36 @@
       "original": "Liftoff",
       "id": "LIFTOFF",
       "kind": "extended"
+    },
+    "equation": {
+      "original": "Equation",
+      "id": "EQUATION",
+      "kind": "shared concept"
+    },
+    "equilibrium": {
+      "original": "Equilibrium",
+      "id": "EQUILIBRIUM",
+      "kind": "shared concept"
+    },
+    "con2near": {
+      "original": "2 Consecutive Numbers (Nearby)",
+      "id": "CONSEC_PAIR_NEARBY",
+      "kind": "shared concept"
+    },
+    "con3scr": {
+      "original": "3 Consecutive Numbers (Scrambled)",
+      "id": "CONSEC_TRIPLE_SCRAMBLED",
+      "kind": "shared concept"
+    },
+    "con4scr": {
+      "original": "4 Consecutive Numbers (Scrambled)",
+      "id": "CONSEC_QUAD_SCRAMBLED",
+      "kind": "shared concept"
+    },
+    "funny2": {
+      "original": "Funny Numbers",
+      "id": "ULTIMEME",
+      "kind": "shared concept"
     }
   },
   "tokens": {
@@ -1211,36 +1236,18 @@
         "original": "Deep Void (3)",
         "id": "DEEP_VOID_THREE"
       }
+    ],
+    "contains:350": [
+      {
+        "original": "Tree Fiddy",
+        "id": "TREE_FIDDY"
+      }
     ]
   },
   "unmatchedOriginal": [
     {
       "id": "ONE_MILLION",
       "name": "One Million"
-    },
-    {
-      "id": "CONSEC_QUAD_SCRAMBLED",
-      "name": "4 Consecutive Numbers (Scrambled)"
-    },
-    {
-      "id": "CONSEC_TRIPLE_SCRAMBLED",
-      "name": "3 Consecutive Numbers (Scrambled)"
-    },
-    {
-      "id": "TREE_FIDDY",
-      "name": "Tree Fiddy"
-    },
-    {
-      "id": "EQUATION",
-      "name": "Equation"
-    },
-    {
-      "id": "CONSEC_PAIR_NEARBY",
-      "name": "2 Consecutive Numbers (Nearby)"
-    },
-    {
-      "id": "EQUILIBRIUM",
-      "name": "Equilibrium"
     }
   ],
   "unmatchedCurrent": [
@@ -2268,5 +2275,1953 @@
       "id": "poweranagram19",
       "name": "19th Power Anagram"
     }
-  ]
+  ],
+  "discord": {
+    "exact:13": [
+      {
+        "label": "Unlucky",
+        "username": "Topaz"
+      }
+    ],
+    "exact:39": [
+      {
+        "label": "Miku",
+        "username": "FurretWalk"
+      }
+    ],
+    "contains:39": [
+      {
+        "label": "Miku",
+        "username": "FurretWalk"
+      }
+    ],
+    "exact:273": [
+      {
+        "label": "Absolute zero",
+        "username": "Ed"
+      }
+    ],
+    "exact:360": [
+      {
+        "label": "No-Scope",
+        "username": "dunce"
+      }
+    ],
+    "contains:0401": [
+      {
+        "label": "Teto",
+        "username": "FurretWalk"
+      }
+    ],
+    "exact:451": [
+      {
+        "label": "Fahrenheit",
+        "username": "Connie C.C.C."
+      },
+      {
+        "label": "Pop cadence",
+        "username": "Jaffa123"
+      }
+    ],
+    "exact:727": [
+      {
+        "label": "WYSI",
+        "username": "Avocat"
+      }
+    ],
+    "contains:727": [
+      {
+        "label": "WYSI",
+        "username": "Avocat"
+      }
+    ],
+    "exact:1729": [
+      {
+        "label": "Ramanujan number",
+        "username": "Trèste"
+      }
+    ],
+    "exact:1969": [
+      {
+        "label": "Year of Love / Moon Landing",
+        "username": "muye"
+      }
+    ],
+    "exact:9001": [
+      {
+        "label": "Over 9000",
+        "username": "Zero (null)"
+      }
+    ],
+    "exact:112358": [
+      {
+        "label": "Fibonacci Run",
+        "username": "shatterstoned"
+      },
+      {
+        "label": "Fibonacci slice",
+        "username": "TEON"
+      }
+    ],
+    "exact:142857": [
+      {
+        "label": "Cyclic slice",
+        "username": "dshfis8nyod"
+      }
+    ],
+    "exact:161803": [
+      {
+        "label": "Golden Ratio slice",
+        "username": "beens47"
+      }
+    ],
+    "exact:299792": [
+      {
+        "label": "Speed of Light",
+        "username": "MEEP of Faith"
+      },
+      {
+        "label": "Light slice",
+        "username": "at5270"
+      }
+    ],
+    "exact:390401": [
+      {
+        "label": "Mesmerized, Miku + Teto",
+        "username": "FurretWalk"
+      }
+    ],
+    "exact:602214": [
+      {
+        "label": "Avogadro",
+        "username": "MEEP of Faith"
+      },
+      {
+        "label": "Molar slice",
+        "username": "beens47"
+      }
+    ],
+    "exact:21": [
+      {
+        "label": "9+10; Blackjack",
+        "username": "The Guy Who's Here For No Reason; bri_bri102399"
+      }
+    ],
+    "exact:25": [
+      {
+        "label": "SpongeBob funnier than 24",
+        "username": "hexa"
+      }
+    ],
+    "exact:60": [
+      {
+        "label": "Seconds/minutes",
+        "username": "hiphopman1098"
+      }
+    ],
+    "exact:64": [
+      {
+        "label": "Minecraft stack",
+        "username": "Cyanberry"
+      }
+    ],
+    "exact:66": [
+      {
+        "label": "Order 66",
+        "username": "Ganondwarf"
+      }
+    ],
+    "exact:112": [
+      {
+        "label": "Phone code",
+        "username": "slongo"
+      }
+    ],
+    "exact:117": [
+      {
+        "label": "Master Chief",
+        "username": "Ganondwarf"
+      }
+    ],
+    "exact:127": [
+      {
+        "label": "Integer limits",
+        "username": "Koishi"
+      }
+    ],
+    "exact:137": [
+      {
+        "label": "C-137 Rick & Morty",
+        "username": "PumkinPi3"
+      }
+    ],
+    "exact:144": [
+      {
+        "label": "Gross",
+        "username": "Waffler"
+      }
+    ],
+    "exact:151": [
+      {
+        "label": "Kanto; original Pokémon count",
+        "username": "Ganondwarf; hiphopman1098"
+      }
+    ],
+    "exact:247": [
+      {
+        "label": "24/7",
+        "username": "Ganondwarf"
+      }
+    ],
+    "exact:255": [
+      {
+        "label": "Integer limits",
+        "username": "Koishi"
+      }
+    ],
+    "contains:273": [
+      {
+        "label": "Absolute zero",
+        "username": "Ed"
+      }
+    ],
+    "exact:300": [
+      {
+        "label": "This is SPARTA",
+        "username": "Masquerain"
+      }
+    ],
+    "exact:350": [
+      {
+        "label": "Tree Fiddy",
+        "username": "TEON"
+      }
+    ],
+    "contains:360": [
+      {
+        "label": "Xbox",
+        "username": "SimStu"
+      }
+    ],
+    "exact:366": [
+      {
+        "label": "Leap year",
+        "username": "OneSevenTwo"
+      }
+    ],
+    "exact:418": [
+      {
+        "label": "Teapot",
+        "username": "oofoo6666"
+      }
+    ],
+    "contains:451": [
+      {
+        "label": "Fahrenheit",
+        "username": "Connie C.C.C."
+      }
+    ],
+    "exact:602": [
+      {
+        "label": "Avogadro",
+        "username": "macmac_0"
+      },
+      {
+        "label": "Molar slice",
+        "username": "beens47"
+      }
+    ],
+    "exact:616": [
+      {
+        "label": "Marvel Earth",
+        "username": "Batsy"
+      }
+    ],
+    "exact:626": [
+      {
+        "label": "Stitch",
+        "username": "Damon The Gayman"
+      }
+    ],
+    "exact:711": [
+      {
+        "label": "Convenience store",
+        "username": "chye3mc"
+      }
+    ],
+    "exact:737": [
+      {
+        "label": "Boeing",
+        "username": "Stormwolf"
+      }
+    ],
+    "exact:789": [
+      {
+        "label": "Why was 6 afraid of 7",
+        "username": "Fake Name"
+      }
+    ],
+    "exact:808": [
+      {
+        "label": "Music",
+        "username": "jerry"
+      }
+    ],
+    "exact:925": [
+      {
+        "label": "Job",
+        "username": "Tadala"
+      }
+    ],
+    "exact:958": [
+      {
+        "label": "Usain Bolt",
+        "username": "Masquerain"
+      }
+    ],
+    "exact:999": [
+      {
+        "label": "Emergency number",
+        "username": "wergild"
+      }
+    ],
+    "exact:1123": [
+      {
+        "label": "Fibonacci slice",
+        "username": "TEON"
+      }
+    ],
+    "contains:1123": [
+      {
+        "label": "Fibonacci slice",
+        "username": "TEON"
+      }
+    ],
+    "exact:1225": [
+      {
+        "label": "December holiday / Deltarune",
+        "username": "gremlin"
+      }
+    ],
+    "exact:1414": [
+      {
+        "label": "Sqrt(2) slice",
+        "username": "Waffler"
+      },
+      {
+        "label": "Hi hi",
+        "username": "Acid"
+      }
+    ],
+    "contains:1414": [
+      {
+        "label": "Sqrt(2) slice",
+        "username": "Waffler"
+      }
+    ],
+    "exact:1428": [
+      {
+        "label": "Cyclic slice",
+        "username": "dshfis8nyod"
+      }
+    ],
+    "contains:1428": [
+      {
+        "label": "Cyclic slice",
+        "username": "dshfis8nyod"
+      }
+    ],
+    "exact:1440": [
+      {
+        "label": "Minutes/day",
+        "username": "Demi"
+      }
+    ],
+    "exact:1618": [
+      {
+        "label": "Golden Ratio slice",
+        "username": "beens47"
+      }
+    ],
+    "contains:1618": [
+      {
+        "label": "Golden Ratio slice",
+        "username": "beens47"
+      }
+    ],
+    "exact:1776": [
+      {
+        "label": "Independence",
+        "username": "shatterstoned"
+      }
+    ],
+    "exact:1789": [
+      {
+        "label": "French Revolution",
+        "username": "muye"
+      }
+    ],
+    "exact:1914": [
+      {
+        "label": "WWI start",
+        "username": "muye"
+      }
+    ],
+    "exact:1918": [
+      {
+        "label": "WWI end",
+        "username": "muye"
+      }
+    ],
+    "exact:1939": [
+      {
+        "label": "WWII start",
+        "username": "muye"
+      }
+    ],
+    "exact:1945": [
+      {
+        "label": "WWII end",
+        "username": "muye"
+      }
+    ],
+    "contains:1969": [
+      {
+        "label": "Year of Love / Moon Landing",
+        "username": "muye"
+      }
+    ],
+    "exact:1970": [
+      {
+        "label": "Unix",
+        "username": "muye"
+      }
+    ],
+    "exact:1987": [
+      {
+        "label": "Bite of '87",
+        "username": "Latvanium"
+      }
+    ],
+    "exact:2012": [
+      {
+        "label": "Doomsday",
+        "username": "Person"
+      }
+    ],
+    "exact:2020": [
+      {
+        "label": "COVID",
+        "username": "muye"
+      }
+    ],
+    "exact:2038": [
+      {
+        "label": "y2k38",
+        "username": "muye"
+      }
+    ],
+    "exact:2048": [
+      {
+        "label": "Mobile game",
+        "username": "katarynka8"
+      }
+    ],
+    "exact:2077": [
+      {
+        "label": "Cyberpunk",
+        "username": "DrToasterz"
+      }
+    ],
+    "exact:2147": [
+      {
+        "label": "32-bit Limit slice",
+        "username": "Kreuzameise"
+      }
+    ],
+    "contains:2147": [
+      {
+        "label": "32-bit Limit slice",
+        "username": "Kreuzameise"
+      }
+    ],
+    "exact:2512": [
+      {
+        "label": "Christmas",
+        "username": "SudokuFan"
+      }
+    ],
+    "exact:2653": [
+      {
+        "label": "Pi (2) slice",
+        "username": "Pyro Shield"
+      }
+    ],
+    "contains:2653": [
+      {
+        "label": "Pi (2) slice",
+        "username": "Pyro Shield"
+      }
+    ],
+    "exact:2997": [
+      {
+        "label": "Light slice",
+        "username": "at5270"
+      }
+    ],
+    "contains:2997": [
+      {
+        "label": "Light slice",
+        "username": "at5270"
+      }
+    ],
+    "exact:3301": [
+      {
+        "label": "Cicada",
+        "username": "Limex22"
+      }
+    ],
+    "exact:3939": [
+      {
+        "label": "Double Miku",
+        "username": "mechami"
+      }
+    ],
+    "exact:4096": [
+      {
+        "label": "Shiny Pokémon",
+        "username": "bridgette"
+      }
+    ],
+    "exact:5280": [
+      {
+        "label": "Feet/mile",
+        "username": "Masquerain"
+      }
+    ],
+    "exact:6022": [
+      {
+        "label": "Molar slice",
+        "username": "beens47"
+      }
+    ],
+    "contains:6022": [
+      {
+        "label": "Molar slice",
+        "username": "beens47"
+      }
+    ],
+    "exact:6283": [
+      {
+        "label": "Tau slice",
+        "username": "Matthia"
+      }
+    ],
+    "contains:6283": [
+      {
+        "label": "Tau slice",
+        "username": "Matthia"
+      }
+    ],
+    "exact:6626": [
+      {
+        "label": "Planck slice",
+        "username": "shatterstoned"
+      }
+    ],
+    "contains:6626": [
+      {
+        "label": "Planck slice",
+        "username": "shatterstoned"
+      }
+    ],
+    "exact:6674": [
+      {
+        "label": "Gravitational slice",
+        "username": "shatterstoned"
+      }
+    ],
+    "contains:6674": [
+      {
+        "label": "Gravitational slice",
+        "username": "shatterstoned"
+      }
+    ],
+    "exact:6931": [
+      {
+        "label": "ln(2) slice",
+        "username": "Trèste"
+      }
+    ],
+    "contains:6931": [
+      {
+        "label": "ln(2) slice",
+        "username": "Trèste"
+      }
+    ],
+    "exact:8192": [
+      {
+        "label": "Shiny Pokémon",
+        "username": "bridgette"
+      }
+    ],
+    "exact:11235": [
+      {
+        "label": "Fibonacci slice",
+        "username": "TEON"
+      }
+    ],
+    "contains:11235": [
+      {
+        "label": "Fibonacci slice",
+        "username": "TEON"
+      }
+    ],
+    "exact:12525": [
+      {
+        "label": "RNGdle Creation",
+        "username": "Elhumilde"
+      }
+    ],
+    "exact:14142": [
+      {
+        "label": "Sqrt(2) slice",
+        "username": "Waffler"
+      }
+    ],
+    "contains:14142": [
+      {
+        "label": "Sqrt(2) slice",
+        "username": "Waffler"
+      }
+    ],
+    "exact:14285": [
+      {
+        "label": "Cyclic slice",
+        "username": "dshfis8nyod"
+      }
+    ],
+    "contains:14285": [
+      {
+        "label": "Cyclic slice",
+        "username": "dshfis8nyod"
+      }
+    ],
+    "exact:16180": [
+      {
+        "label": "Golden Ratio slice",
+        "username": "beens47"
+      }
+    ],
+    "contains:16180": [
+      {
+        "label": "Golden Ratio slice",
+        "username": "beens47"
+      }
+    ],
+    "exact:21474": [
+      {
+        "label": "32-bit Limit slice",
+        "username": "Kreuzameise"
+      }
+    ],
+    "contains:21474": [
+      {
+        "label": "32-bit Limit slice",
+        "username": "Kreuzameise"
+      }
+    ],
+    "exact:24601": [
+      {
+        "label": "Les Misérables",
+        "username": "gremlin"
+      }
+    ],
+    "exact:25125": [
+      {
+        "label": "RNGdle Creation",
+        "username": "Elhumilde"
+      }
+    ],
+    "exact:26535": [
+      {
+        "label": "Pi (2) slice",
+        "username": "Pyro Shield"
+      }
+    ],
+    "contains:26535": [
+      {
+        "label": "Pi (2) slice",
+        "username": "Pyro Shield"
+      }
+    ],
+    "exact:27315": [
+      {
+        "label": "0 Kelvin",
+        "username": "Pyro Shield"
+      }
+    ],
+    "exact:29979": [
+      {
+        "label": "Light slice",
+        "username": "at5270"
+      }
+    ],
+    "contains:29979": [
+      {
+        "label": "Light slice",
+        "username": "at5270"
+      }
+    ],
+    "exact:32767": [
+      {
+        "label": "Integer limit",
+        "username": "Koishi"
+      }
+    ],
+    "exact:51225": [
+      {
+        "label": "RNGdle Creation",
+        "username": "Elhumilde"
+      }
+    ],
+    "exact:60221": [
+      {
+        "label": "Molar slice",
+        "username": "beens47"
+      }
+    ],
+    "contains:60221": [
+      {
+        "label": "Molar slice",
+        "username": "beens47"
+      }
+    ],
+    "exact:62831": [
+      {
+        "label": "Tau slice",
+        "username": "Matthia"
+      }
+    ],
+    "contains:62831": [
+      {
+        "label": "Tau slice",
+        "username": "Matthia"
+      }
+    ],
+    "exact:66260": [
+      {
+        "label": "Planck slice",
+        "username": "shatterstoned"
+      }
+    ],
+    "contains:66260": [
+      {
+        "label": "Planck slice",
+        "username": "shatterstoned"
+      }
+    ],
+    "exact:66743": [
+      {
+        "label": "Gravitational slice",
+        "username": "shatterstoned"
+      }
+    ],
+    "contains:66743": [
+      {
+        "label": "Gravitational slice",
+        "username": "shatterstoned"
+      }
+    ],
+    "exact:69314": [
+      {
+        "label": "ln(2) slice",
+        "username": "Trèste"
+      }
+    ],
+    "contains:69314": [
+      {
+        "label": "ln(2) slice",
+        "username": "Trèste"
+      }
+    ],
+    "exact:90210": [
+      {
+        "label": "Beverly Hills",
+        "username": "dunce"
+      }
+    ],
+    "exact:91021": [
+      {
+        "label": "9+10=21",
+        "username": "The Guy Who's Here For No Reason"
+      }
+    ],
+    "exact:111111": [
+      {
+        "label": "Skyrim release",
+        "username": "DrToasterz"
+      }
+    ],
+    "exact:120525": [
+      {
+        "label": "RNGdle Anniversary",
+        "username": "SowaBeam"
+      }
+    ],
+    "exact:141421": [
+      {
+        "label": "Sqrt(2) slice",
+        "username": "Waffler"
+      }
+    ],
+    "exact:179769": [
+      {
+        "label": "Number.MAX_VALUE",
+        "username": "dshfis8nyod"
+      }
+    ],
+    "exact:192168": [
+      {
+        "label": "IP",
+        "username": "ThriftyPiano"
+      }
+    ],
+    "exact:214748": [
+      {
+        "label": "32-bit Limit slice",
+        "username": "Kreuzameise"
+      }
+    ],
+    "exact:251205": [
+      {
+        "label": "RNGdle Anniversary",
+        "username": "SowaBeam"
+      }
+    ],
+    "exact:265358": [
+      {
+        "label": "Pi (2) slice",
+        "username": "Pyro Shield"
+      }
+    ],
+    "exact:393939": [
+      {
+        "label": "Triple Miku",
+        "username": "mechami"
+      }
+    ],
+    "exact:436879": [
+      {
+        "label": "GRIEF",
+        "username": "60hzduck"
+      }
+    ],
+    "exact:451984": [
+      {
+        "label": "Orwellian Arson",
+        "username": "at5270"
+      }
+    ],
+    "exact:628318": [
+      {
+        "label": "Tau slice",
+        "username": "Matthia"
+      }
+    ],
+    "exact:662607": [
+      {
+        "label": "Planck slice",
+        "username": "shatterstoned"
+      }
+    ],
+    "exact:666777": [
+      {
+        "label": "Through Heaven or Hell",
+        "username": "at5270"
+      }
+    ],
+    "exact:667430": [
+      {
+        "label": "Gravitational slice",
+        "username": "shatterstoned"
+      }
+    ],
+    "exact:693147": [
+      {
+        "label": "ln(2) slice",
+        "username": "Trèste"
+      }
+    ],
+    "exact:777666": [
+      {
+        "label": "Through Heaven or Hell",
+        "username": "at5270"
+      }
+    ],
+    "exact:922337": [
+      {
+        "label": "Integer limit",
+        "username": "Koishi"
+      }
+    ],
+    "contains:07": [
+      {
+        "label": "Salute",
+        "username": "hamystat"
+      }
+    ],
+    "exact:23": [
+      {
+        "label": "Impending Doom; Michael Jordan",
+        "username": "gremlin; Masquerain"
+      }
+    ],
+    "exact:27": [
+      {
+        "label": "27 Club; worst poker hand",
+        "username": "gremlin; at5270"
+      }
+    ],
+    "exact:34": [
+      {
+        "label": "Rule",
+        "username": "brett hand"
+      }
+    ],
+    "exact:47": [
+      {
+        "label": "Star Trek; Hitman",
+        "username": "gremlin; Ganondwarf"
+      }
+    ],
+    "exact:52": [
+      {
+        "label": "Arrowverse; Solitaire",
+        "username": "gremlin; shatterstoned"
+      }
+    ],
+    "exact:55": [
+      {
+        "label": "KingSammelot",
+        "username": "potteryv2"
+      }
+    ],
+    "exact:68": [
+      {
+        "label": "Standard deviation",
+        "username": "Masquerain"
+      }
+    ],
+    "exact:72": [
+      {
+        "label": "Worst poker hand",
+        "username": "at5270"
+      }
+    ],
+    "exact:77": [
+      {
+        "label": "Jackpot Two",
+        "username": "RandomStuff"
+      }
+    ],
+    "exact:89": [
+      {
+        "label": "Mihailescu's theorem",
+        "username": "Trèste"
+      }
+    ],
+    "exact:95": [
+      {
+        "label": "McQueen",
+        "username": "shatterstoned"
+      }
+    ],
+    "contains:0101": [
+      {
+        "label": "Happy New Year",
+        "username": "Pixel"
+      }
+    ],
+    "exact:104": [
+      {
+        "label": "10-4 trucker code",
+        "username": "slongo"
+      }
+    ],
+    "exact:115": [
+      {
+        "label": "Black Ops Zombies",
+        "username": "vykosis"
+      }
+    ],
+    "exact:118": [
+      {
+        "label": "Oganesson; UK directory enquiry",
+        "username": "Limbo; Ewanvolution"
+      }
+    ],
+    "exact:143": [
+      {
+        "label": "I love you",
+        "username": "Mori"
+      }
+    ],
+    "exact:238": [
+      {
+        "label": "Uranium",
+        "username": "I love cutie"
+      }
+    ],
+    "exact:251": [
+      {
+        "label": "Jazz cadence",
+        "username": "Jaffa123"
+      }
+    ],
+    "exact:303": [
+      {
+        "label": "Entity 303",
+        "username": "CheesyChez"
+      }
+    ],
+    "exact:322": [
+      {
+        "label": "Dota 2 meme",
+        "username": "hukutka94"
+      }
+    ],
+    "exact:333": [
+      {
+        "label": "Angel number",
+        "username": "BloxFruitsPlayer"
+      }
+    ],
+    "exact:343": [
+      {
+        "label": "Guilty Spark",
+        "username": "ricardo"
+      }
+    ],
+    "exact:411": [
+      {
+        "label": "Phone code",
+        "username": "slongo"
+      }
+    ],
+    "exact:413": [
+      {
+        "label": "SBURB",
+        "username": "gremlin"
+      },
+      {
+        "label": "Reverse Pi slice",
+        "username": "Milo The Protogen"
+      }
+    ],
+    "exact:456": [
+      {
+        "label": "Gi-Hun",
+        "username": "gremlin"
+      }
+    ],
+    "exact:505": [
+      {
+        "label": "Arctic Monkeys",
+        "username": "Infinite"
+      }
+    ],
+    "exact:612": [
+      {
+        "label": "SGRUB",
+        "username": "gremlin"
+      }
+    ],
+    "exact:618": [
+      {
+        "label": "TON 618",
+        "username": "ellipsis"
+      }
+    ],
+    "exact:619": [
+      {
+        "label": "Rey Mysterio",
+        "username": "goodguygunther"
+      }
+    ],
+    "exact:800": [
+      {
+        "label": "Phone code; Boo",
+        "username": "slongo; Acid"
+      },
+      {
+        "label": "Boo",
+        "username": "Acid"
+      }
+    ],
+    "exact:831": [
+      {
+        "label": "I love you",
+        "username": "Mori"
+      }
+    ],
+    "exact:867": [
+      {
+        "label": "Jenny",
+        "username": "Masquerain"
+      }
+    ],
+    "exact:909": [
+      {
+        "label": "Daft Punk",
+        "username": "Nigel"
+      }
+    ],
+    "exact:981": [
+      {
+        "label": "Gravitational acceleration (proposal says constant)",
+        "username": "macmac_0"
+      }
+    ],
+    "exact:1273": [
+      {
+        "label": "Rockefeller Street",
+        "username": "Hallow"
+      }
+    ],
+    "exact:1312": [
+      {
+        "label": "ACAB",
+        "username": "Michmoule"
+      }
+    ],
+    "exact:1413": [
+      {
+        "label": "Reverse Pi slice",
+        "username": "Milo The Protogen"
+      }
+    ],
+    "contains:1413": [
+      {
+        "label": "Reverse Pi slice",
+        "username": "Milo The Protogen"
+      }
+    ],
+    "exact:1728": [
+      {
+        "label": "Minecraft chest",
+        "username": "Cyanberry"
+      }
+    ],
+    "exact:1800": [
+      {
+        "label": "Phone code",
+        "username": "slongo"
+      }
+    ],
+    "exact:1942": [
+      {
+        "label": "Arcade cabinet",
+        "username": "DrToasterz"
+      }
+    ],
+    "exact:1997": [
+      {
+        "label": "Spamton",
+        "username": "Vitro888"
+      }
+    ],
+    "exact:2112": [
+      {
+        "label": "Rush",
+        "username": "gremlin"
+      }
+    ],
+    "exact:2137": [
+      {
+        "label": "Polish funny number",
+        "username": "MartaGab"
+      }
+    ],
+    "exact:2358": [
+      {
+        "label": "2 minutes to midnight",
+        "username": "MarcElAcoplao"
+      }
+    ],
+    "exact:2425": [
+      {
+        "label": "SpongeBob funnier than 24",
+        "username": "hiphopman1098"
+      }
+    ],
+    "exact:2763": [
+      {
+        "label": "Dream Island BFDI",
+        "username": "The Guy Who's Here For No Reason"
+      }
+    ],
+    "exact:3456": [
+      {
+        "label": "Minecraft double chest",
+        "username": "Cyanberry"
+      }
+    ],
+    "exact:3678": [
+      {
+        "label": "Anti-Fallacy slice",
+        "username": "Zero (null)"
+      }
+    ],
+    "contains:3678": [
+      {
+        "label": "Anti-Fallacy slice",
+        "username": "Zero (null)"
+      }
+    ],
+    "exact:4040": [
+      {
+        "label": "Tennis term",
+        "username": "hiphopman1098"
+      }
+    ],
+    "exact:5309": [
+      {
+        "label": "Jenny",
+        "username": "Masquerain"
+      }
+    ],
+    "exact:5772": [
+      {
+        "label": "Gamma slice",
+        "username": "at5270"
+      }
+    ],
+    "contains:5772": [
+      {
+        "label": "Gamma slice",
+        "username": "at5270"
+      }
+    ],
+    "exact:17776": [
+      {
+        "label": "Football",
+        "username": "MapleIsNotAMapleLeaf"
+      }
+    ],
+    "exact:20020": [
+      {
+        "label": "Football",
+        "username": "MapleIsNotAMapleLeaf"
+      }
+    ],
+    "exact:29032": [
+      {
+        "label": "Mt. Everest",
+        "username": "Masquerain"
+      }
+    ],
+    "exact:36787": [
+      {
+        "label": "Anti-Fallacy slice",
+        "username": "Zero (null)"
+      }
+    ],
+    "contains:36787": [
+      {
+        "label": "Anti-Fallacy slice",
+        "username": "Zero (null)"
+      }
+    ],
+    "exact:51413": [
+      {
+        "label": "Reverse Pi slice",
+        "username": "Milo The Protogen"
+      }
+    ],
+    "contains:51413": [
+      {
+        "label": "Reverse Pi slice",
+        "username": "Milo The Protogen"
+      }
+    ],
+    "exact:57721": [
+      {
+        "label": "Gamma slice",
+        "username": "at5270"
+      }
+    ],
+    "contains:57721": [
+      {
+        "label": "Gamma slice",
+        "username": "at5270"
+      }
+    ],
+    "exact:112263": [
+      {
+        "label": "JKF thriller series (as supplied)",
+        "username": "Masquerain"
+      }
+    ],
+    "exact:118118": [
+      {
+        "label": "UK directory enquiry",
+        "username": "Ewanvolution"
+      }
+    ],
+    "exact:142143": [
+      {
+        "label": "Valentines Date",
+        "username": "at5270"
+      }
+    ],
+    "exact:143637": [
+      {
+        "label": "Eternal Love",
+        "username": "Mori"
+      }
+    ],
+    "exact:214143": [
+      {
+        "label": "Valentines Date",
+        "username": "at5270"
+      }
+    ],
+    "exact:308225": [
+      {
+        "label": "Logarithmic Number.MAX_VALUE",
+        "username": "dshfis8nyod"
+      }
+    ],
+    "exact:318008": [
+      {
+        "label": "Boobie",
+        "username": "kinship"
+      }
+    ],
+    "exact:367879": [
+      {
+        "label": "Anti-Fallacy slice",
+        "username": "Zero (null)"
+      }
+    ],
+    "exact:379009": [
+      {
+        "label": "Google",
+        "username": "shatterstoned"
+      }
+    ],
+    "exact:401000": [
+      {
+        "label": "Retirement 401K",
+        "username": "OneSevenTwo"
+      }
+    ],
+    "exact:456123": [
+      {
+        "label": "Star Wars watch order",
+        "username": "Ganondwarf"
+      }
+    ],
+    "exact:577215": [
+      {
+        "label": "Gamma slice",
+        "username": "at5270"
+      }
+    ],
+    "exact:580085": [
+      {
+        "label": "Stroboobgrammatic",
+        "username": "TEON"
+      }
+    ],
+    "exact:600613": [
+      {
+        "label": "Google",
+        "username": "shatterstoned"
+      }
+    ],
+    "exact:675309": [
+      {
+        "label": "Jenny",
+        "username": "slongo"
+      }
+    ],
+    "exact:727727": [
+      {
+        "label": "When You See It",
+        "username": "Certified Dogeball"
+      }
+    ],
+    "exact:800813": [
+      {
+        "label": "Boobie",
+        "username": "kinship"
+      }
+    ],
+    "exact:867530": [
+      {
+        "label": "Jenny",
+        "username": "slongo"
+      }
+    ],
+    "exact:951413": [
+      {
+        "label": "Reverse Pi slice",
+        "username": "Milo The Protogen"
+      }
+    ],
+    "contains:005": [
+      {
+        "label": "A Lovely Pear, Bull of Heaven",
+        "username": "xpotential"
+      }
+    ],
+    "contains:008": [
+      {
+        "label": "Boo",
+        "username": "Acid"
+      }
+    ],
+    "exact:14": [
+      {
+        "label": "Hi",
+        "username": "Acid"
+      }
+    ],
+    "exact:36": [
+      {
+        "label": "Anti-Fallacy slice",
+        "username": "Zero (null)"
+      }
+    ],
+    "exact:37": [
+      {
+        "label": "Most picked numbers",
+        "username": "Trèste"
+      }
+    ],
+    "exact:49": [
+      {
+        "label": "San Francisco",
+        "username": "Masquerain"
+      }
+    ],
+    "exact:53": [
+      {
+        "label": "Gomi",
+        "username": "mechami"
+      }
+    ],
+    "exact:61": [
+      {
+        "label": "New Meme",
+        "username": "dshfis8nyod"
+      }
+    ],
+    "exact:71": [
+      {
+        "label": "7–1 loss",
+        "username": "Masquerain"
+      }
+    ],
+    "exact:73": [
+      {
+        "label": "Most picked numbers",
+        "username": "Trèste"
+      }
+    ],
+    "exact:83": [
+      {
+        "label": ":3",
+        "username": "shatterstoned"
+      }
+    ],
+    "exact:88": [
+      {
+        "label": "Serious Shit",
+        "username": "Masquerain"
+      }
+    ],
+    "exact:92": [
+      {
+        "label": "vortrox",
+        "username": "Polodo"
+      }
+    ],
+    "exact:113": [
+      {
+        "label": "French hip-hop group",
+        "username": "K.Rick."
+      }
+    ],
+    "exact:141": [
+      {
+        "label": "Sqrt(2) slice",
+        "username": "Waffler"
+      }
+    ],
+    "exact:142": [
+      {
+        "label": "Cyclic slice",
+        "username": "dshfis8nyod"
+      }
+    ],
+    "exact:177": [
+      {
+        "label": "Calendar emoji",
+        "username": "Trèste"
+      }
+    ],
+    "exact:214": [
+      {
+        "label": "32-bit Limit slice",
+        "username": "Kreuzameise"
+      }
+    ],
+    "exact:227": [
+      {
+        "label": "Sitcom",
+        "username": "Masquerain"
+      }
+    ],
+    "exact:265": [
+      {
+        "label": "Pi (2) slice",
+        "username": "Pyro Shield"
+      }
+    ],
+    "exact:299": [
+      {
+        "label": "Self-Traitor, Bull of Heaven",
+        "username": "xpotential"
+      }
+    ],
+    "exact:308": [
+      {
+        "label": "Antimatter",
+        "username": "Koren"
+      }
+    ],
+    "exact:310": [
+      {
+        "label": "ΩΣPx0(2^18×5^18)p*k*k*k, Bull of Heaven",
+        "username": "xpotential"
+      }
+    ],
+    "exact:347": [
+      {
+        "label": "Eat",
+        "username": "TEON"
+      }
+    ],
+    "exact:348": [
+      {
+        "label": "Farewell",
+        "username": "MapleIsNotAMapleLeaf"
+      }
+    ],
+    "exact:353": [
+      {
+        "label": "To Fill The Mouth Of Their Monster, Bull of Heaven",
+        "username": "xpotential"
+      }
+    ],
+    "exact:367": [
+      {
+        "label": "Anti-Fallacy slice",
+        "username": "Zero (null)"
+      }
+    ],
+    "exact:387": [
+      {
+        "label": "Karambit Blue Gem",
+        "username": "kwaiv"
+      }
+    ],
+    "exact:455": [
+      {
+        "label": "Ass",
+        "username": "AlphaToast"
+      }
+    ],
+    "exact:521": [
+      {
+        "label": "Geometry Dash list challenge",
+        "username": "millennium"
+      }
+    ],
+    "exact:577": [
+      {
+        "label": "Gamma slice",
+        "username": "at5270"
+      }
+    ],
+    "exact:615": [
+      {
+        "label": "@everyone",
+        "username": "Kayzel"
+      }
+    ],
+    "exact:617": [
+      {
+        "label": "Mili",
+        "username": "gremlin"
+      }
+    ],
+    "exact:628": [
+      {
+        "label": "Tau slice",
+        "username": "Matthia"
+      }
+    ],
+    "exact:662": [
+      {
+        "label": "Planck slice",
+        "username": "shatterstoned"
+      }
+    ],
+    "exact:667": [
+      {
+        "label": "Gravitational slice",
+        "username": "shatterstoned"
+      }
+    ],
+    "exact:693": [
+      {
+        "label": "ln(2) slice",
+        "username": "Trèste"
+      }
+    ],
+    "exact:707": [
+      {
+        "label": "LOL",
+        "username": "shatteredstone"
+      }
+    ],
+    "exact:717": [
+      {
+        "label": "Calendar emoji",
+        "username": "Trèste"
+      }
+    ],
+    "exact:776": [
+      {
+        "label": "Fire Emblem Thracia",
+        "username": "The Log"
+      }
+    ],
+    "exact:833": [
+      {
+        "label": ":33",
+        "username": "shatterstoned"
+      }
+    ],
+    "exact:993": [
+      {
+        "label": "Egg",
+        "username": "shatterstoned"
+      }
+    ],
+    "exact:1212": [
+      {
+        "label": "Colorless Rainbow",
+        "username": "nilsonlarper99"
+      }
+    ],
+    "exact:1300": [
+      {
+        "label": "Reading Writing Hotline",
+        "username": "Killerdropbears"
+      }
+    ],
+    "exact:1313": [
+      {
+        "label": "Cancelled Star Wars game",
+        "username": "DrToasterz"
+      }
+    ],
+    "exact:1707": [
+      {
+        "label": "Calendar emoji",
+        "username": "Trèste"
+      }
+    ],
+    "exact:1738": [
+      {
+        "label": "Trap Queen",
+        "username": "daycrucial"
+      }
+    ],
+    "exact:1759": [
+      {
+        "label": "Trash",
+        "username": "Sam :D"
+      }
+    ],
+    "exact:2121": [
+      {
+        "label": "No I'm Not",
+        "username": "shatterstoned"
+      }
+    ],
+    "exact:3308": [
+      {
+        "label": "e308",
+        "username": "Koren"
+      }
+    ],
+    "exact:3343": [
+      {
+        "label": "ΩΣPx0(2^18×5^18)p*k*k*k, Bull of Heaven",
+        "username": "xpotential"
+      }
+    ],
+    "exact:3475": [
+      {
+        "label": "Eats",
+        "username": "TEON"
+      }
+    ],
+    "exact:4126": [
+      {
+        "label": "Super Sonic",
+        "username": "fafa00"
+      }
+    ],
+    "exact:5252": [
+      {
+        "label": "Two of Spades",
+        "username": "shatterstoned"
+      }
+    ],
+    "exact:5353": [
+      {
+        "label": "Double Gomi",
+        "username": "mechami"
+      }
+    ],
+    "exact:5555": [
+      {
+        "label": "KingSammelot",
+        "username": "Certified Dogeball"
+      }
+    ],
+    "exact:6161": [
+      {
+        "label": "Double New Meme",
+        "username": "dshfis8nyod"
+      }
+    ],
+    "exact:7143": [
+      {
+        "label": "The Evil One",
+        "username": "jb"
+      }
+    ],
+    "exact:8333": [
+      {
+        "label": "Kitty Power",
+        "username": "shatterstoned"
+      }
+    ],
+    "exact:8383": [
+      {
+        "label": "Kitty Power",
+        "username": "shatterstoned"
+      }
+    ],
+    "exact:8686": [
+      {
+        "label": "Restaurant's Closed",
+        "username": "shatterstoned"
+      }
+    ],
+    "exact:9595": [
+      {
+        "label": "Kachow",
+        "username": "shatterstoned"
+      }
+    ],
+    "exact:12359": [
+      {
+        "label": "Self-Traitor, Bull of Heaven",
+        "username": "xpotential"
+      }
+    ],
+    "exact:18308": [
+      {
+        "label": "Infinity",
+        "username": "Koren"
+      }
+    ],
+    "exact:31718": [
+      {
+        "label": "Baldi's basics",
+        "username": "shatterstoned"
+      }
+    ],
+    "exact:55555": [
+      {
+        "label": "KingSammelot",
+        "username": "CertifiedDogeball"
+      }
+    ],
+    "exact:83333": [
+      {
+        "label": ":3333",
+        "username": "shatterstoned"
+      }
+    ],
+    "exact:114514": [
+      {
+        "label": "Asian meme number",
+        "username": "WongTingHo05"
+      }
+    ],
+    "exact:121212": [
+      {
+        "label": "Hawaii",
+        "username": "nilsonlarper99"
+      }
+    ],
+    "exact:141414": [
+      {
+        "label": "Eager Greeting",
+        "username": "Acid"
+      }
+    ],
+    "exact:144144": [
+      {
+        "label": "Super Gross",
+        "username": "Waffler"
+      }
+    ],
+    "exact:179308": [
+      {
+        "label": "Big Crunch",
+        "username": "Koren"
+      }
+    ],
+    "exact:183308": [
+      {
+        "label": "Big Crunch",
+        "username": "Koren"
+      }
+    ],
+    "exact:212121": [
+      {
+        "label": "You stupid",
+        "username": "shatterstoned"
+      }
+    ],
+    "exact:251331": [
+      {
+        "label": "YMCA",
+        "username": "TEON"
+      }
+    ],
+    "exact:251451": [
+      {
+        "label": "Double Cadence",
+        "username": "Jaffa123"
+      }
+    ],
+    "exact:331144": [
+      {
+        "label": "Doubled Pi",
+        "username": "Trèste"
+      }
+    ],
+    "exact:337402": [
+      {
+        "label": "Pastaslop",
+        "username": "Cosmical"
+      }
+    ],
+    "exact:348348": [
+      {
+        "label": "Bye Bye",
+        "username": "MapleIsNotAMapleLeaf"
+      }
+    ],
+    "exact:451251": [
+      {
+        "label": "Double Cadence",
+        "username": "Jaffa123"
+      }
+    ],
+    "exact:451451": [
+      {
+        "label": "Double Fahrenheit",
+        "username": "at5270"
+      }
+    ],
+    "exact:525252": [
+      {
+        "label": "King of Hearts",
+        "username": "shatterstoned"
+      }
+    ],
+    "exact:535353": [
+      {
+        "label": "Triple Gomi",
+        "username": "mechami"
+      }
+    ],
+    "exact:555555": [
+      {
+        "label": "KingSammelot",
+        "username": "Certified Dogeball"
+      }
+    ],
+    "exact:616161": [
+      {
+        "label": "Triple New Meme",
+        "username": "dshfis8nyod"
+      }
+    ],
+    "exact:618618": [
+      {
+        "label": "Gargantua",
+        "username": "at5270"
+      }
+    ],
+    "exact:707707": [
+      {
+        "label": "LMAO",
+        "username": "shatterstoned"
+      }
+    ],
+    "exact:833333": [
+      {
+        "label": "Felis Catus",
+        "username": "shatterstoned"
+      }
+    ],
+    "exact:838383": [
+      {
+        "label": "Felis Catus",
+        "username": "shatterstoned"
+      }
+    ],
+    "exact:868686": [
+      {
+        "label": "Ruby Tuesdays",
+        "username": "shatterstoned"
+      }
+    ],
+    "exact:959595": [
+      {
+        "label": "Piston Cup",
+        "username": "shatterstoned"
+      }
+    ],
+    "exact:993993": [
+      {
+        "label": "Double Yolk",
+        "username": "shatterstoned"
+      }
+    ]
+  }
 }

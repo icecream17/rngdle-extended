@@ -84,14 +84,18 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p .rngdle-cache
-          node tools/calibrate.mjs --status
+          node tools/calibrate.mjs --status | tee .rngdle-cache/current-status.txt
           args=(--bake --prune --report .rngdle-cache/publish-report.json)
           if [[ -z "$REVIEW" && -f calibration-target/.github/calibration-review.json ]]; then
             REVIEW=$(cat calibration-target/.github/calibration-review.json)
           fi
           if [[ -n "$REVIEW" ]]; then
             printf '%s\n' "$REVIEW" > .rngdle-cache/review.json
-            args+=(--review .rngdle-cache/review.json)
+            if node -e 'const fs=require("fs"),t=fs.readFileSync(".rngdle-cache/current-status.txt","utf8"),s=JSON.parse(t.slice(t.indexOf("{"))),r=JSON.parse(fs.readFileSync(".rngdle-cache/review.json","utf8")); if(!s.baseline||s.baseline!==r.base||s.target!==r.target)process.exit(1)'; then
+              args+=(--review .rngdle-cache/review.json)
+            else
+              echo 'No matching reviewed baseline; using conservative calibration (may be full).'
+            fi
           fi
           if [[ "$COMPARE_FULL" == true ]]; then args+=(--compare-full); fi
           if [[ "$VERIFY_CACHE" == true ]]; then args+=(--verify-cache); fi

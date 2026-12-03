@@ -18,7 +18,7 @@ export function selectCandidates(old,next,oldBits,newBits,{reviewGraph=false,ful
  const markId=id=>{if(old.members[id])mark(oldBits(id));if(next.members[id])mark(newBits(id))};
  for(const id of new Set([...old.order,...next.order])){
   const a=old.members[id],b=next.members[id];
-  if(!a||!b||a.key!==b.key||a.count!==b.count||old.families[id]!==next.families[id]){changed.add(id);markId(id)}
+  if(!a||!b||a.key!==b.key||a.sha256!==b.sha256||a.count!==b.count||old.families[id]!==next.families[id]){changed.add(id);markId(id)}
  }
  // Order matters only for equal-EP family ties. Conservative: compare relative order of
  // surviving members in each family, then mark all members of any reordered family.

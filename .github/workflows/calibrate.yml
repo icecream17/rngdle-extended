@@ -1,7 +1,7 @@
 name: RNGdle+ calibration
 on:
   push:
-    branches: [main, 'calibration/**']
+    branches: [main]
     paths: ['.github/calibration-request.txt']
   workflow_dispatch:
     inputs:
@@ -35,6 +35,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Read staged source request
+        id: target
+        shell: bash
+        run: |
+          node tools/calibration-request.mjs .github/calibration-request.txt >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.target.outputs.ref != ''
+        with:
+          ref: ${{ steps.target.outputs.ref }}
+          path: calibration-target
+          persist-credentials: false
+      - name: Verify and stage requested source
+        if: steps.target.outputs.ref != ''
+        env:
+          EXPECTED: ${{ steps.target.outputs.source_hash }}
+        run: |
+          test "$(sha256sum calibration-target/index.html | cut -d ' ' -f 1)" = "$EXPECTED"
+          cp calibration-target/index.html index.html
       - name: Test tooling
         run: |
           node tools/test-adaptive-cache.mjs
@@ -57,8 +75,8 @@ jobs:
           mkdir -p .rngdle-cache
           node tools/calibrate.mjs --status
           args=(--bake --prune --report .rngdle-cache/publish-report.json)
-          if [[ -z "$REVIEW" && "$GITHUB_REF" == refs/heads/calibration/* && -f .github/calibration-review.json ]]; then
-            REVIEW=$(cat .github/calibration-review.json)
+          if [[ -z "$REVIEW" && -f calibration-target/.github/calibration-review.json ]]; then
+            REVIEW=$(cat calibration-target/.github/calibration-review.json)
           fi
           if [[ -n "$REVIEW" ]]; then
             printf '%s\n' "$REVIEW" > .rngdle-cache/review.json

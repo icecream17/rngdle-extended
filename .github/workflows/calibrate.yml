@@ -2,7 +2,7 @@ name: RNGdle+ calibration
 on:
   push:
     branches: [main, 'calibration/**']
-    paths: ['.github/calibration-request.txt', 'index.html']
+    paths: ['.github/calibration-request.txt']
   workflow_dispatch:
     inputs:
       review:
@@ -57,6 +57,9 @@ jobs:
           mkdir -p .rngdle-cache
           node tools/calibrate.mjs --status
           args=(--bake --prune --report .rngdle-cache/publish-report.json)
+          if [[ -z "$REVIEW" && "$GITHUB_REF" == refs/heads/calibration/* && -f .github/calibration-review.json ]]; then
+            REVIEW=$(cat .github/calibration-review.json)
+          fi
           if [[ -n "$REVIEW" ]]; then
             printf '%s\n' "$REVIEW" > .rngdle-cache/review.json
             args+=(--review .rngdle-cache/review.json)

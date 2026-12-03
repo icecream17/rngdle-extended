@@ -1,18 +1,97 @@
-# Adaptive qualification cache
+# Calibration and adaptive membership cache — current workflow
 
-Developer tooling only; the game and its browser storage are unchanged.
+**Read this before changing a predicate, family, or supersession.** Node.js 18+; no dependencies. Run at repository root. This supersedes the historical 33-badge cache instructions and v28 chunk scripts. The source of truth is index.html; the cache is developer-side, not browser storage.
 
-Run from the repository root with Node.js 18+:
-```sh
-node tools/test-adaptive-cache.mjs
-node tools/calibrate.mjs --cache-only
-node tools/calibrate.mjs
-```
+## Why the old cache covered only 33 badges
 
-The first command tests encoding, the second builds the 33 selected entries, and the third loads or builds them and computes fresh scores and counts for all million rolls. Use --rebuild to force regeneration or --verify-cache to compare every loaded membership to its original predicate. --cache-dir PATH chooses a separate directory. Generated files are ignored by Git. Each badge has its own .bin and .json files. The 33 payloads total 771255 bytes (three dense bitsets and 30 sorted 24-bit lists); no compression library is needed.
+The original 33 were selected because they were relatively expensive predicates with compact membership payloads. Their historical total was 771,255 bytes. The limiting resource was **AI API/GitHub transfer size**, not local disk space. GitHub warns about individual files above 50 MB and blocks normal Git files above 100 MB; AI connectors may have much smaller practical limits. For 483 badges, dense bitsets alone would occupy 60,375,000 bytes; adaptive encoding based on v35 counts totals approximately 14,820,590 bytes, plus metadata and an 8,000,000-byte exact score array. These are still too large to routinely shuttle through AI APIs. Keep all payloads local or in a runner-side cache, never commit them, never base64-paste them, never retrieve them into a model context. Keep tracked reports small (counts, cutoffs, validation statistics, hashes, top rolls). The current all-badge cache is possible because it is not transmitted to the model. If a runner is unavailable, use conservative chunk fallback below; don't pretend a local cache exists.
 
-Integrity: SHA-256 of payload, format, universe, ID, source signature, count, shape, sorted uniqueness and zero padding are checked. A missing, damaged or stale entry is rebuilt. Scoring-only edits and baked count/cutoff edits preserve the cache. Qualification-source edits conservatively invalidate all entries, because a shared helper or captured closure can affect several badges. Per-badge dependency tracking is a possible future improvement; function strings alone are not safe fingerprints. Never run two cache writers against the same directory simultaneously.
+## Start here (including for future AI sessions)
 
-Calibration accumulates exact badge counts and scores using baked EP first; if any count differs, it repeats scoring with the corrected EP. It checks strict implications on every roll and compares sampled cached hits to uncached predicates. It uses the existing reference scorer, not the experimental faster kernel. Produces scores.f64le and report.json; it does not bake automatically.
+1. Read developer-handoff.md, the live backlog and this document. Inspect the current index.html and the actual change, not only the commit message.
+2. Establish a persistent checkout with Node and a writable cache directory. Run:
+   ```sh
+   node tools/test-adaptive-cache.mjs
+   node tools/test-incremental.mjs
+   node tools/calibrate.mjs --status
+   ```
+3. If there is no valid baseline, establish one **before editing** when possible:
+   ```sh
+   node tools/calibrate.mjs --full --bake --prune
+   ```
+   On the first run this must evaluate all predicates. Subsequent runs reuse memberships. It writes the exact scores, source snapshot, manifest and report; only index.html and docs/calibration-vVERSION.json should be committed. If starting with already edited source and no old baseline, a full calculation of the current source is correct; incremental history cannot be reconstructed from cutoffs/counts alone.
+4. Make the requested edits. For scoring/qualification changes bump CALC_VERSION, set DEFER_ROLL_CALIBRATION=true and leave BAKED_VERSION at the prior calibrated version until bake. Do not change stable IDs casually; a rename is display-only. Inspect the complete baseline-to-current diff:
+   ```sh
+   git diff --no-index .rngdle-cache/baseline.html index.html
+   node tools/calibrate.mjs --status
+   ```
+   git diff exit code 1 means differences, not failure. Review all intervening changes, not just your last edit. Status shows source hashes and whether shared helpers, badge declarations, graph rules or scoring core changed.
+5. Use the change table below. For reviewed changes produce a source-bound manifest:
+   ```sh
+   node tools/review-calibration.mjs --changed NEW_ID,MODIFIED_ID,DELETED_ID
+   node tools/calibrate.mjs --review .rngdle-cache/review.json --bake --prune
+   ```
+   Use actual stable IDs; use --changed none for a proven scoring-only/family-only or display-only declaration edit. Add --review-graph to the **review-calibration** command when the graph source changes and you have confirmed that only edges/witness rules (not scoring algorithm or unrelated helper behavior) changed. Add --review-helpers only after tracing *every* affected predicate through shared helper dependencies, including closure parameters and initialization tables. When uncertain, do not create a review; the default rebuilds potentially stale memberships. Never label unknown changes as reviewed.
+6. Read the report. Check counts, EP, cap, cutoffs, top count, reuse/rescored counts, sample reference parity and strict/active-cycle checks. If risk or uncertainty warrants, run --compare-full and/or --verify-cache before baking (see below). Verify syntax, stable IDs and browser behavior, update handoff/backlog with version and report, commit index and report together. Never commit .rngdle-cache/.
 
-Validation: all 33 predicates evaluated across the full million rolls using the committed codec, all counts matched PRECALC, every decoded membership matched the generated lists. Forty synthetic encoding round trips (including inverse and empty/full cases) passed in the connector JS runtime. Mock filesystem checks verified reuse, single-entry corruption rebuild and qualification-source invalidation. Node filesystem integration and full calibration have not yet been run. The actual cache files are generated locally, not tracked. See the randomized profile for measured performance.
+## Complete change → required calculation table
+
+| Change | Membership cache | Scores to recalculate | Review/command |
+| --- | --- | --- | --- |
+| Display name, credit, help, description, evidence/animation, CSS/UI only | None | None | No version bump, no calibration. If a later edit includes changed declaration/helper source, review the complete diff to reuse old memberships. |
+| New badge | Evaluate new predicate over all rolls | New membership; new graph/family effects; cap boundary | --changed new_id; include helper/graph flags only if appropriate. |
+| Deleted badge | No new predicate; retain old membership until scoring succeeds | Old membership, removed edge co-earnings, cap boundary | --changed deleted_id. Remove all dangling edges; prune only after success. |
+| Modified predicate, unchanged count | Reevaluate modified predicate | Union of old and new membership (conservative, includes unchanged hits) | --changed id. Equal counts alone do not prove unchanged membership. |
+| Modified predicate, changed count | Reevaluate modified predicate | Union of old/new memberships, including all retained hits because EP changed | --changed id. Reprice before scoring, not after. |
+| ID change | Treat as deletion + addition | Union of old/new memberships; affected edges/families | --changed old_id,new_id. Review saved progress migration. |
+| Family assignment/move/merge/split | None, if predicates unchanged | Old/new memberships of moved members; changed family-relative order; cap boundary | --changed none if no predicates changed. Graph changes may need --review-graph. |
+| Badge declaration reorder | None | All surviving members of any reordered family (EP ties depend on relative order) | --changed none after checking predicates/captures. |
+| Add/delete strict supersession | None | Old/new intersection of source and target memberships; validate strict implication | --review-graph; for strict additions also verify source membership is a subset of target membership. |
+| Add/delete conditional supersession | None | Old/new intersection of both endpoints | --review-graph. |
+| Add/delete/modify witness supersession | None if membership predicates unchanged | Old/new endpoint intersections; if rule/helper source changed, all witness-edge intersections conservatively | --review-graph; include affected predicate IDs if helper shared. |
+| Generated edge rules (divisors/exponents etc.) | Only if membership changes | Diff resolved edges, not just source text; old/new endpoint intersections | --review-graph after reviewing generator. |
+| Pure scoring refactor proved equivalent (e.g. strict edge to family) | None | Moved-member/edge candidates; compare old/new score arrays, suppression/evidence separately | --changed none --review-graph; no rarity change if scores identical. |
+| Shared helper, table, captured parameters, factory, reference inventory | Every dependent badge, including indirect closure captures | Union of affected old/new memberships; all witness intersections when helper changes | Default safe rebuild of all badges; selective reuse only with --review-helpers and complete changed ID list. |
+| EP formula, tie-break policy, cap, scorer, rarity cutoff algorithm | Memberships can be reused if qualification unchanged | Full score pass for core changes (cutoff-only could theoretically sort existing scores; tool conservatively scores all) | --full --bake; no review necessary if qualification unchanged. |
+| Roll universe/representation changes | All | All | New compatible baseline, --rebuild --full; review game assumptions and save compatibility. |
+| Missing/corrupt old score array or manifest | Reuse valid current-key memberships where possible | Full | Automatic fallback; --rebuild --full if membership integrity uncertain. |
+| Missing/corrupt old membership needed for delta | Rebuild current missing entries | Full | Automatic fallback. |
+| Unclear, mixed, or unreviewed source changes | Rebuild all potentially stale memberships | Conservative union or full, depending on scoring changes | Omit --review; --full --rebuild if uncertain. |
+
+For every incremental score update, rolls 0–9 are checked because the single-digit cap depends on 2–9 and applies to 0/1. A changed member can affect which other badge wins its family, or suppression of other badges; rescoring the *entire earned graph* for each candidate handles this without manually propagating score deltas. All earned vertices contribute outgoing edges, including suppressed ones; no weaker-family fallback. Edge changes use intersections only because edges can activate only when both endpoints are earned. **Exception:** a new strict rule with a source-only witness is invalid even if no endpoint intersection exists. The tooling must validate strict inclusion independently before trusting a delta (see validation section). Do not use EP-descending edges as a cycle test: reference priority can intentionally override higher EP.
+
+## Commands and files
+
+| Command | Purpose |
+| --- | --- |
+| node tools/calibrate.mjs --status | Check baseline, target and change categories; no writes. |
+| node tools/calibrate.mjs --cache-only | Build/reuse membership entries without changing score baseline. |
+| node tools/calibrate.mjs | Calculate exact scores/report; no browser bake. |
+| node tools/calibrate.mjs --bake | Calculate and atomically replace PRECALC, CUTS, BAKED_VERSION, DEFER_ROLL_CALIBRATION; write versioned report. |
+| node tools/calibrate.mjs --review .rngdle-cache/review.json --bake | Reviewed incremental route. |
+| node tools/calibrate.mjs --full --bake | Full score pass with valid reusable memberships. |
+| node tools/calibrate.mjs --rebuild --full --bake | Force all current memberships and scores; ignores review. |
+| node tools/calibrate.mjs --compare-full | Compare every incremental score with a full indexed pass over the same memberships. |
+| node tools/calibrate.mjs --verify-cache | Compare every loaded membership against actual predicate on every roll; expensive, use for audit. |
+| node tools/calibrate.mjs --prune | After successful scoring only, remove obsolete membership payloads, preserving active baseline. |
+| node tools/calibrate.mjs --source PATH --cache-dir PATH --report PATH | Separate source/cache/report locations; avoid parallel writers to same directory. |
+
+Cache directory:
+- members/ID/HASH.bin + .json: content-addressed adaptive membership files. Membership signature binds universe, source, ID and predicate metadata. Reuse across source changes requires a source-bound explicit dependency review; automatic function fingerprint mismatches force regeneration. The helper hash includes shared definitions before BADGES; declaration hash includes BADGES and captured expressions. **This is conservative reviewed invalidation, not an automatic complete JS dependency analyzer.** New/deleted IDs detected automatically. Payload SHA-256, shape, count, ordering, zero-padding verified.
+- scores.f64le: exact total for each roll, little-endian Float64 safe integers.
+- baseline.html + baseline.json: exact source snapshot, semantic fingerprints, resolved graph, family/order, membership keys and score hash. Manifest written last; interrupted commits fail integrity checks and safely rebuild. No arbitrary cross-version reuse.
+- report.json: small result summary; versioned report tracked on --bake.
+- review.json: explicit source hashes, changed IDs, reviewHelpers/reviewGraph flags; regenerated after any source change. Do not reuse stale review.
+- Batches of 24 memberships checkpoint independently. Resume by rerunning the same command on unchanged source; completed payloads reuse. --prune after successful score pass avoids unbounded old revisions. Never run concurrent cache writers.
+
+## Validation / performance
+
+Memberships use the smaller of 125 KB dense bitsets, sorted 24-bit lists, inverse 24-bit lists. During scoring expand to in-memory bitsets for constant-time membership lookup, not stored or transferred. The indexed scorer visits earned edges and families, compares sampled actual predicates and reference score/suppression, checks strict implications and actual active graph cycles. The candidate union is exact as a conservative superset given correct dependency review. Recompute cap and sort exact complete score array for cutoffs; don't estimate percentiles or merge top lists with unknown ranges.
+
+First cold build remains expensive: all predicates must be evaluated once; batches checkpoint. Warm updates avoid unnecessary predicates and scores. Full score pass is much cheaper than reevaluating all predicates. --compare-full checks delta correctness against full cached scoring, not independently every predicate; --verify-cache supplies that independent membership audit. Both together are strongest, but not required for a routine well-reviewed change. If a validation fails, do not bake stale values: investigate and use --rebuild --full. A full source/hash-bound report is required, not just a count table.
+
+Tests: tools/test-adaptive-cache.mjs (codec), tools/test-incremental.mjs (temporary real filesystem fixture, additions/deletions/modifications, family/order/rules, shared helper review, corruption, baking and full comparison). Run before modifying the CLI. Connector-runtime mock integration and sampled production scoring checks are recorded in handoff; actual Node checkout/CI execution must still be verified.
+
+## Connector-only fallback and transfer constraints
+
+GitHub connector file APIs do not give a Node checkout or preserve local cache bytes. Do not fetch 14.8 MB of memberships or an 8 MB score array through the connector. Prefer a persistent local checkout or GitHub Actions runner with restored cache. If the only tool is connector JS, enumerate changed predicates to get counts, then calibrate bounded disjoint chunks using the current indexed scorer and exact counts. Return compact histogram/check statistics per chunk, not raw membership or score arrays; if needed store compact checkpoint files separately with source hash, range, count/EP identity and validation. Merge only complete non-overlapping ranges from the same source and EP inputs; verify top tails and cap, then bake. Historical tools/calibrate-chunk.mjs and merge-calibration.mjs were written for v28 and assume descending edges and a fixed top threshold; **do not use them unchanged for current gameplay**. If a baseline is absent, connector-only cannot honestly claim incremental scores from counts/cutoffs alone. Explicitly defer rarity if full verified calibration cannot finish. A runner is preferable to reconstructing ad-hoc scripts every turn.

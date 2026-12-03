@@ -30,6 +30,9 @@ try{
  r=step('order',fixture({b:'x.n%10===0',family:'A',order:true}),[]);assert.equal(r.reused,2);
  r=step('shared helper',fixture({b:'x.n%modulus===0',helper:'const modulus=3;'}));assert.equal(r.full,false);assert.equal(r.reused,0);assert.equal(r.counts.b,34);
  r=step('reviewed helper',fixture({b:'x.n%modulus===0',helper:'const modulus=4;'}),['b'],{reviewHelpers:true});assert.equal(r.reused,1);assert.equal(r.counts.b,25);
+ // An invalid new strict edge must fail even if its source-only rolls are not in the intersection.
+ const goodSource=fs.readFileSync(source,'utf8'),base=read(path.join(dir,'baseline.json'));
+ const bad=fixture({b:'x.n%modulus===0',helper:'const modulus=4;',edges:"{a:['b']}"});fs.writeFileSync(source,bad);fs.writeFileSync(reviewFile,JSON.stringify({base:base.sourceHash,target:hash(bad),changed:[],reviewGraph:true}));assert.throws(()=>run(['--review',reviewFile]),/Strict implication/);fs.writeFileSync(source,goodSource);
  // Corrupted score baseline must not be trusted.
  fs.writeFileSync(path.join(dir,'scores.f64le'),'broken');r=step('corrupt baseline',fixture({b:'x.n%modulus===0',helper:'const modulus=4;'}));assert.equal(r.full,true);
  // A stale review must fail instead of silently using it.

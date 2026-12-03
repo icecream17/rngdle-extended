@@ -2,25 +2,20 @@
 
 ## Current state
 - Source of truth: this repository, `index.html`, main branch. Live: https://icecream17.github.io/rngdle-extended/. The old personal-site URL redirects; do not edit its old source.
-- Version 34, 478 badges, BAKED_VERSION=34, DEFER_ROLL_CALIBRATION=false. CUTS=[3395,11851,22687,46983,83088,348349,25600767], 100 Transcendant, cap477465312. Save key rngdle+v3 unchanged.
+- Version 36, 483 badges, BAKED_VERSION=36, DEFER_ROLL_CALIBRATION=false. CUTS=[3456,12124,23112,47604,84319,348692,25600767], 100 Transcendant, cap477465312. Save key rngdle+v3 unchanged. v35 report is valid for v36 (600 Pangram rolls checked, no score changes).
 - [Live backlog](../RNGDLE-EVIDENCE-PLAN.md), [supersession guidelines](../RNGDLE-SUPERSESSION-GUIDELINES.md), [badge ideas](../RNGDLE-IDEAS.md). Historical audits are snapshots, not live tasks. Current P4 batch closed; latest change routes Two Pair through Pocket Mirror when its witness supplies both distinct pairs, with Palindrome fallback for 81 exceptions.
 - Read current source before changes. Keep badge discovery independent of EP suppression; family winner chosen before external suppression; all earned badges propagate outgoing edges. Maintain conditional witness parity between scoring and evidence. Do not automatically add mathematically valid implications; consult guidelines and user decisions.
 
-## Reproduce calculations
-Node 18+, run at repo root, no dependencies:
-```sh
-node tools/test-adaptive-cache.mjs
-node tools/calibrate.mjs --cache-only
-node tools/calibrate.mjs
-```
-The reference CLI builds/loads 33 adaptive cache entries in ignored .rngdle-cache/; outputs report.json and scores.f64le. Recounts all badges; if counts differ, rescores with corrected EP. It does not bake. See [cache guide](adaptive-cache.md). Actual cache payloads are generated locally, not tracked; conservative source invalidation is intentional.
-For a chunked calculation using the algorithm actually used for v28:
-```sh
-node tools/calibrate-chunk.mjs 0 100000
-# Repeat for all ten disjoint ranges up to 1000000.
-node tools/merge-calibration.mjs chunk-*.local.json
-```
-Chunk scorer assumes existing baked counts, checks strict implications, samples reference scores/suppression, and uses a v28-specific descending-edge invariant. For changed rules/EP that violate that invariant or changed counts, use reference CLI and review cycle safety independently. Do not trust partial chunks or mixed source hashes. Full reference CLI/Node filesystem run remains untested in connector environment. The original v28 intermediate histograms are referenced by blob IDs in the report, but these unattached objects are not guaranteed permanent; the report and reproducible code are tracked. When scoring changes, regenerate exact counts/cutoffs, validate, then bake PRECALC/CUTS and matching version, with DEFER_ROLL_CALIBRATION=false. Never present stale cutoff labels as current.
+## Calibration: mandatory workflow for future developers and AI sessions
+Read [calibration and adaptive-cache guide](adaptive-cache.md) **before editing scoring or predicates**. It is the current source of truth for the complete change → required calculation table, reviewed dependencies, commands, cache integrity, and connector-only fallback. Do not reconstruct the old full-million scorer from memory.
+
+- Persistent Node 18+ checkout: run `node tools/test-adaptive-cache.mjs`, `node tools/test-incremental.mjs`, `node tools/calibrate.mjs --status`.
+- No baseline: `node tools/calibrate.mjs --full --bake --prune` establishes it. First build evaluates all predicates; later builds reuse adaptive memberships. Do not infer old score arrays from counts or cutoffs.
+- After edit, inspect `git diff --no-index .rngdle-cache/baseline.html index.html`. For scoring changes bump CALC_VERSION, defer rarity until validated bake. Record all changed IDs: `node tools/review-calibration.mjs --changed ID1,ID2` (new/deleted/modified); use `--changed none` if no predicate changes. Use `--review-graph` for reviewed graph edits; `--review-helpers` only after tracing all shared dependencies. Then `node tools/calibrate.mjs --review .rngdle-cache/review.json --bake --prune`.
+- Uncertain dependencies: omit review; `--rebuild --full --bake` is the conservative recovery route. Use `--compare-full` for full cached scoring parity and `--verify-cache` for independent exhaustive membership verification.
+- Only commit index.html and small versioned report, never .rngdle-cache/. Original 33-badge limit was an AI API transfer constraint, not disk capacity: old selected payload 0.77 MB, all adaptive memberships estimated 14.8 MB, dense 60.4 MB, score array 8 MB. GitHub warns above 50 MB per file; keep transfers much smaller. Store caches locally or runner-side.
+- Connector-only: no persistent Node checkout/cache exists by default. Use the manual [calibration workflow](../.github/workflows/calibrate.yml) via GitHub Actions or a persistent terminal; it restores server-side caches and emits only small baked source/report artifact, no auto-commit. Connector lacks dispatch action, so user must trigger it if no terminal. If unavailable, bounded exact chunks are a fallback, but historical v28 chunk/merge scripts are NOT current-safe (descending EP assumption). Never claim incremental calibration without a baseline or upload large cache arrays into AI context.
+- Validate exact counts, cap, cutoffs, top count, strict subset checks, actual active graph cycles and reference parity. Bake automatically only on success. Update handoff/backlog; browser tests separate.
 
 ## Browser tests
 See [v29 browser regression checklist](browser-regression-v29.md) and [historical v28 checklist](browser-regression-v28.md). Mock DOM results are not visual tests. Current priority: P1 browser regressions, P3 explanations/evidence, P4 scoring (closed). Juggler static timeline and optional animation, Rotational, Cyclic Shift, Digit Quine, Four Squares and Vampire formatting implemented. E1 redundant consecutive term equations rejected. E6 repdigit exception Note implemented. P3.40 explanation decision batch completed; see live backlog for accepted/rejected/held items. Preserve current UI and accessibility; no new badge or scoring changes unless approved.
@@ -62,3 +57,6 @@ v33 cumulative pools accepted. Perpetual Motion approved (86-roll single-orbit n
 
 ## v34 implementation
 Perpetual Motion implemented (86 rolls, 1162791 EP), strict Juggler supersession, shared animation and cyclic text only. Fixed accidental Takeoff/Touchdown ID changes from prior rename; old transient discoveries may need reset. Full calibration passed 1m rolls, 10319 score comparisons, 4722148 strict checks, zero mismatches. Credits page and initial per-badge/token notes implemented using third-party 230-badge extracted snapshot; 223 original entries mapped, 7 unmatched, 172 current nonpool badge IDs and 58 token/mode entries. Name/alias matching is provisional shared-concept comparison, not full predicate equivalence; verify partial overlaps, newer original inventory and Discord credits. Browser/local cache integration untested; see docs/browser-regression-v34.md. Credit-only changes do not change scoring.
+
+## v35–v36 and calibration tooling
+v35 corrected Perpetual Motion (3206 positive single-orbit Juggler rolls), restored Equation, Equilibrium, three consecutive-number variants and Tree Fiddy Contains, updated attribution. v35 full report exists despite connector timeout; v36 moved Pangram/All-Letter Hex into family with all 600 Pangram scores unchanged and separated muted credits. v36 rarity cutoffs unchanged. All-badge local adaptive cache, content-addressed memberships, reviewed dependency manifest, indexed scorer, affected-roll score updates, global strict subset and active-cycle validation, automatic bake, pruning, CLI integration tests and optional manual GitHub runner are implemented. Tested connector mock CLI on 11 transitions (add/delete/modify/family/order/strict rule add/remove/helper changes/corruption, full cached parity); actual current game sampled 2520 rolls, 12113 strict checks and 2520 reference score/suppression + cycle checks, no errors before global subset enhancement. Local Node filesystem tests and runner workflow not yet executed; checkout DNS unavailable in connector environment. No full local baseline established yet. See adaptive-cache.md for mandatory workflow.

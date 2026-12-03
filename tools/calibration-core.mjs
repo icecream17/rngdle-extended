@@ -34,7 +34,7 @@ export function selectCandidates(old,next,oldBits,newBits,{reviewGraph=false,ful
  for(const [k,e] of prev)if(!curr.has(k))markEdge(e);
  for(const [k,e] of curr)if(!prev.has(k))markEdge(e);
  // A witness can capture a changed helper even when its text is identical.
- if(old.rulesHash!==next.rulesHash||old.helperHash!==next.helperHash)for(const e of [...old.edges,...next.edges])if(e.kind==='witness')markEdge(e);
+ if(old.rulesHash!==next.rulesHash||old.qualificationHash!==next.qualificationHash)for(const e of [...old.edges,...next.edges])if(e.kind==='witness')markEdge(e);
  // Cap can change because of 2..9, even when 0 and 1 have unchanged memberships.
  for(let n=0;n<Math.min(10,N);n++)mask[n>>3]|=1<<(n&7);
  reasons.push('membership/EP/family/order union; changed-edge intersections; cap boundary');

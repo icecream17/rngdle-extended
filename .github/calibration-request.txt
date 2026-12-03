@@ -1,1 +1,1 @@
-v37 — full calibration request; conservative mode; no review manifest.
+v37 — bootstrap persistent main-scope baseline with release verification; conservative mode.

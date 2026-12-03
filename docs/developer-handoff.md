@@ -56,3 +56,6 @@ Author authorized fresh save if needed; key rngdle+v3 isolates old progress (not
 
 ## v33 cumulative reference pools
 High Exact 38, Low Exact union High 108, Exact Slop union both 251; Selective Contains 166997, Contains Slop union Selective 218931. EP 2631579,925926,398406,599,457 respectively. Full 1m calibration passed, 10319 score comparisons, 4722062 strict checks, zero count mismatches. Browser and local adaptive integration not run. Proposed Carousel: nonconstant Juggler with every absolute landing in [L,2L) and one permutation orbit (86 rolls); next-period bijection alone 530, uniform shift 12. Pending approval, no new badge or name changes yet.
+
+## Approved next work
+v33 cumulative pools accepted. Perpetual Motion approved (86-roll single-orbit next-period Juggler refinement); implementation/calibration pending. Nine approved display renames applied with stable IDs. Credit original RNGdle for every overlapping badge; see [credit plan](credit-plan.md). Original inventory and individual credits require verification.

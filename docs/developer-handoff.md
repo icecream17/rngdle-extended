@@ -2,7 +2,7 @@
 
 ## Current state
 - Source of truth: this repository, `index.html`, main branch. Live: https://icecream17.github.io/rngdle-extended/. The old personal-site URL redirects; do not edit its old source.
-- Version 33, 477 badges, uniform rolls 0–999999. BAKED_VERSION=33, DEFER_ROLL_CALIBRATION=false. CUTS=[3395,11851,22683,46960,82908,347697,25600767], 100 Transcendant, cap477465312. Save key rngdle+v3 unchanged. See calibration-v33.json.
+- Version 34, 478 badges, BAKED_VERSION=34, DEFER_ROLL_CALIBRATION=false. CUTS=[3395,11851,22687,46983,83088,348349,25600767], 100 Transcendant, cap477465312. Save key rngdle+v3 unchanged.
 - [Live backlog](../RNGDLE-EVIDENCE-PLAN.md), [supersession guidelines](../RNGDLE-SUPERSESSION-GUIDELINES.md), [badge ideas](../RNGDLE-IDEAS.md). Historical audits are snapshots, not live tasks. Current P4 batch closed; latest change routes Two Pair through Pocket Mirror when its witness supplies both distinct pairs, with Palindrome fallback for 81 exceptions.
 - Read current source before changes. Keep badge discovery independent of EP suppression; family winner chosen before external suppression; all earned badges propagate outgoing edges. Maintain conditional witness parity between scoring and evidence. Do not automatically add mathematically valid implications; consult guidelines and user decisions.
 
@@ -59,3 +59,6 @@ High Exact 38, Low Exact union High 108, Exact Slop union both 251; Selective Co
 
 ## Approved next work
 v33 cumulative pools accepted. Perpetual Motion approved (86-roll single-orbit next-period Juggler refinement); implementation/calibration pending. Nine approved display renames applied with stable IDs. Credit original RNGdle for every overlapping badge; see [credit plan](credit-plan.md). Original inventory and individual credits require verification.
+
+## v34 implementation
+Perpetual Motion implemented (86 rolls, 1162791 EP), strict Juggler supersession, shared animation and cyclic text only. Fixed accidental Takeoff/Touchdown ID changes from prior rename; old transient discoveries may need reset. Full calibration passed 1m rolls, 10319 score comparisons, 4722148 strict checks, zero mismatches. Credits page and initial per-badge/token notes implemented using third-party 230-badge extracted snapshot; 223 original entries mapped, 7 unmatched, 172 current nonpool badge IDs and 58 token/mode entries. Name/alias matching is provisional shared-concept comparison, not full predicate equivalence; verify partial overlaps, newer original inventory and Discord credits. Browser/local cache integration untested; see docs/browser-regression-v34.md. Credit-only changes do not change scoring.

@@ -60,10 +60,10 @@ jobs:
       - uses: actions/cache/restore@v4
         with:
           path: .rngdle-cache
-          key: rngdle-calibration-v2-${{ github.sha }}-${{ github.run_id }}
+          key: rngdle-calibration-v3-${{ github.sha }}-${{ github.run_id }}
           restore-keys: |
-            rngdle-calibration-v2-${{ github.sha }}-
-            rngdle-calibration-v2-
+            rngdle-calibration-v3-${{ github.sha }}-
+            rngdle-calibration-v3-
       - name: Calibrate and bake in checkout
         env:
           REVIEW: ${{ inputs.review }}
@@ -84,7 +84,9 @@ jobs:
           fi
           if [[ "$COMPARE_FULL" == true ]]; then args+=(--compare-full); fi
           if [[ "$VERIFY_CACHE" == true ]]; then args+=(--verify-cache); fi
+          input_hash=$(sha256sum index.html | cut -d ' ' -f 1)
           node tools/calibrate.mjs "${args[@]}"
+          node tools/check-release.mjs index.html .rngdle-cache/publish-report.json "$input_hash"
           mkdir -p calibration-output
           cp index.html calibration-output/
           cp .rngdle-cache/publish-report.json calibration-output/report.json

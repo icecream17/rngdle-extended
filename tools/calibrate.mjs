@@ -14,7 +14,7 @@ try{
 }catch(e){console.log('No usable score baseline: '+e.message);old=null;scores=null}
 if(has('--status')){console.log(JSON.stringify({baseline:old?.sourceHash||null,target:game.sourceHash,helperChanged:old?old.helperHash!==game.helperHash:null,declChanged:old?old.declarationHash!==game.declarationHash:null,rulesChanged:old?old.rulesHash!==game.rulesHash:null,coreChanged:old?old.coreHash!==game.coreHash:null},null,2));process.exit(0)}
 const reviewPath=option('--review',null),review=reviewPath?readJSON(reviewPath):null;
-const plan=planMembership(game,old,review),cache=prepareCache(game,{dir,plan,rebuild:has('--rebuild'),verify:has('--verify-cache')});
+const plan=planMembership(game,has('--rebuild')?null:old,has('--rebuild')?null:review),cache=prepareCache(game,{dir,plan,rebuild:has('--rebuild'),verify:has('--verify-cache')});
 const members=Object.fromEntries(cache.records.map(m=>[m.id,{key:m.key,fingerprint:m.fingerprint,count:m.count,sha256:m.sha256}]));
 const counts=Object.fromEntries(BADGES.map(b=>[b.id,members[b.id].count])),changedCounts=BADGES.filter(b=>PRECALC[b.id]!==counts[b.id]).map(b=>b.id);
 console.log(JSON.stringify({cached:cache.records.length,reused:cache.records.filter(m=>m.reused).length,bytes:cache.bytes,changedCounts}));
@@ -53,5 +53,6 @@ if(has('--bake')){
 atomic(scoreFile,bytes);atomic(baselineSource,baked);atomic(path.join(dir,'report.json'),JSON.stringify(report,null,2)+'\n');
 // Write manifest LAST: interrupted updates are detected by hashes and fall back safely.
 atomic(baselineFile,JSON.stringify({...next,sourceHash:hash(baked),scoreHash},null,2)+'\n');
+if(has('--prune')){const root=path.join(dir,'members');if(fs.existsSync(root))for(const id of fs.readdirSync(root)){const folder=path.join(root,id);if(!fs.statSync(folder).isDirectory())continue;for(const name of fs.readdirSync(folder))if(/^[a-f0-9]{64}\.(bin|json)$/.test(name)&&name.split('.')[0]!==members[id]?.key)fs.unlinkSync(path.join(folder,name));if(!fs.readdirSync(folder).length)fs.rmdirSync(folder)}}
 if(has('--bake'))atomic(option('--report','docs/calibration-v'+report.version+'.json'),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({cuts,cap:report.cap,transcendant:top.length,rescored,full:report.full,checks:report.checks,strictChecks:report.strictChecks,cycleChecks:report.cycleChecks,scoreHash},null,2));

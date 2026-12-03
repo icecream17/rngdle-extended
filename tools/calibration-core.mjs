@@ -47,7 +47,9 @@ export function indexedScorer(game,counts,bitsById){
  if(bits.some(b=>!b||b.length!==Math.ceil(N/8)))throw Error('Missing membership');
  const outgoing=Array.from({length:M},()=>[]);
  const add=(a,b,test,strict)=>{const i=ids.get(a),j=ids.get(b);if(i===undefined||j===undefined||i===j)throw Error('Invalid edge '+a+'→'+b);outgoing[i].push({j,test,strict})};
- for(const [a,bs] of Object.entries(game.SUPERSEDES))for(const b of bs)add(a,b,null,true);
+ // Validate strict subset globally, including source-only rolls outside an edge delta.
+ let strictSubsetChecks=0;
+ for(const [a,bs] of Object.entries(game.SUPERSEDES))for(const b of bs){add(a,b,null,true);const u=bits[ids.get(a)],v=bits[ids.get(b)];for(let i=0;i<u.length;i++)if(u[i]&~v[i]){const missing=u[i]&~v[i];throw Error('Strict implication '+(8*i+31-Math.clz32(missing&-missing))+' (byte '+i+') '+a+'→'+b)}strictSubsetChecks++}
  for(const [a,b] of game.CONDITIONAL_SUPERSEDES)add(a,b,null,false);
  for(const [a,b,f] of game.WITNESS_SUPERSEDES)add(a,b,f,false);
  const cap=singleDigitCap(BADGES,ep),earned=new Uint8Array(M),supp=new Uint8Array(M),top=new Int32Array(families.size),hit=[],active=Array.from({length:M},()=>[]),degree=new Int32Array(M),queue=[];
@@ -72,5 +74,5 @@ export function indexedScorer(game,counts,bitsById){
    const ref=score(direct,ep,x);if(cappedTotal(n,ref.total,cap)!==total||hit.some(i=>ref.suppressed.has(BADGES[i].id)!==!!supp[i]))throw Error('Reference mismatch '+n);checks++}
   return total;
  }
- return {at,cap,stats:()=>({checks,strictChecks,cycleChecks})};
+ return {at,cap,stats:()=>({checks,strictChecks,strictSubsetChecks,cycleChecks})};
 }

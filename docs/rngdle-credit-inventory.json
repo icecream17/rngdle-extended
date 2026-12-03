@@ -853,6 +853,16 @@
       "original": "Sandwich",
       "id": "SANDWICH",
       "kind": "shared concept"
+    },
+    "groundedextreme": {
+      "original": "Grounded",
+      "id": "GROUNDED",
+      "kind": "extended"
+    },
+    "liftoffextreme": {
+      "original": "Liftoff",
+      "id": "LIFTOFF",
+      "kind": "extended"
     }
   },
   "tokens": {
@@ -948,8 +958,8 @@
     ],
     "contains:69": [
       {
-        "original": "Funny Numbers",
-        "id": "ULTIMEME"
+        "original": "Nice",
+        "id": "NICE"
       }
     ],
     "contains:404": [
@@ -1225,10 +1235,6 @@
       "name": "Equation"
     },
     {
-      "id": "NICE",
-      "name": "Nice"
-    },
-    {
       "id": "CONSEC_PAIR_NEARBY",
       "name": "2 Consecutive Numbers (Nearby)"
     },
@@ -1313,14 +1319,6 @@
     {
       "id": "heaviest",
       "name": "Heaviest"
-    },
-    {
-      "id": "groundedextreme",
-      "name": "Runway"
-    },
-    {
-      "id": "liftoffextreme",
-      "name": "Perfect Landing"
     },
     {
       "id": "neighborchain",

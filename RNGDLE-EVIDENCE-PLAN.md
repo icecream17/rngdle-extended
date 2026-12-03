@@ -247,3 +247,6 @@ High Exact 38, Low Exact union High 108, Exact Slop union both 251; Selective Co
 
 ## Approved next work
 v33 cumulative pools accepted. Perpetual Motion approved (86-roll single-orbit next-period Juggler refinement); implementation/calibration pending. Nine approved display renames applied with stable IDs. Credit original RNGdle for every overlapping badge; see [credit plan](docs/credit-plan.md). Original inventory and individual credits require verification.
+
+## v34 implementation
+Perpetual Motion implemented (86 rolls, 1162791 EP), strict Juggler supersession, shared animation and cyclic text only. Fixed accidental Takeoff/Touchdown ID changes from prior rename; old transient discoveries may need reset. Full calibration passed 1m rolls, 10319 score comparisons, 4722148 strict checks, zero mismatches. Credits page and initial per-badge/token notes implemented using third-party 230-badge extracted snapshot; 223 original entries mapped, 7 unmatched, 172 current nonpool badge IDs and 58 token/mode entries. Name/alias matching is provisional shared-concept comparison, not full predicate equivalence; verify partial overlaps, newer original inventory and Discord credits. Browser/local cache integration untested; see docs/browser-regression-v34.md. Credit-only changes do not change scoring.

@@ -1,8 +1,8 @@
 name: RNGdle+ calibration
 on:
   push:
-    branches: [main]
-    paths: ['.github/calibration-request.txt']
+    branches: [main, 'calibration/**']
+    paths: ['.github/calibration-request.txt', 'index.html']
   workflow_dispatch:
     inputs:
       review:
@@ -20,7 +20,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: rngdle-calibration-${{ github.ref }}
+  group: rngdle-calibration-shared
   cancel-in-progress: false
 jobs:
   calibrate:
@@ -28,6 +28,10 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify event checkout
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

@@ -1267,7 +1267,7 @@ function badgeDetail(b,x){
  if(id==='safe')line('(p − 1) / 2 = '+((n-1)/2)+' (prime)');
  if(['sophie','cunn3','cunn4'].includes(id)){let t=n,a=[t];for(let i=1;i<(id==='sophie'?2:+id.slice(-1));i++){t=2*t+1;a.push(t)}line('Prime chain: '+a.join(' → '))}
  if(id==='emirp')line('Reversed prime: '+rev(n));
- if(['deficient','abundant','veryabundant','perfect','weird'].includes(id)){const sum=sig[n]-n;line('Proper divisor sum: '+sum+(id==='veryabundant'?' > '+(2*n):id==='perfect'?' = '+n:id==='deficient'?' < '+n:' > '+n));}
+ if(['deficient','abundant','veryabundant','perfect','weird'].includes(id)){const sum=sig[n]-n;line('Proper divisor sum: '+sum+(id==='veryabundant'?' ≥ '+(2*n):id==='perfect'?' = '+n:id==='deficient'?' < '+n:' > '+n));}
  if(id==='totsq')line('φ('+n+') = '+phi[n]+' = '+Math.sqrt(phi[n])+'²');
  if(b.divisor!==undefined)line(n+' = '+b.divisor+' × '+n/b.divisor);
  if(id==='harshad')line(n+' = '+sum+' × '+n/sum);

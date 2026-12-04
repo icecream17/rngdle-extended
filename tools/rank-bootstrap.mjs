@@ -2,10 +2,11 @@
 // Call from Node or load the pure exported functions in a connector runtime.
 import {rankAccumulator,rankWindows,fullRankAccumulator} from './rank-cache.mjs';
 import {indexedScorer} from './calibration-core.mjs';
+import {rankDigest} from './rank-identity.mjs';
 export function gameFromSource(html){
  const start=html.indexOf('//=== BADGES_START'),end=html.indexOf('const CALC_VERSION',start);
  if(start<0||end<0)throw Error('Missing calibration markers');
- return new Function(html.slice(start,end)+'\nreturn {N,BADGES,ctx,PRECALC,CUTS,epOf,score,singleDigitCap,cappedTotal,cutsOf,familyPrecedes,SUPERSEDES,CONDITIONAL_SUPERSEDES,WITNESS_SUPERSEDES};')();
+ const game=new Function(html.slice(start,end)+'\nreturn {N,BADGES,ctx,PRECALC,CUTS,epOf,score,singleDigitCap,cappedTotal,cutsOf,familyPrecedes,SUPERSEDES,CONDITIONAL_SUPERSEDES,WITNESS_SUPERSEDES};')();return {...game,sourceHash:rankDigest(html)};
 }
 export function walkRankChunk(game,sourceIdentity,from,to,visit){
  if(typeof sourceIdentity!=='string'||!sourceIdentity||!Number.isInteger(from)||!Number.isInteger(to)||from<0||to>game.N||to<=from)throw Error('Invalid chunk');
@@ -16,7 +17,7 @@ export function walkRankChunk(game,sourceIdentity,from,to,visit){
  const chunk={...game,N:len,ctx:n=>game.ctx(n+from),singleDigitCap:()=>cap,cappedTotal:(n,total,c)=>game.cappedTotal(n+from,total,c)};
  const kernel=indexedScorer(chunk,game.PRECALC,bits);
  for(let i=0;i<len;i++)visit(from+i,kernel.at(i,(from+i)%997===0||from+i<10));
- return {sourceIdentity,from,to,N:game.N,counts,cap,...kernel.stats()};
+ return {sourceIdentity,sourceHash:game.sourceHash,from,to,N:game.N,counts,cap,...kernel.stats()};
 }
 export function rankChunk(game,sourceIdentity,from,to,bounds=rankWindows(game.CUTS)){
  const a=rankAccumulator(bounds),meta=walkRankChunk(game,sourceIdentity,from,to,(n,v)=>a.add(n,v));return {...meta,summary:a.snapshot()};
@@ -26,7 +27,7 @@ function mergeChunks(game,sourceIdentity,chunks,acc,method){
  const ep=Object.fromEntries(game.BADGES.map(b=>[b.id,game.epOf(game.PRECALC,b.id)])),cap=game.singleDigitCap(game.BADGES,ep);
  let pos=0;
  for(const c of ordered){
-  if(c.sourceIdentity!==sourceIdentity||c.N!==game.N||c.from!==pos||c.to<=c.from||c.to>game.N||c.summary.size!==c.to-c.from||c.cap!==cap||c.cycleChecks!==c.to-c.from)throw Error('Incomplete or mismatched chunk '+c.from);
+  if(c.sourceIdentity!==sourceIdentity||c.sourceHash!==game.sourceHash||c.N!==game.N||c.from!==pos||c.to<=c.from||c.to>game.N||c.summary.size!==c.to-c.from||c.cap!==cap||c.cycleChecks!==c.to-c.from)throw Error('Incomplete or mismatched chunk '+c.from);
   if(c.summary.tail.some(([n])=>n<c.from||n>=c.to))throw Error('Tail outside chunk');
   if(Object.keys(c.counts).length!==game.BADGES.length)throw Error('Missing badge count');
   for(const id of Object.keys(counts)){const v=c.counts[id];if(!Number.isSafeInteger(v)||v<0||v>c.to-c.from)throw Error('Invalid count '+id);counts[id]+=v}
@@ -34,7 +35,7 @@ function mergeChunks(game,sourceIdentity,chunks,acc,method){
   acc.merge(c.summary);pos=c.to;
  }
  if(pos!==game.N||Object.keys(counts).some(id=>counts[id]!==game.PRECALC[id]))throw Error('Incomplete universe or PRECALC mismatch; recount and rerun');
- return {sourceIdentity,N:game.N,counts,cap,...acc.result(game.N),...stats,method};
+ const result=acc.result(game.N);return {sourceIdentity,sourceHash:game.sourceHash,summaryHash:rankDigest(JSON.stringify(result.summary)),N:game.N,counts,cap,...result,...stats,method};
 }
 
 export function mergeRankChunks(game,sourceIdentity,chunks,bounds=rankWindows(game.CUTS)){
@@ -51,12 +52,12 @@ export function recountRankChunk(game,sourceIdentity,from,to){
  if(!sourceIdentity||!Number.isInteger(from)||!Number.isInteger(to)||from<0||to>game.N||to<=from)throw Error('Invalid count range');
  const counts=Object.fromEntries(game.BADGES.map(b=>[b.id,0]));
  for(let n=from;n<to;n++){const x=game.ctx(n);for(const b of game.BADGES)if(b.fn(x))counts[b.id]++}
- return {sourceIdentity,from,to,N:game.N,counts};
+ return {sourceIdentity,sourceHash:game.sourceHash,from,to,N:game.N,counts};
 }
 export function mergeRankCounts(game,sourceIdentity,chunks){
  let pos=0;const counts=Object.fromEntries(game.BADGES.map(b=>[b.id,0]));
  for(const c of [...chunks].sort((a,b)=>a.from-b.from)){
-  if(c.sourceIdentity!==sourceIdentity||c.N!==game.N||c.from!==pos||c.to<=pos||c.to>game.N||Object.keys(c.counts).length!==game.BADGES.length)throw Error('Invalid count chunk');
+  if(c.sourceIdentity!==sourceIdentity||c.sourceHash!==game.sourceHash||c.N!==game.N||c.from!==pos||c.to<=pos||c.to>game.N||Object.keys(c.counts).length!==game.BADGES.length)throw Error('Invalid count chunk');
   for(const id of Object.keys(counts)){const v=c.counts[id];if(!Number.isInteger(v)||v<0||v>c.to-c.from)throw Error('Invalid count '+id);counts[id]+=v}pos=c.to;
  }
  if(pos!==game.N)throw Error('Incomplete count scan');return counts;

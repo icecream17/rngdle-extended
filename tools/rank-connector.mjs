@@ -24,9 +24,12 @@ export async function loadConnectorRankContext(tools,repository,{baseRef='main'}
  if(source.sha!==manifest.sourceBlob||cache.sha!==manifest.baselineBlob)throw Error('Pinned blob identity mismatch');
  const {baseline,check}=verifyRankManifest(manifest,source.content,cache.content);
  if(versionOf(live.content)!==check.version||!live.content.includes('const BAKED_VERSION='+check.version+';')||!live.content.includes('const DEFER_ROLL_CALIBRATION=false;'))throw Error('Live version differs from calibrated baseline');
- return {repository,baseRef,mainSha,live,manifest,pointerBlob:p.sha,source:source.content,baseline,check};
+ const liveCounts=JSON.parse(live.content.match(/const PRECALC=(\{[^\n]*\});/)[1]),liveCuts=JSON.parse(live.content.match(/const CUTS=(\[[^\n]*\]);/)[1]);
+ if(Object.keys(liveCounts).length!==Object.keys(baseline.counts).length||Object.keys(liveCounts).some(id=>liveCounts[id]!==baseline.counts[id])||JSON.stringify(liveCuts)!==JSON.stringify(baseline.cuts))throw Error('Live baked constants differ from pinned calibration');
+ return {repository,baseRef,mainSha,live,manifest,pointerBlob:p.sha,source:source.content,baseline,check,liveMatchesPinned:rankDigest(live.content)===manifest.sourceHash};
 }
 export function connectorRankReview(context,targetHtml,review){
+ if(!context.liveMatchesPinned&&!review.reviewLiveDiff)throw Error('Live source differs from pinned source: review complete intervening diff first');
  const diagnosis=describeRankChange(context.source,targetHtml);
  const version=versionOf(targetHtml),old=versionOf(context.live.content);
  if(!Number.isSafeInteger(version)||version<old)throw Error('Invalid target version');
@@ -39,7 +42,9 @@ export function connectorRankReview(context,targetHtml,review){
 }
 export function calculateConnectorRankRelease(context,targetHtml,review){
  connectorRankReview(context,targetHtml,review);
- return finalizeRankRelease(targetHtml,incrementalRankUpdate(context.source,targetHtml,context.baseline,review));
+ const report=incrementalRankUpdate(context.source,targetHtml,context.baseline,review);
+ if(versionOf(targetHtml)===versionOf(context.live.content)&&(report.changedScores||JSON.stringify(report.cuts)!==JSON.stringify(context.baseline.cuts)||report.cap!==context.baseline.cap||Object.keys(report.counts).length!==Object.keys(context.baseline.counts).length||Object.keys(report.counts).some(id=>report.counts[id]!==context.baseline.counts[id])))throw Error('Calibration changed without CALC_VERSION bump');
+ return finalizeRankRelease(targetHtml,report);
 }
 export async function persistConnectorRankCache(tools,context,targetHtml,release,label){
  if(!safeLabel(label))throw Error('Unique lowercase release label required');
@@ -48,6 +53,7 @@ export async function persistConnectorRankCache(tools,context,targetHtml,release
  if(normalizedSource(targetHtml)!==normalizedSource(release.html))throw Error('Baked output differs from reviewed target beyond calibration constants');
  const check=verifyRankRelease(release.html,release.baseline);
  if(check.version<versionOf(context.live.content))throw Error('Version downgrade');
+ if(check.version===versionOf(context.live.content)&&(release.baseline.summaryHash!==context.baseline.summaryHash||JSON.stringify(check.cuts)!==JSON.stringify(context.baseline.cuts)||check.cap!==context.baseline.cap||Object.keys(release.baseline.counts).length!==Object.keys(context.baseline.counts).length||Object.keys(release.baseline.counts).some(id=>release.baseline.counts[id]!==context.baseline.counts[id])))throw Error('Changed calibration requires new version');
  const branch='calibration/cache-'+label,baselinePath='calibration-cache/baseline-v'+check.version+'.json';
  // New dedicated branch: existing pinned snapshots cannot be overwritten.
  await io.branch(branch,context.mainSha);

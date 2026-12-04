@@ -2,7 +2,7 @@
 import {rankDigest} from './rank-identity.mjs';
 import {gameFromSource,rankChunk,mergeRankChunks,fullRankChunk,mergeFullRankChunks} from './rank-bootstrap.mjs';
 import {rankAccumulator,rankWindows,updateRankSummary} from './rank-cache.mjs';
-import {incrementalRankUpdate,bakeRankUpdate,prepareRankUpdate,rankCandidateChunk,mergeRankCandidates,rankScoreCandidates,finishRankUpdate,finalizeRankRelease} from './rank-update.mjs';
+import {incrementalRankUpdate,bakeRankUpdate,prepareRankUpdate,rankCandidateChunk,mergeRankCandidates,rankScoreCandidates,finishRankUpdate,finalizeRankRelease,describeRankChange,verifyRankRelease} from './rank-update.mjs';
 export function testRankCache(productionHtml){
  const assert=(v,msg)=>{if(!v)throw Error(msg)},eq=(a,b,msg)=>assert(JSON.stringify(a)===JSON.stringify(b),msg),fail=(f,re)=>{let error;try{f()}catch(e){error=e}assert(error&&re.test(String(error)),'Expected '+re+'; got '+error)};
  const core=productionHtml.slice(productionHtml.indexOf('function familyPrecedes'),productionHtml.indexOf('//=== BADGES_END'));
@@ -67,5 +67,30 @@ export function testRankCache(productionHtml){
  eq(delta.summary,fullNext.summary,'Full histogram incremental parity');eq(delta.cuts,fullNext.cuts,'Full histogram cutoff parity');
  fail(()=>prepareRankUpdate(original.html+' ',target,fullBase,{base:fullBase.sourceIdentity,target:'bad',targetHash:rankDigest(target),changed:['z'],reviewQualifications:true}),/hash mismatch/);
  fail(()=>prepareRankUpdate(original.html,target,{...fullBase,summaryHash:'bad'},{base:fullBase.sourceIdentity,target:'bad',targetHash:rankDigest(target),changed:['z'],reviewQualifications:true}),/hash mismatch/);
- return {transitions,fullHistogramCutoffParity:true,passed:transitions.length+11};
+ // The full histogram is sufficient for an order-independent change in percentile policy.
+ const retier=original.html.replace('[.01,.5,.75,.9,.95,.99,.9999]','[.02,.4,.7,.85,.94,.98,.999]');
+ assert(retier!==original.html,'Fixture rank policy marker');
+ const rankReview={base:fullBase.sourceIdentity,target:'retier',targetHash:rankDigest(retier),changed:[],reviewRankPolicy:true};
+ fail(()=>prepareRankUpdate(original.html,retier,fullBase,{...rankReview,reviewRankPolicy:false}),/Cutoff policy change/);
+ const retierReport=incrementalRankUpdate(original.html,retier,fullBase,rankReview),retierRelease=finalizeRankRelease(retier,retierReport),retierGame=gameFromSource(retierRelease.html);
+ const directRetier=mergeFullRankChunks(retierGame,'retier-full',[fullRankChunk(retierGame,'retier-full',0,1000,0,{verifyAll:true})],0);
+ eq(retierReport.summary,fullBase.summary,'Cutoff-only histogram unchanged');eq(retierReport.cuts,directRetier.cuts,'Retier/full parity');eq(retierReport.top,directRetier.top,'Retier top parity');eq(retierReport.candidates,10,'Retier cap-only candidates');
+ assert(describeRankChange(original.html,retier).flags.reviewRankPolicy,'Diagnostic rank policy flag');
+ verifyRankRelease(retierRelease.html,retierRelease.baseline);
+ const present=original.html+'\n<!-- presentation -->',presentPlan=prepareRankUpdate(original.html,present,fullBase,{base:fullBase.sourceIdentity,target:'present',targetHash:rankDigest(present),changed:[]});
+ const c1=rankCandidateChunk(presentPlan,0,500),c2=rankCandidateChunk(presentPlan,500,1000),selected=mergeRankCandidates(presentPlan,[c1,c2]);
+ eq(selected.candidates,Array.from({length:10},(_,i)=>i),'Presentation cap-only scan');
+ fail(()=>mergeRankCandidates(presentPlan,[{...c1,candidates:[0]},c2]),/checkpoint hash/);
+ const otherPlan=prepareRankUpdate(original.html,present,fullBase,{...presentPlan.review,reviewWitnessDependencies:true});
+ fail(()=>mergeRankCandidates(otherPlan,[c1,c2]),/mismatched candidate/);
+ fail(()=>rankScoreCandidates(presentPlan,{...selected,counts:{...selected.counts,a:1}}),/Selection hash/);
+ const scores=rankScoreCandidates(presentPlan,selected);
+ fail(()=>finishRankUpdate(presentPlan,selected,[{...scores,changes:[[0,1,2]]}]),/checkpoint hash/);
+ const finalPresent=finalizeRankRelease(present,finishRankUpdate(presentPlan,selected,[scores]));
+ eq(finalPresent.baseline.summary,fullBase.summary,'Presentation histogram unchanged');
+ const changedCore=original.html.replace('return 2*max;','return 3*max;');
+ fail(()=>prepareRankUpdate(original.html,changedCore,fullBase,{base:fullBase.sourceIdentity,target:'core',targetHash:rankDigest(changedCore),changed:[]}),/scoring core changed/);
+ const priority=original.html.replace('BADGES.map((b,i)=>[b.id,i])','BADGES.map((b,i)=>[b.id,-i])');
+ fail(()=>prepareRankUpdate(original.html,priority,fullBase,{base:fullBase.sourceIdentity,target:'priority',targetHash:rankDigest(priority),changed:[],reviewGraph:true}),/priority implementation changed/);
+ return {transitions,fullHistogramCutoffParity:true,retierParity:true,presentationFastPath:true,checkpointIntegrity:true,passed:transitions.length+24};
 }

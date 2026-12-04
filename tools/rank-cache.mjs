@@ -40,5 +40,46 @@ export function rankAccumulator(bounds){
 export function packHist(hist,lo){let prev=lo;return [...hist].sort((a,b)=>a[0]-b[0]).map(([v,c])=>{if(!Number.isSafeInteger(v)||v<prev||!Number.isSafeInteger(c)||c<=0)throw Error('Invalid histogram');const t=(v-prev).toString(36)+'.'+c.toString(36);prev=v;return t}).join(',')}
 export function unpackHist(text,lo,hi){const hist=new Map();let v=lo;if(typeof text!=='string')throw Error('Invalid histogram encoding');if(!text)return hist;for(const t of text.split(',')){if(!/^[0-9a-z]+\.[0-9a-z]+$/.test(t))throw Error('Invalid histogram token');const [d,c]=t.split('.').map(x=>parseInt(x,36));v+=d;if(!Number.isSafeInteger(v)||v>hi||hist.has(v)||!Number.isSafeInteger(c)||c<1)throw Error('Invalid histogram value');hist.set(v,c)}return hist}
 export function updateRankSummary(summary,changes){
- const a=rankAccumulator(summary.windows.map(w=>[w.lo,w.hi]));a.merge(summary);const seen=new Set();for(const [n,oldScore,newScore] of changes){if(!Number.isSafeInteger(n)||n<0||n>=summary.size||seen.has(n)||!Number.isSafeInteger(oldScore)||oldScore<0||!Number.isSafeInteger(newScore)||newScore<0)throw Error('Invalid or duplicate changed roll '+n);seen.add(n);if(oldScore!==newScore){a.add(n,oldScore,-1);a.add(n,newScore,1)}}return a.result(summary.size);
+ const a=accumulatorForSummary(summary);a.merge(summary);const seen=new Set();for(const [n,oldScore,newScore] of changes){if(!Number.isSafeInteger(n)||n<0||n>=summary.size||seen.has(n)||!Number.isSafeInteger(oldScore)||oldScore<0||!Number.isSafeInteger(newScore)||newScore<0)throw Error('Invalid or duplicate changed roll '+n);seen.add(n);if(oldScore!==newScore){a.add(n,oldScore,-1);a.add(n,newScore,1)}}return a.result(summary.size);
+}
+
+// Complete score-frequency histogram. Every score is represented, not just rank windows.
+// The tail retains roll identities above a generous floor; no per-roll array is stored.
+export function fullRankAccumulator(tailFloor){
+ if(!Number.isSafeInteger(tailFloor)||tailFloor<0)throw Error('Invalid tail floor');
+ const hist=new Map(),tail=new Map();let size=0;
+ function add(n,score,delta=1){
+  if(!Number.isSafeInteger(n)||n<0||!Number.isSafeInteger(score)||score<0||![1,-1].includes(delta))throw Error('Invalid score update');
+  const count=(hist.get(score)||0)+delta;if(count<0)throw Error('Missing old score '+score);
+  if(score>=tailFloor){if(delta===1){if(tail.has(n))throw Error('Duplicate tail roll '+n);tail.set(n,score)}else{if(tail.get(n)!==score)throw Error('Old tail score mismatch '+n);tail.delete(n)}}
+  if(count)hist.set(score,count);else hist.delete(score);size+=delta;
+ }
+ function snapshot(){return {format:'full-rank-v1',size,tailFloor,hist:packHist(hist,0),tail:[...tail].sort((a,b)=>a[0]-b[0])}}
+ function merge(s){
+  if(s.format!=='full-rank-v1'||s.tailFloor!==tailFloor||!Number.isSafeInteger(s.size)||s.size<0)throw Error('Invalid full summary');
+  const counts=unpackHist(s.hist,0,Number.MAX_SAFE_INTEGER),tailCounts=new Map();let mass=0,expectedTail=0;
+  for(const [v,c] of counts){mass+=c;if(v>=tailFloor)expectedTail+=c}
+  if(mass!==s.size||expectedTail!==s.tail.length)throw Error('Full histogram/tail mass mismatch');
+  for(const [n,v] of s.tail){if(!Number.isSafeInteger(n)||n<0||!Number.isSafeInteger(v)||v<tailFloor||tail.has(n))throw Error('Invalid or duplicate tail roll '+n);tail.set(n,v);tailCounts.set(v,(tailCounts.get(v)||0)+1)}
+  if([...counts].some(([v,c])=>v>=tailFloor&&tailCounts.get(v)!==c)||[...tailCounts].some(([v,c])=>counts.get(v)!==c))throw Error('Tail score-frequency mismatch');
+  for(const [v,c] of counts)hist.set(v,(hist.get(v)||0)+c);size+=s.size;
+ }
+ function result(N=size){
+  if(N!==size||!Number.isSafeInteger(N)||N<=0)throw Error('Incomplete universe');
+  const sorted=[...hist].sort((a,b)=>a[0]-b[0]),ranks=RANKS.map(p=>Math.floor(p*(N-1))),cuts=[],tailCounts=new Map();
+  let cumulative=0,expectedTail=0;
+  for(const [v,c] of sorted){if(!Number.isSafeInteger(v)||v<0||!Number.isSafeInteger(c)||c<=0)throw Error('Invalid score frequency');cumulative+=c;if(v>=tailFloor)expectedTail+=c;while(cuts.length<ranks.length&&ranks[cuts.length]<cumulative)cuts.push(v)}
+  if(cumulative!==N||cuts.length!==7||expectedTail!==tail.size)throw Error('Full histogram mass mismatch');
+  for(const [n,v] of tail){if(n>=N||v<tailFloor)throw Error('Invalid tail roll');tailCounts.set(v,(tailCounts.get(v)||0)+1)}
+  if([...hist].some(([v,c])=>v>=tailFloor&&tailCounts.get(v)!==c))throw Error('Tail score-frequency mismatch');
+  if(cuts[6]<tailFloor)throw Error('Top cutoff below retained tail floor; exact cutoffs known but top identities require tail rebuild');
+  const top=[...tail].filter(x=>x[1]>cuts[6]).sort((a,b)=>b[1]-a[1]||a[0]-b[0]);
+  const expectedTop=sorted.reduce((sum,[v,c])=>sum+(v>cuts[6]?c:0),0);
+  if(top.length!==expectedTop)throw Error('Top count mismatch');
+  return {cuts,top,summary:snapshot()};
+ }
+ return {add,merge,result,snapshot};
+}
+export function accumulatorForSummary(s){
+ return s.format==='full-rank-v1'?fullRankAccumulator(s.tailFloor):rankAccumulator(s.windows.map(w=>[w.lo,w.hi]));
 }

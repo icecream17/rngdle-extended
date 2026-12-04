@@ -19,14 +19,17 @@ export function walkRankChunk(game,sourceIdentity,from,to,visit,{verifyAll=false
  for(let i=0;i<len;i++)visit(from+i,kernel.at(i,verifyAll||(from+i)%997===0||from+i<10));
  return {sourceIdentity,sourceHash:game.sourceHash,from,to,N:game.N,counts,cap,...kernel.stats()};
 }
+const sealRankChunk=payload=>({...payload,checkpointHash:rankDigest(JSON.stringify(payload))});
+function verifyRankChunk(c){const {checkpointHash,...payload}=c;if(checkpointHash!==rankDigest(JSON.stringify(payload)))throw Error('Full/count checkpoint hash mismatch')}
 export function rankChunk(game,sourceIdentity,from,to,bounds=rankWindows(game.CUTS)){
- const a=rankAccumulator(bounds),meta=walkRankChunk(game,sourceIdentity,from,to,(n,v)=>a.add(n,v));return {...meta,summary:a.snapshot()};
+ const a=rankAccumulator(bounds),meta=walkRankChunk(game,sourceIdentity,from,to,(n,v)=>a.add(n,v));return sealRankChunk({...meta,summary:a.snapshot()});
 }
 function mergeChunks(game,sourceIdentity,chunks,acc,method){
  const ordered=[...chunks].sort((a,b)=>a.from-b.from),counts=Object.fromEntries(game.BADGES.map(b=>[b.id,0])),stats={checks:0,cycleChecks:0,strictChecks:0,strictSubsetChecks:0};
  const ep=Object.fromEntries(game.BADGES.map(b=>[b.id,game.epOf(game.PRECALC,b.id)])),cap=game.singleDigitCap(game.BADGES,ep);
  let pos=0;
  for(const c of ordered){
+  verifyRankChunk(c);
   if(c.sourceIdentity!==sourceIdentity||c.sourceHash!==game.sourceHash||c.N!==game.N||c.from!==pos||c.to<=c.from||c.to>game.N||c.summary.size!==c.to-c.from||c.cap!==cap||c.cycleChecks!==c.to-c.from)throw Error('Incomplete or mismatched chunk '+c.from);
   if(c.summary.tail.some(([n])=>n<c.from||n>=c.to))throw Error('Tail outside chunk');
   if(Object.keys(c.counts).length!==game.BADGES.length)throw Error('Missing badge count');
@@ -42,7 +45,7 @@ export function mergeRankChunks(game,sourceIdentity,chunks,bounds=rankWindows(ga
  return mergeChunks(game,sourceIdentity,chunks,rankAccumulator(bounds),'exact indexed rank windows');
 }
 export function fullRankChunk(game,sourceIdentity,from,to,tailFloor=game.CUTS[5],options={}){
- const a=fullRankAccumulator(tailFloor),meta=walkRankChunk(game,sourceIdentity,from,to,(n,v)=>a.add(n,v),options);return {...meta,summary:a.snapshot()};
+ const a=fullRankAccumulator(tailFloor),meta=walkRankChunk(game,sourceIdentity,from,to,(n,v)=>a.add(n,v),options);return sealRankChunk({...meta,summary:a.snapshot()});
 }
 export function mergeFullRankChunks(game,sourceIdentity,chunks,tailFloor=game.CUTS[5]){
  return mergeChunks(game,sourceIdentity,chunks,fullRankAccumulator(tailFloor,game.cutsOf),'complete exact score-frequency histogram');
@@ -52,11 +55,12 @@ export function recountRankChunk(game,sourceIdentity,from,to){
  if(!sourceIdentity||!Number.isInteger(from)||!Number.isInteger(to)||from<0||to>game.N||to<=from)throw Error('Invalid count range');
  const counts=Object.fromEntries(game.BADGES.map(b=>[b.id,0]));
  for(let n=from;n<to;n++){const x=game.ctx(n);for(const b of game.BADGES)if(b.fn(x))counts[b.id]++}
- return {sourceIdentity,sourceHash:game.sourceHash,from,to,N:game.N,counts};
+ return sealRankChunk({sourceIdentity,sourceHash:game.sourceHash,from,to,N:game.N,counts});
 }
 export function mergeRankCounts(game,sourceIdentity,chunks){
  let pos=0;const counts=Object.fromEntries(game.BADGES.map(b=>[b.id,0]));
  for(const c of [...chunks].sort((a,b)=>a.from-b.from)){
+  verifyRankChunk(c);
   if(c.sourceIdentity!==sourceIdentity||c.sourceHash!==game.sourceHash||c.N!==game.N||c.from!==pos||c.to<=pos||c.to>game.N||Object.keys(c.counts).length!==game.BADGES.length)throw Error('Invalid count chunk');
   for(const id of Object.keys(counts)){const v=c.counts[id];if(!Number.isInteger(v)||v<0||v>c.to-c.from)throw Error('Invalid count '+id);counts[id]+=v}pos=c.to;
  }

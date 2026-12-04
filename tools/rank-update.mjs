@@ -32,6 +32,10 @@ export function prepareRankUpdate(baseHtml,targetHtml,baseline,review){
  if(p.helper!==q.helper&&!review.reviewHelpers)throw Error('Shared helper changes need a complete dependency review');
  if((p.helper!==q.helper||p.declaration!==q.declaration)&&!review.reviewQualifications)throw Error('Qualification/declaration source changes need explicit review of changed IDs and captures');
  if(p.rules!==q.rules&&!review.reviewGraph)throw Error('Graph source changes need review');
+ // Family tie order is currently the declaration order; do not treat a changed
+ // BADGE_ORDER construction as an ordinary edge edit.
+ const orderDecl=t=>t.match(/^const BADGE_ORDER=[^\n]*;$/m)?.[0];
+ if(!orderDecl(p.rules)||orderDecl(p.rules)!==orderDecl(q.rules))throw Error('Family priority implementation changed: audit scorer and use full rebuild');
  validCounts(baseline.counts,old);
  if(!sameCounts(old.PRECALC,baseline.counts)||!sameArray(old.CUTS,baseline.cuts))throw Error('Baseline source/count/cut mismatch');
  const acc=accumulatorForSummary(baseline.summary,old.cutsOf);acc.merge(baseline.summary);const verified=acc.result(old.N);
@@ -77,7 +81,9 @@ export function rankCandidateChunk(plan,from=0,to=plan.old.N){
  if(!Number.isInteger(from)||!Number.isInteger(to)||from<0||to>old.N||from>=to)throw Error('Invalid candidate range');
  const oldCounts=Object.fromEntries(changed.filter(id=>a.has(id)).map(id=>[id,0])),newCounts=Object.fromEntries(changed.filter(id=>b.has(id)).map(id=>[id,0]));
  const candidates=[];let strictChecks=0;
- for(let n=from;n<to;n++){
+ // With no possible score-affecting dependencies, only the cap boundary is needed.
+ const scan=changed.length||oldIds.length||newIds.length||oldPairs.length||newPairs.length||strict.length;
+ for(let n=from;n<(scan?to:Math.min(to,10));n++){
   let ox,nx;const om=new Map(),nm=new Map();
   const o=id=>{if(!om.has(id))om.set(id,!!a.get(id).fn(ox??=old.ctx(n)));return om.get(id)};
   const v=id=>{if(!nm.has(id))nm.set(id,!!b.get(id).fn(nx??=next.ctx(n)));return nm.get(id)};
@@ -108,6 +114,9 @@ export function mergeRankCandidates(plan,chunks){
  if(pos!==plan.old.N||Object.keys(oldCounts).some(id=>oldCounts[id]!==plan.baseline.counts[id]))throw Error('Candidate scan incomplete or old count mismatch');
  for(let n=0;n<Math.min(10,plan.old.N);n++)if(candidates[n]!==n)throw Error('Missing cap boundary');
  Object.assign(counts,newCounts);validCounts(counts,plan.next);
+ // A future EP formula might couple badges; the affected-union proof is invalid
+ // if any unmarked badge's EP changes. Never silently reuse such a baseline.
+ for(const id of plan.a.keys())if(plan.b.has(id)&&!plan.changed.includes(id)&&plan.old.epOf(plan.baseline.counts,id)!==plan.next.epOf(counts,id))throw Error('Unreviewed EP change for '+id+'; full score rebuild required');
  const payload={base:plan.review.base,target:plan.review.target,reviewHash:plan.reviewHash,counts,candidates,strictChecks};return {...payload,selectionHash:rankDigest(JSON.stringify(payload))};
 }
 

@@ -26,7 +26,7 @@ A condition may select a small fraction of the source without being objectionabl
 1. Check the actual predicates, relevant witnesses, and all roll-range implications. Do not add a rule based on co-occurrence alone.
 2. Higher EP within a family covers weaker members (declaration order breaks ties); explicit and conditional edges propagate through every earned badge, including covered members. Check that the proposed relationship is not already covered by a path on all relevant rolls.
 3. Use a shared condition for scoring and coverage attribution. Keep all earned badges discoverable and their evidence expandable. Avoid cycles and accidental suppression of independent witnesses through family paths.
-4. Recount changed predicates and recalibrate scores exactly when scoring changes; during an explicitly deferred calibration, mark roll rarity unavailable rather than display stale cutoffs.
+4. Recount changed predicates and recalibrate scores exactly for every authorized scoring change. Use [Calibration change recipes](docs/rank-change-recipes.md) and the complete portable histogram. Defer rarity only on staged source; publish the baked game and verified cache pointer/report together. Main must never display missing or stale roll tiers.
 5. Explain surprising mathematical dependencies to players as an evidence improvement, not a reason to reject them. Record exceptions and rejected decisions in the [live backlog](RNGDLE-EVIDENCE-PLAN.md).
 
 These are design guidelines, not an automatic rule generator. Independent gameplay interest is deliberately subjective.

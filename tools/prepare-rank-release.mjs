@@ -8,7 +8,7 @@ import {gameFromSource,recountRankChunk,mergeRankCounts,fullRankChunk,mergeFullR
 import {prepareRankUpdate,rankCandidateChunk,mergeRankCandidates,rankScoreCandidates,finishRankUpdate,finalizeRankRelease,verifyRankRelease} from './rank-update.mjs';
 import {testRankCache} from './test-rank-cache.mjs';
 const args=process.argv.slice(2),has=k=>args.includes(k),get=(k,d=null)=>{const i=args.indexOf(k);if(i<0)return d;if(!args[i+1]||args[i+1].startsWith('--'))throw Error('Missing '+k);return args[i+1]};
-const validOptions=new Set(['--target','--out','--base-source','--baseline','--changed','--full','--reuse-counts','--verify-all','--review-qualifications','--review-helpers','--review-graph','--review-witness-dependencies','--review-rank-policy']);
+const validOptions=new Set(['--target','--out','--base-source','--baseline','--changed','--full','--reuse-counts','--verify-all','--review-qualifications','--review-helpers','--review-graph','--review-witness-dependencies','--review-rank-policy','--review-cap-policy','--review-ep-policy']);
 const valueOptions=new Set(['--target','--out','--base-source','--baseline','--changed']);
 for(let i=0;i<args.length;i++){if(!validOptions.has(args[i]))throw Error('Unknown option '+args[i]);if(valueOptions.has(args[i]))i++}
 if(has('--reuse-counts')&&!has('--full'))throw Error('--reuse-counts requires --full and reviewed unchanged qualification');
@@ -39,7 +39,7 @@ if(has('--full')){
  if(!baseFile||!cacheFile||changed===null)throw Error('Require --base-source PATH --baseline PATH --changed none|ID,ID, or --full');
  const base=fs.readFileSync(baseFile,'utf8'),baseline=JSON.parse(fs.readFileSync(cacheFile,'utf8'));
  if(nativeHash(base)!==baseline.sourceHash)throw Error('Baseline source mismatch');
- const review={base:baseline.sourceIdentity,target:rankDigest(target),targetHash:rankDigest(target),changed:changed==='none'?[]:changed.split(','),reviewQualifications:has('--review-qualifications'),reviewHelpers:has('--review-helpers'),reviewGraph:has('--review-graph'),reviewWitnessDependencies:has('--review-witness-dependencies'),reviewRankPolicy:has('--review-rank-policy')};
+ const review={base:baseline.sourceIdentity,target:rankDigest(target),targetHash:rankDigest(target),changed:changed==='none'?[]:changed.split(','),reviewQualifications:has('--review-qualifications'),reviewHelpers:has('--review-helpers'),reviewGraph:has('--review-graph'),reviewWitnessDependencies:has('--review-witness-dependencies'),reviewRankPolicy:has('--review-rank-policy'),reviewCapPolicy:has('--review-cap-policy'),reviewEPPolicy:has('--review-ep-policy')};
  const p=prepareRankUpdate(base,target,baseline,review),chunks=[];
  for(let from=0;from<p.old.N;from+=100000)chunks.push(rankCandidateChunk(p,from,Math.min(from+100000,p.old.N)));
  const s=mergeRankCandidates(p,chunks),scores=[];console.log('Selected '+s.candidates.length+' candidate rolls');

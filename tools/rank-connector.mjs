@@ -58,7 +58,7 @@ export async function persistConnectorRankCache(tools,context,targetHtml,release
  const manifest=makeRankManifest({repository:context.repository,ref,branch,sourcePath:'index.html',baselinePath,sourceBlob:source.sha,baselineBlob:cache.sha},source.content,cache.content);
  return {manifest,baseSha:context.mainSha,baseRef:context.baseRef,label};
 }
-export async function prepareConnectorPromotion(tools,snapshot){
+export async function writeConnectorPromotion(tools,snapshot){
  const m=snapshot.manifest,io=connectorAPI(tools,m.repository),base=await loadConnectorRankContext(tools,m.repository,{baseRef:snapshot.baseRef});
  if(base.mainSha!==snapshot.baseSha)throw Error('Live head changed; re-review against current base');
  const [source,cache]=await Promise.all([io.fetch(m.sourcePath,m.ref),io.fetch(m.baselinePath,m.ref)]);
@@ -73,12 +73,21 @@ export async function prepareConnectorPromotion(tools,snapshot){
  if(source.content!==base.live.content)await io.update(branch,'index.html',base.live.sha,source.content,'Stage baked game '+snapshot.label);
  await io.create(branch,reportPath,JSON.stringify(smallReport,null,2)+'\n','Stage verified small calibration report');
  const head=await io.update(branch,pointer,base.pointerBlob,JSON.stringify(m,null,2)+'\n','Stage exact cache pointer with calibrated game');
- // Verify all three files at the exact final commit, not a moving branch head.
- const [game,p,proof]=await Promise.all([io.fetch('index.html',head),io.fetch(pointer,head),io.fetch(reportPath,head)]);
- if(game.content!==source.content||rankDigest(p.content)!==rankDigest(JSON.stringify(m,null,2)+'\n')||rankDigest(proof.content)!==rankDigest(JSON.stringify(smallReport,null,2)+'\n'))throw Error('Staged release mismatch');
- verifyRankManifest(JSON.parse(p.content),game.content,cache.content);
- return {repository:m.repository,baseRef:snapshot.baseRef,baseSha:base.mainSha,branch,head,reportPath,sourceHash:m.sourceHash,summaryHash:m.summaryHash,manifest:m};
+ return {branch,head,reportPath};
 }
+// Read-only recovery: safe after a timeout/tool limit following the staging writes.
+export async function verifyConnectorPromotion(tools,snapshot,expectedHead=null){
+ const m=snapshot.manifest,io=connectorAPI(tools,m.repository),branch='calibration/release-'+snapshot.label,head=await io.head(branch);
+ if(expectedHead&&head!==expectedHead)throw Error('Release head moved');
+ if(await io.head(snapshot.baseRef)!==snapshot.baseSha)throw Error('Base head moved; stop');
+ const reportPath='docs/rank-release-v'+m.version+'-'+m.sourceHash.slice(0,12)+'.json';
+ const [game,p,proof,cache]=await Promise.all([io.fetch('index.html',head),io.fetch(pointer,head),io.fetch(reportPath,head),io.fetch(m.baselinePath,m.ref)]);
+ const {baseline,check}=verifyRankManifest(m,game.content,cache.content),{summary,...report}=baseline;
+ const expectedReport={...report,cacheRef:m.ref,cachePath:m.baselinePath,fileHash:m.fileHash,verified:check};
+ if(rankDigest(p.content)!==rankDigest(JSON.stringify(m,null,2)+'\n')||rankDigest(proof.content)!==rankDigest(JSON.stringify(expectedReport,null,2)+'\n')||game.sha!==m.sourceBlob||cache.sha!==m.baselineBlob)throw Error('Staged release mismatch');
+ return {repository:m.repository,baseRef:snapshot.baseRef,baseSha:snapshot.baseSha,branch,head,reportPath,sourceHash:m.sourceHash,summaryHash:m.summaryHash,manifest:m};
+}
+export async function prepareConnectorPromotion(tools,snapshot){const staged=await writeConnectorPromotion(tools,snapshot);return verifyConnectorPromotion(tools,snapshot,staged.head)}
 export async function promoteConnectorRelease(tools,staged){
  // Atomic fast-forward: all three files appear together. Never force-push.
  const io=connectorAPI(tools,staged.repository);

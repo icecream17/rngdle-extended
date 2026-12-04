@@ -8,9 +8,11 @@ import {updateRankSummary,accumulatorForSummary} from './rank-cache.mjs';
 export function rankSourceSections(html){
  const start=html.indexOf('//=== BADGES_START'),decl=html.indexOf('const BADGES=',start),rules=html.indexOf('const rarity=',decl),core=html.indexOf('function familyPrecedes',rules),end=html.indexOf('//=== BADGES_END',core);
  if(start<0||decl<0||rules<0||core<0||end<0)throw Error('Invalid source markers');
- const policy=html.indexOf('function cutsOf(',core);
- if(policy<0||policy>end)throw Error('Missing cutoff policy marker');
- return {helper:html.slice(start,decl),declaration:html.slice(decl,rules),rules:html.slice(rules,core),core:html.slice(core,policy),policy:html.slice(policy,end)};
+ const policy=html.indexOf('function cutsOf(',core),cap=html.indexOf('function singleDigitCap(',core),capped=html.indexOf('const cappedTotal=',cap);
+ if(policy<0||policy>end||cap<core||capped<cap||capped>policy)throw Error('Missing scoring/cap/cutoff policy markers');
+ const ruleText=html.slice(rules,core),epLine=ruleText.match(/^const epOf=[^\n]*;$/m)?.[0];
+ if(!epLine)throw Error('Missing EP policy marker');
+ return {helper:html.slice(start,decl),declaration:html.slice(decl,rules),rules:ruleText.replace(epLine,''),epPolicy:epLine,core:html.slice(core,cap)+html.slice(capped,policy),capPolicy:html.slice(cap,capped),policy:html.slice(policy,end)};
 }
 const mapBadges=g=>new Map(g.BADGES.map(b=>[b.id,b]));
 const fingerprint=b=>JSON.stringify([String(b.fn),b.divisor,b.includeZero,b.referenceMode,b.referenceEntries]);
@@ -23,7 +25,11 @@ function sameArray(a,b){return JSON.stringify(a)===JSON.stringify(b)}
 export function prepareRankUpdate(baseHtml,targetHtml,baseline,review){
  if(!review||review.base!==baseline.sourceIdentity||typeof review.target!=='string'||!review.target||!Array.isArray(review.changed)||review.changed.some(id=>typeof id!=='string'))throw Error('Review must bind baseline and target source identities and changed IDs');
  const old=gameFromSource(baseHtml),next=gameFromSource(targetHtml),p=rankSourceSections(baseHtml),q=rankSourceSections(targetHtml);
- if(old.N!==next.N||old.N!==baseline.N||p.core!==q.core||String(old.epOf)!==String(next.epOf))throw Error('Universe or scoring core changed: full rebuild required');
+ if(old.N!==next.N||old.N!==baseline.N||p.core!==q.core)throw Error('Universe or scoring core changed: full rebuild required');
+ const standardCap='(n,total,cap)=>n<2?Math.min(total,cap):total';
+ if(String(old.cappedTotal).replace(/\s/g,'')!==standardCap||String(next.cappedTotal).replace(/\s/g,'')!==standardCap)throw Error('Unsupported cap application; update candidate proof and scorer before incremental use');
+ if(p.capPolicy!==q.capPolicy&&!review.reviewCapPolicy)throw Error('Cap policy change requires review');
+ if((p.epPolicy!==q.epPolicy||String(old.epOf)!==String(next.epOf))&&!review.reviewEPPolicy)throw Error('EP policy change requires review or full rebuild');
  if(p.policy!==q.policy&&(!review.reviewRankPolicy||baseline.summary.format!=='full-rank-v1'))throw Error('Cutoff policy change requires reviewed order-independent seven-cut policy and full histogram');
  if(old.sourceHash!==baseline.sourceHash||next.sourceHash!==review.targetHash||baseline.summaryHash!==rankDigest(JSON.stringify(baseline.summary)))throw Error('Source or baseline summary hash mismatch');
  const a=mapBadges(old),b=mapBadges(next),changed=new Set(review.changed);
@@ -50,6 +56,11 @@ export function prepareRankUpdate(baseHtml,targetHtml,baseline,review){
  }
  const markId=id=>{if(a.has(id))oldIds.add(id);if(b.has(id))newIds.add(id)};
  for(const id of changed)markId(id);
+ const epChanged=[];
+ if(review.reviewEPPolicy){
+  if(changed.size)throw Error('Combined EP policy and qualification changes require full rebuild or separate staged updates');
+  for(const id of a.keys()){const value=next.epOf(baseline.counts,id);if(!Number.isSafeInteger(value)||value<0)throw Error('Invalid EP for '+id);if(value!==oldEP[id]){epChanged.push(id);markId(id)}}
+ }
  for(const [id,u] of a)if(b.has(id)&&u.fam!==b.get(id).fam)markId(id);
  // Relative family order matters for ties. Mark all surviving members if it changes.
  const fams=new Set(next.BADGES.map(v=>v.fam));
@@ -70,8 +81,8 @@ export function prepareRankUpdate(baseHtml,targetHtml,baseline,review){
  }
  // Validate new/possibly invalid strict edges globally, including source-only rolls.
  for(const e of curr)if(e.kind==='strict'&&(!pm.has(key(e))||changed.has(e.a)||changed.has(e.b)))strict.push(e);
- const reviewHash=rankDigest(JSON.stringify({schema:'rank-review-v2',base:old.sourceHash,target:next.sourceHash,summary:baseline.summaryHash,changed:[...changed].sort(),qualifications:!!review.reviewQualifications,helpers:!!review.reviewHelpers,graph:!!review.reviewGraph,witnessDependencies:!!review.reviewWitnessDependencies,rankPolicy:!!review.reviewRankPolicy}));
- return {old,next,baseline,review,reviewHash,changed:[...changed],oldIds:[...oldIds],newIds:[...newIds],oldPairs,newPairs,strict,oldCap,a,b};
+ const reviewHash=rankDigest(JSON.stringify({schema:'rank-review-v3',base:old.sourceHash,target:next.sourceHash,summary:baseline.summaryHash,changed:[...changed].sort(),qualifications:!!review.reviewQualifications,helpers:!!review.reviewHelpers,graph:!!review.reviewGraph,witnessDependencies:!!review.reviewWitnessDependencies,rankPolicy:!!review.reviewRankPolicy,capPolicy:!!review.reviewCapPolicy,epPolicy:!!review.reviewEPPolicy}));
+ return {old,next,baseline,review,reviewHash,epChanged,changed:[...changed],oldIds:[...oldIds],newIds:[...newIds],oldPairs,newPairs,strict,oldCap,a,b};
 }
 
 // The candidate scan evaluates only changed predicates and graph endpoints.
@@ -116,7 +127,7 @@ export function mergeRankCandidates(plan,chunks){
  Object.assign(counts,newCounts);validCounts(counts,plan.next);
  // A future EP formula might couple badges; the affected-union proof is invalid
  // if any unmarked badge's EP changes. Never silently reuse such a baseline.
- for(const id of plan.a.keys())if(plan.b.has(id)&&!plan.changed.includes(id)&&plan.old.epOf(plan.baseline.counts,id)!==plan.next.epOf(counts,id))throw Error('Unreviewed EP change for '+id+'; full score rebuild required');
+ for(const id of plan.a.keys())if(plan.b.has(id)&&!plan.changed.includes(id)&&!plan.epChanged.includes(id)&&plan.old.epOf(plan.baseline.counts,id)!==plan.next.epOf(counts,id))throw Error('Unreviewed EP change for '+id+'; full score rebuild required');
  const payload={base:plan.review.base,target:plan.review.target,reviewHash:plan.reviewHash,counts,candidates,strictChecks};return {...payload,selectionHash:rankDigest(JSON.stringify(payload))};
 }
 
@@ -155,7 +166,7 @@ export function finishRankUpdate(plan,selection,parts){
  }
  if(pos!==selection.candidates.length||cap===null)throw Error('Incomplete score slices');
  const result=updateRankSummary(plan.baseline.summary,changes,plan.next.cutsOf);
- return {sourceIdentity:selection.target,sourceHash:plan.next.sourceHash,summaryHash:rankDigest(JSON.stringify(result.summary)),baseIdentity:selection.base,N:plan.next.N,counts:selection.counts,cap,...result,...stats,changedIds:plan.changed,candidates:selection.candidates.length,changedScores:changes.length,method:'reviewed exact rank delta'};
+ return {sourceIdentity:selection.target,sourceHash:plan.next.sourceHash,summaryHash:rankDigest(JSON.stringify(result.summary)),baseIdentity:selection.base,N:plan.next.N,counts:selection.counts,cap,...result,...stats,changedIds:plan.changed,epChangedIds:plan.epChanged,candidates:selection.candidates.length,changedScores:changes.length,method:'reviewed exact rank delta'};
 }
 // Convenience path for ordinary small changes. Large changes use checkpointed ranges above.
 export function incrementalRankUpdate(baseHtml,targetHtml,baseline,review){
@@ -216,7 +227,7 @@ export function describeRankChange(baseHtml,targetHtml){
  const p=rankSourceSections(baseHtml),q=rankSourceSections(targetHtml),old=gameFromSource(baseHtml),next=gameFromSource(targetHtml),a=mapBadges(old),b=mapBadges(next);
  const added=[...b.keys()].filter(id=>!a.has(id)),removed=[...a.keys()].filter(id=>!b.has(id)),modified=[...a.keys()].filter(id=>b.has(id)&&fingerprint(a.get(id))!==fingerprint(b.get(id))),families=[...a.keys()].filter(id=>b.has(id)&&a.get(id).fam!==b.get(id).fam);
  const prev=graphOf(old),curr=graphOf(next),pm=new Set(prev.map(key)),cm=new Set(curr.map(key));
- const sections=Object.fromEntries(Object.keys(p).map(k=>[k,p[k]!==q[k]])),core=sections.core||String(old.epOf)!==String(next.epOf)||old.N!==next.N;
+ const sections=Object.fromEntries(Object.keys(p).map(k=>[k,p[k]!==q[k]])),core=sections.core||old.N!==next.N;
  const orderChanged=!sameArray(old.BADGES.map(v=>v.id).filter(id=>b.has(id)),next.BADGES.map(v=>v.id).filter(id=>a.has(id)));
- return {baseHash:old.sourceHash,targetHash:next.sourceHash,sections,added,removed,modified,families,orderChanged,addedEdges:curr.filter(e=>!pm.has(key(e))),removedEdges:prev.filter(e=>!cm.has(key(e))),recommendation:core?'full score rebuild; audit scorer compatibility and whether counts can be reused':sections.helper||sections.declaration?'review qualification dependencies (including captured/generated predicates); incremental if complete':sections.rules?'review graph and any non-graph scoring dependencies':sections.policy?'review order-independent cutoff-only policy; reuse full histogram':'presentation/generated constants only; verify diff before rebinding',minimumChangedIds:[...new Set([...added,...removed,...modified])],flags:{reviewQualifications:sections.helper||sections.declaration,reviewHelpers:sections.helper,reviewGraph:sections.rules,reviewRankPolicy:sections.policy},warning:'Diagnostic only. Captured values/helper dependencies and scoring code outside expected markers require human review. Never use suggested IDs/flags blindly.'};
+ return {baseHash:old.sourceHash,targetHash:next.sourceHash,sections,added,removed,modified,families,orderChanged,addedEdges:curr.filter(e=>!pm.has(key(e))),removedEdges:prev.filter(e=>!cm.has(key(e))),recommendation:core?'full score rebuild; audit scorer compatibility and whether counts can be reused':sections.helper||sections.declaration?'review qualification dependencies (including captured/generated predicates); incremental if complete':sections.rules?'review graph and any non-graph scoring dependencies':sections.epPolicy?'review EP policy; mark old/new memberships of changed weights, full rebuild if broad':sections.capPolicy?'review cap-only policy; check cap boundary':sections.policy?'review order-independent cutoff-only policy; reuse full histogram':'presentation/generated constants only; verify diff before rebinding',minimumChangedIds:[...new Set([...added,...removed,...modified])],flags:{reviewQualifications:sections.helper||sections.declaration,reviewHelpers:sections.helper,reviewGraph:sections.rules,reviewRankPolicy:sections.policy,reviewCapPolicy:sections.capPolicy,reviewEPPolicy:sections.epPolicy},warning:'Diagnostic only. Captured values/helper dependencies and scoring code outside expected markers require human review. Never use suggested IDs/flags blindly.'};
 }

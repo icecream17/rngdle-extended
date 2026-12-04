@@ -1,0 +1,33 @@
+{
+  "format": "full-rank-v1",
+  "version": 37,
+  "repository": "icecream17/rngdle-extended",
+  "ref": "4124f0f42a02e4043ba20792f0ac041de37c5a16ad9569ef6fe78d1fea7cdf20",
+  "branch": "calibration/rank-full-v37",
+  "sourcePath": "index.html",
+  "baselinePath": "calibration-rank-full/baseline-v37.json",
+  "sourceBlob": "c4845736c686933ecfdee361918174f51cb653088fbbb5c57a54a1f842003105",
+  "baselineBlob": "8bf09d2aaa54b23c57a5df0ffd06a7bf8ffc0b691b6bb1a1a755eaee3352e519",
+  "sourceHash": "ea30676dc0db63d427a25c224dcd38f3eeb150ae993e368dff52b0e6e323b32f",
+  "summaryHash": "eb8efbeb6a726c31bed8a24b6c9ffd817367532ed8915c87f6ea24b2c7489811",
+  "fileHash": "20d738cfcdc0d3565d24337d19f00e618e9035ba18f74ca36bd5decda00e3fd1",
+  "bytes": 642062,
+  "N": 1000000,
+  "badgeCount": 483,
+  "cuts": [
+    3456,
+    12124,
+    23112,
+    47604,
+    84319,
+    348692,
+    25600767
+  ],
+  "cap": 477465312,
+  "topCount": 100,
+  "tailFloor": 348692,
+  "tailCount": 10001,
+  "fullBaselineChecks": 1013,
+  "strictChecks": 4721462,
+  "cycleChecks": 1000000
+}

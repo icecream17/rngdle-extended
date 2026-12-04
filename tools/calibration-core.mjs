@@ -44,6 +44,7 @@ export function indexedScorer(game,counts,bitsById){
  const {N,BADGES,ctx,score,epOf,cappedTotal,singleDigitCap}=game,M=BADGES.length,ids=new Map(BADGES.map((b,i)=>[b.id,i]));
  if(ids.size!==M)throw Error('Duplicate IDs');
  const ep=Object.fromEntries(BADGES.map(b=>[b.id,epOf(counts,b.id)])),values=BADGES.map(b=>ep[b.id]),families=new Map(),fi=BADGES.map(b=>{if(!families.has(b.fam))families.set(b.fam,families.size);return families.get(b.fam)}),bits=BADGES.map(b=>bitsById.get(b.id));
+ if(values.some(v=>!Number.isSafeInteger(v)||v<0))throw Error('Invalid EP policy: require nonnegative safe integer weights');
  if(bits.some(b=>!b||b.length!==Math.ceil(N/8)))throw Error('Missing membership');
  const outgoing=Array.from({length:M},()=>[]);
  const add=(a,b,test,strict)=>{const i=ids.get(a),j=ids.get(b);if(i===undefined||j===undefined||i===j)throw Error('Invalid edge '+a+'→'+b);outgoing[i].push({j,test,strict})};

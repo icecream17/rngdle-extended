@@ -1,0 +1,38 @@
+{
+  "manifest": {
+    "format": "full-rank-v1",
+    "version": 37,
+    "repository": "icecream17/rngdle-extended",
+    "ref": "27950c977a2862a4e9992b7c7b145ea16ecc1b4b3104115b9a05e655e82b2256",
+    "branch": "calibration/cache-smoke-v37-dec04",
+    "sourcePath": "index.html",
+    "baselinePath": "calibration-cache/baseline-v37.json",
+    "sourceBlob": "cd930424fa0219ea26fdbf929bc559de82c50efb366072abd5f28a136f92c140",
+    "baselineBlob": "5d07cf91078966e119406d6278c2136294920fffdf73d3b343508af661959ace",
+    "sourceHash": "1dfe538fab373ea274065cb2f6284869010d2faba8ba4fcba2ec86ed7b8bc3df",
+    "summaryHash": "eb8efbeb6a726c31bed8a24b6c9ffd817367532ed8915c87f6ea24b2c7489811",
+    "fileHash": "3e8e0173dffc1cfe96a49d9e6316a92a740b038f0a2b31ba352389cc08ab72c9",
+    "bytes": 642335,
+    "N": 1000000,
+    "badgeCount": 483,
+    "cuts": [
+      3456,
+      12124,
+      23112,
+      47604,
+      84319,
+      348692,
+      25600767
+    ],
+    "cap": 477465312,
+    "topCount": 100,
+    "tailFloor": 348692,
+    "tailCount": 10001,
+    "checks": 20,
+    "strictChecks": 430,
+    "cycleChecks": 20
+  },
+  "baseSha": "b9705192b1fda9cca9d13ada50e238ce22cb1436bd2204ee59bc9bdc81c966c7",
+  "baseRef": "calibration/smoke-base-v37",
+  "label": "smoke-v37-dec04"
+}

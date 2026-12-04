@@ -1,6 +1,6 @@
 # Calibration change recipes — read before editing RNGdle+
 
-Current canonical entry point for **every future change** (2026-12-04). Main v38 is fully calibrated following the approved Consecutive Numbers→Sequence update. Other held proposals remain on hold; see [next-agent calibration trial](next-agent-calibration-trial.md) for two pending proposals. This is tooling guidance, not permission to implement proposals. Read [handoff](developer-handoff.md), [current pinned cache](rank-cache-current.json), and [release procedure](rank-cache-release.md). Use the portable rank cache first; the adaptive membership/score-array CLI is an optional separate local path, not a prerequisite. Do not use historical v28/v35 chunk scripts.
+Current canonical entry point for **every future change** (2026-12-04). Main v39 is fully calibrated following the approved triangle badges and Automorphic→Trimorphic strict edge. Other held proposals remain on hold; [next-agent calibration trial](next-agent-calibration-trial.md) is historical. This is tooling guidance, not permission to implement proposals. Read [handoff](developer-handoff.md), [current pinned cache](rank-cache-current.json), and [release procedure](rank-cache-release.md). Use the portable rank cache first; the adaptive membership/score-array CLI is an optional separate local path, not a prerequisite. Do not use historical v28/v35 chunk scripts.
 
 ## 1. Choose the route, not the tool by habit
 

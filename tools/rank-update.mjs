@@ -156,10 +156,23 @@ export function bakeRankUpdate(targetHtml,report){
  return out;
 }
 
+export function verifyRankRelease(html,baseline){
+ if(rankDigest(html)!==baseline.sourceHash||rankDigest(JSON.stringify(baseline.summary))!==baseline.summaryHash)throw Error('Source or summary hash mismatch');
+ const g=gameFromSource(html),version=Number(html.match(/const CALC_VERSION=(\d+);/)?.[1]),baked=Number(html.match(/const BAKED_VERSION=(\d+);/)?.[1]);
+ if(!Number.isSafeInteger(version)||version<=0||baked!==version||baseline.version!==version||!html.includes('const DEFER_ROLL_CALIBRATION=false;'))throw Error('Unbaked release or version mismatch');
+ validCounts(baseline.counts,g);
+ if(g.N!==baseline.N||!sameCounts(g.PRECALC,baseline.counts)||!sameArray(g.CUTS,baseline.cuts))throw Error('Baked counts or cutoffs mismatch');
+ const acc=accumulatorForSummary(baseline.summary);acc.merge(baseline.summary);const r=acc.result(g.N);
+ if(!sameArray(r.cuts,baseline.cuts)||!sameArray(r.top,baseline.top))throw Error('Rank summary/report mismatch');
+ const ep=Object.fromEntries(g.BADGES.map(v=>[v.id,g.epOf(baseline.counts,v.id)])),cap=g.singleDigitCap(g.BADGES,ep);
+ if(cap!==baseline.cap)throw Error('Cap mismatch');
+ for(const [n,v] of baseline.top){const x=g.ctx(n);if(g.cappedTotal(n,g.score(g.BADGES.filter(b=>b.fn(x)),ep,x).total,cap)!==v)throw Error('Top reference mismatch '+n)}
+ new Function(html.match(/<script>([\s\S]*)<\/script>/)[1]);return {version,sourceHash:baseline.sourceHash,summaryHash:baseline.summaryHash,cuts:r.cuts,topCount:r.top.length,badgeCount:g.BADGES.length,cap};
+}
 export function finalizeRankRelease(targetHtml,report){
  if(rankDigest(targetHtml)!==report.sourceHash||rankDigest(JSON.stringify(report.summary))!==report.summaryHash)throw Error('Target or summary hash mismatch');
  const html=bakeRankUpdate(targetHtml,report),sourceHash=rankDigest(html),game=gameFromSource(html);
  if(!sameCounts(game.PRECALC,report.counts)||!sameArray(game.CUTS,report.cuts))throw Error('Baked calibration mismatch');
  const baseline={...report,inputIdentity:report.sourceIdentity,inputSourceHash:report.sourceHash,sourceIdentity:sourceHash,sourceHash,version:Number(html.match(/const CALC_VERSION=(\d+);/)[1])};
- return {html,baseline};
+ verifyRankRelease(html,baseline);return {html,baseline};
 }

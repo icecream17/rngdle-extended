@@ -1,0 +1,160 @@
+{
+  "version": 37,
+  "sourceBlob": "c4845736c686933ecfdee361918174f51cb653088fbbb5c57a54a1f842003105",
+  "sourceHash": "ea30676dc0db63d427a25c224dcd38f3eeb150ae993e368dff52b0e6e323b32f",
+  "summaryHash": "eb8efbeb6a726c31bed8a24b6c9ffd817367532ed8915c87f6ea24b2c7489811",
+  "cacheRef": "4124f0f42a02e4043ba20792f0ac041de37c5a16ad9569ef6fe78d1fea7cdf20",
+  "cacheBytes": 642062,
+  "liveMatchesPinned": true,
+  "cuts": [
+    3456,
+    12124,
+    23112,
+    47604,
+    84319,
+    348692,
+    25600767
+  ],
+  "cap": 477465312,
+  "badgeCount": 483,
+  "topCount": 100,
+  "suite": {
+    "transitions": [
+      {
+        "label": "add",
+        "candidates": 151,
+        "changed": 143,
+        "cutoffsChanged": true
+      },
+      {
+        "label": "delete",
+        "candidates": 151,
+        "changed": 143,
+        "cutoffsChanged": true
+      },
+      {
+        "label": "modify",
+        "candidates": 321,
+        "changed": 314,
+        "cutoffsChanged": true
+      },
+      {
+        "label": "family",
+        "candidates": 151,
+        "changed": 72,
+        "cutoffsChanged": true
+      },
+      {
+        "label": "conditional",
+        "candidates": 151,
+        "changed": 0,
+        "cutoffsChanged": false
+      },
+      {
+        "label": "strict",
+        "candidates": 236,
+        "changed": 228,
+        "cutoffsChanged": true
+      },
+      {
+        "label": "remove edge",
+        "candidates": 109,
+        "changed": 99,
+        "cutoffsChanged": true
+      },
+      {
+        "label": "tie family",
+        "candidates": 604,
+        "changed": 600,
+        "cutoffsChanged": true
+      },
+      {
+        "label": "tie order",
+        "candidates": 1000,
+        "changed": 0,
+        "cutoffsChanged": false
+      },
+      {
+        "label": "helper",
+        "candidates": 670,
+        "changed": 667,
+        "cutoffsChanged": true
+      },
+      {
+        "label": "capture",
+        "candidates": 504,
+        "changed": 500,
+        "cutoffsChanged": true
+      },
+      {
+        "label": "witness",
+        "candidates": 257,
+        "changed": 125,
+        "cutoffsChanged": false
+      }
+    ],
+    "fullHistogramCutoffParity": true,
+    "retierParity": true,
+    "presentationFastPath": true,
+    "checkpointIntegrity": true,
+    "capPolicyParity": true,
+    "epPolicyParity": true,
+    "passed": 48
+  },
+  "productionSandboxTests": [
+    {
+      "type": "presentation-only",
+      "candidates": 10,
+      "changed": 0,
+      "histogramUnchanged": true,
+      "cachePersisted": true,
+      "stagedAndPromotedToSmokeBranch": true,
+      "smokeBranch": "calibration/smoke-base-v37",
+      "smokeCommit": "da71157c447f2e7362b0af1b11f62f5ebe63539328d0853f2484a6f31ad1de8c",
+      "recoveredAfterToolLimit": true
+    },
+    {
+      "type": "rank-policy",
+      "candidates": 10,
+      "changed": 0,
+      "cutoffs": [
+        3825,
+        12393,
+        23945,
+        51638,
+        106926,
+        648298,
+        14312958
+      ],
+      "topCount": 200,
+      "histogramUnchanged": true,
+      "exactRestore": true
+    },
+    {
+      "type": "cap-policy",
+      "candidates": 10,
+      "changed": 1,
+      "cap": 238732656,
+      "exactRestore": true
+    },
+    {
+      "type": "ep-weight",
+      "changedIds": [
+        "zipper"
+      ],
+      "candidates": 415,
+      "changed": 405,
+      "countsUnchanged": true,
+      "exactRestore": true
+    }
+  ],
+  "limitations": {
+    "mainGameplayUnchanged": true,
+    "actualNodeFilesystem": false,
+    "actionsRunner": false,
+    "browser": false,
+    "branchProtectionInstalled": false,
+    "singleFileConnectorCacheWriter": true
+  },
+  "docs": "docs/rank-change-recipes.md"
+}

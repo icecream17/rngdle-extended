@@ -8,7 +8,7 @@ export function gameFromSource(html){
  if(start<0||end<0)throw Error('Missing calibration markers');
  const game=new Function(html.slice(start,end)+'\nreturn {N,BADGES,ctx,PRECALC,CUTS,epOf,score,singleDigitCap,cappedTotal,cutsOf,familyPrecedes,SUPERSEDES,CONDITIONAL_SUPERSEDES,WITNESS_SUPERSEDES};')();return {...game,sourceHash:rankDigest(html)};
 }
-export function walkRankChunk(game,sourceIdentity,from,to,visit){
+export function walkRankChunk(game,sourceIdentity,from,to,visit,{verifyAll=false}={}){
  if(typeof sourceIdentity!=='string'||!sourceIdentity||!Number.isInteger(from)||!Number.isInteger(to)||from<0||to>game.N||to<=from)throw Error('Invalid chunk');
  const len=to-from,bits=new Map(game.BADGES.map(b=>[b.id,new Uint8Array(Math.ceil(len/8))])),counts=Object.fromEntries(game.BADGES.map(b=>[b.id,0]));
  for(let i=0;i<len;i++){const x=game.ctx(from+i);for(const b of game.BADGES)if(b.fn(x)){bits.get(b.id)[i>>3]|=1<<(i&7);counts[b.id]++}}
@@ -16,7 +16,7 @@ export function walkRankChunk(game,sourceIdentity,from,to,visit){
  // Local bit positions, global numeric predicates, global single-digit cap.
  const chunk={...game,N:len,ctx:n=>game.ctx(n+from),singleDigitCap:()=>cap,cappedTotal:(n,total,c)=>game.cappedTotal(n+from,total,c)};
  const kernel=indexedScorer(chunk,game.PRECALC,bits);
- for(let i=0;i<len;i++)visit(from+i,kernel.at(i,(from+i)%997===0||from+i<10));
+ for(let i=0;i<len;i++)visit(from+i,kernel.at(i,verifyAll||(from+i)%997===0||from+i<10));
  return {sourceIdentity,sourceHash:game.sourceHash,from,to,N:game.N,counts,cap,...kernel.stats()};
 }
 export function rankChunk(game,sourceIdentity,from,to,bounds=rankWindows(game.CUTS)){
@@ -41,11 +41,11 @@ function mergeChunks(game,sourceIdentity,chunks,acc,method){
 export function mergeRankChunks(game,sourceIdentity,chunks,bounds=rankWindows(game.CUTS)){
  return mergeChunks(game,sourceIdentity,chunks,rankAccumulator(bounds),'exact indexed rank windows');
 }
-export function fullRankChunk(game,sourceIdentity,from,to,tailFloor=game.CUTS[5]){
- const a=fullRankAccumulator(tailFloor),meta=walkRankChunk(game,sourceIdentity,from,to,(n,v)=>a.add(n,v));return {...meta,summary:a.snapshot()};
+export function fullRankChunk(game,sourceIdentity,from,to,tailFloor=game.CUTS[5],options={}){
+ const a=fullRankAccumulator(tailFloor),meta=walkRankChunk(game,sourceIdentity,from,to,(n,v)=>a.add(n,v),options);return {...meta,summary:a.snapshot()};
 }
 export function mergeFullRankChunks(game,sourceIdentity,chunks,tailFloor=game.CUTS[5]){
- return mergeChunks(game,sourceIdentity,chunks,fullRankAccumulator(tailFloor),'complete exact score-frequency histogram');
+ return mergeChunks(game,sourceIdentity,chunks,fullRankAccumulator(tailFloor,game.cutsOf),'complete exact score-frequency histogram');
 }
 // Separate exhaustive count pass for an unreviewed or incompatible change.
 export function recountRankChunk(game,sourceIdentity,from,to){

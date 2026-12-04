@@ -1,5 +1,6 @@
 // Connector-friendly reviewed incremental calibration using a complete exact rank baseline.
 // All expensive arrays are local to the invocation; persist only compact summaries.
+import {rankDigest} from './rank-identity.mjs';
 import {gameFromSource} from './rank-bootstrap.mjs';
 import {graphOf,indexedScorer} from './calibration-core.mjs';
 import {updateRankSummary,accumulatorForSummary} from './rank-cache.mjs';
@@ -21,6 +22,7 @@ export function prepareRankUpdate(baseHtml,targetHtml,baseline,review){
  if(!review||review.base!==baseline.sourceIdentity||typeof review.target!=='string'||!review.target||!Array.isArray(review.changed)||review.changed.some(id=>typeof id!=='string'))throw Error('Review must bind baseline and target source identities and changed IDs');
  const old=gameFromSource(baseHtml),next=gameFromSource(targetHtml),p=parts(baseHtml),q=parts(targetHtml);
  if(old.N!==next.N||old.N!==baseline.N||p.core!==q.core||String(old.epOf)!==String(next.epOf))throw Error('Universe or scoring core changed: full rebuild required');
+ if(old.sourceHash!==baseline.sourceHash||next.sourceHash!==review.targetHash||baseline.summaryHash!==rankDigest(JSON.stringify(baseline.summary)))throw Error('Source or baseline summary hash mismatch');
  const a=mapBadges(old),b=mapBadges(next),changed=new Set(review.changed);
  if(changed.size!==review.changed.length)throw Error('Duplicate reviewed ID');
  for(const id of changed)if(!a.has(id)&&!b.has(id))throw Error('Unknown reviewed ID '+id);
@@ -56,7 +58,7 @@ export function prepareRankUpdate(baseHtml,targetHtml,baseline,review){
  // only for a proved single-line co-earned-rule edit with all other source unchanged.
  const stripConditional=t=>t.replace(/^const CONDITIONAL_SUPERSEDES=\[[^\n]*\];$/m,'');
  const simpleConditional=p.helper===q.helper&&p.declaration===q.declaration&&stripConditional(p.rules)===stripConditional(q.rules)&&p.rules!==q.rules;
- if((p.helper!==q.helper||p.declaration!==q.declaration||p.rules!==q.rules)&&!simpleConditional){
+ if((p.helper!==q.helper||p.declaration!==q.declaration||p.rules!==q.rules)&&!simpleConditional&&!review.reviewWitnessDependencies){
   oldPairs.push(...prev.filter(e=>e.kind==='witness'));newPairs.push(...curr.filter(e=>e.kind==='witness'));
  }
  // Validate new/possibly invalid strict edges globally, including source-only rolls.
@@ -134,7 +136,7 @@ export function finishRankUpdate(plan,selection,parts){
  }
  if(pos!==selection.candidates.length||cap===null)throw Error('Incomplete score slices');
  const result=updateRankSummary(plan.baseline.summary,changes);
- return {sourceIdentity:selection.target,baseIdentity:selection.base,N:plan.next.N,counts:selection.counts,cap,...result,...stats,changedIds:plan.changed,candidates:selection.candidates.length,changedScores:changes.length,method:'reviewed exact rank delta'};
+ return {sourceIdentity:selection.target,sourceHash:plan.next.sourceHash,summaryHash:rankDigest(JSON.stringify(result.summary)),baseIdentity:selection.base,N:plan.next.N,counts:selection.counts,cap,...result,...stats,changedIds:plan.changed,candidates:selection.candidates.length,changedScores:changes.length,method:'reviewed exact rank delta'};
 }
 // Convenience path for ordinary small changes. Large changes use checkpointed ranges above.
 export function incrementalRankUpdate(baseHtml,targetHtml,baseline,review){
@@ -152,4 +154,12 @@ export function bakeRankUpdate(targetHtml,report){
  new Function(out.match(/<script>([\s\S]*)<\/script>/)[1]);
  if(JSON.stringify(parts(out))!==JSON.stringify(parts(targetHtml)))throw Error('Bake changed scoring source');
  return out;
+}
+
+export function finalizeRankRelease(targetHtml,report){
+ if(rankDigest(targetHtml)!==report.sourceHash||rankDigest(JSON.stringify(report.summary))!==report.summaryHash)throw Error('Target or summary hash mismatch');
+ const html=bakeRankUpdate(targetHtml,report),sourceHash=rankDigest(html),game=gameFromSource(html);
+ if(!sameCounts(game.PRECALC,report.counts)||!sameArray(game.CUTS,report.cuts))throw Error('Baked calibration mismatch');
+ const baseline={...report,inputIdentity:report.sourceIdentity,inputSourceHash:report.sourceHash,sourceIdentity:sourceHash,sourceHash,version:Number(html.match(/const CALC_VERSION=(\d+);/)[1])};
+ return {html,baseline};
 }

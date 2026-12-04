@@ -1,6 +1,6 @@
 # Calibration change recipes — read before editing RNGdle+
 
-Current canonical entry point for **every future change** (2026-12-04). Author has put all gameplay/evidence ideas on hold; this is tooling guidance, not permission to implement proposals. Main v37 is fully calibrated. Read [handoff](developer-handoff.md), [current pinned cache](rank-cache-current.json), and [release procedure](rank-cache-release.md). Use the portable rank cache first; the adaptive membership/score-array CLI is an optional separate local path, not a prerequisite. Do not use historical v28/v35 chunk scripts.
+Current canonical entry point for **every future change** (2026-12-04). Main v38 is fully calibrated following the approved Consecutive Numbers→Sequence update. Other held proposals remain on hold; see [next-agent calibration trial](next-agent-calibration-trial.md) for two pending proposals. This is tooling guidance, not permission to implement proposals. Read [handoff](developer-handoff.md), [current pinned cache](rank-cache-current.json), and [release procedure](rank-cache-release.md). Use the portable rank cache first; the adaptive membership/score-array CLI is an optional separate local path, not a prerequisite. Do not use historical v28/v35 chunk scripts.
 
 ## 1. Choose the route, not the tool by habit
 
@@ -117,7 +117,7 @@ const staged=/* exact verified staged object */;
 text(await api.promoteConnectorRelease(tools,staged));
 ```
 
-The same process was exercised against calibration/smoke-base-v37 instead of main. Do not merge the smoke branches (they contain a test comment and smoke metadata), or the dedicated large-cache branches. The release branch contains only the baked source, small versioned report and pointer; no deferred source or raw membership arrays.
+The same process was exercised against calibration/smoke-base-v37 and used successfully for the v38 live update on main. Do not merge the smoke branches (they contain a test comment and smoke metadata), or the dedicated large-cache branches. The release branch changes only the baked source, small versioned report and pointer; no deferred source or raw membership arrays.
 
 ## 4. Big changes, resume, full fallback
 
@@ -152,7 +152,7 @@ Add --review-helpers, --review-graph or --review-witness-dependencies as applica
 
 ## 6. End-of-change checklist
 
-- Author approved the gameplay change; all ideas currently held. Stable badge IDs and save key preserved; no unintended predicate/coverage changes.
+- Author approved the specific gameplay change; unapproved ideas remain held. Stable badge IDs and save key preserved; no unintended predicate/coverage changes.
 - Pinned manifest/source/cache integrity checks passed, full baseline-to-target diff reviewed, correct flags/IDs selected.
 - Correct version bump for any scoring/qualification/rank-policy change, exact PRECALC/CUTS and BAKED_VERSION; DEFER_ROLL_CALIBRATION=false in the final source.
 - Counts, cap, strict implications, active cycles, old/new reference scorer comparisons, exact histogram mass/cuts/top and syntax checked. Changed top count is allowed when policy/ties imply it; don't hardcode 100 for future releases.

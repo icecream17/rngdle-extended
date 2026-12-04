@@ -89,8 +89,26 @@ export function testRankCache(productionHtml){
  const finalPresent=finalizeRankRelease(present,finishRankUpdate(presentPlan,selected,[scores]));
  eq(finalPresent.baseline.summary,fullBase.summary,'Presentation histogram unchanged');
  const changedCore=original.html.replace('return 2*max;','return 3*max;');
- fail(()=>prepareRankUpdate(original.html,changedCore,fullBase,{base:fullBase.sourceIdentity,target:'core',targetHash:rankDigest(changedCore),changed:[]}),/scoring core changed/);
+ fail(()=>prepareRankUpdate(original.html,changedCore,fullBase,{base:fullBase.sourceIdentity,target:'core',targetHash:rankDigest(changedCore),changed:[]}),/Cap policy change/);
  const priority=original.html.replace('BADGES.map((b,i)=>[b.id,i])','BADGES.map((b,i)=>[b.id,-i])');
  fail(()=>prepareRankUpdate(original.html,priority,fullBase,{base:fullBase.sourceIdentity,target:'priority',targetHash:rankDigest(priority),changed:[],reviewGraph:true}),/priority implementation changed/);
- return {transitions,fullHistogramCutoffParity:true,retierParity:true,presentationFastPath:true,checkpointIntegrity:true,passed:transitions.length+24};
+ const capTarget=original.html.replace('return 2*max;','return Math.floor(max/2);');
+ assert(capTarget!==original.html,'Cap marker');
+ const capReview={base:fullBase.sourceIdentity,target:'cap',targetHash:rankDigest(capTarget),changed:[],reviewCapPolicy:true};
+ const capReport=incrementalRankUpdate(original.html,capTarget,fullBase,capReview),capRelease=finalizeRankRelease(capTarget,capReport),capGame=gameFromSource(capRelease.html);
+ const capFull=mergeFullRankChunks(capGame,'cap-full',[fullRankChunk(capGame,'cap-full',0,1000,0,{verifyAll:true})],0);
+ eq(capReport.candidates,10,'Cap-only candidates');assert(capReport.changedScores>0,'Cap test must change a score');eq(capReport.summary,capFull.summary,'Cap full parity');eq(capReport.cuts,capFull.cuts,'Cap cutoff parity');
+ assert(describeRankChange(original.html,capTarget).flags.reviewCapPolicy,'Cap diagnostic');
+ const epTarget=original.html.replace('Math.round(100*N/c[id])','Math.round(100*N/c[id])+(id===\'a\'?5:0)');
+ assert(epTarget!==original.html,'EP marker');
+ const epReview={base:fullBase.sourceIdentity,target:'ep',targetHash:rankDigest(epTarget),changed:[],reviewEPPolicy:true};
+ fail(()=>prepareRankUpdate(original.html,epTarget,fullBase,{...epReview,reviewEPPolicy:false}),/EP policy change/);
+ const epReport=incrementalRankUpdate(original.html,epTarget,fullBase,epReview),epRelease=finalizeRankRelease(epTarget,epReport),epGame=gameFromSource(epRelease.html);
+ const epFull=mergeFullRankChunks(epGame,'ep-full',[fullRankChunk(epGame,'ep-full',0,1000,0,{verifyAll:true})],0);
+ eq(epReport.epChangedIds,['a'],'EP dependency IDs');eq(epReport.summary,epFull.summary,'EP full parity');eq(epReport.cuts,epFull.cuts,'EP cut parity');
+ assert(describeRankChange(original.html,epTarget).flags.reviewEPPolicy,'EP diagnostic');
+ fail(()=>prepareRankUpdate(original.html,epTarget,fullBase,{...epReview,changed:['a']}),/Combined EP policy/);
+ const unsupported=original.html.replace('n<2?Math.min(total,cap):total','n<10?Math.min(total,cap):total');
+ fail(()=>prepareRankUpdate(original.html,unsupported,fullBase,{base:fullBase.sourceIdentity,target:'unsupported',targetHash:rankDigest(unsupported),changed:[]}),/scoring core changed|Unsupported cap/);
+ return {transitions,fullHistogramCutoffParity:true,retierParity:true,presentationFastPath:true,checkpointIntegrity:true,capPolicyParity:true,epPolicyParity:true,passed:transitions.length+36};
 }

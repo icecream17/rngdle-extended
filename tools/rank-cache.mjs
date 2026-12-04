@@ -72,7 +72,7 @@ export function fullRankAccumulator(tailFloor){
   if(cumulative!==N||cuts.length!==7||expectedTail!==tail.size)throw Error('Full histogram mass mismatch');
   for(const [n,v] of tail){if(n>=N||v<tailFloor)throw Error('Invalid tail roll');tailCounts.set(v,(tailCounts.get(v)||0)+1)}
   if([...hist].some(([v,c])=>v>=tailFloor&&tailCounts.get(v)!==c))throw Error('Tail score-frequency mismatch');
-  if(cuts[6]<tailFloor)throw Error('Top cutoff below retained tail floor; exact cutoffs known but top identities require tail rebuild');
+  if(cuts[6]+1<tailFloor){const error=new Error('Top cutoff below retained tail floor; exact cutoffs known but top identities require tail rebuild');error.cuts=cuts;error.tailFloor=Math.max(1,cuts[5]);throw error}
   const top=[...tail].filter(x=>x[1]>cuts[6]).sort((a,b)=>b[1]-a[1]||a[0]-b[0]);
   const expectedTop=sorted.reduce((sum,[v,c])=>sum+(v>cuts[6]?c:0),0);
   if(top.length!==expectedTop)throw Error('Top count mismatch');

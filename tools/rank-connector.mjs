@@ -30,7 +30,7 @@ export function connectorRankReview(context,targetHtml,review){
  const diagnosis=describeRankChange(context.source,targetHtml);
  const version=versionOf(targetHtml),old=versionOf(context.live.content);
  if(!Number.isSafeInteger(version)||version<old)throw Error('Invalid target version');
- if(diagnosis.added.length||diagnosis.removed.length||diagnosis.modified.length||diagnosis.families.length||diagnosis.orderChanged||diagnosis.addedEdges.length||diagnosis.removedEdges.length||diagnosis.sections.core||diagnosis.sections.policy||review.changed?.length){
+ if(diagnosis.added.length||diagnosis.removed.length||diagnosis.modified.length||diagnosis.families.length||diagnosis.orderChanged||diagnosis.addedEdges.length||diagnosis.removedEdges.length||diagnosis.sections.core||diagnosis.sections.policy||diagnosis.sections.capPolicy||diagnosis.sections.epPolicy||review.reviewEPPolicy||review.changed?.length){
   if(version<=old)throw Error('Scoring/qualification/rank changes require a new CALC_VERSION');
  }
  // Do not fill in review flags from diagnosis: that is not a dependency audit.

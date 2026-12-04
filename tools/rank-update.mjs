@@ -201,3 +201,13 @@ export function verifyRankManifest(manifest,html,cacheText){
  if(check.version!==manifest.version||check.summaryHash!==manifest.summaryHash||check.badgeCount!==manifest.badgeCount||check.cap!==manifest.cap||check.topCount!==manifest.topCount||!sameArray(check.cuts,manifest.cuts)||b.N!==manifest.N)throw Error('Manifest report mismatch');
  return {baseline:b,check};
 }
+
+// Diagnostic only: does not infer transitive closure/captured predicate dependencies.
+export function describeRankChange(baseHtml,targetHtml){
+ const p=rankSourceSections(baseHtml),q=rankSourceSections(targetHtml),old=gameFromSource(baseHtml),next=gameFromSource(targetHtml),a=mapBadges(old),b=mapBadges(next);
+ const added=[...b.keys()].filter(id=>!a.has(id)),removed=[...a.keys()].filter(id=>!b.has(id)),modified=[...a.keys()].filter(id=>b.has(id)&&fingerprint(a.get(id))!==fingerprint(b.get(id))),families=[...a.keys()].filter(id=>b.has(id)&&a.get(id).fam!==b.get(id).fam);
+ const prev=graphOf(old),curr=graphOf(next),pm=new Set(prev.map(key)),cm=new Set(curr.map(key));
+ const sections=Object.fromEntries(Object.keys(p).map(k=>[k,p[k]!==q[k]])),core=sections.core||String(old.epOf)!==String(next.epOf)||old.N!==next.N;
+ const orderChanged=!sameArray(old.BADGES.map(v=>v.id).filter(id=>b.has(id)),next.BADGES.map(v=>v.id).filter(id=>a.has(id)));
+ return {baseHash:old.sourceHash,targetHash:next.sourceHash,sections,added,removed,modified,families,orderChanged,addedEdges:curr.filter(e=>!pm.has(key(e))),removedEdges:prev.filter(e=>!cm.has(key(e))),recommendation:core?'full score rebuild; audit scorer compatibility and whether counts can be reused':sections.helper||sections.declaration?'review qualification dependencies (including captured/generated predicates); incremental if complete':sections.rules?'review graph and any non-graph scoring dependencies':sections.policy?'review order-independent cutoff-only policy; reuse full histogram':'presentation/generated constants only; verify diff before rebinding',minimumChangedIds:[...new Set([...added,...removed,...modified])],flags:{reviewQualifications:sections.helper||sections.declaration,reviewHelpers:sections.helper,reviewGraph:sections.rules,reviewRankPolicy:sections.policy},warning:'Diagnostic only. Captured values/helper dependencies and scoring code outside expected markers require human review. Never use suggested IDs/flags blindly.'};
+}

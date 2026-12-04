@@ -2,7 +2,7 @@
 // All expensive arrays are local to the invocation; persist only compact summaries.
 import {gameFromSource} from './rank-bootstrap.mjs';
 import {graphOf,indexedScorer} from './calibration-core.mjs';
-import {updateRankSummary,rankAccumulator} from './rank-cache.mjs';
+import {updateRankSummary,accumulatorForSummary} from './rank-cache.mjs';
 
 function parts(html){
  const start=html.indexOf('//=== BADGES_START'),decl=html.indexOf('const BADGES=',start),rules=html.indexOf('const rarity=',decl),core=html.indexOf('function familyPrecedes',rules),end=html.indexOf('//=== BADGES_END',core);
@@ -29,7 +29,7 @@ export function prepareRankUpdate(baseHtml,targetHtml,baseline,review){
  if(p.rules!==q.rules&&!review.reviewGraph)throw Error('Graph source changes need review');
  validCounts(baseline.counts,old);
  if(!sameCounts(old.PRECALC,baseline.counts)||!sameArray(old.CUTS,baseline.cuts))throw Error('Baseline source/count/cut mismatch');
- const acc=rankAccumulator(baseline.summary.windows.map(w=>[w.lo,w.hi]));acc.merge(baseline.summary);const verified=acc.result(old.N);
+ const acc=accumulatorForSummary(baseline.summary);acc.merge(baseline.summary);const verified=acc.result(old.N);
  if(!sameArray(verified.cuts,baseline.cuts)||!sameArray(verified.top,baseline.top))throw Error('Baseline histogram/report mismatch');
  const oldEP=Object.fromEntries(old.BADGES.map(v=>[v.id,old.epOf(baseline.counts,v.id)])),oldCap=old.singleDigitCap(old.BADGES,oldEP);
  if(oldCap!==baseline.cap)throw Error('Baseline cap mismatch');

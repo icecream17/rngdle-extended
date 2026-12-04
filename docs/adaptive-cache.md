@@ -1,5 +1,7 @@
 # Calibration and adaptive membership cache — current workflow
 
+**Current connector workflow (2026-12-04):** [Exact rank-cache release workflow](rank-cache-release.md) is operational and preferred when no persistent Node checkout exists. [Pinned complete baseline](rank-cache-current.json) has the full exact score-frequency histogram and top tail for v37. Every scoring change must be staged, recalibrated and baked before publication to main; no deferred live rarity. This file documents the separate local adaptive membership/score-array path, which remains useful in a persistent checkout. The complete histogram on a dedicated cache branch is deliberately not .rngdle-cache and is not a raw score array.
+
 **Read this before changing a predicate, family, or supersession.** Node.js 18+; no dependencies. Run at repository root. This supersedes the historical 33-badge cache instructions and v28 chunk scripts. The source of truth is index.html; the cache is developer-side, not browser storage.
 
 ## Why the old cache covered only 33 badges
@@ -121,3 +123,6 @@ If a previously exact calibrated source is available but the full score array is
 5. This proof does not establish an adaptive membership cache or score array. Do not fabricate .rngdle-cache or use the proof as an incremental CLI baseline. Next local/runner run still needs the full cold build.
 
 v37 is the first successful application: all 405 Zipper rolls evaluated, 162 changed, both rank deltas zero at all seven cutoffs, all 100 prior top scores matched, 910 independent graph/reference checks. See [calibration-v37.json](calibration-v37.json). The published rarity is exact given the validated v36 baseline; actual Node tests and browser checks remain pending.
+
+## 2026-12-04 update
+The full exact histogram is initialized and verified (642062 bytes, 114297 distinct scores, 10001 tail roll identities, source-bound SHA-256). Connector-native incremental updates now recalculate exact changed cutoff values, not merely prove invariance. See [rank-cache-release.md](rank-cache-release.md) for the required staged release process, full recovery, production tests, and one-command wrapper. The runner's mismatched cache save/restore namespace was fixed; its checkout remains unverified/blocked. No persistent filesystem membership cache has been established. The former rank-invariance proof is historical; do not substitute that narrow proof for the complete current histogram.

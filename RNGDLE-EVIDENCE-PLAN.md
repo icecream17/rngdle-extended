@@ -1,6 +1,9 @@
 # Pending evidence and scoring suggestions
 Live backlog, plus explicitly labeled rejected/deferred ideas. Author placed all ideas and gameplay changes on hold (2026-12-04); prioritize exact incremental release workflow and remaining validation. See latest section and [rank-cache release guide](docs/rank-cache-release.md). Historical [implication review](RNGDLE-SUPERSESSION-REVIEW-2026-11-30.md) remains unchanged. Preserve uniform default, missing-vowel and base-palindrome presentation; no prime-permutation redesign.
-## Next step — targeted visual regression and evidence improvements
+## Current P1 status (2026-12-04)
+All gameplay and evidence ideas remain on hold. Use [Calibration change recipes](docs/rank-change-recipes.md) for every future authorized change. Complete portable cache and staged release promotion validated in connector; 48 pure checks pass. Node filesystem and Actions checkout and real browser tests remain unverified. The sections below are historical proposals/checklists, not authorization to implement them.
+
+## Historical next step — targeted visual regression and evidence improvements
 Retest 1260 and 108135 after compact vampire witness change; 0 and 1 for Trimorphic under Idempotent; 999999 for individual covered badge disclosures; 0 for Named Color without RGB/lightness detail. Transcendant is roll-only, above 33,367,743 EP (100 rolls at v29). Homogeneous→Even Spacing is conditional. Check both themes.
 ## Priority 4 — scoring decisions (current batch closed)
 Version 28: family suppression, explicit supersession and conditional supersession form one earned-badge graph. Higher EP in a family covers lower EP; ties use badge declaration order. All earned vertices propagate outgoing edges even when suppressed. Conditional edges activate only if both badges are earned. No upward family propagation. Prefer direct same-witness implications, retain independent properties and recognizable exact-number exceptions, and recalculate scores whenever scoring changes.

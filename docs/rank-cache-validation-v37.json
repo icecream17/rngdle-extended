@@ -1,0 +1,146 @@
+{
+  "version": 37,
+  "sourceBlob": "c4845736c686933ecfdee361918174f51cb653088fbbb5c57a54a1f842003105",
+  "sourceHash": "ea30676dc0db63d427a25c224dcd38f3eeb150ae993e368dff52b0e6e323b32f",
+  "manifestBlob": "82830e5ec60553a99c802abef6e09df3d05d01b9bc962a55dde06170b7ccab40",
+  "summaryHash": "eb8efbeb6a726c31bed8a24b6c9ffd817367532ed8915c87f6ea24b2c7489811",
+  "cacheFileHash": "20d738cfcdc0d3565d24337d19f00e618e9035ba18f74ca36bd5decda00e3fd1",
+  "cacheBytes": 642062,
+  "cacheRef": "4124f0f42a02e4043ba20792f0ac041de37c5a16ad9569ef6fe78d1fea7cdf20",
+  "rolls": 1000000,
+  "badgeCount": 483,
+  "distinctScores": 114297,
+  "tailCount": 10001,
+  "tailFloor": 348692,
+  "cuts": [
+    3456,
+    12124,
+    23112,
+    47604,
+    84319,
+    348692,
+    25600767
+  ],
+  "cap": 477465312,
+  "transcendant": 100,
+  "referenceChecks": 1013,
+  "strictChecks": 4721462,
+  "strictSubsetChecks": 2200,
+  "cycleChecks": 1000000,
+  "regressionTests": {
+    "transitions": [
+      {
+        "label": "add",
+        "candidates": 151,
+        "changed": 143,
+        "cutoffsChanged": true
+      },
+      {
+        "label": "delete",
+        "candidates": 151,
+        "changed": 143,
+        "cutoffsChanged": true
+      },
+      {
+        "label": "modify",
+        "candidates": 321,
+        "changed": 314,
+        "cutoffsChanged": true
+      },
+      {
+        "label": "family",
+        "candidates": 151,
+        "changed": 72,
+        "cutoffsChanged": true
+      },
+      {
+        "label": "conditional",
+        "candidates": 151,
+        "changed": 0,
+        "cutoffsChanged": false
+      },
+      {
+        "label": "strict",
+        "candidates": 236,
+        "changed": 228,
+        "cutoffsChanged": true
+      },
+      {
+        "label": "remove edge",
+        "candidates": 109,
+        "changed": 99,
+        "cutoffsChanged": true
+      },
+      {
+        "label": "tie family",
+        "candidates": 604,
+        "changed": 600,
+        "cutoffsChanged": true
+      },
+      {
+        "label": "tie order",
+        "candidates": 1000,
+        "changed": 0,
+        "cutoffsChanged": false
+      },
+      {
+        "label": "helper",
+        "candidates": 670,
+        "changed": 667,
+        "cutoffsChanged": true
+      },
+      {
+        "label": "capture",
+        "candidates": 504,
+        "changed": 500,
+        "cutoffsChanged": true
+      },
+      {
+        "label": "witness",
+        "candidates": 257,
+        "changed": 125,
+        "cutoffsChanged": false
+      }
+    ],
+    "fullHistogramCutoffParity": true,
+    "passed": 23
+  },
+  "productionTests": [
+    {
+      "name": "Zipper edge reverse/restore",
+      "candidates": 253,
+      "changedScores": 162,
+      "exactHistogramRestored": true
+    },
+    {
+      "name": "Temporary 1000-roll badge add/delete",
+      "candidates": 1010,
+      "changedScores": 1000,
+      "cuts": [
+        3456,
+        12127,
+        23151,
+        47869,
+        86263,
+        348805,
+        25600767
+      ],
+      "exactHistogramRestored": true
+    },
+    {
+      "name": "Temporary Zipper predicate modification",
+      "oldCount": 405,
+      "newCount": 324,
+      "candidates": 415,
+      "changedScores": 405,
+      "exactHistogramRestored": true
+    }
+  ],
+  "verification": {
+    "connector": true,
+    "actualNodeFilesystem": false,
+    "actionsRunner": false,
+    "browser": false,
+    "mainSourceUnchanged": true
+  }
+}

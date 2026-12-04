@@ -5,10 +5,12 @@ import {gameFromSource} from './rank-bootstrap.mjs';
 import {graphOf,indexedScorer} from './calibration-core.mjs';
 import {updateRankSummary,accumulatorForSummary} from './rank-cache.mjs';
 
-function parts(html){
+export function rankSourceSections(html){
  const start=html.indexOf('//=== BADGES_START'),decl=html.indexOf('const BADGES=',start),rules=html.indexOf('const rarity=',decl),core=html.indexOf('function familyPrecedes',rules),end=html.indexOf('//=== BADGES_END',core);
  if(start<0||decl<0||rules<0||core<0||end<0)throw Error('Invalid source markers');
- return {helper:html.slice(start,decl),declaration:html.slice(decl,rules),rules:html.slice(rules,core),core:html.slice(core,end)};
+ const policy=html.indexOf('function cutsOf(',core);
+ if(policy<0||policy>end)throw Error('Missing cutoff policy marker');
+ return {helper:html.slice(start,decl),declaration:html.slice(decl,rules),rules:html.slice(rules,core),core:html.slice(core,policy),policy:html.slice(policy,end)};
 }
 const mapBadges=g=>new Map(g.BADGES.map(b=>[b.id,b]));
 const fingerprint=b=>JSON.stringify([String(b.fn),b.divisor,b.includeZero,b.referenceMode,b.referenceEntries]);
@@ -20,8 +22,9 @@ function sameCounts(a,b){return Object.keys(a).length===Object.keys(b).length&&O
 function sameArray(a,b){return JSON.stringify(a)===JSON.stringify(b)}
 export function prepareRankUpdate(baseHtml,targetHtml,baseline,review){
  if(!review||review.base!==baseline.sourceIdentity||typeof review.target!=='string'||!review.target||!Array.isArray(review.changed)||review.changed.some(id=>typeof id!=='string'))throw Error('Review must bind baseline and target source identities and changed IDs');
- const old=gameFromSource(baseHtml),next=gameFromSource(targetHtml),p=parts(baseHtml),q=parts(targetHtml);
+ const old=gameFromSource(baseHtml),next=gameFromSource(targetHtml),p=rankSourceSections(baseHtml),q=rankSourceSections(targetHtml);
  if(old.N!==next.N||old.N!==baseline.N||p.core!==q.core||String(old.epOf)!==String(next.epOf))throw Error('Universe or scoring core changed: full rebuild required');
+ if(p.policy!==q.policy&&(!review.reviewRankPolicy||baseline.summary.format!=='full-rank-v1'))throw Error('Cutoff policy change requires reviewed order-independent seven-cut policy and full histogram');
  if(old.sourceHash!==baseline.sourceHash||next.sourceHash!==review.targetHash||baseline.summaryHash!==rankDigest(JSON.stringify(baseline.summary)))throw Error('Source or baseline summary hash mismatch');
  const a=mapBadges(old),b=mapBadges(next),changed=new Set(review.changed);
  if(changed.size!==review.changed.length)throw Error('Duplicate reviewed ID');
@@ -31,7 +34,7 @@ export function prepareRankUpdate(baseHtml,targetHtml,baseline,review){
  if(p.rules!==q.rules&&!review.reviewGraph)throw Error('Graph source changes need review');
  validCounts(baseline.counts,old);
  if(!sameCounts(old.PRECALC,baseline.counts)||!sameArray(old.CUTS,baseline.cuts))throw Error('Baseline source/count/cut mismatch');
- const acc=accumulatorForSummary(baseline.summary);acc.merge(baseline.summary);const verified=acc.result(old.N);
+ const acc=accumulatorForSummary(baseline.summary,old.cutsOf);acc.merge(baseline.summary);const verified=acc.result(old.N);
  if(!sameArray(verified.cuts,baseline.cuts)||!sameArray(verified.top,baseline.top))throw Error('Baseline histogram/report mismatch');
  const oldEP=Object.fromEntries(old.BADGES.map(v=>[v.id,old.epOf(baseline.counts,v.id)])),oldCap=old.singleDigitCap(old.BADGES,oldEP);
  if(oldCap!==baseline.cap)throw Error('Baseline cap mismatch');
@@ -63,7 +66,8 @@ export function prepareRankUpdate(baseHtml,targetHtml,baseline,review){
  }
  // Validate new/possibly invalid strict edges globally, including source-only rolls.
  for(const e of curr)if(e.kind==='strict'&&(!pm.has(key(e))||changed.has(e.a)||changed.has(e.b)))strict.push(e);
- return {old,next,baseline,review,changed:[...changed],oldIds:[...oldIds],newIds:[...newIds],oldPairs,newPairs,strict,oldCap,a,b};
+ const reviewHash=rankDigest(JSON.stringify({schema:'rank-review-v2',base:old.sourceHash,target:next.sourceHash,summary:baseline.summaryHash,changed:[...changed].sort(),qualifications:!!review.reviewQualifications,helpers:!!review.reviewHelpers,graph:!!review.reviewGraph,witnessDependencies:!!review.reviewWitnessDependencies,rankPolicy:!!review.reviewRankPolicy}));
+ return {old,next,baseline,review,reviewHash,changed:[...changed],oldIds:[...oldIds],newIds:[...newIds],oldPairs,newPairs,strict,oldCap,a,b};
 }
 
 // The candidate scan evaluates only changed predicates and graph endpoints.
@@ -84,14 +88,15 @@ export function rankCandidateChunk(plan,from=0,to=plan.old.N){
   if(!affected)affected=oldIds.some(o)||newIds.some(v)||oldPairs.some(e=>o(e.a)&&o(e.b))||newPairs.some(e=>v(e.a)&&v(e.b));
   if(affected)candidates.push(n);
  }
- return {base:plan.review.base,target:plan.review.target,from,to,oldCounts,newCounts,strictChecks,candidates};
+ const payload={base:plan.review.base,target:plan.review.target,reviewHash:plan.reviewHash,from,to,oldCounts,newCounts,strictChecks,candidates};return {...payload,checkpointHash:rankDigest(JSON.stringify(payload))};
 }
 
 export function mergeRankCandidates(plan,chunks){
  let pos=0,strictChecks=0;const candidates=[],counts={...plan.baseline.counts},oldCounts={},newCounts={};
  for(const id of plan.changed){delete counts[id];if(plan.a.has(id))oldCounts[id]=0;if(plan.b.has(id))newCounts[id]=0}
  for(const c of [...chunks].sort((a,b)=>a.from-b.from)){
-  if(c.base!==plan.review.base||c.target!==plan.review.target||c.from!==pos||c.to<=pos||c.to>plan.old.N)throw Error('Incomplete or mismatched candidate range');
+  const {checkpointHash,...payload}=c;if(checkpointHash!==rankDigest(JSON.stringify(payload)))throw Error('Candidate checkpoint hash mismatch');
+  if(c.reviewHash!==plan.reviewHash||c.base!==plan.review.base||c.target!==plan.review.target||c.from!==pos||c.to<=pos||c.to>plan.old.N)throw Error('Incomplete or mismatched candidate range');
   let last=c.from-1;for(const n of c.candidates){if(!Number.isInteger(n)||n<=last||n>=c.to)throw Error('Invalid candidate order');candidates.push(n);last=n}
   for(const [totals,actual] of [[oldCounts,c.oldCounts],[newCounts,c.newCounts]]){
    if(Object.keys(actual).length!==Object.keys(totals).length)throw Error('Missing changed count');
@@ -103,13 +108,16 @@ export function mergeRankCandidates(plan,chunks){
  if(pos!==plan.old.N||Object.keys(oldCounts).some(id=>oldCounts[id]!==plan.baseline.counts[id]))throw Error('Candidate scan incomplete or old count mismatch');
  for(let n=0;n<Math.min(10,plan.old.N);n++)if(candidates[n]!==n)throw Error('Missing cap boundary');
  Object.assign(counts,newCounts);validCounts(counts,plan.next);
- return {base:plan.review.base,target:plan.review.target,counts,candidates,strictChecks};
+ const payload={base:plan.review.base,target:plan.review.target,reviewHash:plan.reviewHash,counts,candidates,strictChecks};return {...payload,selectionHash:rankDigest(JSON.stringify(payload))};
 }
+
+function checkSelection(plan,selection){const {selectionHash,...payload}=selection;if(selection.reviewHash!==plan.reviewHash||selectionHash!==rankDigest(JSON.stringify(payload))||selection.base!==plan.review.base||selection.target!==plan.review.target)throw Error('Selection hash/review mismatch');}
 
 // Independent indexed graph validation with real global roll contexts and caps.
 // Can score candidate slices independently after the complete count pass.
 export function rankScoreCandidates(plan,selection,from=0,to=selection.candidates.length){
- if(selection.base!==plan.review.base||selection.target!==plan.review.target||from<0||to>selection.candidates.length||from>to||!Number.isInteger(from)||!Number.isInteger(to))throw Error('Invalid selection/slice');
+ checkSelection(plan,selection);
+ if(from<0||to>selection.candidates.length||from>to||!Number.isInteger(from)||!Number.isInteger(to))throw Error('Invalid selection/slice');
  const nums=selection.candidates.slice(from,to),changes=[],stats={checks:0,strictChecks:0,strictSubsetChecks:0,cycleChecks:0};
  function calculate(game,counts){
   const ep=Object.fromEntries(game.BADGES.map(b=>[b.id,game.epOf(counts,b.id)])),cap=game.singleDigitCap(game.BADGES,ep),len=nums.length;
@@ -124,18 +132,20 @@ export function rankScoreCandidates(plan,selection,from=0,to=selection.candidate
  const old=calculate(plan.old,plan.baseline.counts),next=calculate(plan.next,selection.counts);
  if(old.cap!==plan.baseline.cap)throw Error('Old cap mismatch');
  for(let i=0;i<nums.length;i++)if(old.values[i]!==next.values[i])changes.push([nums[i],old.values[i],next.values[i]]);
- return {base:selection.base,target:selection.target,from,to,cap:next.cap,changes,...stats};
+ const payload={base:selection.base,target:selection.target,reviewHash:plan.reviewHash,selectionHash:selection.selectionHash,from,to,cap:next.cap,changes,...stats};return {...payload,checkpointHash:rankDigest(JSON.stringify(payload))};
 }
 export function finishRankUpdate(plan,selection,parts){
+ checkSelection(plan,selection);
  let pos=0,cap=null;const changes=[],stats={checks:0,strictChecks:selection.strictChecks,strictSubsetChecks:0,cycleChecks:0};
  for(const p of [...parts].sort((a,b)=>a.from-b.from)){
-  if(p.base!==selection.base||p.target!==selection.target||p.from!==pos||p.to<=pos||p.to>selection.candidates.length||p.checks!==2*(p.to-p.from)||p.cycleChecks!==p.checks||!Number.isSafeInteger(p.cap)||p.cap<0||cap!==null&&cap!==p.cap)throw Error('Incomplete/mismatched score slice');
+  const {checkpointHash,...payload}=p;if(checkpointHash!==rankDigest(JSON.stringify(payload)))throw Error('Score checkpoint hash mismatch');
+  if(p.reviewHash!==plan.reviewHash||p.selectionHash!==selection.selectionHash||p.base!==selection.base||p.target!==selection.target||p.from!==pos||p.to<=pos||p.to>selection.candidates.length||p.checks!==2*(p.to-p.from)||p.cycleChecks!==p.checks||!Number.isSafeInteger(p.cap)||p.cap<0||cap!==null&&cap!==p.cap)throw Error('Incomplete/mismatched score slice');
   let last=-1;const allowed=new Set(selection.candidates.slice(p.from,p.to));for(const c of p.changes){if(c[0]<=last||!allowed.has(c[0]))throw Error('Invalid changed score');changes.push(c);last=c[0]}
   for(const id of Object.keys(stats)){if(!Number.isSafeInteger(p[id])||p[id]<0)throw Error('Invalid validation stats');stats[id]+=p[id]}
   cap=p.cap;pos=p.to;
  }
  if(pos!==selection.candidates.length||cap===null)throw Error('Incomplete score slices');
- const result=updateRankSummary(plan.baseline.summary,changes);
+ const result=updateRankSummary(plan.baseline.summary,changes,plan.next.cutsOf);
  return {sourceIdentity:selection.target,sourceHash:plan.next.sourceHash,summaryHash:rankDigest(JSON.stringify(result.summary)),baseIdentity:selection.base,N:plan.next.N,counts:selection.counts,cap,...result,...stats,changedIds:plan.changed,candidates:selection.candidates.length,changedScores:changes.length,method:'reviewed exact rank delta'};
 }
 // Convenience path for ordinary small changes. Large changes use checkpointed ranges above.
@@ -152,7 +162,7 @@ export function bakeRankUpdate(targetHtml,report){
  replace(/const BAKED_VERSION=\d+;/,'const BAKED_VERSION='+ver+';');
  replace(/const DEFER_ROLL_CALIBRATION=(true|false);/,'const DEFER_ROLL_CALIBRATION=false;');
  new Function(out.match(/<script>([\s\S]*)<\/script>/)[1]);
- if(JSON.stringify(parts(out))!==JSON.stringify(parts(targetHtml)))throw Error('Bake changed scoring source');
+ if(JSON.stringify(rankSourceSections(out))!==JSON.stringify(rankSourceSections(targetHtml)))throw Error('Bake changed scoring source');
  return out;
 }
 
@@ -162,7 +172,7 @@ export function verifyRankRelease(html,baseline){
  if(!Number.isSafeInteger(version)||version<=0||baked!==version||baseline.version!==version||!html.includes('const DEFER_ROLL_CALIBRATION=false;'))throw Error('Unbaked release or version mismatch');
  validCounts(baseline.counts,g);
  if(g.N!==baseline.N||!sameCounts(g.PRECALC,baseline.counts)||!sameArray(g.CUTS,baseline.cuts))throw Error('Baked counts or cutoffs mismatch');
- const acc=accumulatorForSummary(baseline.summary);acc.merge(baseline.summary);const r=acc.result(g.N);
+ const acc=accumulatorForSummary(baseline.summary,g.cutsOf);acc.merge(baseline.summary);const r=acc.result(g.N);
  if(!sameArray(r.cuts,baseline.cuts)||!sameArray(r.top,baseline.top))throw Error('Rank summary/report mismatch');
  const ep=Object.fromEntries(g.BADGES.map(v=>[v.id,g.epOf(baseline.counts,v.id)])),cap=g.singleDigitCap(g.BADGES,ep);
  if(cap!==baseline.cap)throw Error('Cap mismatch');

@@ -68,10 +68,11 @@ jobs:
         run: |
           node tools/test-adaptive-cache.mjs
           node tools/test-incremental.mjs
+          node tools/run-rank-tests.mjs
       - uses: actions/cache/restore@v4
         with:
           path: .rngdle-cache
-          key: rngdle-calibration-v3-${{ github.sha }}-${{ github.run_id }}
+          key: rngdle-calibration-v3-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             rngdle-calibration-v3-${{ github.sha }}-
             rngdle-calibration-v3-
@@ -110,7 +111,7 @@ jobs:
       - uses: actions/cache/save@v4
         with:
           path: .rngdle-cache
-          key: rngdle-calibration-v2-${{ github.sha }}-${{ github.run_id }}
+          key: rngdle-calibration-v3-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@v4
         with:
           name: calibration-output

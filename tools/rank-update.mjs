@@ -176,3 +176,18 @@ export function finalizeRankRelease(targetHtml,report){
  const baseline={...report,inputIdentity:report.sourceIdentity,inputSourceHash:report.sourceHash,sourceIdentity:sourceHash,sourceHash,version:Number(html.match(/const CALC_VERSION=(\d+);/)[1])};
  verifyRankRelease(html,baseline);return {html,baseline};
 }
+
+// Make the small live pointer only after fetching the persisted source/cache from
+// the same immutable commit. The caller supplies the actual fetched blob IDs.
+export function makeRankManifest(location,html,cacheText){
+ const {repository,ref,branch,sourcePath,baselinePath,sourceBlob,baselineBlob}=location;
+ if([repository,ref,branch,sourcePath,baselinePath,sourceBlob,baselineBlob].some(x=>typeof x!=='string'||!x)||!/^[a-f0-9]{40,64}$/.test(ref))throw Error('Require pinned repository commit and file identities');
+ const b=JSON.parse(cacheText),check=verifyRankRelease(html,b),bytes=[...cacheText].reduce((sum,c)=>{const v=c.codePointAt(0);return sum+(v<128?1:v<2048?2:v<65536?3:4)},0);
+ return {format:b.summary.format||'rank-windows-v1',version:check.version,repository,ref,branch,sourcePath,baselinePath,sourceBlob,baselineBlob,sourceHash:check.sourceHash,summaryHash:check.summaryHash,fileHash:rankDigest(cacheText),bytes,N:b.N,badgeCount:check.badgeCount,cuts:check.cuts,cap:check.cap,topCount:check.topCount,tailFloor:b.summary.tailFloor??b.summary.windows.at(-1).lo,tailCount:b.summary.tail.length,checks:b.checks,strictChecks:b.strictChecks,cycleChecks:b.cycleChecks};
+}
+export function verifyRankManifest(manifest,html,cacheText){
+ if(rankDigest(cacheText)!==manifest.fileHash||rankDigest(html)!==manifest.sourceHash)throw Error('Pinned manifest hash mismatch');
+ const b=JSON.parse(cacheText),check=verifyRankRelease(html,b);
+ if(check.version!==manifest.version||check.summaryHash!==manifest.summaryHash||check.badgeCount!==manifest.badgeCount||check.cap!==manifest.cap||check.topCount!==manifest.topCount||!sameArray(check.cuts,manifest.cuts)||b.N!==manifest.N)throw Error('Manifest report mismatch');
+ return {baseline:b,check};
+}

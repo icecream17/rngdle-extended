@@ -39,13 +39,13 @@ export function rankAccumulator(bounds){
 // Compact base-36 delta/count pairs; no binary transfer or external codec required.
 export function packHist(hist,lo){let prev=lo;return [...hist].sort((a,b)=>a[0]-b[0]).map(([v,c])=>{if(!Number.isSafeInteger(v)||v<prev||!Number.isSafeInteger(c)||c<=0)throw Error('Invalid histogram');const t=(v-prev).toString(36)+'.'+c.toString(36);prev=v;return t}).join(',')}
 export function unpackHist(text,lo,hi){const hist=new Map();let v=lo;if(typeof text!=='string')throw Error('Invalid histogram encoding');if(!text)return hist;for(const t of text.split(',')){if(!/^[0-9a-z]+\.[0-9a-z]+$/.test(t))throw Error('Invalid histogram token');const [d,c]=t.split('.').map(x=>parseInt(x,36));v+=d;if(!Number.isSafeInteger(v)||v>hi||hist.has(v)||!Number.isSafeInteger(c)||c<1)throw Error('Invalid histogram value');hist.set(v,c)}return hist}
-export function updateRankSummary(summary,changes){
- const a=accumulatorForSummary(summary);a.merge(summary);const seen=new Set();for(const [n,oldScore,newScore] of changes){if(!Number.isSafeInteger(n)||n<0||n>=summary.size||seen.has(n)||!Number.isSafeInteger(oldScore)||oldScore<0||!Number.isSafeInteger(newScore)||newScore<0)throw Error('Invalid or duplicate changed roll '+n);seen.add(n);if(oldScore!==newScore){a.add(n,oldScore,-1);a.add(n,newScore,1)}}return a.result(summary.size);
+export function updateRankSummary(summary,changes,cutPolicy=null){
+ const a=accumulatorForSummary(summary,cutPolicy);a.merge(summary);const seen=new Set();for(const [n,oldScore,newScore] of changes){if(!Number.isSafeInteger(n)||n<0||n>=summary.size||seen.has(n)||!Number.isSafeInteger(oldScore)||oldScore<0||!Number.isSafeInteger(newScore)||newScore<0)throw Error('Invalid or duplicate changed roll '+n);seen.add(n);if(oldScore!==newScore){a.add(n,oldScore,-1);a.add(n,newScore,1)}}return a.result(summary.size);
 }
 
 // Complete score-frequency histogram. Every score is represented, not just rank windows.
 // The tail retains roll identities above a generous floor; no per-roll array is stored.
-export function fullRankAccumulator(tailFloor){
+export function fullRankAccumulator(tailFloor,cutPolicy=null){
  if(!Number.isSafeInteger(tailFloor)||tailFloor<0)throw Error('Invalid tail floor');
  const hist=new Map(),tail=new Map();let size=0;
  function add(n,score,delta=1){
@@ -70,6 +70,9 @@ export function fullRankAccumulator(tailFloor){
   let cumulative=0,expectedTail=0;
   for(const [v,c] of sorted){if(!Number.isSafeInteger(v)||v<0||!Number.isSafeInteger(c)||c<=0)throw Error('Invalid score frequency');cumulative+=c;if(v>=tailFloor)expectedTail+=c;while(cuts.length<ranks.length&&ranks[cuts.length]<cumulative)cuts.push(v)}
   if(cumulative!==N||cuts.length!==7||expectedTail!==tail.size)throw Error('Full histogram mass mismatch');
+  // A reviewed order-independent seven-cut policy can reuse the entire histogram.
+  // Expand in memory only; the persistent cache remains frequency-based.
+  if(cutPolicy){const values=new Float64Array(N);let pos=0;for(const [v,c] of sorted){values.fill(v,pos,pos+c);pos+=c}const actual=Array.from(cutPolicy(values));if(actual.length!==7||actual.some((v,i)=>!Number.isSafeInteger(v)||v<0||(i&&v<actual[i-1])))throw Error('Unsupported cut policy: require seven nonnegative integer ordered cutoffs');cuts.splice(0,7,...actual)}
   for(const [n,v] of tail){if(n>=N||v<tailFloor)throw Error('Invalid tail roll');tailCounts.set(v,(tailCounts.get(v)||0)+1)}
   if([...hist].some(([v,c])=>v>=tailFloor&&tailCounts.get(v)!==c))throw Error('Tail score-frequency mismatch');
   if(cuts[6]+1<tailFloor){const error=new Error('Top cutoff below retained tail floor; exact cutoffs known but top identities require tail rebuild');error.cuts=cuts;error.tailFloor=Math.max(1,cuts[5]);throw error}
@@ -80,6 +83,6 @@ export function fullRankAccumulator(tailFloor){
  }
  return {add,merge,result,snapshot};
 }
-export function accumulatorForSummary(s){
- return s.format==='full-rank-v1'?fullRankAccumulator(s.tailFloor):rankAccumulator(s.windows.map(w=>[w.lo,w.hi]));
+export function accumulatorForSummary(s,cutPolicy=null){
+ return s.format==='full-rank-v1'?fullRankAccumulator(s.tailFloor,cutPolicy):rankAccumulator(s.windows.map(w=>[w.lo,w.hi]));
 }

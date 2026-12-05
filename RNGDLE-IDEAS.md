@@ -2,6 +2,8 @@
 
 Living backlog for future chats. Game: rngdle-extended.html. Read current source before implementing; preserve IDs and progress, avoid duplicate predicates, add evidence, regenerate counts and score cutoffs over 0–999999, validate and commit to main.
 
+See [gameplay depth and interest ideas](docs/gameplay-depth-ideas.md) for the separate mode/progression design discussion and comparison table (not authorization to implement).
+
 ## Discord mathematics backlog
 - Betrothed numbers; amicable pair concatenations (220284, 284220), same family as amicable.
 - Centered square and centered cube; square pyramidal numbers (clarify definition).

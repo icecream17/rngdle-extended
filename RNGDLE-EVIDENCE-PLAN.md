@@ -1,6 +1,14 @@
 # Pending evidence and scoring suggestions
 Live backlog, plus explicitly labeled rejected/deferred ideas. Author placed all ideas and gameplay changes on hold (2026-12-04); prioritize exact incremental release workflow and remaining validation. See latest section and [rank-cache release guide](docs/rank-cache-release.md). Historical [implication review](RNGDLE-SUPERSESSION-REVIEW-2026-11-30.md) remains unchanged. Preserve uniform default, missing-vowel and base-palindrome presentation; no prime-permutation redesign.
-## Current P1 status (2026-12-04)
+## v40 decisions (2026-12-05)
+
+Approved and implemented A1–A8 and B1, with A7 generalized to strict `con2c→neighbors` (not a separate Two-Digit Consecutive Numbers edge). A1 `ctwotriples→twotriples`; A2 `mirrorbook→equilibrium`; A3 `pal→equilibrium` only for length 2–3 (longer palindromes already earn Mirror Bookends); A4 `mirrorbook→twopair` uses distinct outer mirrored digits, excluding full palindrome and existing distinct-pocket coverage; A5 `almostecho→twopair` uses two distinct matched half-positions; A6 `almostpal→twopair` uses two distinct matched mirrored pairs, excluding existing distinct-pocket and A4 coverage; A8 `pal→balanced` for even length; B1 `cshift→balanced` strict. No badge predicates changed. Existing narrower witness `con2c→neighbors` removed in favor of strict: consecutive integers with no carry provide neighboring units digits; with carry, the changed non-9 digit increments, or an all-9 number becomes a leading 1 followed by zeroes. All 387,897 source rolls validated.
+
+A9 Echo→Bookends (four digits), A10 Pocket Mirror→Hopscotch (five-digit witness), A11 Almost Echo→Hopscotch (four digits), A12 Almost Palindrome→Hopscotch (matching inner pair in five digits), A13 Almost Palindrome→Equilibrium (matching outer pair): **on hold, leaning reject**. B2 Hex Repdigit→Binary Echo and B3 Binary Echo→Base-N Repdigit: **rejected by partial equivalence**. B4 Repunit→Strobogrammatic: **rejected**. Do not implement held/rejected rules automatically.
+
+Game-depth ideas are documented in [gameplay depth ideas](docs/gameplay-depth-ideas.md) (comparison table first); no mode or progression changes authorized or implemented.
+
+## Historical P1 status (2026-12-04)
 Approved A now completed in v38; other held gameplay and evidence ideas remain on hold. Two new proposals are pending approval in [next-agent calibration trial](docs/next-agent-calibration-trial.md). Use [Calibration change recipes](docs/rank-change-recipes.md) for every future authorized change. Complete portable cache and staged release promotion validated in connector; 48 pure checks pass. Node filesystem and Actions checkout and real browser tests remain unverified. The sections below are historical proposals/checklists, not authorization to implement them.
 
 ## Historical next step — targeted visual regression and evidence improvements

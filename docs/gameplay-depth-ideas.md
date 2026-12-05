@@ -1,0 +1,132 @@
+# RNGdle+ — gameplay depth and interest ideas
+
+| Idea | Player agency | Replayability | Development effort |
+|---|---|---|---|
+| Number Draft | High | High | Low |
+| Digit Forge | Very high | Very high | Medium |
+| Contracts | Medium | High | Low |
+| Badge Bingo | Medium | High | Low |
+| Expeditions | Very high | Very high | High |
+| Daily Mathematical Puzzle | Very high | High | Medium |
+| Badge Mastery and Collections | Medium | Very high | Medium |
+| Number Prediction | High | High | Medium |
+| Mathematical Detective | High | High | Medium–high |
+| Museum of Interesting Rolls | Low | Medium | Low |
+
+Design discussion, 2026-12-05. These are ideas, not authorization to implement or change the live scoring system.
+
+## Design goal
+
+RNGdle+ already has a deep system for evaluating numbers — 485 badges as of v40, mathematical witnesses, evidence rendering, EP families and supersession. Its interaction loop is much shallower: roll a number and see what happens. Give players choices about discovering, selecting, manipulating and understanding numbers, rather than adding badges solely to make a random roll more interesting.
+
+## 1. Number Draft — top initial recommendation
+
+Roll three numbers and choose one to keep. The best choice need not be the one with the highest EP.
+
+A ten-round draft could include a limited reroll budget, objectives for particular badges, bonuses for collecting different badge families, and a choice between raw EP, new discoveries or contract progress. Show enough evidence and preview information to make the choice meaningful.
+
+Example: select from 123321 (Palindrome / Mirror Bookends), 176057 (Right Angle), and 345 (Pythagorean Triple). A geometry objective may favor either of the latter, regardless of which number has the highest total score.
+
+## 2. Digit Forge — most strategic
+
+Start with a random number and a limited move budget. Construct an interesting or high-scoring number using actions such as:
+
+- Swap two digits, reverse the digits, or rotate the number.
+- Increment or decrement a single digit (define boundary behavior explicitly).
+- Reroll one digit, or lock a digit while rerolling others.
+- Choose which move to spend, and when to stop.
+
+For example, start at 354 and swap 5 and 4 to obtain 345, with 3² + 4² = 5², Pythagorean Triple. This becomes much richer for six-digit numbers with multiple overlapping badges. Decide whether leading zeroes are dropped, whether move budgets are shared or action-specific, and what happens when no legal change is possible. Never count a crafted number as a natural Classic roll.
+
+## 3. Contracts
+
+Offer a choice of optional objectives at the beginning of a session. Examples:
+
+- **Geometer:** earn three distinct geometry badges.
+- **Across the Bases:** discover patterns in three different numeral bases.
+- **Against the Odds:** obtain an Anomaly-or-higher Classic score band without a reroll.
+
+Contracts give a reason to value badges other than the highest-scoring badge. Pair with Number Draft or Digit Forge. Scale difficulty to expected attempts, move limits and actual odds; avoid slow or impossible tasks. Count earned badges, including ones whose EP is covered, where the objective is discovery rather than scoring.
+
+## 4. Badge Bingo
+
+Generate a 3×3 board of badge objectives; fill a line or the entire board across selected rolls. Example:
+
+| Palindrome | Prime | Right Angle |
+|---|---|---|
+| Balanced | Fibonacci | Neighbors |
+| Juggler | Square | Harshad |
+
+Use exact qualification probabilities and overlap information to build boards appropriate to the mode and intended session length. Easy boards feature common badges; advanced boards can use alternative objectives for especially rare badges. The example is illustrative, not a balanced production board.
+
+## 5. Expeditions — best long-term combined mode
+
+A short roguelike-style run (roughly 10–15 minutes) with branches between draft, forge, badge hunts, puzzles, upgrades and a finale. Choose objectives and routes, earn temporary abilities, and build toward an end-of-run challenge.
+
+Possible upgrades: additional draft option, one free digit swap, an extra locked digit, an extra action for completing a new badge family, or the ability to choose between two contracts. Temporary abilities must not alter Classic odds. Distinct combinations and choices should produce different sessions, not merely higher EP. Start small and combine mechanics only after each is enjoyable independently.
+
+## 6. Daily Mathematical Puzzle
+
+Every player gets the same starting number, actions and goals for the day. Examples:
+
+| Start | Tools | Goal |
+|---|---|---|
+| 354 | One swap | Pythagorean Triple (345) |
+| 4312 | Three swaps | Sequence (4) (1234) |
+| 136321 | Two replacements | Palindrome (123321) |
+| 176075 | One swap | Right Angle (176057) |
+
+Advanced puzzles could maximize achievable EP, achieve several compatible badges, or find the minimum number of moves. Generate backwards from a known solution using reversible actions and verify solvability under the exact allowed moves. Seed and version daily challenges so the same puzzle remains reproducible; keep daily puzzle results separate from naturally rolled records.
+
+## 7. Badge Mastery and Collections
+
+Once a player has first discovered a badge, provide interesting longer-term goals instead of only repeat counts:
+
+- Find different rolls with that badge.
+- Find it at different digit lengths, when the predicate permits.
+- Find different mathematical witnesses (e.g. distinct leg pairs for Right Angle).
+- Discover unusual overlaps with other badge families.
+- Complete a themed collection, such as geometry, numeral bases, primes or sequences.
+
+Illustrative geometry collection progress: Pythagorean 12/20 distinct rolls, Primitive Pythagorean 5/10, Right Angle 3/10, Pythagorean Triple 1/5. Track distinct rolls or verified witnesses rather than incentivizing endless duplicates. Targets must be feasible for badge membership and clearly distinguish Classic from assisted discovery where that matters.
+
+## 8. Number Prediction
+
+Reveal part of a random roll (e.g. 123???) and ask the player to predict a badge before revealing the rest. Options could include Palindrome, Harshad Number, Prime Number or Pair. Reward harder correct predictions using exact conditional probabilities over eligible completions, not unconditional badge odds. Ensure impossible predictions are not presented as targets without explanation. Prediction points are separate from Classic EP. This encourages mathematical knowledge and risk/reward reasoning rather than blindly selecting rare labels.
+
+## 9. Mathematical Detective
+
+After a roll, optionally ask the player to identify a badge or its witness before revealing evidence. Example: 12513 splits into 12 | 5 | 13, with 12² + 5² = 13². Ask the player to select split points, factors, pattern positions or an equation.
+
+Works naturally with Equation, Fibonacci Chain, Metronome, Prime Mosaic, siteswap/Juggler and many existing badges. Reuse the same qualification/witness helpers so accepted answers are consistent with scoring and multiple valid witnesses are recognized. Hints and solution reveal should be accessible and optional. Knowledge/puzzle points separate from EP; the game still discovers all earned badges.
+
+## 10. Museum of Interesting Rolls
+
+Let players curate numbers rather than only track the largest EP totals. Preserve favorites, first discovery rolls, aesthetically interesting combinations, rare overlaps, numbers with many earned-but-covered badges, and numbers with multiple distinct mathematical witnesses. Support labels or notes, sorting and filtering, and indicate origin (Classic, Draft, Forge, Puzzle). A low-scoring but beautiful number can still matter.
+
+## Suggested implementation order
+
+1. **Number Draft + Contracts:** immediate meaningful choices using existing score and evidence.
+2. **Digit Forge:** number-manipulation strategy and solvable puzzles, with limited tools.
+3. **Badge Mastery and Collections:** distinct discovery goals and long-term progression.
+4. **Expeditions:** combine proven mechanics into a repeatable run.
+5. Explore Daily Puzzle, Prediction, Detective, Bingo and Museum alongside these as suitable.
+
+## Balance and calibration guardrails
+
+Preserve Classic RNGdle+ as a separate uniform-random mode with its existing exact odds, counts, EP, saved discoveries and rarity calibration. Assisted modes may display intrinsic Classic badge EP and Classic score bands, but should distinguish score bands from their actual mode-specific occurrence probabilities, and keep records, mode rewards and natural-roll achievements separate.
+
+For example, if a player always keeps the highest score from three independent uniform rolls, a Classic threshold exceeded with probability p is exceeded with probability 1 − (1 − p)^3 in the draft:
+
+| Score band | Nominal Classic probability | Best of three |
+|---|---:|---:|
+| Rare+ | 25% | 57.8125% |
+| Epic+ | 10% | 27.1% |
+| Anomaly+ | 5% | 14.2625% |
+| Mythic+ | 1% | 2.9701% |
+
+These are illustrative nominal percentile probabilities; actual probabilities must account for ties and the precise cutoffs. Forge transformations, contract choices and upgrades can change probabilities further. Do not reuse uniform-roll rarity as a claim about assisted-mode odds.
+
+Separate mode state from the existing Classic save key and cache signature; avoid accidentally recording previewed, rejected or manipulated numbers as Classic rolls. If a later design changes scoring or the roll universe, use the [calibration change recipes](rank-change-recipes.md) and publish only fully calibrated source. Keep the existing Classic roll experience available.
+
+**Overall recommendation:** make RNGdle+ a game about discovering, selecting, manipulating and understanding numbers, not just generating them.

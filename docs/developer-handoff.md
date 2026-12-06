@@ -6,6 +6,9 @@
 - [Live backlog](../RNGDLE-EVIDENCE-PLAN.md), [supersession guidelines](../RNGDLE-SUPERSESSION-GUIDELINES.md), [badge ideas](../RNGDLE-IDEAS.md), [gameplay depth ideas](gameplay-depth-ideas.md), [visual audit and decisions](visual-audit-v40.md). Historical audits are snapshots, not live tasks. Approved Consecutive Numbers→Sequence refinement completed in v38. Other held proposals remain held.
 - Read current source before changes. Keep badge discovery independent of EP suppression; family winner chosen before external suppression; all earned badges propagate outgoing edges. Maintain conditional witness parity between scoring and evidence. Do not automatically add mathematically valid implications; consult guidelines and user decisions.
 
+## Next task (2026-12-06)
+Choose and design features beyond base RNGdle+ mechanics. Start with [gameplay depth ideas](gameplay-depth-ideas.md) (comparison table first); no new modes authorized for implementation yet. D4 and E3 are accepted P4 visual work; E3 gaps/separators rejected. See [visual audit](visual-audit-v40.md). Documentation only; main remains fully calibrated v40.
+
 ## Calibration: mandatory workflow for future developers and AI sessions
 
 **Current v40 is fully calibrated.** Both proposals in the historical [next-agent calibration trial](next-agent-calibration-trial.md) are approved and implemented, with Right Angle generalized to any split, alongside the new Pythagorean Triple badge. Do not implement other held ideas automatically.

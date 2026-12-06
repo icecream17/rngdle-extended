@@ -15,6 +15,30 @@
 
 Design discussion, 2026-12-05. These are ideas, not authorization to implement or change the live scoring system.
 
+## Current direction and priority (2026-12-06)
+
+Author feedback: the overall direction is not decided yet. Achievements, minigames, chapters or other ways to incorporate varied mechanics, and some form of progression or adventure, are promising. Gameplay expansion/design is the highest active priority. Only obvious, very small, low-risk existing tasks may precede it; this is not permission to reopen held/rejected proposals or change scoring.
+
+### A flexible game structure
+
+- Classic remains independently playable and uniform.
+- Achievements describe player accomplishments; badges describe numbers. Consider luck, skill, discovery, unusual overlaps, minimal-move solutions, and cross-mode accomplishments, not just grind counters.
+- Minigames can be short standalone challenges, recurring activities, or chapter encounters; they need not each support a full economy or leaderboard.
+- Chapters can introduce mathematical themes and mechanics, with optional branches and multiple available goals. Adventure, quest board, world map, laboratory, research journal, arcade, achievement tree and expeditions are alternative or complementary structures, not selected commitments.
+- Progression can combine discovery, mastery, content unlocks and adventure milestones. Consider currencies, XP, shops and skill trees only if they create meaningful choices; no permanent Classic luck upgrades.
+
+Illustrative chapters: The Beginning (Classic/discovery), Patterns in Chaos (draft), Number Workshop (forge), Beyond Decimal (bases), Mathematical Mysteries (detective), Expedition (combined challenges). A Mirror Chamber could combine symmetry discoveries, palindrome construction, strobogrammatic hunts and puzzles, with optional mastery rewards or assisted-mode tools. Names, requirements, rewards and ordering are provisional.
+
+### Additional minigame candidates
+
+Higher or Lower (predict EP), Odd One Out (shared property), Missing Digit, Number Connections (group by property), Number Mosaic (relationships between numbers), Badge Auction (limited budget), Blind Draft, Badge Builder (multiple constraints), Number Memory, Reverse Engineering (construct from required badges), Survival, and Chain Reaction (successive transformations). Number Inventory (save/sacrifice/combine numbers) and badge-family synergies are further strategic candidates. Explore small prototypes before committing to a flagship mode.
+
+### Reusable design concepts
+
+Objectives (conditions), achievements (persistent recognition), challenges (rules and completion), unlocks (content/capabilities), progression (dependencies). The same objective could serve a chapter, quest, contract or expedition encounter. Distinguish earned badges from paid EP, and natural rolls from selected/crafted/puzzle outcomes. Previewed, rejected and intermediate numbers must not become Classic discoveries or records. Keep assisted-mode scores and progression separate from Classic calibration and save state.
+
+Next design work: compare small mechanics for fun, agency, replayability, feasibility and how they fit together; explore achievement and progression structures in parallel. Draft/Contracts and Forge are promising early experiments, not an approved implementation sequence. Calibrate objective difficulty and verify solvability before committing requirements. No runtime implementation authorized by this documentation update.
+
 ## Design goal
 
 RNGdle+ already has a deep system for evaluating numbers — 485 badges as of v40, mathematical witnesses, evidence rendering, EP families and supersession. Its interaction loop is much shallower: roll a number and see what happens. Give players choices about discovering, selecting, manipulating and understanding numbers, rather than adding badges solely to make a random roll more interesting.
@@ -104,7 +128,7 @@ Works naturally with Equation, Fibonacci Chain, Metronome, Prime Mosaic, siteswa
 
 Let players curate numbers rather than only track the largest EP totals. Preserve favorites, first discovery rolls, aesthetically interesting combinations, rare overlaps, numbers with many earned-but-covered badges, and numbers with multiple distinct mathematical witnesses. Support labels or notes, sorting and filtering, and indicate origin (Classic, Draft, Forge, Puzzle). A low-scoring but beautiful number can still matter.
 
-## Suggested implementation order
+## Earlier suggested implementation order (provisional; superseded as a commitment by current direction)
 
 1. **Number Draft + Contracts:** immediate meaningful choices using existing score and evidence.
 2. **Digit Forge:** number-manipulation strategy and solvable puzzles, with limited tools.

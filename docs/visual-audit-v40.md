@@ -21,10 +21,10 @@ Presentation-only review of v40. The scoring rules, qualification predicates, ba
 | D1 | Complement/Sum Pairs equation | Barely accepted; compact equation only |
 | D2 | Polydivisible table | Rejected; added matching prefix/divisor colors to existing equations |
 | D3 | Balanced bars | Rejected |
-| D4 | Align evidence with actual supersession witness | Provisional accept pending wider feasibility review; narrow Neighbors implementation complete |
+| D4 | Align evidence with actual supersession witness | Accepted, P4; narrow Neighbors implementation complete; broader work pending |
 | E1 | Lazy rendering of all covered evidence | Provisionally rejected; lazy Full Reptend expansion only a possible future optimization |
 | E2 | Scroll long pattern rows rather than wrap | Accepted; horizontal overflow scrollbar styling and focus on long rows |
-| E3 | Non-color group indicators | Expand design below; no broad change authorized |
+| E3 | Non-color group indicators | Accepted, P4; gaps/separators variant rejected; remaining cues pending |
 
 ## Geometry implementation
 
@@ -41,7 +41,7 @@ Presentation-only review of v40. The scoring rules, qualification predicates, ba
 - Polydivisible: retain list of divisions, color corresponding digits and divisor consistent with the prefix's newly admitted digit. For variants 4/5, only the qualified prefix of the roll is highlighted.
 - Long digit rows use horizontal overflow instead of arbitrary wrapping; scrollbar is styled and rows longer than eight characters are keyboard-focusable and have a scroll hint for assistive technology. Pentomino and Binary Rainbow bit rows receive the same treatment. OS/browser settings may affect scrollbar persistence. Do not change padding/bit order, grouping or palette.
 
-## D4 — shared supersession witnesses: feasibility and next review
+## D4 — shared supersession witnesses (accepted P4; broader work pending)
 
 The former coverageWhy function was passed only the displayed scoring root, which can conceal the real immediate incoming edge when its source is itself covered. Now pass the actually earned direct incoming edges evaluated with the same coverage rule used for score attribution. This is presentation only; graph and score remain unchanged.
 
@@ -53,10 +53,10 @@ Wider D4 is feasible but requires per-rule review:
 - A target can receive several direct incoming edges. Use one deterministic valid immediate source that matches the explanation, not a remote scoring root and not a different witness for each colored part. A target with independent witnesses must remain independently inspectable when no edge applies. Do not invent causal examples for broad mathematical implications.
 - Use shared pure witness extraction where feasible, with no scoring semantic changes; validate representative positive, negative, covered-source and multiple-witness cases. If touching scoring helpers, follow calibration dependency-review rules rather than assuming presentation-only. Broader witness alignment is not yet implemented beyond Neighbors.
 
-## E3 — selective non-color indicators (design proposal, not implemented)
+## E3 — selective non-color indicators (accepted P4; not implemented)
 
-Keep the existing rarity-aware palette and highlight style. Avoid global added decoration or a new language of six arbitrary line patterns. Use a second cue only where color expresses a relationship:
-- Contiguous terms (Right Angle, Pythagorean Triple, consecutive-number splits, equations): small whitespace or thin separator at actual term boundaries, preserving exact digits including leading zeros. Consider optional labels a/b/c or term numbers when not obvious.
+Author decision 2026-12-06: D4 and E3 accepted as P4, documentation only for now. No gameplay or visual code changes in this decision pass. Keep the existing rarity-aware palette and highlight style. Avoid global added decoration or a new language of six arbitrary line patterns. Use a second cue only where color expresses a relationship:
+- Contiguous terms (Right Angle, Pythagorean Triple, consecutive-number splits, equations): **gaps/extra whitespace or separator variant rejected**. Small labels a/b/c or term numbers when not obvious remain accepted P4; preserve exact digits including leading zeros.
 - Noncontiguous pairs (Two Pair, Mirror Bookends, Almost Echo, etc.): matched groups can use the same underline pattern (solid versus double, for two groups), or a small A/B label; accessible text identifies digit positions and the shared value. For 3+ groups, prefer labels instead of a sea of dashed borders.
 - Complement and Sum Pairs already gain an equation, making color alone unnecessary. Strobogrammatic has the rotation/text. Binary Rainbow may benefit from a selectable pattern filter or legend with explicit bit patterns, but current hard-split rainbow bands are established and should stay unless explicitly approved.
 - A simple optional high-contrast/relationship-cue mode is another possibility, but test mobile density, keyboard focus, color contrast and screen-reader labels before making it a setting. Do not reintroduce rejected Binary Echo separators or alter established matching colors automatically.

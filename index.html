@@ -1679,12 +1679,38 @@ const matches=b=>(filt==='all'||!!st.found[b.id]===(filt==='got'))&&(!searchText
     const list=g.filter(matches);
     return (multi?`<div class="ser">${esc(g[0].fam)} series · ${f.length}/${g.length}</div>`:'')+list.map(b=>row(b,st.found[b.id]?` <small>×${st.found[b.id]}</small>`:'',st.found[b.id]?'':'lock',null,'',null,true)).join('')}).join('')||'<p class="sub">Nothing here.</p>';
 }
-let busy=false,ready=false,rollTimer=null;
-function roll(){
-  if(busy||!ready)return;busy=true;$('go').disabled=true;$('got').innerHTML='';
-  const n=Math.floor(Math.random()*N);let t=0;
-  const iv=setInterval(()=>{if(rollTimer!==iv)return;$('num').textContent=Math.floor(Math.random()*N);if(++t>=12){clearInterval(iv);rollTimer=null;reveal(n)}},45);rollTimer=iv;
+let busy=false,ready=false,rollTimer=null,pending=null;
+const speedKey=KEY+'-reveal';
+try{const v=localStorage.getItem(speedKey);if(['standard','instant','adaptive'].includes(v))$('revealSpeed').value=v}catch(e){}
+const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function stopTimer(){if(rollTimer!==null)clearTimeout(rollTimer);rollTimer=null}
+function later(fn,ms){rollTimer=setTimeout(()=>{rollTimer=null;fn()},ms)}
+function finishReveal(){
+ stopTimer();if(!pending)return;
+ $('num').textContent=pending.n;$('got').innerHTML=pending.result.html;pending=null;busy=false;
+ $('go').disabled=!ready;$('again').disabled=!ready;$('skipReveal').hidden=true;$('againWrap').hidden=false;
 }
+function roll(){
+ if(busy||!ready)return;
+ busy=true;$('go').disabled=true;$('again').disabled=true;$('againWrap').hidden=true;$('got').innerHTML='';
+ const n=Math.floor(Math.random()*N),result=rollPreview(n,true);
+ st.rolls++;st.ep+=result.total;save();render();
+ pending={n,result};
+ const mode=$('revealSpeed').value;
+ if(mode==='instant'||reduced()||(mode==='adaptive'&&!result.fresh&&(!cuts||result.total<=cuts[4]))){finishReveal();return}
+ $('skipReveal').hidden=false;
+ let tick=0;
+ function animate(){
+  if(!pending)return;
+  // Cosmetic sequence, independent of the single random draw.
+  $('num').textContent=String((n+7919*(12-tick))%N).padStart(6,'0');
+  if(++tick<12)later(animate,55);else reveal(n,mode);
+ }
+ animate();
+}
+$('revealSpeed').onchange=()=>{try{localStorage.setItem(speedKey,$('revealSpeed').value)}catch(e){}if(busy)finishReveal()};
+$('skipReveal').onclick=finishReveal;
+$('again').onclick=()=>{roll();$('num').scrollIntoView({block:'nearest'})};
 const RN=['Trash','Common','Uncommon','Rare','Epic','Anomaly','Mythic','Transcendant'],RC=[5,0,1,2,3,4,5,6];
 function rollPreview(n,record=false){
   const x=ctx(n);
@@ -1700,11 +1726,23 @@ function rollPreview(n,record=false){
   const html=roots.map(b=>'<div class="badge-group">'+cards.get(b.id)+fold(children.get(b.id))+'</div>').join('')+fold(orphan);
   let rar=DEFER_ROLL_CALIBRATION?' · rarity pending':'';if(cuts){let i=0;while(i<cuts.length&&total>cuts[i])i++;rar=` · <span style="${i===7?'color:#ffb6bb;text-shadow:1px 1px 2px pink,#ffcc00 1px 0 10px;':'color:'+tierCol(RC[i])}">${RN[i]}</span> roll`}
   const capNotice=total<uncapped?`<p class="sub" style="text-align:center">EP cap for ${n}: −${fmt(uncapped-total)} EP. All badges still count toward your collection.</p>`:'';
-  return {total,html:`<p class="sub" style="text-align:center">Roll total: <b>${fmt(total)} EP</b>${rar}</p>`+capNotice+(html||'<p class="sub" style="text-align:center">No badges.</p>')+
+  return {total,fresh:record&&[...cards.values()].some(h=>h.includes('class="new"')),html:`<p class="sub" style="text-align:center">Roll total: <b>${fmt(total)} EP</b>${rar}</p>`+capNotice+(html||'<p class="sub" style="text-align:center">No badges.</p>')+
     (hits.some(b=>winners[b.fam]!==b.id)?'<p class="sub" style="text-align:center">Dimmed badges are covered through series and supersession chains; covered badges still count as discoveries.</p>':'')};
 }
-function reveal(n){$('num').textContent=n;const result=rollPreview(n,true);st.rolls++;st.ep+=result.total;save();$('got').innerHTML=result.html;
-  render();busy=false;$('go').disabled=false;
+function reveal(n,mode){
+ if(!pending)return;
+ $('num').textContent=n;
+ const temp=document.createElement('div');temp.innerHTML=pending.result.html;
+ const nodes=[...temp.children],badges=nodes.filter(el=>el.classList.contains('badge-group')||el.classList.contains('covered'));
+ let i=0;
+ function next(){
+  if(!pending)return;
+  if(i>=badges.length){later(finishReveal,180);return}
+  const el=badges[i++];el.classList.add('reveal-in');$('got').append(el);
+  const fresh=!!el.querySelector('.new');
+  later(next,mode==='adaptive'&&!fresh?35:fresh?260:100);
+ }
+ next();
 }
 $('go').onclick=roll;
 $('got').onclick=toggleJuggling;$('testResults').onclick=toggleJuggling;
@@ -1719,7 +1757,7 @@ $('coll').onclick=e=>{const b=e.target.closest('[data-example]');if(b)analyzeExa
 function analyzeNumber(){const t=$('testNumber').value.trim();if(!ready){$('testStatus').textContent='Odds are still calculating.';return}if(!/^\d{1,6}$/.test(t)){ $('testStatus').textContent='Enter an integer from 0 to 999999.';return}const n=Number(t);$('testStatus').textContent='Preview of '+n+' · progress unchanged';$('testResults').innerHTML=rollPreview(n).html}
 $('testForm').onsubmit=e=>{e.preventDefault();analyzeNumber()};
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll('.tabs button').forEach(y=>y.classList.toggle('on',y===b));render()});
-$('reset').onclick=()=>{if(confirm('Reset all progress?')){if(rollTimer!==null)clearInterval(rollTimer);rollTimer=null;busy=false;$('go').disabled=!ready;st={rolls:0,ep:0,found:{}};save();$('got').innerHTML='';$('num').textContent='–';render()}};
+$('reset').onclick=()=>{if(confirm('Reset all progress?')){stopTimer();pending=null;busy=false;$('skipReveal').hidden=true;$('againWrap').hidden=true;$('go').disabled=!ready;st={rolls:0,ep:0,found:{}};save();$('got').innerHTML='';$('num').textContent='–';render()}};
 // Fill in anything missing from PRECALC / CUTS (one-time, cached).
 const missing=BADGES.filter(b=>!(b.id in counts)),needCuts=!cuts||missing.length>0;
 render();

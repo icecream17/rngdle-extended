@@ -1,0 +1,1228 @@
+# Discord suggestions
+
+By Matthia on the RNGdle discord server:
+
+---
+
+(Almost) all ideas and suggestions made in the forum. If there are any ideas/suggestions that have already been posted in the forum before but does not appear anywhere on this list, please let me know.
+
+The format of each idea goes as follows:
+- **Idea** (brief description and/or examples) [user]
+
+The idea is then put into its most appropriate category(s). For example, if someone suggested a badge where the entire number is made up of "powers of 2" digits, it will fall under **Badge Ideas** > **Digit Math / Patterns** > **Digits**. Some ideas may fall under multiple categories. Some ideas may be hyperlinked due to lengthy descriptions. Some badge ideas with the same name as previously suggested badge ideas will be appended with v2/v3/etc. Some badge ideas' descriptions may be modified into a more generalized definition to cover more ranges of numbers that fit similarly to the purpose of the badge idea. 
+
+Typically, the first user to post a certain idea will be credited as *original*, and any subsequent users who post the same exact or similar enough idea will be skipped of being listed (see skipped list criteria below). __If you think an idea in this list has been miscredited (e.g. someone else is credited for an idea that you made originally), please let me know by providing unedited proof of the original posts/messages so that I can give proper credit.__
+
+Some posts were skipped for at least one of the following reasons:
+- Duplicate ideas / Already suggested / Already in-game
+- Poorly explained or executed ideas / Extremely low quality
+- Dynamic badge posts
+- Joke posts
+- Self-insert posts
+- Non-suggestion / Non-ideas / Unrelated
+
+One last thing, if you want to be credited under a different username than the one currently listed, please let me know as well
+
+here we go
+
+# BADGE IDEAS
+
+## Number Culture / Symbolism (Contains / Exact / Divisible by)
+- **07** (Salute) [hamystat]
+- **13** 
+  - (Baker's Dozen) [justin2357a]
+  - (Unlucky) [Topaz]
+- **14** (Hi) [Acid]
+- **21** 
+  - (9+10) [The Guy Who's Here For No Reason]
+  - (Blackjack) [bri_bri102399]
+- **23** 
+  - (Impending Doom) [gremlin]
+  - (Michael Jordan) [Masquerain]
+- **25** ("something funnier than 24", Spongebob) [hexa]
+- **27**
+  - (The 27 Club) [gremlin]
+  - (Worst poker hand) [at5270]
+- **34** (rule) [brett hand]
+- **37** or **73** (Most picked numbers between 1-100) [Trèste]
+- **39** (Miku) [FurretWalk]
+- **47** 
+  - ("Adjusted for Inflation", Star Trek) [gremlin]
+  - (Hitman) [Ganondwarf]
+- **49** (San Francisco) [Masquerain]
+- **52** 
+  - (Arrowverse) [gremlin]
+  - (Solitaire) [shatterstoned]
+- **53** (Gomi) [mechami]
+- **55** (KingSammelot) [potteryv2]
+- **60** (sec/min or min/hr) [hiphopman1098]
+- **61** (New Meme) [dshfis8nyod]
+- **64** (Stack, Minecraft) [Cyanberry]
+- **66** (Execute Order 66) [Ganondwarf]
+- **68** (Standard Deviation) [Masquerain]
+- **71** (Humiliation 7-1 loss) [Masquerain]
+- **72** (Worst poker hand) [at5270]
+- **77** (Jackpot Two) [RandomStuff]
+- **83** (:3) [shatterstoned]
+- **88** (Serious Shit) [Masquerain]
+- **89** (Mihailescu's Theorem) [Trèste]
+- **92** (vortrox) [Polodo]
+- **95** (McQueen) [shatterstoned]
+- **005** (A Lovely Pear, Bull of Heaven) [xpotential]
+- **008** or **800** (Boo) [Acid]
+- **104** (10-4 trucker code) [slongo]
+- **112** (Phone code) [slongo]
+- **113** (French hip-hop group) [K.Rick.]
+- **115** (Black Ops - Zombies) [vykosis]
+- **117** (Master Chief, Halo) [Ganondwarf]
+- **118**
+  - (Oganesson) [Limbo]
+  - (UK directory enquiry) [Ewanvolution]
+- **127** or **255** (Integer limits) [Koishi]
+- **137** (C-137, Rick & Morty) [PumkinPi3]
+- **143** or **831** (I love you) [Mori]
+- **144** (Gross Unit) [Waffler]
+- **151** 
+  - (Kanto) [Ganondwarf]
+  - (Original number of Pokémon) [hiphopman1098]
+- **177** or **717** or **1707** (Calendar Emoji) [Trèste]
+- **227** (Sitcom television series) [Masquerain]
+- **238** (Uranium) [I love cutie]
+- **247** (24/7) [Ganondwarf]
+- **251** (Jazz Cadence) [Jaffa123]
+- **273** (Absolute Zero) [Ed]
+- **299** (Self-Traitor, I Do Bring The Spider Love, Bull of Heaven) [xpotential]
+- **300** (This is SPARTA) [Masquerain]
+- **303** (Entity 303) [CheesyChez]
+- **308** (Antimatter) [Koren]
+- **310** (ΩΣPx0(2^18×5^18)p\*k\*k*k, Bull of Heaven) [xpotential]
+- **322** (Dota 2 meme) [hukutka94]
+- **333** (Angel's Number) [BloxFruitsPlayer]
+- **343** (Guilty Spark, Halo) [ricardo]
+- **347** (Eat) [TEON]
+- **348** (Farewell) [MapleIsNotAMapleLeaf]
+- **350** (Tree Fiddy, The Return™) [TEON]
+- **353** (To Fill The Mouth Of Their Monster, Bull of Heaven) [xpotential]
+- **360** 
+  - (Perfect Circle) [lia]
+  - (No-Scope) [dunce]
+  - (Xbox) [SimStu]
+- **366** (Leap Year) [OneSevenTwo]
+- **387** (Karambit Blue Gem, CS) [kwaiv]
+- **411** (Phone code) [slongo]
+- **413** (SBURB, Homestuck) [gremlin]
+- **418** (Teapot) [oofoo6666]
+- **451**
+  - (Fahrenheit) [Connie C.C.C.]
+  - (Pop Cadence) [Jaffa123]
+- **455** (Ass) [AlphaToast]
+- **456** (Gi-Hun, Squid Game) [gremlin]
+- **500** (Call me it) [Masquerain]
+- **505** (Arctic Monkeys) [Infinite]
+- **521** (list challenge, Geometry Dash) [millennium]
+- **602** (Avogadro's Number) [macmac_0]
+- **612** (SGRUB, Homestuck) [gremlin]
+- **615** (@​everyone) [Kayzel]
+- **616** (Marvel main continuity earth number) [Batsy]
+- **617** (Mili) [gremlin]
+- **618** (TON 618) [ellipsis]
+- **619** (Rey Mysterio) [goodguygunther]
+- **626** (Stitch) [Damon The Gayman]
+- **707** (LOL) [shatteredstone]
+- **711** (Convenience Store) [chye3mc]
+- **727** (WYSI) [Avocat]
+- **737** (Boeing) [Stormwolf]
+- **776** (Fire Emblem Thracia) [The Log]
+- **789** (Why was 6 afraid of 7?) [Fake Name]
+- **800** 
+  - (Phone code) [slongo]
+  - (Boo) [Acid]
+- **808**
+  - (Music) [jerry]
+- **833** (:33) [shatterstoned]
+- **867** (Jenny) [Masquerain]
+- **909** (Daft Punk) [Nigel]
+- **925** (Job) [Tadala]
+- **958** (Usain Bolt) [Masquerain]
+- **981** (Gravitational Constant) [macmac_0]
+- **993** (Egg) [shatterstoned]
+- **999** (Emergency number) [wergild]
+- **0101** (Happy New Year) [Pixel]
+- **0401** (Teto) [FurretWalk]
+- **1212** (Colorless Rainbow) [nilsonlarper99]
+- **1225** (December Holiday / Deltarune) [gremlin]
+- **1273** (Rockefeller Street) [Hallow]
+- **1300** (Reading Writing Hotline, Australia) [Killerdropbears]
+- **1312** (ACAB) [Michmoule]
+- **1313** (Cancelled Star Wars game) [DrToasterz]
+- **1414** (Hi hi) [Acid]
+- **1440** (min/day) [Demi
+- **1728** (Chest, Minecraft) [Cyanberry]
+- **1729** (Ramanujan's Number) [Trèste]
+- **1738** (Trap Queen) [daycrucial]
+- **1759** (Trash) [Sam :D]
+- **1776** (Independence) [shatterstoned]
+- **1789** (French Revolution) [muye]
+- **1800** (Phone code) [slongo]
+- **1914** (WWI start) [muye]
+- **1918** (WWI end) [muye]
+- **1939** (WWII start) [muye]
+- **1942** (Arcade cabinet) [DrToasterz]
+- **1945** (WWII end) [muye]
+- **1969** (Year of Love / Moon Landing) [muye]
+- **1970** (Unix) [muye]
+- **1987** (The Bite of '87) [Latvanium]
+- **1997** (Spamton) [Vitro888]
+- **2012** (Doomsday) [Person]
+- **2020** (COVID) [muye]
+- **2038** (y2k38 problem) [muye]
+- **2048** (mobile game) [katarynka8]
+- **2077** (Cyberpunk) [DrToasterz]
+- **2112** (Rush / The Titular Band) [gremlin]
+- **2121** ("No I'm Not") [shatterstoned]
+- **2137** (Polish funny number) [MartaGab]
+- **2358** ("2 minutes to midnight") [MarcElAcoplao]
+- **2425** ("something funnier than 24", Spongebob) [hiphopman1098]
+- **2512** (Christmas) [SudokuFan]
+- **2763** (Dream Island, BFDI) [The Guy Who's Here For No Reason]
+- **3301** (Cicada) [Limex22]
+- **3308** (e308) [Koren]
+- **3343** (ΩΣPx0(2^18×5^18)p\*k\*k*k, Bull of Heaven) [xpotential] 
+- **3456** (Double Chest, Minecraft) [Cyanberry]
+- **3475** (Eats) [TEON]
+- **3939** (Double Miku) [mechami]
+- **4040** (Tennis term) [hiphopman1098]
+- **4096** or **8192** (Shiny Pokémon) [bridgette]
+- **4126** (Super Sonic) [fafa00]
+- **5252** (Two of Spades) [shatterstoned]
+- **5280** (Mile (in feet)) [Masquerain]
+- **5309** (Jenny) [Masquerain]
+- **5353** (Double Gomi) [mechami]
+- **5555** (KingSammelot) [Certified Dogeball]
+- **6161** (Double New Meme) [dshfis8nyod]
+- **7143** (The Evil One) [jb]
+- **8333** or **8383** (Kitty Power) [shatterstoned]
+- **8686** (Restaurant's Closed) [shatterstoned]
+- **9001** (IT'S OVER 9000) [Zero (null)]
+- **9595** (Kachow) [shatterstoned]
+- **12359** (Self-Traitor, I Do Bring The Spider Love, Bull of Heaven) [xpotential]
+- **12525** or **25125** or **51225** (RNGdle Creation) [Elhumilde]
+- **17776** or **20020 (new)** (Football) [MapleIsNotAMapleLeaf]
+- **18308** (Infinity) [Koren]
+- **24601** (Les Misérables) [gremlin]
+- **27315** (0 Kelvin) [Pyro Shield]
+- **29032** (Mt. Everest) [Masquerain]
+- **31718** (Baldi's basics) [shatterstoned]
+- **32767** (Integer limit) [Koishi]
+- **55555** (KingSammelot) [CertifiedDogeball]
+- **83333** (:3333) [shatterstoned]
+- **90210** (Beverly Hills) [dunce]
+- **91021** (9+10=21) [The Guy Who's Here For No Reason]
+- **111111** (Release date for The Elder Scrolls 5 Skyrim) [DrToasterz]
+- **118118** (UK directory enquiry) [Ewanvolution]
+- **112263** (JKF Thriller Series) [Masquerain]
+- **112358** (Fibonacci Run) [shatterstoned]
+- **114514** (Asian Meme Number) [WongTingHo05]
+- **121212** (Hawaii) [nilsonlarper99]
+- **120525** or **251205** (RNGdle Anniversary) [SowaBeam]
+- **141414** (Eager Greeting) [Acid]
+- **142143** or **214143** (Valentines Date) [at5270]
+- **143637** (Eternal Love) [Mori]
+- **144144** (Super Gross) [Waffler]
+- **179308** or **183308** (The Big Crunch) [Koren]
+- **179769** (Number.MAX_VALUE) [dshfis8nyod]
+- **192168** (IP) [ThriftyPiano]
+- **212121** ("you stupid") [shatterstoned]
+- **251331** (YMCA) [TEON]
+- **251451** or **451251** (Double Cadence) [Jaffa123]
+- **299792** (Speed of Light) [MEEP of Faith]
+- **308225** (Logarithmic Number.MAX_VALUE) [dshfis8nyod]
+- **318008** or **800813** (Boobie) [kinship]
+- **331144** (Doubled Pi) [Trèste]
+- **337402** (Pastaslop) [Cosmical]
+- **348348** (Bye Bye) [MapleIsNotAMapleLeaf]
+- **390401** ("Mesmerized", Miku + Teto) [FurretWalk]
+- **393939** (Triple Miku) [mechami]
+- **401000** (Retirement (401K)) [OneSevenTwo]
+- **436879** (GRIEF) [60hzduck]
+- **451451** (Double Fahrenheit) [at5270]
+- **451984** (Orwellian Arson) [at5270]
+- **456123** (The correct order to watch Star Wars) [Ganondwarf]
+- **525252** (King of Hearts) [shatterstoned]
+- **535353** (Triple Gomi) [mechami]
+- **555555** (KingSammelot) [Certified Dogeball]
+- **580085** (Stroboobgrammatic) [TEON]
+- **600613** or **379009** (Google) [shatterstoned]
+- **602214** or **602223** (Avogadro's Number) [MEEP of Faith]
+- **616161** (Triple New Meme) [dshfis8nyod]
+- **618618** (Gargantua) [at5270]
+- **666777** or **777666** (Through Heaven or Hell) [at5270]
+- **675309** or **867530** (Jenny) [slongo]
+- **707707** (LMAO) [shatterstoned]
+- **727727** (When You See It) [Certified Dogeball]
+- **833333** or **838383** (Felis Catus) [shatterstoned]
+- **868686** (Ruby Tuesdays) [shatterstoned]
+- **922337** (Integer limit) [Koishi]
+- **959595** (Piston Cup) [shatterstoned]
+- **993993** (Double Yolk) [shatterstoned]
+- **999999** (Hexa Nine) [Melvintnh327]
+
+## Slices (Contains + Exact)
+- **32-bit Limit-slice** (214, 2147, 21474, 214748) [Kreuzameise]
+- **Alpha-slice** (250, 2502, 25029, 250291) [shatterstoned]
+- **Anti-Fallacy-slice** (36, 367, 3678, 36787, 367879) [Zero (null)]
+- **Cyclic-slice** (142, 1428, 14285, 142857) [dshfis8nyod]
+- **Fibonacci-slice** (112, 1123, 11235, 112358) [TEON]
+- **Gamma-slice** (577, 5772, 57721, 577215) [at5270]
+- **Golden Ratio-slice** (1618, 16180, 161803) [beens47]
+- **Gravitational-slice** (667, 6674, 66743, 667430) [shatterstoned]
+- **Light-slice** (299, 2997, 29979, 299792) [at5270]
+- **ln(2)-slice** (693, 6931, 69314, 693147) [Trèste]
+- **Molar-slice** (602, 6022, 60221, 602214) [beens47]
+- **Pi-slice (2)** (265, 2653, 26535, 265358) [Pyro Shield]
+- **Planck-slice** (662, 6626, 66260, 662607) [shatterstoned]
+- **Reverse Pi-slice** (413, 1413, 51413, 951413) [Milo The Protogen]
+- **Sqrt(2)-slice** (141, 1414, 14142, 141421) [Waffler]
+- **Tau-slice** (628** (new)**, 6283, 62831, 628318) [Matthia]
+
+## Mathematics
+
+- [**3 Consecutive Factor Number**](https://discord.com/channels/1475004197723181146/1546213577357131966) [OneSevenTwo]
+- [**Abundant Number**](https://en.wikipedia.org/wiki/Abundant_number) [aloe!]
+- [**Amicable Number**](https://en.wikipedia.org/wiki/Amicable_numbers) [aloe!]
+  - **Amicable Pair** (220284, 284220) [at5270]
+- [**Automorphic Number**](https://en.wikipedia.org/wiki/Automorphic_number) [Nightmenti]
+  - [**Trimorphic Number**](https://mathworld.wolfram.com/TrimorphicNumber.html) [at5270]
+- [**Betrothed Number**](https://en.wikipedia.org/wiki/Betrothed_numbers) [aloe!]
+- [**Carmichael Number**](https://en.wikipedia.org/wiki/Carmichael_number) [OneSevenTwo]
+- [**Catalan Number**](https://en.wikipedia.org/wiki/Catalan_number) [Topaz]
+- [**Centered Square Number**](https://en.wikipedia.org/wiki/Centered_square_number) [Trèste]
+  - **Centered Cube Number** [Sealandball]
+- [**Cyclic Number**](https://en.wikipedia.org/wiki/Cyclic_number) [SilverRush]
+- [**Deficient Number**](https://en.wikipedia.org/wiki/Deficient_number) [Pixel]
+- [**Dodecahedral Number**](https://en.wikipedia.org/wiki/Dodecahedral_number) [dshfis8nyod]
+- [**Double Factorial**](https://en.wikipedia.org/wiki/Double_factorial) [dshfis8nyod]
+- [**Emirp**](https://en.wikipedia.org/wiki/Emirp) \[WongTingHo05\]  
+- [**Factorion**](https://en.wikipedia.org/wiki/Factorion) [at5270]
+- [**Fermat Number**](https://en.wikipedia.org/wiki/Fermat_number) \[WongTingHo05\]  
+- [**Gaussian Prime**](https://en.wikipedia.org/wiki/Gaussian_integer) [mechami]
+- [**Happy Number**](https://en.wikipedia.org/wiki/Happy_number) [Nightmenti]
+  - **Happy Number (Cube)** [at5270]
+  - [**Unhappy Number**](https://mathworld.wolfram.com/UnhappyNumber.html) [q38wf]
+- [**Harmonic Divisor Number**](https://en.wikipedia.org/wiki/Harmonic_divisor_number) [aloe!]
+- [**Highly Composite Number**](https://en.wikipedia.org/wiki/Highly_composite_number) \[Ilucuthen\]
+  - [**Anti-prime**](https://discord.com/channels/1475004197723181146/1532436133877907627/1532436133877907627) [macmac_0]
+  - [**Superior Highly Composite Number**](https://en.wikipedia.org/wiki/Superior_highly_composite_number) [justagirlwhoexists]
+- [**Kaprekar's Constant**](https://en.wikipedia.org/wiki/Kaprekar%27s_routine) [QuadSecret]
+- [**Kaprekar Number**](https://en.wikipedia.org/wiki/Kaprekar_number) [Nightmenti]
+- [**Leyland Number**](https://en.wikipedia.org/wiki/Leyland_number) [bismuth]
+- [**Look and Say**](https://en.wikipedia.org/wiki/Look-and-say_sequence) [Trèste]
+- [**Lucas Number**](https://en.wikipedia.org/wiki/Lucas_number) [Topaz]
+- [**Lucky Number**](https://en.wikipedia.org/wiki/Lucky_number) \[SudokuFan\]  
+- [**Mersenne Prime**](https://en.wikipedia.org/wiki/Mersenne_prime) \[WongTingHo05\]
+  - **Mersenne Exponent** (all n where 2^n - 1 is prime) [0x16c]
+- [**Münchhausen Number**](https://en.wikipedia.org/wiki/Perfect_digit-to-digit_invariant) [oval]
+- [**Narcissistic Number / Armstrong Number**](https://en.wikipedia.org/wiki/Narcissistic_number) [Nightmenti]
+- [**Natural Exponent (rounded)**](https://discord.com/channels/1475004197723181146/1532784126032085135/1532784126032085135) [justin2357a]
+- [**Nongeometric Number**](https://oeis.org/A090467) [beens47]
+- [**Nontotient Number**](https://en.wikipedia.org/wiki/Nontotient) [aloe!]
+- [**Non-terminating Reciprocal**](https://www.math.net/non-terminating-decimal) [justin2357a]
+- [**Numerically Balanced Number**](https://discord.com/channels/1475004197723181146/1535696406818590791) [Evro]
+  - [**Purely Balanced Number**](https://discord.com/channels/1475004197723181146/1552104962144862228) [steelersdude22]
+- [**Parasitic Number**](https://en.wikipedia.org/wiki/Parasitic_number) [Rhi]
+- [**Partition Number**](https://en.wikipedia.org/wiki/Partition_function_(number_theory)) [kinship]
+- [**Pentagonal Number**](https://en.wikipedia.org/wiki/Pentagonal_number) [Certified Dogeball]
+- [**Perfect Number**](https://en.wikipedia.org/wiki/Perfect_number) \[WongTingHo05\]  
+  - [**Hyperperfect Number**](https://en.wikipedia.org/wiki/Hyperperfect_number) [aloe!]
+- [**Platonic Number**](https://oeis.org/wiki/Platonic_numbers) [mechami]
+  - Tetrahedral
+  - Octahedral
+  - Dodecahedral
+  - Icosahedral
+- [**Polydivisible Number**](https://en.wikipedia.org/wiki/Polydivisible_number) [aren12345]
+- [**Polynomial Number**](https://discord.com/channels/1475004197723181146/1540012225199083631) [Trèste]
+  - Quadratic
+  - Cubic
+  - Quartic
+  - Quintic
+- [**Polyomino Permutation**](https://en.wikipedia.org/wiki/Polyomino) [RandomStuff]
+- [**Power Number**](https://en.wikipedia.org/wiki/Exponentiation) (variants)
+  - [**2.5th Power**](https://discord.com/channels/1475004197723181146/1540540403672158229) [shatterstoned]
+  - **Power of Ten** [chye3mc]
+  - **Power of Two (contains)** [ice]
+  - **Power of Three (contains)** [MapleIsNotAMapleLeaf]
+  - **Power of Five (contains)** [MapleIsNotAMapleLeaf]
+- [**Prime Power**](https://en.wikipedia.org/wiki/Prime_power) [Simonas]
+- [**Prime Sum**](https://oeis.org/A007504) [MrTopper]
+- [**Primorial**](https://en.wikipedia.org/wiki/Primorial) \[WongTingHo05\]
+- [**Pyramidal Number**](https://en.wikipedia.org/wiki/Pyramidal_number) [friskamura]
+- [**Pythagorean Hypotenuse**](https://oeis.org/A009003) [TinoDS]
+  - **Primitive Pythagorean Hypotenuse** [TinoDS]
+## Digit Math / Patterns 
+- **Alternating Digits**
+  - **Blink** (composite <-> non-composite) [shatterstoned]
+  - **Filaments** (prime <-> non-prime) [shatterstoned]
+  - **Trail** (single digit <-> stretches of multiple digits) [shatterstoned]
+- **Begins** (variants)
+  - **Beginnings** (begins with 100) [kinship]
+  - **Commander** (begins with 11) [parallel planes]
+- **Colossal** (variants)
+  - **Average Joe** (>450,000 and <550,000) [Mori]
+  - **Large** (>900,000) [KyraBay]
+  - **Huge** (>990,000) [KyraBay]
+  - **Super Colossal** (>999,900) [WongTingHo05]
+  - **Hyper Colossal** (>999,990) [WongTingHo05]
+  - **Unfathomably Colossal** (999,999 or 1,000,000) [Trèste]
+- **Consecutive Numbers** (variants)
+  - **2 Consecutive Numbers (Contains, Overlap)** (ex. 92**443**) [RandomStuff]
+  - **2 Consecutive Numbers (Overlap)** (ex. 667) [RandomStuff]
+  - **3 Consecutive Numbers (Contains, Overlap)** (ex. 5**8890**3) [RandomStuff]
+  - **3 Consecutive Numbers (Nearby)** (ex. **8**5**9**4**10**) [shatterstoned]
+  - **3 Consecutive Numbers (Overlap)** (ex. 88890 -> 888, 889, 890) [RandomStuff]
+  - **4 Consecutive Numbers (Nearby)** (ex. **109**2**87** [shatterstoned]
+  - **5 Consecutive Numbers** (678910, 109876) [Milo The Protogen]
+  - **5 Consecutive Numbers (Scrambled)** (ex. 610798) [Yeti]
+  - **Framed Consecutive Numbers** (ex. 815162) [jb]
+- **Contains**
+  - **Dual Luck** (contains a jackpot (777) and at least one 2) [at5270]
+  - **Inception** (contains an exponentiated number and its respective root. Ex. 1**49**28**7**) [victor]
+- **Contiguous** (variants)
+  - **Symmetry Breaker (5)** (Contiguous 5 but one digit in the middle is different) [at5270]
+  - **Symmetry Breaker (6)** (Contiguous 6 but one digit in the middle is different) [at5270]
+- **Crescendo** (variants)
+  - **Crescendo (Contains n digits)** [kinship]
+    - **Crescendo (Contains 4)**
+    - **Crescendo (Contains 5)**
+  - **Crescendo (4+)** (sequence consists of at least 4 numbers) [RandomStuff]
+  - **Scrambled Crescendo** [kinship]
+  - **Split Crescendo (n digits)** (contains a Crescendo sequence with at least one break in between) [Sealandball]
+    - **Split Crescendo (4)** (ex. **4**3**8**0**16**)
+    - **Split Crescendo (5)** (ex. **28**5**147**)
+- **Dice badges** (shatterstoned)
+  - **Boxcars** (contains a single pair of 6s and no other pairs)
+  - **Dice Roll** (only consists of digits from 1 to 6)
+  - **Double** (contains a contiguous pair of dice numbers)
+  - **Double Doubles** (contains 2 contiguous pairs of dice numbers)
+  - **Go To Jail** (Contiguous Three Pair, dice numbers only)
+  - **Hydra Eyes** (111111)
+  - **Railroad** (exactly four 6s, and no other pair)
+  - **Twin Snakes** (exactly four 1s, and no other pair) 
+  - **Unlucky Seven** (contains two adjacent dice numbers whose sum is 7)
+  - **Unlucky Seven (2)** (contains two sets of two adjacent dice numbers whose sum is 7)
+  - **Unlucky Seven (3)** (contains three sets of two adjacent dice numbers whose sum is 7)
+- **Digits**
+  - **Aerodynamic** (only 1s, 2s, 3s, 5s, and 7s) [q38wf]
+  - **Buggy** (only 0s and 1s, except for one digit) [RandomStuff]
+  - **Chasm** (only 5s, 6s, 7s, 8s, 9s, and exactly one 0) [Ktano2o6o8]
+  - **Composite Digits** (only 4s, 6s, 8s, and 9s) [appleman3561]
+    - **Double Composite** (entire number is also composite) [appleman3561]
+    - **Supermasked Prime** (entire number is also prime) [appleman3561]
+  - **Curvy** (only 2s, 3s, and 5s) [shatterstoned]
+  - **Descriptive Containers** [QuadSecret]
+    - **Descriptive Container (2)** (contains two 2s)
+    - **Descriptive Container (3)** (contains three 3s)
+    - **Descriptive Container (4)** (contains four 4s)
+    - **Descriptive Container (5)** (contains five 5s)
+  - **Dice Roll** (only 1s, 2s, 3s, 4s, 5s, and 6s) [shatteredstone]
+  - **Empty** (at least half the digits are 0s) [\_\_ArcherMaster\_\_]
+    - **Barren** (majority of digits are 0s) [Ktano2o6o8]
+  - **Equinox** (first half of digits 0-4, second half 5-9, or vice versa) [goldyyy]
+  - **Fibonacci Digits** (only 1s, 2s, 3s, 5s, and 8s) [potato™]
+  - **Headstroke** (only 3s, 5s, and 7s) [Ktano2o6o8]
+  - **Hollow** (only 0s, 4s, 6s, 8s, and 9s) [larpistically]
+  - **Loopy** (only 0s, 3s, 6s, 8s, and 9s) [FurretWalk]
+  - **Middle Row** (only 4s, 5s, and 6s) [Pixel]
+  - **Monolith** (only 0s, 1s, 2s, 3s, 4s, and exactly one 9) [Ktano2o6o8]
+  - **Monolith v2** (only 0s, 1s, and exactly one 9) [at5270]
+  - **Non-Binary Soul** (only 2s, 3s, 4s, 5s, 6s, 7s, 8s, and 9s) [Cosmical]
+  - **Non-Composite Digits** (only 0s, 1s, 2s, 3s, 5s, and 7s) [appleman3561]
+    - **Masked Composite** (entire number is also composite) [appleman3561]
+  - **Non-Prime Digits** (only 0s, 1s, 4s, 6s, 8s, and 9s) [appleman3561]
+    - **Masked Prime** (entire number is also prime) [appleman3561]
+  - **Non-Square Digits** (only 2s, 3s, 5s, 6s, 7s, and 8s) [appleman3561]
+    - **Masked Square** (entire number is also a square) [appleman3561]
+  - **Octonary Soul** (only 0s, 1s, 2s, 3s, 4s, 5s, 6s, and 7s) [Trèste]
+  - **Polarity v2** (0s, 1s, 8s, and 9s) [Cosmical]
+  - **Powers of 2 (Digits)** (only 1s, 2s, 4s, and 8s) [justin2357a]
+  - **Powers of 3 (Digits)** (only 1s, 3s, and 9s) [justin2357a]
+  - **Prime Digits** (only 2s, 3s, 5s, and 7s) [WongTingHo05]
+    - **Double Prime** (entire number is also prime) [appleman3561]
+    - **Supermasked Composite** (entire number is also composite) [appleman3561]
+  - **Quaternary Soul** (only 0s, 1s, 2s, and 3s) [Cosmical]
+  - **Reflective (Horizontal)** (only 0s, 1s, 3s, and 8s) [Pixel]
+  - **Rigid** (only 1s, 4s, and 7s) [FurretWalk]
+  - **Semi-Binary Soul** (only 1s and 2s) [Milo The Protogen]
+  - **Semi-Strobogram** (only 0s, 1s, 6s, 8s, and 9s, no 0 on last digit) [lucas2763]
+  - **Split** (only 0s, 1s, 2s, 7s, 8s, 9s. Range of digits must be at least 3) [BombCraft]
+  - **Square Digits** (only 0s, 1s, 4s, and 9s) [\_\_ArcherMaster\_\_]
+    - **Double Square** (entire number is also a square) [appleman3561]
+  - **Ternary Soul** (only 0s, 1s, and 2s) [Milo The Protogen]
+  - **Very Unlucky** (only 2s and 7s) [at5270]
+- **Digit Differences**
+  - **Cliff** (all digits differ by 0 from each other, except for one adjacent pair of digits) [macmac_0]
+    - **Zephyr** (said pair of digits differ by exactly 1) [at5270]
+  - **Cliff v2** (lowest digit in the first half is at least 6 greater than all digits in the second half) [TinoDS]
+  - **Comet** (the smallest digit and the mean of the digits have a difference of at least 5) [kinship]
+  - **Cousins** (digits differ by at most 1 when sorted) [shatterstoned]
+  - **Firework** (the difference between the highest digit and 2nd highest is at least 5) [kinship]
+  - **Firework v2** (the largest digit and the mean of the digits have a difference of at least 5) [kinship]
+  - **Funnel** (consecutive digit differences decreasing) [Ktano2o6o8]
+  - **Heavy Tails** (digits on both ends larger than digits in between) [\_\_ArcherMaster\_\_]
+  - **Megaphone** (consecutive digit differences increasing) [Ktano2o6o8]
+  - **Polarity** (digits on both ends differ by at least 6) [Elhumilde]
+  - **Trench v2** (the difference between the lowest digit and 2nd lowest is at least 5) [RandomStuff]
+  - **Turtle** (variants)
+    - **Bubbly** (consecutive digits differ by exactly 1) [shatterstoned]
+    - **Cheetah** (consecutive digits differ by at least 7) [Trèste]
+    - **Dutch Whispers** (consecutive digits differ by at least 4) [Wintercat]
+    - **Sparse** (consecutive digits differ by at least 6) [Ktano2o6o8]
+    - **Super Mountain(s)** (consecutive digits differ by at least 5) [jb]
+  - **Uneven Spacing** (the differences between the digits are all different) [WenchTheCrafty]
+- **Digit Mean/Median/Mode/Range**
+  - **Boomerang** (digit mean < 2 or digit mean > 8) [shatterstoned]
+  - **Centroid** (digit mean = digit median) [kenship]
+  - **Close Ranged (n)** (all digits are within a range of n) [chye3mc]
+    - **Close Ranged (2)**
+    - **Close Ranged (3)**
+    - **Close Ranged (4)**
+    - **Close Ranged (5)**
+  - **Highlands** (all digits are at least 5, maximum range of 2) [macmac_0]
+  - **Plains** (all digits are at most 5, maximum range of 2) [macmac_0]
+- **Digit Products**
+    - **Drowning** (sum of digits > product of digits | product ≠ 0) [WenchTheCrafty]
+  - **Mythological** (product of digits = 7th power) [Trèste]
+  - **Weighted** (product of first half of digits = product of second half) [WenchTheCrafty]
+  - **X-Ray** (number contains the product of its own digits, no 0s) [beens47]
+- **Digit Summing**
+  - **Anchor** (last digit greater than sum of remaining digits) [RandomStuff]
+  - **Balanced (Off-center)** (sum of first n digits = sum of rest of digits | n cannot equal amount of remaining digits) [kinship]
+  - **Balanced Pairs** (ABCDEF where A+B = C+D = E+F; ABCD where A+B = C+D) [chye3mc]
+  - **Bullet Train** (first 4 digits sum up to more than 30) [shatterstoned]
+  - **Buoyant** (digit sum < digit count) [grind2divert]
+  - **Checksum** (digit sum is multiple of 10) [beens47]
+  - **Decapair** (contains 2 adjacent digits that sum to 10) [jaxdaboi537]
+  - **Double Blackjack** (sums of both halves of digits are 21 each) [Valtinen]
+  - **Drowning** (sum of digits > product of digits | product ≠ 0) [WenchTheCrafty]
+  - **Elevens** (contains 2 adjacent digits that sum to 11) [jaxdaboi537]
+  - **Feather / Heavy** (variants)
+    - **Air** (digit sum less than 10) [KyraBay]
+    - **Atomic** (digit sum less than 5) [Trèste]
+    - **Boulder** (digit sum more than 39) [RandomStuff]
+    - **Dense** (digit sum more than 40) [KyraBay]
+    - **Extravagant** (digit sum more than 50) [Trèste]
+    - **Light** (digit sum less than 9) [RandomStuff]
+  - **Hot Air Balloon** (first digit greater than sum of remaining digits) [RandomStuff]
+  - **Hypertheorem** (sum of digits = 5th power) [Trèste]
+  - **Imbalanced** (first half of digits sum higher than second half + vice versa) [\_\_ArcherMaster\_\_]
+    - **Frontloaded / Backloaded** (sum of first half of digits is at least 18 more than second half, or vice versa) [beens47]
+      - (at least 20 more) [lucas2763]
+    - **One-sided** (sum of first half of digits it at least double the sum of the second half, or vice versa) [RandomStuff]
+  - **Light v2** (digit sum divided by digit count < 2.5) [Cut]
+  - **Lucky Seven (Sum Divisible)** (sum of digits divisible by 7) [WongTingHo05]
+  - **Self-Contained** (number contains the sum of its own digits) [beens47]
+  - **Snail** (first 4 digits sum up to less than 7) [shatterstoned]
+  - **Spirit** (sum of digits = square) [Trèste]
+  - **Sum of Others** (largest digit = sum of remaining digits) [Neofelis]
+  - **Super Light** (sum of digits = digit count) [Cozmos]
+  - **Theorem** (sum of digits = cube) [Trèste]
+- **Divisible / Multiple**
+  - **Divisible Digits** (variants)
+    - **Divisible by Four** (all digits divisible by 4) [lucas2763]
+    - **Divisible by Five** (all digits divisible by 5) [lucas2763]
+    - **Modulo Flush (n)** (all digits have the same remainder after being divided by n) [lucas2763]
+      - **Modulo Flush (3)**
+      - **Modulo Flush (4)**
+      - **Modulo Flush (5)**
+  - **Jack of all Trades (n)** (divisible by all integers up to n) [macmac_0]
+    - **Jack of all Trades (6)**
+    - **Jack of all Trades (7)**
+    - **Jack of all Trades (8)**
+    - **Jack of all Trades (10)**
+    - **Jack of all Trades (12)**
+  - **Luckier 7** (contains 7 and is divisible by 7) [RandomStuff]
+  - [**Luckier Sevens**](https://discord.com/channels/1475004197723181146/1535062114140561579) [Trèste]
+  - **Right Angle** (divisible by 90, but not divisible by 180) [Your local madman]
+  - **Self-Divisible** (divisible by all of its own digits) [Ktano2o6o8]
+  - **Straight Angle** (divisible by 180, but not divisible by 360) [Your local madman]
+  - **Superstitious** (contains 13 and is divisible by 13) [RandomStuff]
+- **Doublers** [TinoDS]
+  - **Doubler** (contains a contiguous pair of digits where the second digit is double the first)
+  - **Double Doubler** (contains two consecutive pairs of digits where the second digit is double the first per pair)
+  - **Triple Doubler** (contains three consecutive pairs of digits where the second digit is double the first per pair)
+- **Echo** (variants)
+  - **Almost Echo** (one digit swap away from an Echo) [Milo The Protogen]
+  - **Pitch-shifted Echo** (ex.  316538 -> 316 and (316 + 222) = 538, 7924 -> 79 and (79 - 55) = 24) [miss maisy]
+- **Elemental Badge** (variants)
+  - **Neon (10)** [Elhumilde]
+  - **Sodium (11)** [lucas2763]
+  - **Magnesium (12)** [lucas2763]
+  - **Aluminum (13)** [lucas2763]
+  - **Silicon (14)** [lucas2763]
+  - **Phosphorus (15)** [lucas2763]
+  - **Sulfur (16)** [lucas2763]
+  - **Chlorine (17)** [lucas2763]
+  - **Argon (18)** [lucas2763]
+  - **Potassium (19)** [lucas2763]
+  - **literally all of them** [KOCMOC UNLEASHED]
+- **Entire Number (is / splits into)**
+  - **Chimera** (entire number splits into power numbers, and is also a power number itself. ex. 3249 -> 2⁵ 7², 3249 = 57²) [beens47]
+  - **Citadel of Victory** (entire number splits into 3 numbers such that each number is over n times the previous number) [Trèste]
+    - **Takeoff** (n = 10)
+    - **Mach** (n = 15)
+    - **Spaceship** (n = 20)
+  - **Common Factor** (entire number splits into common factors of the same number. ex. 711956 -> 7 119 56 -> 7\*1  7\*17  7\*8) [kinship]
+    - add some lower limit for common factor [Matthia]
+  - **Decimal Reptend** (entire number is a repeating sequence of a certain 1/n in decimal form. ex. 76923 -> 1/13 = 0.07692376923...) [OneSevenTwo]
+  - **Fractional** (entire number is the first 6 digits of a fraction, anywhere from 1/2 to 1/100. ex. 37037 -> 1/27 = 0.037037...) [Trèste]
+  - **Friendship** (entire number splits into 3 numbers greater than 0 such that the first number raised to the second equals the third. ex. 24124 -> 24¹ = 24) [Trèste]
+    - **Group** (entire number splits into 3 numbers greater than 1 such that the first number raised to the second equals the third. ex. 152225 -> 15² = 225) [Trèste]
+  - **Full Power** (entire number splits into one or more exponentiated numbers and their roots. ex. 258125 -> 2³ = 8, 5³ = 125) [victor]
+  - **Multi Square** (entire number splits into squares. ex. 121256 -> 11² 16²) [millennium]
+  - **Multi Cube** (entire number splits into cubes. ex. 273431 -> 3³ 7³ 1³) [Matthia]
+  - **Phyllotaxis** (entire number splits into four or more numbers where every number is the sum of the previous two numbers. ex. 415611 -> 4 + 1 = 5, = 6, = 11) [Ktano2o6o8]
+  - **Powerful** (entire number splits into powers of the same number. ex. 183244 -> 2⁰ 2³ 2⁵ 2² 2²) [yuvalking12]
+    - **Summit** (entire number splits into powers of the same number, where the exponents follow a 'Crescendo' sequence. ex. 525625 -> 5¹ 5² 5⁴ -> 1 2 4, 51282 -> 2⁹ 2³ 2¹ -> 9 3 1) [at5270]
+  - **Powerhouse** (entire number splits into powers of 2, 3, 5, or 7. ex. 343254 -> 7³ 5² 2²) [shatterstoned]
+  - **Pythagorean Triples** (entire number splits into Pythagorean triples. ex. 12135 -> 5² + 12² = 13²) [kinship]
+  - **Pythagorean Quadruples** (entire number splits into Pythagorean quadruples. ex. 96112 -> 2² + 6² + 9² = 11²) [kinship]
+  - **Roots** [shatterstoned]
+    - **Rooty** (contains the first four digits of any irrational root from 2-100)
+    - **Very Rooty** (contains the first four digits of any irrational root from 2-10)
+    - **Deciduous** (entire number is the first 4, 5, or 6 digits of an irrational root, anywhere from 2-100. Ex. 6855 -> Sqrt(47) = 6.855...)
+    - **Methuselah** (entire number is the first 4, 5, or 6 digits of an irrational root, anywhere from 2-10)
+  - **Second Derivative** (entire number splits into 3 or more numbers whose differences are increasing/decreasing at a constant, like an arithmetic sequence. ex. 392139 -> 3, 9, 21, 39 -> +6 +12 +18) [Pixel, TEON]
+  - **Self-Multiple** (entire number splits into a factor and a multiple of the factor) [A-name]
+  - **Square Equation** (entire number splits into n² = t. ex. 452025 -> 45² = 2025) [SowaBeam]
+    - "Factor must have at least 2 digits" [Cyanberry]
+  - **Twin Prime** (entire number splits into two consecutive primes) [lia]
+  - **Triple Prime** (entire number splits into three consecutive primes) [Matthia]
+  - **Variance** (entire numbers splits into triangular numbers. ex. 340378 -> 82? 12?) [Trèste]
+    - **Acceleration** (entire numbers splits into triangular numbers that ascend. ex. 621465 -> 3? 6? 30?) [Trèste]
+- **Equation** (variants)
+  - **Advanced Equation** (insert at least 2 of + - × or ÷ and an equals sign to make a valid equation) [RandomStuff]
+  - **Double Equation** (ABCDEF where ABC and DEF are equations) [Milo The Protogen]
+  - **Equation (Power)** (insert ^ and an equals sign to make a valid equation) [kinship]
+  - **Equation (Product/Quotient)** (insert one of × or ÷ and an equals sign to make a valid equation) [kinship]
+  - **Equation (Sum/Difference)** (insert one of + or - and an equals sign to make a valid equation) [kinship]
+- **Even Spacing** (variants)
+  - **Elevator** (Even Spacing (Absolute), allows flat stretches) [shatterstoned]
+  - **Even Spacing (Looped)** (Even Spacing, allows digit wrapping 9 -> 0) [RandomStuff]
+  - **Temples** (Even Spacing, allows flat stretches) [shatterstoned]
+- **Factors** 
+  - **Hexa Piece** (Factor of 999999) [at5270]
+  - **Million Piece** (Factor of 1000000) [MrTopper]
+  - **Self-Multiple (Contains n digits)** (number contains a factor and a multiple of the factor, cumulatively occupying n digits in the roll) [UltrAndrew]
+  - **Self-Multiple (Contains 4)**
+  - **Self-Multiple (Contains 5)**
+  - **Self-Multiple** (entire number splits into a factor and a multiple of the factor) [A-name]
+    - **Double Trouble** (factor ratio 2:1) [ToadGamer]
+- **Feather / Heavy** (variants)
+  - **Air** (digit sum less than 10) [KyraBay]
+  - **Atomic** (digit sum less than 5) [Trèste]
+  - **Boulder** (digit sum more than 39) [RandomStuff]
+  - **Dense** (digit sum more than 40) [KyraBay]
+  - **Extravagant** (digit sum more than 50) [Trèste]
+  - **Light** (digit sum less than 9) [RandomStuff]
+- **Fibonacci** (variants)
+  - [**Fibonacci Contains**](https://discord.com/channels/1475004197723181146/1527109209009815643) [LimeStick]
+  - [**Fibonacci String (only 1, 1, 2, 3, 5, 8)**](https://discord.com/channels/1475004197723181146/1549873141688442941) [fafa00]
+  - [**Fibonacci String (All)**](https://discord.com/channels/1475004197723181146/1554379247965966396/1554386954140000317) [Shinki]
+- **Firefly** (variants)
+  - **Corner Firefly** (ex. 5553, 1000000) [KyraBay]
+  - **Direct Foreshadowing** (all the same digit, except for the last digit that is one unit greater. ex. 33334) [MapleIsNotAMapleLeaf]
+  - **Foreshadowing** (all the same digit, except for one digit in between that is one unit greater. ex. 33343) [MapleIsNotAMapleLeaf]
+  - **Symmetry Breaker** (Contiguous 6 but one digit in the middle is different) [at5270]
+- **Flush** (variants)
+  - **Flush House** (contains same-parity Full House) [WenchTheCrafty]
+  - **Fool's Flush** (contains 5 digits of the same parity) [shatterstoned]
+  - **Full Flush** (every digit is of same parity, all 5 even/odd numbers are used) [SimStu]
+  - **Mini Flush** (contains 4 adjacent digits of the same parity) [lucas2763]
+  - **Modulo Flush (n)** (all digits have the same remainder after being divided by n) [lucas2763]
+    - **Modulo Flush (3)**
+    - **Modulo Flush (4)**
+    - **Modulo Flush (5)**
+- **Increasing / Decreasing / Flat Digits**
+  - **Arc** (first half of digits decrease, second half increases) [Trèste]
+  - **Ascension / Decay** (variants)
+    - **Ground Level** (Decay, ends in 0) [at5270]
+    - **Peak** (Ascension, ends in 9) [at5270]
+    - **Slide (5)** (5 digit ascension / decay number) [KyraBay]
+    - **Slide (6)** (6 digit ascension / decay number) [KyraBay]
+  - **Cyclone** (increasing digits, except for last digit which must be 0) [iwkfkfkfrer]
+  - **Destination** (first half of digits increase, second half decreases) [Trèste]
+  - **Dolly Parton** (starts with 9, ends with 5, descending in between) [Joe]
+  - **Heartbeat** (completely flat, but with a higher digit followed by a lower digit somewhere in the middle) [Ktano2o6o8]
+  - **Ladder** (non-zero digits always increasing. ex. 235008) [beens47]
+  - **Nosedive** (contains at least one digit that is at least 7 less than both its neighboring digits) [TinoDS]
+  - **Pit** (completely flat except at most 3 lower digits in between) [macmac_0]
+  - **Slide** (non-zero digits always decreasing. ex. 704031) [beens47]
+  - **Slopes / Steps** (variants)
+    - **Cave** (digits decrease, then flatten at the end. flat length of at least 2) [n12a241]
+    - **Cliff** (completely flat, and then suddenly increases/decreases at one point, and then continues flat. ex. 224444, 7111) [macmac_0]
+      - **Zephyr** (point of change has a difference of 1) [at5270]
+    - **Plateau** (digits increase, then flatten at the end. flat length of at least 2) [n12a241]
+    - **Trend (5)** (5 digit slopes / steps number) [KyraBay]
+    - **Trend (6)** (6 digit slopes / steps number) [KyraBay]
+  - **Spike** (contains at least one digit that is at least 7 more than both of its neighboring digits) [TinoDS]
+  - **Switchback** (every other digit is increasing or decreasing throughout the entire number. ex. 825719, 143697) [Ktano2o6o8]
+  - **Trench** (digits descend to a trough, then ascend. at least one adjacent digit next to the lowest point must have a difference of at least 7) [shatterstoned]
+  - **Twin Mountains** (completely flat except two higher digits in between that aren't adjacent to each other) [macmac_0]
+  - [**Valley v2**](https://discord.com/channels/1475004197723181146/1523867085942292561) [SimStu]
+  - **Volcano** (digits ascend to a peak, then descend. at least one adjacent digit next to the highest point must have a difference of at least 7) [shatterstoned]
+  - **Zig-Zag** (goes up, down, then up again, or vice versa ex. 785314) [Milo The Protogen]
+  - **Zig-Zag v2** (first digit increases, then decreases until the last digit (or vice versa). first and last digits match) [shatterstoned]
+    - **Uneven Zig-Zag v2** (Zig-Zag v2, but the first and last digits don't match) [shatterstoned]
+- **Jackpot** (variants)
+  - **Jackpot Two** (contains 77) [RandomStuff]
+- **Largest / Smallest Digits**
+  - **Breakthrough** (contains 909 or 090) [I love cutie]
+  - **Centerpiece** (middle digit(s) are the largest/smallest out of all digits) [larpistically]
+  - **Landing** (starts with 9 and ends with 0) [Trèste]
+  - **Magnetic** (the smallest and largest digits are adjacent) [kinship]
+  - **Opposites Attract** (two largest digits surround the smallest digit) [shatterstoned]
+  - **Pandigital** (contains all digits between the smallest and largest digit, repeats allowed) [Ktano2o6o8]
+  - **Sum of Others** (largest digit = sum of remaining digits) [Neofelis]
+- **Metronome** (variants)
+  - **Cadence** (sequence contains 0, or is one number away from hitting exactly 0. ex. 481216, 9630, 71421) [Ktano2o6o8]
+  - **Metronome (Contains n digits)** [kinship]
+    - **Metronome (Contains 4)**
+    - **Metronome (Contains 5)**
+  - **Metronome (4+)** (sequence consists of at least 4 numbers) [RandomStuff]
+  - **Scrambled Metronome** [kinship]
+- **Neighbors** (variants)
+  - **Neighborhood** (contains two non-overlapping "Neighboring" pairs. ex. **45**07**21**) [kinship]
+  - **Cityscape** (contains three non-overlapping "Neighboring" pairs) [kinship]
+- **Nines** (variants)
+  - **Bright Sky (n)** (contains n 9's) [Trèste]
+    - **Bright Sky (2)**
+    - **Bright Sky (3)**
+    - **Bright Sky (4)**
+    - **Bright Sky (5)**
+  - **Hexa Nine** (999999) [Melvintnh327]
+- **Palindrome** (variants)
+  - **Asymmetry** (an adjacent pair-swap away from a palindrome) [Trèste]
+  - **Framed Palindrome** (4 digit palindrome bookended by different digits) [RandomStuff]
+  - **Palindromic Prime** [Paichnidia]
+  - **Semi-Palindrome** (one digit removal away from a palindrome) [dshfis8nyod]
+  - **Two Mirrors** (contains two 4 digit palindromes: ABBAAB) [Pixel]
+  - **Volcano v2** (ABCCBA or ABCBA where ABC is evenly spaced) [KyraBay]
+- **Parity**
+  - **Average** (even digit count = odd digit count) [shatterstoned]
+    - **Parity Split** (first half of digits are even, second half are odd, or vice versa) [mono]
+  - **Flush House** (contains same-parity Full House) [WenchTheCrafty]
+  - **Odd One Out** (contains exactly 1 odd digit) [\_\_ArcherMaster\_\_]
+    - Name Idea: Half and Half [beens47]
+- **Royal Flush** (variants)
+  - **Scrambled Royal Flush** [shatterstoned]
+- **Sequence** (variants)
+  - **Count-to Sequences** [Cosmical]
+    - **Count to 3** (contains 123)
+    - **Count to 4** (contains 1234)
+    - **Count to 5** (contains 12345)
+    - **Exact Counting** (123, 1234, 12345, or 123456)
+  - **Countdowns** [Cut]
+    - **Countdown (3)** (contains 321)
+    - **Countdown (4)** (contains 4321)
+    - **Countdown (5)** (contains 54321)
+    - **Exact Countdown** (321, 4321, 54321, or 654321)
+  - **Double n-Sequence (Snare)** (ex. 531369) [shatterstoned]
+  - **Double Sequence** (ex. 123765) [kinship]
+  - **Echo Sequence** (ex. 987987) [mechami]
+  - **Hop Sequence** (ex. **3**6**4**0**5**8, 2**9**5**8**8**7**) [Arai]
+  - **Interlocked Sequence** (ex. **394857**) [Arai]
+  - **n-Sequence (d)** (sequence of d digits counting by n) [b_stuff]
+    - **2-Sequence (3)** (ex. 8**135**07)
+    - **2-Sequence (4)**
+    - **2-Sequence (5)** = *Straight Flush*
+    - **3-Sequence (3)**
+    - **3-Sequence (4)**
+    - **4-Sequence (3)**
+  - **Pairs Sequence** (ex. 443322) [mechami]
+  - **Split Sequence (d)** (contains a Sequence of digits with at least one break in between) [kinship]
+    - **Split Sequence (3)** (ex. **2**00**3**8**4**)
+    - **Split Sequence (4)** (ex. **87**2**65**9)
+    - **Split Sequence (5)** (ex. **5678**2**9**)
+- **Scramble** (variants)
+  - **Double Scramble** (ABCDEF where ABC and DEF are Mini Scrambles) [shatterstoned]
+  - **Scrambled Crescendo** [kinship]
+  - **Scrambled Metronome** [kinship]
+  - **Scrambled Royal Flush** [shatterstoned]
+  - **Scrambled Straight Flush** [shatterstoned]
+- **Straight Flush** (variants)
+  - **Exact Straight Flush** (13579, 97531, 86420) [chye3mc]
+  - **Scrambled Straight Flush** [shatterstoned]
+- **Strobogrammatic** (variants)
+  - **Mini Strobo** (contains a substring of 3-5 digits that reads the same when turned upside-down) [shatterstoned]
+  - **Semi-Strobogram** (number is still a valid number when turned upside-down) [lucas2763]
+- **Turtle** (variants)
+  - **Bubbly** (all digits differ by exactly 1 from each other) [shatterstoned]
+    - **Broken Staircase** (cascade/waterfall, but goes in the opposite direction just once in between. ex. 123434, 876765, 98987, 343456) [larpistically]
+- **Unique Digits** (variants)
+  - **Quintet** (contains 5 unique digits) [Milo The Protogen]
+- **Void** (variants)
+  - **Cursed** (x0xx0x) [kinship]
+  - **Donut** (0, x0x, xx0xx) [Limex22]
+  - **Double Clean** (xx0xx0 or x0x0) [tart]
+  - **Double Slit** (contains x0x0x) [mechami]
+  - **Double Void** (x00x00) [Cosmical]
+  - **Monument** (x0, x00, x000, x0000, or x00000) [Jeno47]
+  - **Voidwich** [jb]
+    - **Voidwich** (contains A0A)
+    - **Voidwich (2)** (contains A00A)
+    - **Voidwich (3)** (contains A000A)
+    - **Voidwich (4)** (contains A0000A)
+- **Wave Patterns**
+  - [**Sawtooth**](https://discord.com/channels/1475004197723181146/1531194428826456084) [dshfis8nyod]
+  - [**Sawtooth v2**](https://discord.com/channels/1475004197723181146/1544552037142896700) [dshfis8nyod]
+  - [**Triangle Wave**](https://discord.com/channels/1475004197723181146/1541056957295890532) [dshfis8nyod]
+- **Year Milestones** (variants)
+  - **Exact Decade** (10) [Shadowdoom]
+  - **Exact Century** (100) [Shadowdoom]
+  - **Exact Millennium** (1000) [Shadowdoom]
+  - **Exact Epoch** (10000) [Shadowdoom]
+  - **Exact Eon** (100000) [Shadowdoom]
+  - **Quarter Millennium** (ends in 250) [jb]
+  - **Three-Quarter Millennium** (ends in 750) [jb]
+  - **Quarter Epoch** (ends in 2500) [jb]
+  - **Three-Quarter Epoch** (ends in 7500) [jb]
+  - **Quarter Eon** (ends in 25000) [jb]
+  - **Three-Quarter Eon** (ends in 75000) [jb]
+  - **Quarter Megaannum** (250000) [shatterstoned]
+  - **Semi Megaannum** (500000) [shatterstoned]
+  - **Three-Quarter Megaannum** (750000) [shatterstoned]
+- **Zipper** (variants)
+  - **Full Zipper** (6 digit zipper) [chye3mc]
+
+## Digit Sets
+*(NOTE: X can be any digit that isn't occupied by target variables (A, B, ...), and are independent from each other, meaning you can have two or more X's representing different digits. Lowercase x can be any digit no matter what.)*
+- **Fundamental**
+  - **Bookends** (variants)
+    - **Identical Paired Bookends** (AAAA, AAxAA, AAxxAA) [chye3mc]
+      - **Fuller House Bookends** (AABBAA) [A_name]
+  - **Bridge** (contains AXXA) [Trèste]
+  - **Bridge v2** (AA, XAAX, xXAAXx) [Ktano2o6o8]
+  - **Fractal** (ABAABB, AABBAB) [Trèste]
+  - **Full House** (variants)
+    - **Exact Full House** (3 & 2) [beens47]
+      - **Exact Contiguous Full House** (AAABB, AABBB) [beens47]
+    - **Fuller House** (4 & 2) [WongTingHo05]
+      - **Fuller House Bookends** (AABBAA) [A_name]
+      - **Contiguous Fuller House** (AAAABB, AABBBB) [chye3mc]
+    - **Full House (Scrambled)** (connected but not contiguous) [RandomStuff]
+    - **Staggered Full House** (ABABA, ABABAX, XABABA) [at5270]
+  - **Inversion** (AABB, ABAB, AAABBB, AABABB, ABABAB, ABBAAB) [RandomStuff]
+  - **Linked Chain** (AABB, AAABB, AABBB, AAAABB, AAABBB, AABBBB) [RandomStuff]
+  - **Mini Echo** (variants)
+    - **Framed Mini Echo** (XABABX) [shatterstoned]
+    - **Sandwiched Mini Echo** (ABCBCA) [sage]
+  - **Mini Rhyme** (AA, xAxA, xxAxxA) [Ktano2o6o8]
+  - **Ripe** (AA, xAA, xxAA, xxxAA, xxxxAA) [TEON]
+  - **Sandwich** (variants)
+    - **Sandwiched Single** (ABA) [Trèste]
+    - **Sandwiched Pair** (ABBA) [alligator023]
+    - **Sandwiched Mini Echo** (ABCBCA) [sage]
+    - **Sandwiched Two Pair** (ABBCCA) [alligator023]
+    - **Sandwiched Triple** (ABBBA) [alligator023]
+    - **Sandwiched Quad** (ABBBBA) [alligator023]
+    - **Voidwich** [jb]
+      - **Voidwich** (contains A0A)
+      - **Voidwich (2)** (contains A00A)
+      - **Voidwich (3)** (contains A000A)
+      - **Voidwich (4)** (contains A0000A)
+  - **Shapeshifter** (AxAAxA, AxBBxA) [I love cutie]
+  - **Two Pair** (variants)
+    - **Doubled Two Pair** (AAXBBX, XAAXBB) [Matthia]
+    - **Echoed Two Pair** (ABXABX, AXBAXB, XABXAB) [Matthia]
+    - **Gapped Two Pair** (AXABXB) [Ambrosia]
+  - **Two Mirrors** (ABBAAB) [Pixel]
+  - **Two Triples** (3 & 3) [WongTingHo05]
+    - **Contiguous Two Triples** (AAABBB) [Melvintnh327]
+- **Specific**
+  - **Mining** (contains ABA where B > A) [shatterstoned]
+  - **Coal Deposit** (contains ABBA where B > A) [shatterstoned]
+  - **Gold Mine** (contains ABBBA where B > A) [shatterstoned]
+
+## Creative / Misc.
+- [**67 and 69 variants**](https://discord.com/channels/1475004197723181146/1549404500740022342) [BIZZY BEE]
+- **A1Z26** (valid words formed after 1 = A, 2 = B, ..., 26 = Z) [crowhjc]
+  - **Per Page** (contains valid common 3 letter word. Upper substitution limit: I = 9) [shatterstoned]
+  - **Per Chapter** (contains valid common 4 letter word. Upper substitution limit: I = 9) [shatterstoned]
+  - **Per Book** (contains valid common 5 letter word. Upper substitution limit: I = 9) [shatterstoned]
+  - **Literate** (valid common word. Upper substitution limit: I = 9) [shatterstoned]
+  - **Constructor** (valid phrase formed) [MapleIsNotAMapleLeaf]
+- **Angular** (significant angles in geometry: 0, 15, 30, 45, 60, 90, 135, 180, 270, 360, 540, 720, 900, or 1080) [Daniel TMOG]
+- **Binary Palindrome** (when converted to binary, is a palindrome) [friskamura]
+- [**Birthdays of Famous People**](https://discord.com/channels/1475004197723181146/1560468435022913536) [Uncle Sithrak]
+- **Calculator Number** (valid upside-down words on calculators) [Topaz]
+- [**Chance (Yahtzee)**](https://discord.com/channels/1475004197723181146/1546316760129740920/1546321564180414494) [BombCraft]
+- **Chemically Unstable** (number earns no Elemental badges) [SowaBeam]
+- [**Collatz Badges**](https://discord.com/channels/1475004197723181146/1539359540154470440) [A_name]
+- **Contains** (variants)
+  - [**Double / Triple Reference**](https://discord.com/channels/1475004197723181146/1510026460264402994/1510158958944325674) [Matthia]
+  - **Double Slice** (contains two 'slice' numbers) [kepler_22_assembly]
+  - **Reference (n digits)** (contains a 'contains' number) [kinship]
+    - **Reference (2)** [Acid]
+    - **Reference (3)** [Acid]
+    - **Reference (4)** [Acid]
+    - **Reference (5)** [Acid]
+  - **Reverse Contains (n digits)** (contains a reversed n-digit 'contains' number) [shatterstoned]
+    - **Reverse Contains (2)**
+    - **Reverse Contains (3)**
+    - **Reverse Contains (4)**
+    - **Reverse Contains (5)**
+  - **Rhyme Reference** (contains two of the same 2 digit 'contains' number. ex. 142942, 67067, 36969) [n12a241]
+- [**Cribbage Highscore**](https://discord.com/channels/1475004197723181146/1541911462048567346) [Technetium]
+- **Datestamp** (number is a valid date of DDMMYY / MMDDYY) [Pialba]
+- **Exact** (variants)
+  - **Emergency** (is an emergency number) [q38wf]
+  - **Exact Echo** ('exact' number Echo) [SilverRush]
+  - **Exact Multiple** (multiple of an 'exact' number) [hotdogPi]
+    - **Double Exact** (double an 'exact' number e.g. 730 = 365 x 2) [SilverRush]
+  - **Exact Reference** (is an 'exact' number) [kinship]
+  - **Meta** (exactly any badge's EP value) [Milo The Protogen]
+  - **Reverse Exact** (ex. 119) (24 for reverse 420 doesn't count) [SilverRush]
+  - **Scrambled Exact** (ex. 191) [dshfis8nyod]
+- [**Fusion badges**](https://discord.com/channels/1475004197723181146/1556625438024015952) [TEON]
+- **Hexadecimal (Alphabetic)** (when converted to hexadecimal, all digits are A-F) [Matthia]
+- **Hexadecimal (Numeric)** (when converted to hexadecimal, all digits are 0-9) [WenchTheCrafty]
+- [**Historical Dates**](https://discord.com/channels/1475004197723181146/1536725426863341629) [Sealandball]
+- **Hole-y** (the number has at least as many "holes" as digits. 4s, 6s, 9s, and 0s have one hole each, and 8s have two holes) [Cyanberry]
+- [**IP Addresses**](https://discord.com/channels/1475004197723181146/1508639365746786314/1509398044746059826) [Crystalyze]
+- [**Keypad Shapes**](https://discord.com/channels/1475004197723181146/1506820100496425110) \[Jaden\]
+- **Lexical** (digits spell out a word on a standard phone keypad) [Rhi]
+  - **Autolexical** (digits spell out "RNGdle" on a standard phone keypad) [Rhi]
+- **Lost** (contains 3 of the following: 04 08 15 16 23 42) [planckc]
+- [**Molecule Badges**](https://discord.com/channels/1475004197723181146/1534269907867271228) [Ilucuthen]
+- **Neighboring Rolls** *(NOTE: the roll itself cannot be the same rarity/badge rarity as stated in the idea. Ex. The number 9 is 1 unit away from an 'exact' (8), but since 9 itself is an 'exact' it shall not grant the "So Close..." badge. The number 10 earns the badge, since 10 itself isn't an 'exact')*
+  - **Consolation Prize** (1 unit away from mythic badge) [Trèste]
+  - **Fumble** (1 digit away from a mythic) [kinship]
+  - **Fumble v2** (1 digit away from anomaly+ badge) [chye3mc]
+  - **Interception** (1 unit away from anomaly+ badge) [chye3mc]
+  - **Near-Miss** (1 unit-digit away from anomaly+) [beens47]
+  - **So Close...** (1 unit away from an 'exact' number) [jb]
+  - **Surrounded by Idiots** (mythic number that is 1 unit away from a common/trash, in both directions) [jb]
+  - **Thank Goodness** (1 unit away from a trash) [dshfis8nyod]
+- **Noble Gas** (number is a valid atomic number of a group-18 element on the periodic table) [beens47]
+- **Non-Repeating Letter** (number's written-form does not repeat letters. ex. 5000 -> five thousand) [alanwashere]
+- [**Optimal**](https://discord.com/channels/1475004197723181146/1539289979560394812) [beens47]
+- [**Planes**](https://discord.com/channels/1475004197723181146/1538499605090795520) [Pakjesboot12]
+- **Reflective (Vertical)** (number is vertically symmetric. ex. 102501, 5882) [friskamura]
+- [**Roman Numeral Sets**](https://discord.com/channels/1475004197723181146/1508637088675794994) [WongTingHo05]
+- [**Sampling Rates**](https://discord.com/channels/1475004197723181146/1566683645559840930/1566714286502449193) [vykosis]
+- [**Thai Lottery**](https://discord.com/channels/1475004197723181146/1541281063953899621) [paper2222]
+- **Timestamp** (number is a valid timestamp in HH:MM:SS format) [dshfis8nyod]
+  - **Upside-Down Timestamp** (also valid when turned upside down) [lelys]
+- [**Upside-Down Number**](https://discord.com/channels/1475004197723181146/1516100294516277390) [Milo The Protogen]
+- **Wikipedia** (number has a wikipedia article about it) [mroldman]
+- **ZIP Code** (number has a valid U.S. ZIP/postal code) [mroldman]
+- **Zombie** (number earns any removed badge(s)) [RandomStuff]
+
+-----------------------------------------------------------------------
+
+# BADGE FUNCTIONALITY
+
+## General
+- Allow digit wrapping in all badges (9 -> 0) (ex. 208917 would still earn Scramble) [CzarnyResorak567]
+- [Divisible badge bonuses](https://discord.com/channels/1475004197723181146/1522998543663763456) [Koren]
+- [Don't remove badges](https://discord.com/channels/1475004197723181146/1540789509799678055) [\_\_ArcherMaster\_\_]
+- [Minimum digit count restraint for certain badges](https://discord.com/channels/1475004197723181146/1540510768154288159) [macmac_0]
+- Update badge sets [[Yeti](https://discord.com/channels/1475004197723181146/1548503175953125426), [Random](https://discord.com/channels/1475004197723181146/1545666229438513272/1547046853709791282)​[Stuff](https://discord.com/channels/1475004197723181146/1545666229438513272/1553994269641936897)]
+  - Year milestone badges added to clock badge set [Yeti]
+
+## Changes
+- 4 Consecutive Numbers -> 4+ Consecutive Numbers [WongTingHo05]
+- Badge family changes
+  - Contiguous Trips to supersede 3 of a Kind [shatterstoned]
+  - Contiguous Quads to supersede 4 of a Kind [shatterstoned]
+  - Crescendo to ***not*** supersede Even Spacing (Absolute) [Yeti]
+  - Families
+    - Move Contiguous Pair to Contiguous Run Family [RandomStuff]
+    - Move Neighbors into Progression Family [RandomStuff]
+    - Move Powers of 2, 3, 5, 7 into a new family [RandomStuff]
+    - Move Straight into Progression Family [RandomStuff]
+    - Remove Metronome from Progression Family [RandomStuff]
+    - Remove Crescendo from Progression Family [RandomStuff]
+    - Remove Turtle from Progression Family [RandomStuff]
+  - Framed Pair to supersede Pair [shatteredstone]
+  - Framed Double to supersede Contiguous Two Pair [shatterstoned]
+  - Framed Triple to supersede Contiguous Trips [shatterstoned]
+  - Framed Quad to supersede Contiguous Quads [shatterstoned]
+  - Nitrogen to supersede Lucky Seven [Milo The Protogen]
+  - Sequence (3) to supersede Neighbors [shatterstoned]
+  - Two Pair to ***not*** supersede Contiguous Pair [Ecl1psed]
+  - Zipper to supersede Even Spacing (Absolute) [breaded]
+  - Zipper to supersede Duality [RandomStuff]
+- Century badges rework [Ecl1psed]
+  - Quarter-Century: Divisibly by 25
+  - Semi-Century: Divisible by 50
+  - Century: Divisible by 100
+- [Consecutive & Sequence badges rework](https://discord.com/channels/1475004197723181146/1535195673828528148) [Matthia]
+- Equation: Allow equation with the forms of A = B [+ - × ÷] C [Yeti]
+- Equation: Split into Equation (Sum/Difference) and Equation (Product/Quotient) [kinship]
+- Exact Boob (50m): Split into Exact Boob and Exact Boobs [WongTingHo05]
+  - or all three numbers (8008, 80085, 58008) into the same badge [RandomStuff]
+- Exact Day: Also include 24 and 1440 alongside 86400 (33m EP) [BigMacWithChips]
+- [Exact rework](https://discord.com/channels/1475004197723181146/1570868065137074257) [MrTopper]
+- Mini Scramble: Split into Scramble (3), Scramble (4), and Scramble (5) [mono]
+- Name changes
+  - Flush -> Mono-parity [Matthia]
+  - Framed Double -> Framed Two Pair [RandomStuff]
+  - Ghost -> Void [RandomStuff]
+  - Royal Flush -> Royal Straight [Matthia]
+  - Sequence (6) -> Large Straight [BombCraft]
+  - Very Nice -> Twice Nice (6969) [Ganondwarf]
+  - Very Very Nice -> Thrice Nice (696969) [Ganondwarf]
+  - Void -> Ghost [RandomStuff]
+- Pocket Mirror: Split into Pocket Mirror (4) and Pocket Mirror (5) [Magik Man]
+- [Powers rework](https://discord.com/channels/1475004197723181146/1566359788848287805) [Matthia]
+- Royal Flush -> Exact Royal Flush [chye3mc]
+- Sandwich reworks 
+  - Rework 1: Two identical numbers surrounding mythic [SilverRush]
+  - Rework 2: Two identical numbers surrounding exact [SilverRush]
+  - Rework 3: Two identical numbers surrounding at least two digits, different from the end digits [shatteredstone]
+  - Rework 4: Two identical numbers surrounding digits different from the ends [RandomStuff]
+- Six Digits emoji: 🐝 -> 🎲 [RandomStuff]
+- Slice badges: Only reward slice badges when number begins with slice [Ecl1psed]
+- Strobogrammatic: Include 2s and 5s [-10^11]
+## Removals
+- 365365, 420420, 424242, 666666, 676767, 696969, 777777, 911911 [MrTopper]
+- 58008, 8008, 80085 [TEON]
+- 67 [chye3mc] [the thread of all threads](https://discord.com/channels/1475004197723181146/1531967277191401522)
+- 86 [Ecl1psed]
+- 101 [MrTopper]
+- 911 [MrTopper]
+- 17776 [\_\_ArcherMaster\_\_]
+- 13th Power [chye3mc]
+- 17th Power [chye3mc]
+- 19th Power [chye3mc]
+- Badge Families [qtfruity]
+- Elemental Badges [arrowo]
+  - Hydrogen (1)
+  - Helium (2)
+  - Lithium (3)
+  - Beryllium (4)
+  - Boron (5)
+  - Carbon (6)
+  - Nitrogen (7)
+  - Oxygen (8)
+  - Fluorine (9)
+- Equilibrium or Sandwich (choose one) [WongTingHo05]
+- Even [arrowo]
+- Grounded [arrowo]
+- Liftoff [arrowo]
+- Mini Scramble [jb]
+- Odd [arrowo]
+- Single Digit (but not single digit badges) [Trèste]
+- Single digit badges (but not Single Digit) [mono]
+  - Zero
+  - One
+  - Two
+  - Three
+  - Four
+  - Five
+  - Six
+  - Seven
+  - Eight
+  - Nine
+- Three-Quarter Century [Ecl1psed]
+  - See Century badges rework
+
+## Poems
+- Ability to delete poems [L Surfer]
+- Ability to drag words around in preview [Agnes Nutter]
+- Ability to edit poems [TabApples]
+- Add "betwixt" [Phoenic]
+- Add "just" [Matthia]
+- Add "of" [Eskaven]
+- Add `'s` [Eskaven]
+- Add more verbs [Jos]
+- Guarantee punctuation for all rolls [shatterstoned]
+  - Punctuation free-use [techpro05]
+- Indicate number of poem word variations [Agnes Nutter]
+- More badges earned in roll -> higher word usage cap [RandomStuff]
+- Rarity-based poem words [Eskaven]
+- Trash rolls don't deserve poems [GTM]
+
+-----------------------------------------------------------------------
+
+# GAME / SITE IDEAS
+
+## Gameplay / Leaderboards / Scoring
+- [Advanced Mode](https://discord.com/channels/1475004197723181146/1549403750706450593) [BIZZY BEE]
+  - [Add decimal when rolling](https://discord.com/channels/1475004197723181146/1549403032423243796) [BIZZY BEE]
+  - [Add digits when rolling](https://discord.com/channels/1475004197723181146/1527935146593091606/1527935146593091606) [icessassin]
+- [Badges: Customization unlocks for profile](https://discord.com/channels/1475004197723181146/1567844738244022434/1567844738244022434) [Rilodite]
+- Badges: Dex (Official Implementation) [psammite]
+- Badges: Display number of users who own a certain badge [TeM]
+- [Badges: First time discovery indicator](https://discord.com/channels/1475004197723181146/1527258976184569916) [ZenPlays]
+- [Badges: Leveled up badges boosting its own EP](https://discord.com/channels/1475004197723181146/1530703167678058677) [lawrziepan]
+- [Badges: More details when earning badges](https://discord.com/channels/1475004197723181146/1538703085365633064) [macmac_0]
+- [Badges: Rarest combo of badges to reward bonus points](https://discord.com/channels/1475004197723181146/1523424411624149153) [mechami]
+- Badges: Statistical outliers in badge drop rates [shatterstoned]
+- Extra rarity / tier after mythic [PatraxSix]
+  - "Exact" rarity [Soylent Sultan]
+- Informational: List of numbers sorted by EP, along with how many users who have obtained for each of them [Mifu]
+  - "Number Dex" [B1ackZer0]
+- Leaderboard: Average Rework [[altclick](https://discord.com/channels/1475004197723181146/1556893788977373235), [shatterstoned](https://discord.com/channels/1475004197723181146/1570620195440165024)]
+- Leaderboard: Average of user's top 10 rolls (global) [MarcElAcoplao]
+- Leaderboard: Badge count (daily, global) [I love cutie]
+- Leaderboard: Highest EP roll (all time, friend leaderboard) [vierre]
+- Leaderboard: Lowest EP roll (daily, global) [HarryModN]
+- Leaderboard: Median (The Return™) [Nallar]
+- Leaderboard: Most liked rolls (global) [dogeyaytau]
+- Leaderboard: Roll count (global) [Matthia]
+- [Leaderboard: Sorting/Filtering](https://discord.com/channels/1475004197723181146/1568671342943805631) [Zehvoy]
+- Leaderboard: Star count per badge (global) [Matthia]
+- Leaderboard: Star count total (global) [Acid]
+- Multiple daily rolls [zzq]
+- [Personal "Lucky Number"](https://discord.com/channels/1475004197723181146/1538054396280176751) [Gwely.Mernans]
+- Previous day summary [BIGMEAT24]
+- Remove inactive accounts from average leaderboards [Vin]
+## Profile
+- Achievement section [Guesty]
+- Background color [Sweltering]
+- Badge crediting [PatraxSix]
+- [Badge Set Icons](https://discord.com/channels/1475004197723181146/1540891246833180703) [x.inf]
+- Bio section / About Me [Sweltering]
+- Country flag [PatraxSix]
+- Daily roll streak [eri.ck]
+- [Deleting rolls / Blocking badges](https://discord.com/channels/1475004197723181146/1532182636041076858) [Triale]
+- [Display list of favorite rolls from other players](https://discord.com/channels/1475004197723181146/1558409340069875732) [Mieljo]
+- [EP graphs](https://discord.com/channels/1475004197723181146/1539114443005501501) [Sweltering]
+- Export profile rolls (Official Implementation) [vykosis]
+- [Filter badges by star count](https://discord.com/channels/1475004197723181146/1518837429480456253) [shatterstoned]
+- [Friends: Weekly summary](https://discord.com/channels/1475004197723181146/1519940147884331138) [shatterstoned]
+- Followers / following system [PatraxSix]
+- Heart count in total [shatterstoned]
+- [Heart symbol functionality in notifications](https://discord.com/channels/1475004197723181146/1555632051959500872/1555632051959500872) [kepler\_22\_assembly]
+- Lowest roll [Trèste]
+- [Name customization unlocks](https://discord.com/channels/1475004197723181146/1519917406305128610) [shatterstoned]
+  - [Leaderboard decorations](https://discord.com/channels/1475004197723181146/1520245207956717689) [shatterstoned]
+- [Overall stats sharing (Official implementation)](https://discord.com/channels/1475004197723181146/1523516429373145168) [Fake Name]
+- [Pinned number](https://discord.com/channels/1475004197723181146/1518479154763530340) [Milo The Protogen]
+  - Alternative name: Favorite roll [blubbs]
+- Poem featuring: random poems shown globally [shatterstoned]
+- Poem words: free-writing [Your local madman]
+- [Profile button drop-down](https://discord.com/channels/1475004197723181146/1514443946485354638) [Milo The Protogen]
+- [Profile UI redesign](https://discord.com/channels/1475004197723181146/1519884684035752006) [shatteredstone]
+- [Roll history stats](https://discord.com/channels/1475004197723181146/1509063913294135357) [Laine]
+  - Roll leaderboard placement #'s [BIGMEAT24]
+  - Roll rarity distribution [Jaden]
+- [~~Roll serialization and tracking~~](https://discord.com/channels/1475004197723181146/1532021960702169211) ~~[shatterstoned]~~
+  - [Updated roll serialization and tracking](https://discord.com/channels/1475004197723181146/1573741166610882691) [shatterstoned]
+- Show weekly, all-time, and badge count rank #'s on profiles [Straight]
+- Social media links [PatraxSix]
+- [Sort rolls in various ways](https://discord.com/channels/1475004197723181146/1510847747237089372) [Milo The Protogen]
+- Top 10 rolls [Daniel TMOG]
+- Total badge star count [shatterstoned]
+## Conceptual / Interactive
+- Achievements / Medals [[qtfruity](https://discord.com/channels/1475004197723181146/1475004846322094170/1509949567272226987), [aren12345](https://discord.com/channels/1475004197723181146/1521087486850367599), [shatter](https://discord.com/channels/1475004197723181146/1524622350988083230)​[stoned](https://discord.com/channels/1475004197723181146/1546338744263778345), [Matthia](https://discord.com/channels/1475004197723181146/1540561305789005875), [Mike](https://discord.com/channels/1475004197723181146/1550065355102224475), [MrTopper](https://discord.com/channels/1475004197723181146/1561565863348281406)]
+  - [Daily roll target](https://discord.com/channels/1475004197723181146/1527478214996525246) [weenzer]
+  - [Doubloons](https://discord.com/channels/1475004197723181146/1527405878834368563) <:steve_pirate:873420529279856700> 🏴‍☠️ [shatterstoned]
+- [Chat system](https://discord.com/channels/1475004197723181146/1519498376771535013) [No_One]
+  - Restrict to poem-only words [Jaden]
+- Comment section for rolls [daycrucial]
+  - Restrict to poem-only words [Jaden]
+- Competitive scene + Gamemodes [Sweltering]
+  - Digit Alternative Modes
+    - 3 digit mode [Certified Dogeball]
+    - 7 digit mode [Certified Dogeball]
+    - 9 digit mode [steelersdude22]
+  - [Hell Mode](https://discord.com/channels/1475004197723181146/1520902652802764951) [shatterstoned]
+  - [Tournaments](https://discord.com/channels/1475004197723181146/1519891233571602623) [Milo The Protogen]
+  - [Versus Mode](https://discord.com/channels/1475004197723181146/1519180006289571922) [xX\_g3t_r34l_Xx]
+- Customize rarities for self [shatterstoned]
+- Dislike button [dshfis8nyod]
+- Endless rolling (Official implementation) [Vxxo]
+  - Separate leaderboard for this [Kodert]
+- EP calculator (Official implementation) [gori]
+- EP shop [Wally]
+  - [Cosmetics](https://discord.com/channels/1475004197723181146/1537797040245973092) [Leous]
+  - [Gambling](https://discord.com/channels/1475004197723181146/1521922422260105377) [shatterstoned]
+  - [Luck boost](https://discord.com/channels/1475004197723181146/1520574648780062930) [Sweltering]
+  - [Multipliers](https://discord.com/channels/1475004197723181146/1524896675343110314) [shatterstoned]
+  - [Packs](https://discord.com/channels/1475004197723181146/1524896675343110314) [shatterstoned]
+  - [Rerolls](https://discord.com/channels/1475004197723181146/1516758573508591728) [Wally]
+- Forwarding / cross-sharing rolls [still shit at ideas for names]
+- [Friends of mutuals viewability](https://discord.com/channels/1475004197723181146/1555469204872896644) [kepler\_22_assembly]
+- [Global Boost](https://discord.com/channels/1475004197723181146/1547291820617113650) [Sashafg_11]
+- [Poetry update](https://discord.com/channels/1475004197723181146/1531025749841150075) [shatterstoned]
+  - [Fea](https://discord.com/channels/1475004197723181146/1559042446686560306)​[ture](https://discord.com/channels/1475004197723181146/1559043369098018836) [shatterstoned]
+    - RNG Tokens [shatterstoned]
+  - [Holiday poetry](https://discord.com/channels/1475004197723181146/1521659834368524338) [shatterstoned]
+  - [Star milestone words](https://discord.com/channels/1475004197723181146/1539233004772139129) [shatterstoned]
+- [Predictions](https://discord.com/channels/1475004197723181146/1525561167798341692) [Fuzion]
+- Replay roll animation [shatterstoned]
+- RNGdle mascot [Soylent Sultan]
+- [Roll Recycling](https://discord.com/channels/1475004197723181146/1549974981796954222) [shatterstoned]
+- [Teams / Guilds](https://discord.com/channels/1475004197723181146/1511455996810104852) [lia]
+
+## Changes
+- Rarity Changes
+  - Change "Anomaly" to "Legendary" [Jragon]
+  - [Rarity range rework](https://discord.com/channels/1475004197723181146/1538308290017234995) [shatterstoned]
+
+-----------------------------------------------------------------------
+
+# GAME / SITE FUNCTIONALITY
+
+## General
+- [Account deletion buffer time](https://discord.com/channels/1475004197723181146/1524906537909489827) [57]
+- Account password system [SORA]
+- API [kota]
+- [Donations](https://discord.com/channels/1475004197723181146/1518477180559163443) [Milo The Protogen]
+- E-mail changes [Milo The Protogen]
+- Name changes [Milo The Protogen]
+- Official subreddit [3V3RYTHINGPILL]
+- One-time use E-mails to prevent account deletion abuse [Trèste]
+- Open-source [Konoko]
+- Private profile setting to hide from leaderboards [AkashG23]
+- Report button [dshfis8nyod]
+- Sound effects [cestaudi]
+- True randomness [im a teapot]
+- Various other platforms to host RNGdle [dshfis8nyod]
+- Webhook [daycrucial]
+- Wiki [Milo The Protogen]
+
+## QOL
+- Adjustable roll reveal speed [PhantomPapaya]
+  - Skip animation [smouseface]
+- Always add Top/Bottom % in copy-paste when sharing rolls [Naitronbomb]
+- Badge sets: Color "???" 's based on rarity [MarcElAcoplao]
+- Badge update notification / pop-up [macmac_0]
+  - List affected rolls with EP differences [macmac_0]
+- <:checkmark:604773690705575937> [Clickable sub-badges](https://discord.com/channels/1475004197723181146/1507522980484222996) \[CubityFirst\]
+- <:checkmark:604773690705575937> Dates displayed on rolls should be UTC-based [Ecl1psed]
+- <:checkmark:604773690705575937> Decimals for average leaderboards [Milo The Protogen]
+- Deletable poems [L Surfer]
+- Drag-able poem words [Agnes Nutter]
+- Editable poems [TabApples]
+- Extend friend leaderboard beyond top 50 [aevim]
+- <:checkmark:604773690705575937> Higher % precision for mythic rolls beyond "top 1%" [piokemon]
+  - <:checkmark:604773690705575937> [Fix top / bottom % logic](https://discord.com/channels/1475004197723181146/1539185774056972289) [Ecl1psed] 
+- Improve player search function algorithm [Yeti]
+- [Improve roll sharing settings](https://discord.com/channels/1475004197723181146/1569813405110501417) [shatterstoned]
+- Indicate number of poem word variations [Agnes Nutter]
+- Indicate when a badge levels up [QuadSecret]
+- Leaderboard pages instead of scroll list [dshfis8nyod]
+- Name filter for leaderboards [The_Neub]
+- [nth Power Badges: Show nth root number in earned badge animation](https://discord.com/channels/1475004197723181146/1511249355191877663) [Yeti]
+- [Profile button drop-down](https://discord.com/channels/1475004197723181146/1514443946485354638) [Milo The Protogen]
+- <:checkmark:604773690705575937> "RNGdle" top left home button should refresh same page [Jaden]
+- Show badge count when viewing other users' profiles [shatterstoned]
+- Show best roll next to username on All Time EP leaderboard [Soylent Sultan]
+- Show exact, current leaderboard spot of your roll [potato™]
+- Show top percentiles in roll history [raimes]
+- [Sort rolls in various ways](https://discord.com/channels/1475004197723181146/1510847747237089372) [Milo The Protogen]
+- Wiki hyperlinks for contains / exact numbers [TheNumberPie]
+
+## Bugs
+- Earned duplicate Anomaly (and possibly Mythic) badges still show up as "new" [RandomStuff]
+- Spy Number doesn't apply for 1 and 2 [RandomStuff]
+-----------------------------------------------------------------------
+
+
+
+
+
+

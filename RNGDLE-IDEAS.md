@@ -5,17 +5,17 @@ Living backlog for future chats. Game: rngdle-extended.html. Read current source
 See [gameplay depth and interest ideas](docs/gameplay-depth-ideas.md) for the separate mode/progression design discussion and comparison table (not authorization to implement).
 
 ## Discord mathematics backlog (P5 evaluation)
-Review remaining Discord ideas against current v41 inventory; retrieve missing definitions, identify duplicates and assess mathematical/gameplay value before proposing implementation. See [current priority categories](RNGDLE-EVIDENCE-PLAN.md). Original Discord messages have not been retrieved in this pass.
+Review remaining Discord ideas against current v42 inventory; retrieve missing definitions, identify duplicates and assess mathematical/gameplay value before proposing implementation. See [current priority categories](RNGDLE-EVIDENCE-PLAN.md). Original Discord messages have not been retrieved in this pass. See [v42 Discord badge decisions](docs/discord-badge-decisions-v42.md) for the approved batch, exact duplicate audit, credited existing badges, rejected proposals and outstanding investigations.
 
-- Betrothed numbers; amicable pair concatenations (220284, 284220), same family as amicable.
-- Centered square and centered cube; square pyramidal numbers (clarify definition).
-- Double factorial; cube-happy numbers; superior highly composite; hyperperfect.
-- Look-and-say terms; lucky-number sieve; tribonacci; superfactorial; super-prime.
+- Amicable pair concatenations (220284, 284220), same family as amicable. Betrothed implemented in v42.
+- Centered cube; Centered Square and Square Pyramidal implemented in v42.
+- Cube-happy numbers; superior highly composite; hyperperfect. Double Factorial implemented in v42.
+- Lucky-number sieve; superfactorial; super-prime. Look and Say and Tribonacci implemented in v42.
 - Parasitic numbers (compare existing Rotational); triangular square; primitive weird.
 - Untouchable numbers: exact computation needs a proven bound on possible generators beyond roll range.
-- Three consecutive factors (product of three consecutive positive integers).
-- Fermat numbers, Mersenne exponents (known proven list, not claimed complete).
-- Prime square/cube and triprime; 2-/3-brilliant (equal-length prime factors); 3-/5-/7-smooth as family with Humble.
+- Three Consecutive Factors implemented in v42.
+- Mersenne exponents (known proven list, not claimed complete). Fermat numbers rejected as in-range duplicate of Fermat Prime.
+- Triprime; 3-brilliant (equal-length prime factors); 3-/5-/7-smooth as family with Humble. 2-Brilliant implemented in v42; separate prime square/cube badges rejected.
 - Gaussian primes: decide complex encoding first; polyomino permutations; nongeometric numbers (OEIS A090467); rotational symmetry (check Strobogrammatic).
 - Discord-only definitions to retrieve before implementing: numerically/purely balanced, natural exponent rounded, polynomial, ringed, superposition.
 - Skip broad complements (unhappy, nonterminating reciprocal), redundant anti-prime, integer 2.5th powers equivalent to fifth powers, surreal integers, unrestricted polynomial badges. Nontotient is broad; consider a rarer variant.
@@ -24,7 +24,7 @@ Review remaining Discord ideas against current v41 inventory; retrieve missing d
 - Cyclic 142857 prefixes; Light 299792 and Molar 602214 (extend existing families); Pi secondary 265358 and reversed 951413 (same Pi family).
 - Root Two 141 and Tau 628 three-digit slices; Golden Ratio already implemented.
 - Alpha 250291: clarify intended constant (possibly fine-structure constant digits after initial 007? Do not assume).
-- Exact culture suggestions and remaining digit math/patterns Discord sections deferred by user.
+- Exact culture suggestions and remaining digit math/patterns Discord sections deferred by user except Power Equation, Balanced Pairs, Interleaved Sequence and Pitch-shifted Echo implemented in v42. Poker patterns unreviewed, not rejected.
 
 ## Other ideas
 - Improve badge organization and visualization: show directed EP supersession relationships alongside series, distinguish suppressed badges from ordinary series losers, and make overlapping mathematical progressions easy to navigate. Consider a graph or expandable relationship view.

@@ -9,6 +9,17 @@
 ## Highest active priority — gameplay expansion (2026-12-06)
 Explore and design gameplay beyond Classic RNGdle+. The author has not chosen an overall direction; achievements, minigames, chapters and progression/adventure are promising. Start with the updated [gameplay depth ideas](gameplay-depth-ideas.md), explore reusable objectives/challenges and small mechanics before choosing a flagship structure. Only obvious, very small, low-risk existing tasks may precede this work. D4/E3 remain accepted P4; E3 gaps/separators rejected. Held/rejected proposals remain held/rejected. No new modes or scoring changes authorized for implementation yet; main remains fully calibrated v41.
 
+## Current priority categories (2026-12-06)
+
+- P0 — Critical bugs, correctness and save integrity; address as necessary.
+- P1 — Gameplay expansion and progression: highest active development priority. Explore achievements, minigames, chapters and adventure; no overarching structure selected.
+- P2 — Evaluate current layout, UI and overall game design, including navigation, hierarchy, mobile/desktop usability, accessibility and how new activities fit. Evaluation first, not blanket redesign authorization.
+- P3 — Mathematical evidence, explanations and presentation; retain existing decisions.
+- P4 — Minor visual refinements and supersession review; retain existing accepted/held/rejected decisions.
+- P5 — Evaluate remaining RNGdle Discord ideas, including retrieving missing definitions, deduplication against current badges, mathematical interest, feasibility, witness quality and potential gameplay uses. Review only; no automatic implementation.
+
+This consolidates historical numbering (older P1 validation references are historical). Required calibration, release verification and regression testing are cross-cutting obligations, not optional competing priorities. Obvious tiny low-risk tasks may precede P1; held/rejected proposals remain held/rejected. P2/P5 placement is a provisional editorial decision pending author feedback.
+
 ## Calibration: mandatory workflow for future developers and AI sessions
 
 **Current v41 is fully calibrated.** Both proposals in the historical [next-agent calibration trial](next-agent-calibration-trial.md) are approved and implemented, with Right Angle generalized to any split, alongside the new Pythagorean Triple badge. Do not implement other held ideas automatically.

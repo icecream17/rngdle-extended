@@ -301,3 +301,6 @@ Original percentile policy [.01,.5,.75,.9,.95,.99,.9999] was never changed on ma
 
 ## v42 — approved Discord mathematical badges (2026-12-07)
 See [decision and evidence audit](docs/discord-badge-decisions-v42.md). Twelve additions, 497 total, no duplicate qualification sets; Second Derivative credits on Acceleration/Deceleration. Shared witness/digit groups and detail lines added for the new badge definitions; no automatic new supersession edges, no change to existing rules. 2-Brilliant→Semiprime is an exact strict implication for future review only. Exact portable incremental release and isolated evidence fixtures passed; browser rendering, save and local adaptive cache integration remain outstanding. Poker patterns unreviewed; Collatz, Polyomino Permutation and Keypad Shapes definitions pending. Gameplay design priority unchanged.
+
+## v43 follow-up
+See [v43 decisions and calibration](docs/discord-badge-decisions-v43.md). Collatz, keypad, composite factors, connected ominoes and Semiprime supersession implemented; free-polyomino counting sequence deferred. Prior v42 pending investigations superseded by this decision record. Browser integration remains untested.

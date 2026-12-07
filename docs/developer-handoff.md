@@ -2,12 +2,12 @@
 
 ## Current state
 - Source of truth: this repository, `index.html`, main branch. Live: https://icecream17.github.io/rngdle-extended/. The old personal-site URL redirects; do not edit its old source.
-- Version 42, 497 badges, BAKED_VERSION=42, DEFER_ROLL_CALIBRATION=false. CUTS=[3459,12309,23795,48975,85509,357748,26346274], 100 Transcendant, cap500084360. [v42 scoring report](rank-release-v42-904d2369ee3b.json). Save key rngdle+v3 unchanged.
+- Version 43, 510 badges, BAKED_VERSION=43, DEFER_ROLL_CALIBRATION=false. CUTS=[3465,12574,24731,51162,92069,366505,26346274], 100 Transcendant, cap500084360. [v43 scoring report](rank-release-v43-f4a27cd1a3fb.json).
 - [Live backlog](../RNGDLE-EVIDENCE-PLAN.md), [supersession guidelines](../RNGDLE-SUPERSESSION-GUIDELINES.md), [badge ideas](../RNGDLE-IDEAS.md), [gameplay depth ideas](gameplay-depth-ideas.md), [visual audit and decisions](visual-audit-v40.md). Historical audits are snapshots, not live tasks. Approved Consecutive Numbers→Sequence refinement completed in v38. Other held proposals remain held.
 - Read current source before changes. Keep badge discovery independent of EP suppression; family winner chosen before external suppression; all earned badges propagate outgoing edges. Maintain conditional witness parity between scoring and evidence. Do not automatically add mathematically valid implications; consult guidelines and user decisions.
 
 ## Highest active priority — gameplay expansion (2026-12-06)
-Explore and design gameplay beyond Classic RNGdle+. The author has not chosen an overall direction; achievements, minigames, chapters and progression/adventure are promising. Start with the updated [gameplay depth ideas](gameplay-depth-ideas.md), explore reusable objectives/challenges and small mechanics before choosing a flagship structure. Only obvious, very small, low-risk existing tasks may precede this work. D4/E3 remain accepted P4; E3 gaps/separators rejected. Held/rejected proposals remain held/rejected. No new modes or scoring changes authorized for implementation yet; main remains fully calibrated v42.
+Explore and design gameplay beyond Classic RNGdle+. The author has not chosen an overall direction; achievements, minigames, chapters and progression/adventure are promising. Start with the updated [gameplay depth ideas](gameplay-depth-ideas.md), explore reusable objectives/challenges and small mechanics before choosing a flagship structure. Only obvious, very small, low-risk existing tasks may precede this work. D4/E3 remain accepted P4; E3 gaps/separators rejected. Held/rejected proposals remain held/rejected. No new modes or scoring changes authorized for implementation yet; main remains fully calibrated v43.
 
 ## Current priority categories (2026-12-06)
 
@@ -22,7 +22,7 @@ This consolidates historical numbering (older P1 validation references are histo
 
 ## Calibration: mandatory workflow for future developers and AI sessions
 
-**Current v42 is fully calibrated.** Both proposals in the historical [next-agent calibration trial](next-agent-calibration-trial.md) are approved and implemented, with Right Angle generalized to any split, alongside the new Pythagorean Triple badge. Do not implement other held ideas automatically.
+**Current v43 is fully calibrated.** Both proposals in the historical [next-agent calibration trial](next-agent-calibration-trial.md) are approved and implemented, with Right Angle generalized to any split, alongside the new Pythagorean Triple badge. Do not implement other held ideas automatically.
 
 1. Read **[Calibration change recipes](rank-change-recipes.md)** first. This is the canonical change-type table, review flags, concrete connector code, checkpoint/recovery procedure, release/promotion checklist, and local commands. It covers presentation, badge additions/deletions, changed/captured predicates, generated reference pools, families/order, strict/conditional/witness edges, EP weights, cap, cutoff policy, and incompatible/global changes.
 2. Read [pinned current cache manifest](rank-cache-current.json) and [exact rank-cache release guide](rank-cache-release.md). The full exact histogram is already persisted, with 1,000,000 rolls and 10,122 identified high-score rolls; use the manifest rather than historical v37 statistics. Do not rebuild a baseline just because GitHub Actions or a local checkout is unavailable.
@@ -111,3 +111,6 @@ v41: author approved independent Acceleration (`ladder`) and Deceleration (`ladd
 
 ## v42 — approved Discord badge additions (2026-12-07)
 Twelve new badges, exact duplicate review, and Second Derivative credit for existing Acceleration/Deceleration. See [Discord badge decisions](discord-badge-decisions-v42.md) for definitions, counts, overlaps, credits, rejected/unreviewed items, and pending Collatz/Polyomino/Keypad investigations. All prior predicates, supersession edges, save key and uniform Classic RNG preserved. Incremental portable cache from pinned v41: 20,548 affected rolls, 20,548 changed scores, 41,096 independent reference/cycle checks, 248,522 strict checks; no old count changes. Current v42 cache manifest, report and baked source staged and verified together. Exact new counts independently enumerated, no equal-membership duplicates; 12 positive/negative fixture and evidence checks passed. No real browser, Node filesystem/adaptive-cache integration or original Discord thread verification. Gameplay expansion remains highest active priority and assigned to another agent; this batch is separately author-approved. Do not reopen rejected ideas or alter scoring without approval.
+
+## v43 follow-up
+See [v43 decisions and calibration](discord-badge-decisions-v43.md). Collatz, keypad, composite factors, connected ominoes and Semiprime supersession implemented; free-polyomino counting sequence deferred. Prior v42 pending investigations superseded by this decision record. Browser integration remains untested.

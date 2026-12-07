@@ -40,3 +40,6 @@ Juggler, Pentomino, Kaprekar Fixed Point; two contiguous triples, 360 family, tw
 
 ## Next-agent calibration trial (pending approval)
 See [measured Right Angle badge and Automorphic→Trimorphic proposal](docs/next-agent-calibration-trial.md). Both are deliberately unimplemented; use current v38 cache and change recipes only after approval.
+
+## v43 follow-up
+See [v43 decisions and calibration](docs/discord-badge-decisions-v43.md). Collatz, keypad, composite factors, connected ominoes and Semiprime supersession implemented; free-polyomino counting sequence deferred. Prior v42 pending investigations superseded by this decision record. Browser integration remains untested.

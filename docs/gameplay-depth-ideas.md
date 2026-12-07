@@ -39,6 +39,12 @@ Objectives (conditions), achievements (persistent recognition), challenges (rule
 
 Next design work: compare small mechanics for fun, agency, replayability, feasibility and how they fit together; explore achievement and progression structures in parallel. Draft/Contracts and Forge are promising early experiments, not an approved implementation sequence. Calibrate objective difficulty and verify solvability before committing requirements. No runtime implementation authorized by this documentation update.
 
+## First prototype and access/progression discussion (2026-12-06)
+
+Provisional recommendation, not implementation authorization: a minimal five-round Number Draft with three candidates per round and one optional objective, alongside a small initial achievement set. Reuse full existing badge/EP/evidence evaluation; record only accepted outcomes in separate mode state. Missing Digit, Higher or Lower and Contracts are other low-complexity experiments. Test objective difficulty against actual mode odds; curated examples are not production balance.
+
+Access models to compare: everything unlocked; Classic-first achievement gates; short introduction followed by branching progression; basic modes unlocked with advanced content gated; alternative unlock routes; temporary previews; discovery-driven challenges; world progression; unrestricted sandbox/practice separate from adventure. Provisional preference: branching progression plus accessible basic modes, potentially after a short Classic introduction. Avoid mandatory rare natural-roll gates or grind before players can try enjoyable mechanics. Rare discoveries can unlock optional secrets or prestige rewards. Recognize existing saved Classic discoveries where feasible; do not alter Classic odds or records. No final access policy selected.
+
 ## Design goal
 
 RNGdle+ already has a deep system for evaluating numbers — 485 badges as of v40, mathematical witnesses, evidence rendering, EP families and supersession. Its interaction loop is much shallower: roll a number and see what happens. Give players choices about discovering, selecting, manipulating and understanding numbers, rather than adding badges solely to make a random roll more interesting.

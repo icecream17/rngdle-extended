@@ -4,7 +4,9 @@ Living backlog for future chats. Game: rngdle-extended.html. Read current source
 
 See [gameplay depth and interest ideas](docs/gameplay-depth-ideas.md) for the separate mode/progression design discussion and comparison table (not authorization to implement).
 
-## Discord mathematics backlog
+## Discord mathematics backlog (P5 evaluation)
+Review remaining Discord ideas against current v41 inventory; retrieve missing definitions, identify duplicates and assess mathematical/gameplay value before proposing implementation. See [current priority categories](RNGDLE-EVIDENCE-PLAN.md). Original Discord messages have not been retrieved in this pass.
+
 - Betrothed numbers; amicable pair concatenations (220284, 284220), same family as amicable.
 - Centered square and centered cube; square pyramidal numbers (clarify definition).
 - Double factorial; cube-happy numbers; superior highly composite; hyperperfect.

@@ -52,19 +52,20 @@ h2{font-size:18px;margin:26px 0 8px;display:flex;justify-content:space-between;a
 .figurate-layers{display:flex;flex-wrap:wrap;align-items:end;gap:8px;margin:5px 0}.figurate-layers>div{text-align:center;min-width:32px}.figurate-layers>div .evdetail{margin:0}.square-comparisons{align-items:center}
 .strobo-evidence{text-align:center;max-width:100%;margin-top:6px}.strobo-evidence>svg,.strobo-turn{display:block;margin:4px auto}.strobo-turn{width:fit-content;max-width:100%;transform-origin:center;transition:transform 800ms ease-in-out}.strobo-turn.rotated{transform:rotate(180deg)}.strobo-turn svg{display:block}
 @media(prefers-reduced-motion:reduce){.strobo-turn{transition:none}}
+.page-nav,.collection-tools,.roll-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.page-nav button{flex:1;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)}.page-nav button[aria-current="page"]{background:var(--acc);color:var(--accink)}[hidden]{display:none!important}.collection-tools input,.roll-controls select{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}.collection-tools input{flex:1;min-width:140px}.lock:has(.example-link){opacity:1}.lock .t,.lock .ep{opacity:.65}.example-target{outline:2px solid var(--acc);outline-offset:2px}.roll-controls{justify-content:center}.roll-controls .go{margin:0}.roll-again{position:sticky;bottom:8px;text-align:center;z-index:2;pointer-events:none}.roll-again button{pointer-events:auto;margin:0;box-shadow:0 2px 8px #0003}.reveal-in{animation:badge-enter .22s ease-out}@keyframes badge-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.reveal-in{animation:none}}
 </style></head><body><main>
 <h1>RNG<span>dle</span>+</h1>
 <p class="sub">Roll a number from 0 to 999,999. Collect badges in series; only the best badge per series scores. EP = round(100 / chance).</p>
-<div class="stats">
+<nav class="page-nav" aria-label="Game pages"><button data-page="classic" aria-current="page">Classic</button><button data-page="collection">Collection</button><button data-page="lab">Lab</button></nav><section id="page-classic" aria-label="Classic"><div class="stats">
 <div class="stat"><b id="sEp">0</b><small>Total EP</small></div>
 <div class="stat"><b id="sRolls">0</b><small>Rolls</small></div>
 <div class="stat"><b id="sFound">0</b><small>Badges found</small></div></div>
-<div class="roll"><div class="num" id="num">––––––</div><button class="go" id="go">Roll</button></div>
+<div class="roll"><div class="num" id="num">––––––</div><div class="roll-controls"><button class="go" id="go">Roll</button><label>Reveal <select id="revealSpeed"><option value="standard">Standard</option><option value="instant">Instant</option><option value="adaptive">Adaptive</option></select></label><button class="mini" id="skipReveal" hidden>Skip reveal</button></div></div>
 <div class="got" id="got"></div>
-<h2>Collection <span class="tabs"><button data-f="all" class="on">All</button><button data-f="got">Found</button><button data-f="miss">Missing</button></span></h2>
-<div class="got" id="coll"></div>
-<section id="testSection"><h2>Test a number</h2><p class="sub">Preview badges and EP without changing progress.</p><form id="testForm"><input id="testNumber" type="text" inputmode="numeric" pattern="[0-9]{1,6}" maxlength="6" required aria-label="Number from 0 to 999999" placeholder="0–999999"><button class="mini" type="submit">Test</button></form><p id="testStatus" role="status" class="sub"></p><div class="got" id="testResults"></div></section>
-<div class="foot"><button class="mini" id="reset">Reset progress</button>
+<div class="roll-again" id="againWrap" hidden><button class="go" id="again">Roll again</button></div></section><section id="page-collection" aria-label="Collection" hidden><h2>Collection <span class="tabs"><button data-f="all" class="on">All</button><button data-f="got">Found</button><button data-f="miss">Missing</button></span></h2>
+<div class="collection-tools"><span id="collectionCount"></span><input id="badgeSearch" type="search" placeholder="Search badges" aria-label="Search badges"></div><div class="got" id="coll"></div></section>
+<section id="page-lab" aria-label="Lab" hidden><h2>Lab · Test a number</h2><p class="sub">Preview badges and EP without changing progress.</p><form id="testForm"><input id="testNumber" type="text" inputmode="numeric" pattern="[0-9]{1,6}" maxlength="6" required aria-label="Number from 0 to 999999" placeholder="0–999999"><button class="mini" type="submit">Test</button></form><p id="testStatus" role="status" class="sub"></p><div class="got" id="testResults"></div></section>
+<div class="foot"><details><summary>Settings</summary><p>Reset Classic discoveries, rolls and EP.</p><button class="mini" id="reset">Reset progress</button></details>
 <p id="status"></p><div id="pre"></div>
 <p>Made by AI · <a href="https://www.rngdle.com/" target="_blank" rel="noopener">Original RNGdle</a></p></div>
 </main>
@@ -1654,15 +1655,26 @@ function row(b,extra,cls,x,why='',groups=null){
   const e=ep[b.id],t=rarity(chance(b.id));
   return `<div class="b ${cls||''}" style="--col:${tierCol(t)}"><div class="t"><strong><span class="badge-name">${esc(b.name)}</span>${extra||''}</strong><small>${esc(b.desc)}</small></div><div class="ep"><span>${e?(cls==='sup'?'+0':'+'+fmt(e))+' EP':'…'}</span><small>${RNAME[t]} · ${oddsTxt(b.id)}</small></div>${why?'<div class="evdetail coverage-why"><strong>Why:</strong> '+esc(why)+'</div>':''}${x?evidenceHTML(b,x,groups):''}</div>`;
 }
-let filt='all';
+let filt='all',searchText='';
+function showPage(page,write=true){
+ if(!['classic','collection','lab'].includes(page))page='classic';
+ for(const p of ['classic','collection','lab'])$('page-'+p).hidden=p!==page;
+ document.querySelectorAll('.page-nav button').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ if(write&&location.hash!=='#'+page)location.hash=page;
+}
+document.querySelectorAll('.page-nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+window.addEventListener('hashchange',()=>showPage(location.hash.slice(1),false));
+showPage(location.hash.slice(1),false);
+$('badgeSearch').oninput=e=>{searchText=e.target.value.trim().toLowerCase();render()};
 function render(){
   $('sEp').textContent=fmt(st.ep);$('sRolls').textContent=fmt(st.rolls);
-  const got=BADGES.filter(b=>st.found[b.id]).length;$('sFound').textContent=got+' / '+BADGES.length;
+  const got=BADGES.filter(b=>st.found[b.id]).length;$('sFound').textContent=got+' / '+BADGES.length;$('collectionCount').textContent=got+' / '+BADGES.length+' discovered';
+const matches=b=>(filt==='all'||!!st.found[b.id]===(filt==='got'))&&(!searchText||[b.name,b.desc,b.fam].some(t=>t.toLowerCase().includes(searchText)));
   const fams={};for(const b of BADGES)(fams[b.fam]=fams[b.fam]||[]).push(b);
-  const groups=Object.values(fams).map(g=>g.slice().sort((a,b)=>ep[a.id]-ep[b.id])).filter(g=>filt==='all'||g.some(b=>!!st.found[b.id]===(filt==='got')));
+  const groups=Object.values(fams).map(g=>g.slice().sort((a,b)=>ep[a.id]-ep[b.id])).filter(g=>g.some(matches));
   groups.sort((a,b)=>ep[a[0].id]-ep[b[0].id]);
   $('coll').innerHTML=groups.map(g=>{const f=g.filter(b=>st.found[b.id]),multi=g.length>1;
-    const list=g.filter(b=>filt==='all'||!!st.found[b.id]===(filt==='got'));
+    const list=g.filter(matches);
     return (multi?`<div class="ser">${esc(g[0].fam)} series · ${f.length}/${g.length}</div>`:'')+list.map(b=>row(b,st.found[b.id]?` <small>×${st.found[b.id]}</small>`:'',st.found[b.id]?'':'lock')).join('')}).join('')||'<p class="sub">Nothing here.</p>';
 }
 let busy=false,ready=false,rollTimer=null;

@@ -1,5 +1,16 @@
 # Pending evidence and scoring suggestions
 Live backlog, plus explicitly labeled rejected/deferred ideas. Current priority (2026-12-06): gameplay expansion/design, superseding the earlier general gameplay hold. Explore achievements, minigames, chapters and progression/adventure without committing to one overall structure. Only obvious, very small, low-risk existing tasks may precede this work. Required release validation and held/rejected decisions remain in force. See latest section and [rank-cache release guide](docs/rank-cache-release.md). Historical [implication review](RNGDLE-SUPERSESSION-REVIEW-2026-11-30.md) remains unchanged. Preserve uniform default, missing-vowel and base-palindrome presentation; no prime-permutation redesign.
+## Current priority categories (2026-12-06)
+
+- P0 — Critical bugs, correctness and save integrity; address as necessary.
+- P1 — Gameplay expansion and progression: highest active development priority. Explore achievements, minigames, chapters and adventure; no overarching structure selected.
+- P2 — Evaluate current layout, UI and overall game design, including navigation, hierarchy, mobile/desktop usability, accessibility and how new activities fit. Evaluation first, not blanket redesign authorization.
+- P3 — Mathematical evidence, explanations and presentation; retain existing decisions.
+- P4 — Minor visual refinements and supersession review; retain existing accepted/held/rejected decisions.
+- P5 — Evaluate remaining RNGdle Discord ideas, including retrieving missing definitions, deduplication against current badges, mathematical interest, feasibility, witness quality and potential gameplay uses. Review only; no automatic implementation.
+
+This consolidates historical numbering (older P1 validation references are historical). Required calibration, release verification and regression testing are cross-cutting obligations, not optional competing priorities. Obvious tiny low-risk tasks may precede P1; held/rejected proposals remain held/rejected. P2/P5 placement is a provisional editorial decision pending author feedback.
+
 ## v41 — independent changing-step badges
 v41: author approved independent Acceleration (`ladder`) and Deceleration (`ladderdown`) families: opposite nonzero second differences require distinct witnesses. Predicates and counts unchanged (13,830 and 2,977); 16,782 candidate rolls, 35 changed totals, 33,564 reference/cycle checks, 198,648 strict checks. Exact calibrated release on main, CUTS=[3457,12074,23173,48006,82324,349772,25600767], cap and 100 Transcendant unchanged. [Report](docs/rank-release-v41-9dfa3c4a9ec1.json). Browser/Node integration untested. Gameplay expansion remains highest active priority.
 

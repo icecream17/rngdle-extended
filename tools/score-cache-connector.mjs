@@ -69,3 +69,27 @@ export function makePatchedScoreManifest(m,oldRank,newRank,oldBaseline,newBaseli
  const next={format:'score-manifest-v1',repository:m.repository,version:newRank.version,rankRef:newRank.ref,sourceHash:newRank.sourceHash,summaryHash:newRank.summaryHash,N:m.N,shards,bytes,max,checks:newBaseline.checks,strictChecks:newBaseline.strictChecks,strictSubsetChecks:newBaseline.strictSubsetChecks,cycleChecks:newBaseline.cycleChecks,proof:{mode:'graph-delta',baseManifestRef:m.manifestRef??null,reviewHash,changedScores:changes.length}};
  return verifyScoreManifestBinding(next,newRank);
 }
+
+// Persist the small manifest after the new rank cache is immutable. A pointer becomes usable
+// only when it is staged alongside the matching rank manifest and checked at the final head.
+export async function persistConnectorScoreManifest(tools,m,rank,branch){
+ verifyScoreManifestBinding(m,rank);
+ if(!branch||branch==='main'||'manifestRef' in m)throw Error('Expected new cache manifest on a separate branch');
+ const content=JSON.stringify(m,null,2)+'\n',ref=(await tools.mcp__GitHub__create_file({repository_full_name:m.repository,branch,path:'score-manifest.json',content,message:'Seal verified score-cache manifest'})).result.commit_sha;
+ const actual=await scoreFetch(tools,m.repository,'score-manifest.json',ref);
+ if(rankDigest(JSON.stringify(actual))!==rankDigest(JSON.stringify(m)))throw Error('Persisted score manifest mismatch');
+ return {...m,manifestRef:ref};
+}
+export async function stageConnectorScorePointer(tools,pointer,rank,releaseBranch){
+ if(!releaseBranch?.startsWith('calibration/release-'))throw Error('Score pointer must be staged on the rank release branch');
+ verifyScoreManifestBinding(pointer,rank);
+ const repo=rank.repository,{manifestRef,...body}=pointer;
+ if(!scoreRefOK(manifestRef)||rankDigest(JSON.stringify(await scoreFetch(tools,repo,'score-manifest.json',manifestRef)))!==rankDigest(JSON.stringify(body)))throw Error('Pinned new score manifest mismatch');
+ const stagedRank=await scoreFetch(tools,repo,'docs/rank-cache-current.json',releaseBranch);
+ if(rankDigest(JSON.stringify(stagedRank))!==rankDigest(JSON.stringify(rank)))throw Error('Staged rank pointer mismatch');
+ const path='docs/score-cache-current.json',content=JSON.stringify(pointer,null,2)+'\n';
+ // v46 established this file on main. If the file is missing, fail closed rather than guess.
+ const old=(await tools.mcp__GitHub__fetch_file({repository_full_name:repo,path,ref:releaseBranch})).result;
+ const head=(await tools.mcp__GitHub__update_file({repository_full_name:repo,branch:releaseBranch,path,sha:old.sha,content,message:'Stage matching exact roll-to-EP score cache'})).result.commit_sha;
+ await loadConnectorScoreManifest(tools,rank,head);return head;
+}

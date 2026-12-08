@@ -1412,7 +1412,7 @@ function badgeDetail(b,x){
 
 
 
- if(id==='juggler'||id==='perpetualmotion'){line('Landing beats (mod '+L+'): '+jugglingLandings(x).join(', '));line('Absolute landings: '+x.d.map((v,i)=>i+v).join(', '));line('Balls: ('+x.d.join(' + ')+') / '+L+' = '+sum/L);if(id==='perpetualmotion'){const p=jugglingLandings(x),orbit=[0];let i=p[0];while(i!==0){orbit.push(i);i=p[i]}orbit.push(0);line('Cycle: '+orbit.join(' → '))}}
+ if(id==='juggler'||id==='perpetualmotion'){line('Landing beats (mod '+L+'): '+jugglingLandings(x).join(', '));line('Absolute landings: '+x.d.map((v,i)=>i+v).join(', '));line('Balls: ('+x.d.join(' + ')+') / '+L+' = '+sum/L);if(id==='perpetualmotion'){const P=x.L%2?2*x.L:x.L,p=Array.from({length:P},(_,i)=>(i+x.d[i%x.L])%P),orbit=[0];let i=p[0];while(i!==0){orbit.push(i);i=p[i]}orbit.push(0);line('Two-handed cycle (mod '+P+'): '+orbit.join(' → '))}}
  if(id==='pentomino')line('Five edge-connected filled cells');
 
  if(id==='primesum')line('Sum of the first '+primeSumIndex.get(n)+' primes');
@@ -1687,24 +1687,25 @@ function stopTimer(){if(rollTimer!==null)clearTimeout(rollTimer);rollTimer=null}
 function later(fn,ms){rollTimer=setTimeout(()=>{rollTimer=null;fn()},ms)}
 function finishReveal(){
  stopTimer();if(!pending)return;
- $('num').textContent=pending.n;$('got').innerHTML=pending.result.html;pending=null;busy=false;
+ $('num').textContent=pending.n;$('got').innerHTML=pending.result.html;let tier=0;while(cuts&&tier<cuts.length&&pending.result.total>cuts[tier])tier++;const color=tier===7?'#ffb6bb':tier===0?'#888888':tierCol(RC[tier]);$('num').style.background='radial-gradient(ellipse,'+color+'44,transparent 75%)';pending=null;busy=false;
  $('go').disabled=!ready;$('again').disabled=!ready;$('skipReveal').hidden=true;$('againWrap').hidden=false;
 }
 function roll(){
  if(busy||!ready)return;
- busy=true;$('go').disabled=true;$('again').disabled=true;$('againWrap').hidden=true;$('got').innerHTML='';
+ busy=true;$('num').style.background='';$('go').disabled=true;$('again').disabled=true;$('againWrap').hidden=true;$('got').innerHTML='';
  const n=Math.floor(Math.random()*N),result=rollPreview(n,true);
  st.rolls++;st.ep+=result.total;save();render();
  pending={n,result};
  const mode=$('revealSpeed').value;
  if(mode==='instant'||reduced()||(mode==='adaptive'&&!result.fresh&&(!cuts||result.total<=cuts[4]))){finishReveal();return}
  $('skipReveal').hidden=false;
- let tick=0;
+ let tick=0;const target=String(n).padStart(6,'0');
  function animate(){
   if(!pending)return;
-  // Cosmetic sequence, independent of the single random draw.
-  $('num').textContent=String((n+7919*(12-tick))%N).padStart(6,'0');
-  if(++tick<12)later(animate,55);else reveal(n,mode);
+  const locked=Math.min(6,Math.floor(tick/9)),prefix=target.slice(0,locked).replace(/^0+/,'');
+  const bytes=new Uint8Array(6-locked);if(bytes.length)crypto.getRandomValues(bytes);
+  $('num').textContent=prefix+[...bytes].map(v=>v%10).join('')||'0';
+  if(++tick<=54)later(animate,80);else reveal(n,mode);
  }
  animate();
 }
@@ -1734,13 +1735,13 @@ function reveal(n,mode){
  $('num').textContent=n;
  const temp=document.createElement('div');temp.innerHTML=pending.result.html;
  const nodes=[...temp.children],badges=nodes.filter(el=>el.classList.contains('badge-group')||el.classList.contains('covered'));
- let i=0;
+ badges.reverse();let i=0;
  function next(){
   if(!pending)return;
   if(i>=badges.length){later(finishReveal,180);return}
-  const el=badges[i++];el.classList.add('reveal-in');$('got').append(el);
+  const el=badges[i++];el.classList.add('reveal-in');$('got').prepend(el);
   const fresh=!!el.querySelector('.new');
-  later(next,mode==='adaptive'&&!fresh?35:fresh?260:100);
+  later(next,mode==='adaptive'&&!fresh?80:fresh?420:220);
  }
  next();
 }
@@ -1757,7 +1758,7 @@ $('coll').onclick=e=>{const b=e.target.closest('[data-example]');if(b)analyzeExa
 function analyzeNumber(){const t=$('testNumber').value.trim();if(!ready){$('testStatus').textContent='Odds are still calculating.';return}if(!/^\d{1,6}$/.test(t)){ $('testStatus').textContent='Enter an integer from 0 to 999999.';return}const n=Number(t);$('testStatus').textContent='Preview of '+n+' · progress unchanged';$('testResults').innerHTML=rollPreview(n).html}
 $('testForm').onsubmit=e=>{e.preventDefault();analyzeNumber()};
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll('.tabs button').forEach(y=>y.classList.toggle('on',y===b));render()});
-$('reset').onclick=()=>{if(confirm('Reset all progress?')){stopTimer();pending=null;busy=false;$('skipReveal').hidden=true;$('againWrap').hidden=true;$('go').disabled=!ready;st={rolls:0,ep:0,found:{}};save();$('got').innerHTML='';$('num').textContent='–';render()}};
+$('reset').onclick=()=>{if(confirm('Reset all progress?')){stopTimer();pending=null;busy=false;$('skipReveal').hidden=true;$('againWrap').hidden=true;$('go').disabled=!ready;st={rolls:0,ep:0,found:{}};save();$('got').innerHTML='';$('num').textContent='–';$('num').style.background='';render()}};
 // Fill in anything missing from PRECALC / CUTS (one-time, cached).
 const missing=BADGES.filter(b=>!(b.id in counts)),needCuts=!cuts||missing.length>0;
 render();

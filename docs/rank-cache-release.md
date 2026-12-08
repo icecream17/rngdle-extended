@@ -6,6 +6,8 @@
 
 ## Established baseline — use this first
 
+A complete optional roll-to-EP cache is established for v46. Use [score-cache-workflow.md](score-cache-workflow.md) for the reviewed graph-only fast path and current score manifest; the older histogram-only examples below remain correct fallback routes. Do not create a dense all-membership cache for AI use.
+
 Current source/version and exact incremental cache are defined by the current manifest, not historical examples. The v37 baseline statistics below are historical initialization details; see the [AI-sized cache strategy](rank-change-recipes.md#ai-sized-cache-strategy-2026-12-08) for current performance direction.
 
 Read [rank-cache-current.json](rank-cache-current.json) for the pinned source and complete cache. The manifest names a commit on a separate cache branch, exact source and cache paths, content hashes, connector blob IDs, counts of validations and cutoffs. Historical v37 initial baseline: 483 badges, 1,000,000 rolls, 114,297 distinct EP scores, 10,001 high-score identities (floor 348,692), 642,062 bytes of JSON, all seven cutoffs and all 100 Transcendant scores unchanged. Two separate exhaustive indexed passes (rank-window then complete histogram) each evaluated every predicate on every roll, verified 483 counts, 1,013 sampled reference comparisons, 4,721,462 strict source-hit checks, 2,200 edge/chunk subset checks (220 distinct strict edges in ten chunks), and 1,000,000 active graphs for cycles. Full histogram projected into every prior rank window matched byte for byte. No raw per-roll score array or all-badge membership array is stored here.

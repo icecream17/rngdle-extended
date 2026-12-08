@@ -53,10 +53,11 @@ h2{font-size:18px;margin:26px 0 8px;display:flex;justify-content:space-between;a
 .strobo-evidence{text-align:center;max-width:100%;margin-top:6px}.strobo-evidence>svg,.strobo-turn{display:block;margin:4px auto}.strobo-turn{width:fit-content;max-width:100%;transform-origin:center;transition:transform 800ms ease-in-out}.strobo-turn.rotated{transform:rotate(180deg)}.strobo-turn svg{display:block}
 @media(prefers-reduced-motion:reduce){.strobo-turn{transition:none}}
 .page-nav,.collection-tools,.roll-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.page-nav button{flex:1;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)}.page-nav button[aria-current="page"]{background:var(--acc);color:var(--accink)}[hidden]{display:none!important}.collection-tools input,.roll-controls select{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}.collection-tools input{flex:1;min-width:140px}.lock:has(.example-link){opacity:1}.lock .t,.lock .ep{opacity:.65}.example-target{outline:2px solid var(--acc);outline-offset:2px}.roll-controls{justify-content:center}.roll-controls .go{margin:0}.roll-again{position:sticky;bottom:8px;text-align:center;z-index:2;pointer-events:none}.roll-again button{pointer-events:auto;margin:0;box-shadow:0 2px 8px #0003}.reveal-in{animation:badge-enter .22s ease-out}@keyframes badge-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.reveal-in{animation:none}}
+.achievement-toast{position:fixed;right:12px;bottom:12px;max-width:min(320px,90vw);background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:4px solid #d4a047;border-radius:10px;padding:14px;z-index:20;box-shadow:0 4px 20px #0004;pointer-events:none}.puzzle-digits{text-align:center;font:bold 32px monospace;margin:20px 0}.puzzle-keys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.puzzle-keys button{padding:12px}.achievement-row{padding:12px;border-bottom:1px solid var(--line)}.achievement-row small{display:block;color:var(--mut)}
 </style></head><body><main>
 <h1>RNG<span>dle</span>+</h1>
 <p class="sub">Roll a number from 0 to 999,999. Collect badges in series; only the best badge per series scores. EP = round(100 / chance).</p>
-<nav class="page-nav" aria-label="Game pages"><button data-page="classic" aria-current="page">Classic</button><button data-page="collection">Collection</button><button data-page="lab">Lab</button></nav><section id="page-classic" aria-label="Classic"><div class="stats">
+<nav class="page-nav" aria-label="Game pages"><button data-page="classic" aria-current="page">Classic</button><button data-page="collection">Collection</button><button data-page="lab">Lab</button><button data-page="games">Games</button><button data-page="achievements">Achievements</button></nav><section id="page-classic" aria-label="Classic"><div class="stats">
 <div class="stat"><b id="sEp">0</b><small>Total EP</small></div>
 <div class="stat"><b id="sRolls">0</b><small>Rolls</small></div>
 <div class="stat"><b id="sFound">0</b><small>Badges found</small></div></div>
@@ -64,8 +65,8 @@ h2{font-size:18px;margin:26px 0 8px;display:flex;justify-content:space-between;a
 <div class="got" id="got"></div>
 <div class="roll-again" id="againWrap" hidden><button class="go" id="again">Roll again</button></div></section><section id="page-collection" aria-label="Collection" hidden><h2>Collection <span class="tabs"><button data-f="all" class="on">All</button><button data-f="got">Found</button><button data-f="miss">Missing</button></span></h2>
 <div class="collection-tools"><span id="collectionCount"></span><input id="badgeSearch" type="search" placeholder="Search badges" aria-label="Search badges"></div><div class="got" id="coll"></div></section>
-<section id="page-lab" aria-label="Lab" hidden><h2>Lab · Test a number</h2><p class="sub">Preview badges and EP without changing progress.</p><form id="testForm"><input id="testNumber" type="text" inputmode="numeric" pattern="[0-9]{1,6}" maxlength="6" required aria-label="Number from 0 to 999999" placeholder="0–999999"><button class="mini" type="submit">Test</button></form><p id="testStatus" role="status" class="sub"></p><div class="got" id="testResults"></div></section>
-<div class="foot"><details><summary>Settings</summary><p>Reset Classic discoveries, rolls and EP.</p><button class="mini" id="reset">Reset progress</button></details>
+<section id="page-games" hidden><h2>Missing Digit</h2><p class="sub">Fill the missing digit to earn the target badge. Any valid answer counts. Classic progress is unchanged.</p><p id="puzzleStats"></p><h3 id="puzzleTarget"></h3><div class="puzzle-digits" id="puzzleDigits"></div><div class="puzzle-keys" id="puzzleKeys"></div><p id="puzzleFeedback" role="status"></p><button class="mini" id="puzzleNext">New puzzle</button> <button class="mini" id="puzzleReveal">Show answer</button></section><section id="page-achievements" hidden><h2>Achievements</h2><div id="achievementList"></div></section><div id="achievementToast" class="achievement-toast" role="status" hidden></div><section id="page-lab" aria-label="Lab" hidden><h2>Lab · Test a number</h2><p class="sub">Preview badges and EP without changing progress.</p><form id="testForm"><input id="testNumber" type="text" inputmode="numeric" pattern="[0-9]{1,6}" maxlength="6" required aria-label="Number from 0 to 999999" placeholder="0–999999"><button class="mini" type="submit">Test</button></form><p id="testStatus" role="status" class="sub"></p><div class="got" id="testResults"></div></section>
+<div class="foot"><details><summary>Settings</summary><p>Reset Classic discoveries, rolls, EP, achievements and puzzle progress.</p><button class="mini" id="reset">Reset progress</button></details>
 <p id="status"></p><div id="pre"></div>
 <p>Made by AI · <a href="https://www.rngdle.com/" target="_blank" rel="noopener">Original RNGdle</a></p></div>
 </main>
@@ -1659,8 +1660,8 @@ function row(b,extra,cls,x,why='',groups=null,example=false){
 }
 let filt='all',searchText='';
 function showPage(page,write=true){
- if(!['classic','collection','lab'].includes(page))page='classic';
- for(const p of ['classic','collection','lab'])$('page-'+p).hidden=p!==page;
+ if(!['classic','collection','lab','games','achievements'].includes(page))page='classic';
+ for(const p of ['classic','collection','lab','games','achievements'])$('page-'+p).hidden=p!==page;
  document.querySelectorAll('.page-nav button').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  if(write&&location.hash!=='#'+page)location.hash=page;
 }
@@ -1687,14 +1688,14 @@ function stopTimer(){if(rollTimer!==null)clearTimeout(rollTimer);rollTimer=null}
 function later(fn,ms){rollTimer=setTimeout(()=>{rollTimer=null;fn()},ms)}
 function finishReveal(){
  stopTimer();if(!pending)return;
- $('num').textContent=pending.n;$('got').innerHTML=pending.result.html;let tier=0;while(cuts&&tier<cuts.length&&pending.result.total>cuts[tier])tier++;const color=tier===7?'#ffb6bb':tier===0?'#888888':tierCol(RC[tier]);$('num').style.background='radial-gradient(ellipse,'+color+'44,transparent 75%)';pending=null;busy=false;
+ $('num').textContent=pending.n;$('got').innerHTML=pending.result.html;let tier=0;while(cuts&&tier<cuts.length&&pending.result.total>cuts[tier])tier++;const color=tier===7?'#ffb6bb':tier===0?'#888888':tierCol(RC[tier]);$('num').style.background='radial-gradient(ellipse,'+color+'44,transparent 75%)';pending=null;busy=false;flushAchievements();
  $('go').disabled=!ready;$('again').disabled=!ready;$('skipReveal').hidden=true;$('againWrap').hidden=false;
 }
 function roll(){
  if(busy||!ready)return;
  busy=true;$('num').style.background='';$('go').disabled=true;$('again').disabled=true;$('againWrap').hidden=true;$('got').innerHTML='';
  const n=Math.floor(Math.random()*N),result=rollPreview(n,true);
- st.rolls++;st.ep+=result.total;save();render();
+ st.rolls++;st.ep+=result.total;save();let tier=0;while(cuts&&tier<cuts.length&&result.total>cuts[tier])tier++;checkAchievements(cuts?tier:-1,true);render();
  pending={n,result};
  const mode=$('revealSpeed').value;
  if(mode==='instant'||reduced()||(mode==='adaptive'&&!result.fresh&&(!cuts||result.total<=cuts[4]))){finishReveal();return}
@@ -1758,9 +1759,30 @@ $('coll').onclick=e=>{const b=e.target.closest('[data-example]');if(b)analyzeExa
 function analyzeNumber(){const t=$('testNumber').value.trim();if(!ready){$('testStatus').textContent='Odds are still calculating.';return}if(!/^\d{1,6}$/.test(t)){ $('testStatus').textContent='Enter an integer from 0 to 999999.';return}const n=Number(t);$('testStatus').textContent='Preview of '+n+' · progress unchanged';$('testResults').innerHTML=rollPreview(n).html}
 $('testForm').onsubmit=e=>{e.preventDefault();analyzeNumber()};
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll('.tabs button').forEach(y=>y.classList.toggle('on',y===b));render()});
-$('reset').onclick=()=>{if(confirm('Reset all progress?')){stopTimer();pending=null;busy=false;$('skipReveal').hidden=true;$('againWrap').hidden=true;$('go').disabled=!ready;st={rolls:0,ep:0,found:{}};save();$('got').innerHTML='';$('num').textContent='–';$('num').style.background='';render()}};
+$('reset').onclick=()=>{if(confirm('Reset all progress?')){stopTimer();pending=null;busy=false;$('skipReveal').hidden=true;$('againWrap').hidden=true;$('go').disabled=!ready;st={rolls:0,ep:0,found:{}};activity={earned:{},solved:0,perfect:0,attempted:0};queue.length=0;if(toastTimer!==null)clearTimeout(toastTimer);toastBusy=false;$('achievementToast').hidden=true;saveActivity();renderAchievements();newPuzzle();save();$('got').innerHTML='';$('num').textContent='–';$('num').style.background='';render()}};
 // Fill in anything missing from PRECALC / CUTS (one-time, cached).
 const missing=BADGES.filter(b=>!(b.id in counts)),needCuts=!cuts||missing.length>0;
+const extraKey=KEY+'-activities';
+let activity={earned:{},solved:0,perfect:0,attempted:0};
+try{const v=JSON.parse(localStorage.getItem(extraKey)||'null');if(v&&typeof v==='object'){for(const k of ['solved','perfect','attempted'])if(natural(v[k]))activity[k]=v[k];if(record(v.earned))activity.earned=v.earned}}catch(e){}
+const achievements=[['first','First Roll','Roll once',()=>st.rolls>=1],['fifty','First Fifty','Discover 50 badges',()=>Object.keys(st.found).length>=50],['hundred','Centurion','Discover 100 badges',()=>Object.keys(st.found).length>=100],['half','Halfway There','Discover half the badges',()=>Object.keys(st.found).length>=Math.ceil(BADGES.length/2)],...RN.map((n,i)=>['tier'+i,n+' Roll','Roll a '+n+' number',()=>false,i===7]),['solution','First Solution','Solve a Missing Digit puzzle',()=>activity.solved>=1],['pattern','Pattern Recognition','Solve 10 puzzles',()=>activity.solved>=10],['flawless','Flawless','Solve 5 puzzles on the first try',()=>activity.perfect>=5],['explorer','Explorer','Roll and solve a puzzle',()=>st.rolls>0&&activity.solved>0]];
+const queue=[];let toastBusy=false,toastTimer=null;
+function saveActivity(){try{localStorage.setItem(extraKey,JSON.stringify(activity))}catch(e){}}
+function renderAchievements(){$('achievementList').innerHTML=achievements.filter(a=>!a[4]||activity.earned[a[0]]).map(a=>'<div class="achievement-row">'+(activity.earned[a[0]]?'🏆 ':'○ ')+esc(a[1])+'<small>'+esc(a[2])+'</small></div>').join('')}
+function checkAchievements(tier=-1,defer=false,silent=false){for(const a of achievements)if(!activity.earned[a[0]]&&(a[3]()||a[0]==='tier'+tier)){activity.earned[a[0]]=true;if(!silent)queue.push(a[1])}saveActivity();if(!defer){renderAchievements();if(!busy)flushAchievements()}}
+function flushAchievements(){renderAchievements();if(toastBusy||!queue.length||busy)return;toastBusy=true;$('achievementToast').hidden=false;$('achievementToast').textContent='🏆 Achievement unlocked · '+queue.shift();toastTimer=setTimeout(()=>{$('achievementToast').hidden=true;toastBusy=false;toastTimer=null;flushAchievements()},3000)}
+let puzzle=null;
+const puzzleIds=['pal','div3','div7','div11','sqdig','pow2','fib','tri','strobo','norepeats'];
+function puzzleStats(){$('puzzleStats').textContent='Solved: '+activity.solved+' · First try: '+activity.perfect}
+function newPuzzle(){
+ const candidates=BADGES.filter(b=>puzzleIds.includes(b.id));let p=null;
+ for(let tries=0;tries<500&&!p;tries++){const n=100+Math.floor(Math.random()*999900),x=ctx(n),hits=candidates.filter(b=>b.fn(x));if(!hits.length)continue;const b=hits[Math.floor(Math.random()*hits.length)],str=String(n),pos=Math.floor(Math.random()*str.length),answers=[];for(let d=0;d<10;d++)if((pos!==0||d!==0)&&b.fn(ctx(Number(str.slice(0,pos)+d+str.slice(pos+1)))))answers.push(d);if(answers.length>0&&answers.length<10)p={b,str,pos,answers,tries:0,done:false}}
+ if(!p){const b=BADGES.find(b=>b.id==='pal');p={b,str:'123321',pos:4,answers:[2],tries:0,done:false}}
+ puzzle=p;$('puzzleTarget').textContent=p.b.name+' — '+p.b.desc;$('puzzleDigits').textContent=p.str.slice(0,p.pos)+'?'+p.str.slice(p.pos+1);$('puzzleFeedback').textContent='';$('puzzleKeys').innerHTML=Array.from({length:10},(_,d)=>'<button class="mini" data-digit="'+d+'">'+d+'</button>').join('');puzzleStats()
+}
+$('puzzleKeys').onclick=e=>{const key=e.target.closest('[data-digit]');if(!key||!puzzle||puzzle.done)return;const d=Number(key.dataset.digit);puzzle.tries++;if(!puzzle.answers.includes(d)){$('puzzleFeedback').textContent='Not quite. Try another digit.';return}puzzle.done=true;activity.solved++;activity.attempted++;if(puzzle.tries===1)activity.perfect++;$('puzzleDigits').textContent=puzzle.str.slice(0,puzzle.pos)+d+puzzle.str.slice(puzzle.pos+1);$('puzzleFeedback').textContent='Correct! Valid digits: '+puzzle.answers.join(', ');puzzleStats();checkAchievements()};
+$('puzzleNext').onclick=newPuzzle;$('puzzleReveal').onclick=()=>{if(!puzzle||puzzle.done)return;puzzle.done=true;activity.attempted++;saveActivity();$('puzzleFeedback').textContent='Valid digits: '+puzzle.answers.join(', ');puzzleStats()};
+checkAchievements(-1,false,true);newPuzzle();
 render();
 if(!missing.length&&DEFER_ROLL_CALIBRATION){ready=true;$('go').disabled=false;$('status').textContent='Roll rarity temporarily unavailable: scoring calibration pending. Badge odds and EP are available.'}else if(!missing.length&&!needCuts){ready=true}else{
   $('go').disabled=true;const c=Object.create(null),out=new Float64Array(N);let n=0,phase=1;const CH=20000;

@@ -8,6 +8,17 @@ export function gameFromSource(html){
  if(start<0||end<0)throw Error('Missing calibration markers');
  const game=new Function(html.slice(start,end)+'\nreturn {N,BADGES,ctx,PRECALC,CUTS,epOf,score,singleDigitCap,cappedTotal,cutsOf,familyPrecedes,SUPERSEDES,CONDITIONAL_SUPERSEDES,WITNESS_SUPERSEDES};')();return {...game,sourceHash:rankDigest(html)};
 }
+// Explicitly reviewed graph-only path: initialize the unchanged mathematical helpers once.
+// Caller must prove the shared prefix never depends on rule-local declarations, and that
+// both rule initializers only read shared data (no mutation of membership or helper tables).
+export function graphGamePairFromSource(baseHtml,targetHtml){
+ const parts=html=>{const start=html.indexOf('//=== BADGES_START'),split=html.indexOf('const rarity=',start),end=html.indexOf('const CALC_VERSION',split);if(start<0||split<0||end<0)throw Error('Missing shared initialization markers');return [html.slice(start,split),html.slice(split,end)]};
+ const [prefix,old]=parts(baseHtml),[other,next]=parts(targetHtml);if(prefix!==other)throw Error('Cannot share changed game initialization');
+ const scope=s=>'(()=>{'+s+'\nreturn {N,BADGES,ctx,PRECALC,CUTS,epOf,score,singleDigitCap,cappedTotal,cutsOf,familyPrecedes,SUPERSEDES,CONDITIONAL_SUPERSEDES,WITNESS_SUPERSEDES};})()';
+ const games=new Function(prefix+'\nreturn ['+scope(old)+','+scope(next)+'];')();
+ return games.map((g,i)=>({...g,sourceHash:rankDigest(i?targetHtml:baseHtml)}));
+}
+
 export function walkRankChunk(game,sourceIdentity,from,to,visit,{verifyAll=false}={}){
  if(typeof sourceIdentity!=='string'||!sourceIdentity||!Number.isInteger(from)||!Number.isInteger(to)||from<0||to>game.N||to<=from)throw Error('Invalid chunk');
  const len=to-from,bits=new Map(game.BADGES.map(b=>[b.id,new Uint8Array(Math.ceil(len/8))])),counts=Object.fromEntries(game.BADGES.map(b=>[b.id,0]));

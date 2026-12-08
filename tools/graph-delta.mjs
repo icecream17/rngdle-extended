@@ -7,7 +7,7 @@ import {decodeScoreShard,patchScoreShard} from './score-shards.mjs';
 const payoutKey=e=>JSON.stringify([e.a,e.b,e.kind,e.test?String(e.test):'']);
 function payoutEdges(g){return Object.entries(g.SUPERSEDES).flatMap(([a,bs])=>bs.map(b=>({a,b,kind:'strict'}))).concat(g.CONDITIONAL_SUPERSEDES.map(([a,b])=>({a,b,kind:'conditional'})),g.WITNESS_SUPERSEDES.map(([a,b,test])=>({a,b,kind:'witness',test})))}
 export function prepareGraphDelta(baseHtml,targetHtml,baseline,review){
- const p=rankSourceSections(baseHtml),q=rankSourceSections(targetHtml),plan=prepareRankUpdate(baseHtml,targetHtml,baseline,review);
+ const p=rankSourceSections(baseHtml),q=rankSourceSections(targetHtml),plan=prepareRankUpdate(baseHtml,targetHtml,baseline,review,{shareInitialization:review.reviewSharedInitialization===true});
  if(!plan.sharedQualifications||plan.epChanged.length||plan.oldIds.length||plan.newIds.length||!['helper','declaration','epPolicy','core','capPolicy','policy'].every(k=>p[k]===q[k])||!review.reviewGraph||!review.reviewWitnessDependencies)throw Error('Graph-only delta requires unchanged qualifications/EP/families/core/policies and reviewed witness dependencies');
  const {old,next}=plan,ep=Object.fromEntries(old.BADGES.map(b=>[b.id,old.epOf(baseline.counts,b.id)]));
  if(old.BADGES.some(b=>!Number.isSafeInteger(ep[b.id])||ep[b.id]<0||next.epOf(baseline.counts,b.id)!==ep[b.id]))throw Error('Graph-only EP mismatch');

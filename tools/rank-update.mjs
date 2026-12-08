@@ -1,7 +1,7 @@
 // Connector-friendly reviewed incremental calibration using a complete exact rank baseline.
 // All expensive arrays are local to the invocation; persist only compact summaries.
 import {rankDigest} from './rank-identity.mjs';
-import {gameFromSource} from './rank-bootstrap.mjs';
+import {gameFromSource,graphGamePairFromSource} from './rank-bootstrap.mjs';
 import {graphOf,indexedScorer} from './calibration-core.mjs';
 import {updateRankSummary,accumulatorForSummary} from './rank-cache.mjs';
 
@@ -22,9 +22,11 @@ function validCounts(counts,g){
 }
 function sameCounts(a,b){return Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>a[k]===b[k])}
 function sameArray(a,b){return JSON.stringify(a)===JSON.stringify(b)}
-export function prepareRankUpdate(baseHtml,targetHtml,baseline,review){
+export function prepareRankUpdate(baseHtml,targetHtml,baseline,review,{shareInitialization=false}={}){
  if(!review||review.base!==baseline.sourceIdentity||typeof review.target!=='string'||!review.target||!Array.isArray(review.changed)||review.changed.some(id=>typeof id!=='string'))throw Error('Review must bind baseline and target source identities and changed IDs');
- const old=gameFromSource(baseHtml),next=gameFromSource(targetHtml),p=rankSourceSections(baseHtml),q=rankSourceSections(targetHtml);
+ const p=rankSourceSections(baseHtml),q=rankSourceSections(targetHtml);
+ if(shareInitialization&&(!review.reviewGraph||!review.reviewWitnessDependencies||!review.reviewSharedInitialization||review.changed.length||p.helper!==q.helper||p.declaration!==q.declaration))throw Error('Shared initialization requires explicit graph and dependency review');
+ const [old,next]=shareInitialization?graphGamePairFromSource(baseHtml,targetHtml):[gameFromSource(baseHtml),gameFromSource(targetHtml)];
  if(old.N!==next.N||old.N!==baseline.N||p.core!==q.core)throw Error('Universe or scoring core changed: full rebuild required');
  const standardCap='(n,total,cap)=>n<2?Math.min(total,cap):total';
  if(String(old.cappedTotal).replace(/\s/g,'')!==standardCap||String(next.cappedTotal).replace(/\s/g,'')!==standardCap)throw Error('Unsupported cap application; update candidate proof and scorer before incremental use');
@@ -81,7 +83,7 @@ export function prepareRankUpdate(baseHtml,targetHtml,baseline,review){
  }
  // Validate new/possibly invalid strict edges globally, including source-only rolls.
  for(const e of curr)if(e.kind==='strict'&&(!pm.has(key(e))||changed.has(e.a)||changed.has(e.b)))strict.push(e);
- const reviewHash=rankDigest(JSON.stringify({schema:'rank-review-v3',base:old.sourceHash,target:next.sourceHash,summary:baseline.summaryHash,changed:[...changed].sort(),qualifications:!!review.reviewQualifications,helpers:!!review.reviewHelpers,graph:!!review.reviewGraph,witnessDependencies:!!review.reviewWitnessDependencies,rankPolicy:!!review.reviewRankPolicy,capPolicy:!!review.reviewCapPolicy,epPolicy:!!review.reviewEPPolicy}));
+ const reviewHash=rankDigest(JSON.stringify({schema:'rank-review-v3',base:old.sourceHash,target:next.sourceHash,summary:baseline.summaryHash,changed:[...changed].sort(),qualifications:!!review.reviewQualifications,helpers:!!review.reviewHelpers,graph:!!review.reviewGraph,witnessDependencies:!!review.reviewWitnessDependencies,rankPolicy:!!review.reviewRankPolicy,capPolicy:!!review.reviewCapPolicy,epPolicy:!!review.reviewEPPolicy,...(shareInitialization?{sharedInitialization:true}:{})}));
  return {old,next,baseline,review,reviewHash,epChanged,changed:[...changed],oldIds:[...oldIds],newIds:[...newIds],oldPairs,newPairs,strict,oldCap,a,b,sharedQualifications:p.helper===q.helper&&p.declaration===q.declaration&&changed.size===0};
 }
 

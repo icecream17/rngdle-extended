@@ -3,7 +3,7 @@ import {gameFromSource} from './rank-bootstrap.mjs';
 import {fullRankAccumulator} from './rank-cache.mjs';
 import {bakeRankUpdate,incrementalRankUpdate} from './rank-update.mjs';
 import {encodeScoreShard,decodeScoreShard,buildScoreShard,summarizeScoreCheckpoints,verifyScoreGroups,patchScoreShard} from './score-shards.mjs';
-import {prepareGraphDelta,graphDeltaChunk,finishGraphDelta} from './graph-delta.mjs';
+import {prepareGraphDelta,graphDeltaChunk,finishGraphDelta,graphPayoutChunk,graphPayoutIdentity,applyGraphPayoutChunk} from './graph-delta.mjs';
 export function testScoreShards(productionHtml){
  let passed=0;const assert=(v,m)=>{if(!v)throw Error(m);passed++},eq=(a,b,m)=>assert(JSON.stringify(a)===JSON.stringify(b),m),fail=(f,re)=>{let e;try{f()}catch(x){e=x}assert(e&&re.test(String(e)),'Expected '+re+' got '+e)};
  const v=[0,1,31,32,1023,1024,65535,2**32-1,2**32,Number.MAX_SAFE_INTEGER],sh=encodeScoreShard(10,v);
@@ -36,6 +36,7 @@ export function testScoreShards(productionHtml){
  const sharedReport=finishGraphDelta(shared,[graphDeltaChunk(shared,0,1000)]);eq(sharedReport.summary,generic.summary,label+' shared init parity');
  const plain=finishGraphDelta(plan,[graphDeltaChunk(plan,0,400),graphDeltaChunk(plan,400,1000)]);eq(plain.summary,generic.summary,label+' plain parity');eq(plain.summary,cold.baseline.summary,label+' cold parity');eq(plain.cap,cold.baseline.cap,label+' cap parity');
  const chunks=[buildScoreShard(s.game,0,400),buildScoreShard(s.game,400,1000)],m=verifyScoreGroups(s.game,s.baseline,chunks.map(c=>summarizeScoreCheckpoints(s.game,[c],0))),parts=chunks.map(c=>graphDeltaChunk(plan,c.shard.from,c.shard.to,{shard:c.shard,verifyEvery:101}));
+ const staged=chunks.map(c=>{const p=graphPayoutChunk(plan,c.shard.from,c.shard.to,{verifyEvery:101});return applyGraphPayoutChunk(p,graphPayoutIdentity(plan),{descriptor:c.shard,shard:p.deltas.length?c.shard:null})});eq(staged,parts,label+' deferred fetch parity');
  const cached=finishGraphDelta(plan,parts,{scoreManifest:m});eq(cached.summary,plain.summary,label+' cached parity');
  const patched=chunks.map((c,i)=>patchScoreShard(c.shard,parts[i].changes));const actual=decodeScoreShard(encodeScoreShard(0,[...decodeScoreShard(patched[0]),...decodeScoreShard(patched[1])]));const expect=decodeScoreShard(buildScoreShard(cold.game,0,1000).shard);eq([...actual],[...expect],label+' per-roll parity');
  fail(()=>finishGraphDelta(plan,[{...parts[0],checks:0},parts[1]],{scoreManifest:m}),/checkpoint mismatch/);

@@ -4,6 +4,7 @@ import {fullRankAccumulator} from './rank-cache.mjs';
 import {bakeRankUpdate,incrementalRankUpdate} from './rank-update.mjs';
 import {encodeScoreShard,decodeScoreShard,buildScoreShard,summarizeScoreCheckpoints,verifyScoreGroups,patchScoreShard} from './score-shards.mjs';
 import {prepareGraphDelta,graphDeltaChunk,finishGraphDelta,graphPayoutChunk,graphPayoutIdentity,applyGraphPayoutChunk} from './graph-delta.mjs';
+import {verifyScoreManifestBinding,makePatchedScoreManifest} from './score-cache-connector.mjs';
 export function testScoreShards(productionHtml){
  let passed=0;const assert=(v,m)=>{if(!v)throw Error(m);passed++},eq=(a,b,m)=>assert(JSON.stringify(a)===JSON.stringify(b),m),fail=(f,re)=>{let e;try{f()}catch(x){e=x}assert(e&&re.test(String(e)),'Expected '+re+' got '+e)};
  const v=[0,1,31,32,1023,1024,65535,2**32-1,2**32,Number.MAX_SAFE_INTEGER],sh=encodeScoreShard(10,v);
@@ -39,6 +40,12 @@ export function testScoreShards(productionHtml){
  const staged=chunks.map(c=>{const p=graphPayoutChunk(plan,c.shard.from,c.shard.to,{verifyEvery:101});return applyGraphPayoutChunk(p,graphPayoutIdentity(plan),{descriptor:c.shard,shard:p.deltas.length?c.shard:null})});eq(staged,parts,label+' deferred fetch parity');
  const cached=finishGraphDelta(plan,parts,{scoreManifest:m});eq(cached.summary,plain.summary,label+' cached parity');
  const patched=chunks.map((c,i)=>patchScoreShard(c.shard,parts[i].changes));const actual=decodeScoreShard(encodeScoreShard(0,[...decodeScoreShard(patched[0]),...decodeScoreShard(patched[1])]));const expect=decodeScoreShard(buildScoreShard(cold.game,0,1000).shard);eq([...actual],[...expect],label+' per-roll parity');
+ const repo='fixture/game',oldRank={repository:repo,version:1,ref:'a'.repeat(64),sourceHash:s.baseline.sourceHash,summaryHash:s.baseline.summaryHash,N:1000},newRank={repository:repo,version:2,ref:'b'.repeat(64),sourceHash:cold.baseline.sourceHash,summaryHash:cold.baseline.summaryHash,N:1000};
+ const oldManifest={...m,repository:repo,version:1,rankRef:oldRank.ref,manifestRef:'c'.repeat(64),shards:m.shards.map(d=>({...d,ref:oldRank.ref,path:'scores/'+d.from+'.json'}))};
+ const receipts=parts.map((part,i)=>({part,descriptor:part.changes.length?{...oldManifest.shards[i],hash:patched[i].hash,ref:newRank.ref}:oldManifest.shards[i],byteDelta:patched[i].data.length-chunks[i].shard.data.length}));
+ const nextManifest=makePatchedScoreManifest(oldManifest,oldRank,newRank,s.baseline,{...cold.baseline,changedScores:plain.changedScores,checks:plain.checks,strictChecks:plain.strictChecks,strictSubsetChecks:plain.strictSubsetChecks,cycleChecks:plain.cycleChecks},receipts,cold.game.cutsOf);
+ eq(nextManifest.shards.map(d=>d.hash),patched.map(d=>d.hash),label+' patched manifest hashes');eq(nextManifest.bytes,patched.reduce((a,d)=>a+d.data.length,0),label+' patched bytes');eq(nextManifest.max,Math.max(...expect),label+' patched max');
+ fail(()=>verifyScoreManifestBinding(oldManifest,newRank),/Stale/);fail(()=>makePatchedScoreManifest(oldManifest,oldRank,newRank,s.baseline,{...cold.baseline,changedScores:plain.changedScores+1},receipts,cold.game.cutsOf),/histogram mismatch/);
  fail(()=>finishGraphDelta(plan,[{...parts[0],checks:0},parts[1]],{scoreManifest:m}),/checkpoint mismatch/);
  }
  const bad=fixture({strict:"{a:['b']}"}),badReview={base:base.baseline.sourceIdentity,target:rankDigest(bad),targetHash:rankDigest(bad),changed:[],reviewGraph:true,reviewWitnessDependencies:true};

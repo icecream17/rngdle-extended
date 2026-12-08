@@ -5,9 +5,9 @@
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f6f5f1;--card:#fff;--ink:#1c1b19;--mut:#77746b;--line:#e2dfd6;--acc:#3b5bdb;--accink:#fff;
 --c0:#8a877d;--c1:#2f9e44;--c2:#1c7ed6;--c3:#9c36b5;--c4:#e8590c;--c5:#e03131}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15161a;--card:#202228;--ink:#ecebe6;--mut:#9a98a0;--line:#31333b;--acc:#7c93ff;--accink:#10121a;
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15161a;--card:#202228;--ink:#ecebe6;--mut:#9a98a0;--line:#31333b;--acc:#a8b8ff;--accink:#10121a;
 --c0:#9a98a0;--c1:#51cf66;--c2:#4dabf7;--c3:#da77f2;--c4:#ff922b;--c5:#ff6b6b}}
-:root[data-theme="dark"]{--bg:#15161a;--card:#202228;--ink:#ecebe6;--mut:#9a98a0;--line:#31333b;--acc:#7c93ff;--accink:#10121a;--c0:#9a98a0;--c1:#51cf66;--c2:#4dabf7;--c3:#da77f2;--c4:#ff922b;--c5:#ff6b6b}
+:root[data-theme="dark"]{--bg:#15161a;--card:#202228;--ink:#ecebe6;--mut:#9a98a0;--line:#31333b;--acc:#a8b8ff;--accink:#10121a;--c0:#9a98a0;--c1:#51cf66;--c2:#4dabf7;--c3:#da77f2;--c4:#ff922b;--c5:#ff6b6b}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 main{max-width:720px;margin:0 auto;padding:20px 14px 60px}
@@ -31,7 +31,7 @@ h2{font-size:18px;margin:26px 0 8px;display:flex;justify-content:space-between;a
 .tabs button.on{background:var(--ink);color:var(--bg)}
 .lock{opacity:.55}.sup{opacity:.45}.sup .t strong .badge-name,.sup .ep>span{text-decoration:line-through}.ser{margin:10px 0 -2px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}.lock .t strong{color:var(--mut)}
 .foot{margin-top:24px;color:var(--mut);font-size:13px}
-.foot a{color:var(--acc)}
+a{color:var(--acc)}
 #pre{display:none;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;font:12px ui-monospace,monospace;word-break:break-all;max-height:140px;overflow:auto}
 .b{flex-wrap:wrap}.evidence{flex:0 0 100%;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}.evline{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:3px 0}.evdigit{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:30px;padding:0 3px;border:1px solid transparent;border-radius:5px;background:color-mix(in srgb,var(--mut) 12%,transparent);color:var(--mut);font:700 15px monospace}.evdigit.active{border-color:var(--ev-border,var(--ev));background:color-mix(in srgb,var(--ev) var(--ev-strength,23%),var(--card));color:inherit}.evlabel{font-size:11px;color:var(--mut);margin-right:4px}.evcredits{font-size:11px;color:var(--mut);border-top:1px solid var(--line);padding-top:6px;margin-top:8px;line-height:1.45;overflow-wrap:anywhere}.evdetail{font-size:12px;color:var(--ink);overflow-wrap:anywhere;margin:5px 0;font-family:monospace}.evswatch{display:inline-block;width:32px;height:32px;border:1px solid var(--mut);border-radius:5px;box-shadow:0 0 0 2px var(--card)}
 .lightness-evidence{margin:8px 4px 4px;max-width:360px;font-size:12px}
@@ -54,6 +54,7 @@ h2{font-size:18px;margin:26px 0 8px;display:flex;justify-content:space-between;a
 @media(prefers-reduced-motion:reduce){.strobo-turn{transition:none}}
 .page-nav,.collection-tools,.roll-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.page-nav button{flex:1;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)}.page-nav button[aria-current="page"]{background:var(--acc);color:var(--accink)}[hidden]{display:none!important}.collection-tools input,.roll-controls select{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}.collection-tools input{flex:1;min-width:140px}.lock:has(.example-link){opacity:1}.lock .t,.lock .ep{opacity:.65}.example-target{outline:2px solid var(--acc);outline-offset:2px}.roll-controls{justify-content:center}.roll-controls .go{margin:0}.roll-again{position:sticky;bottom:8px;text-align:center;z-index:2;pointer-events:none}.roll-again button{pointer-events:auto;margin:0;box-shadow:0 2px 8px #0003}.reveal-in{animation:badge-enter .22s ease-out}@keyframes badge-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.reveal-in{animation:none}}
 .achievement-toast{position:fixed;right:12px;bottom:12px;max-width:min(320px,90vw);background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:4px solid #d4a047;border-radius:10px;padding:14px;z-index:20;box-shadow:0 4px 20px #0004;pointer-events:none}.puzzle-digits{text-align:center;font:bold 32px monospace;margin:20px 0}.puzzle-keys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.puzzle-keys button{padding:12px}.achievement-row{padding:12px;border-bottom:1px solid var(--line)}.achievement-row small{display:block;color:var(--mut)}
+.got,.badge-group,.covered{min-width:0;max-width:100%}.got svg{max-width:100%;height:auto}.got{overflow-wrap:anywhere}.num{max-width:100%;border-radius:14px}
 </style></head><body><main>
 <h1>RNG<span>dle</span>+</h1>
 <p class="sub">Roll a number from 0 to 999,999. Collect badges in series; only the best badge per series scores. EP = round(100 / chance).</p>
@@ -68,7 +69,7 @@ h2{font-size:18px;margin:26px 0 8px;display:flex;justify-content:space-between;a
 <section id="page-games" hidden><h2>Missing Digit</h2><p class="sub">Fill the missing digit to earn the target badge. Any valid answer counts. Classic progress is unchanged.</p><p id="puzzleStats"></p><h3 id="puzzleTarget"></h3><div class="puzzle-digits" id="puzzleDigits"></div><div class="puzzle-keys" id="puzzleKeys"></div><p id="puzzleFeedback" role="status"></p><button class="mini" id="puzzleNext">New puzzle</button> <button class="mini" id="puzzleReveal">Show answer</button></section><section id="page-achievements" hidden><h2>Achievements</h2><div id="achievementList"></div></section><div id="achievementToast" class="achievement-toast" role="status" hidden></div><section id="page-lab" aria-label="Lab" hidden><h2>Lab · Test a number</h2><p class="sub">Preview badges and EP without changing progress.</p><form id="testForm"><input id="testNumber" type="text" inputmode="numeric" pattern="[0-9]{1,6}" maxlength="6" required aria-label="Number from 0 to 999999" placeholder="0–999999"><button class="mini" type="submit">Test</button></form><p id="testStatus" role="status" class="sub"></p><div class="got" id="testResults"></div></section>
 <div class="foot"><details><summary>Settings</summary><p>Reset Classic discoveries, rolls, EP, achievements and puzzle progress.</p><button class="mini" id="reset">Reset progress</button></details>
 <p id="status"></p><div id="pre"></div>
-<p>Made by AI · <a href="https://www.rngdle.com/" target="_blank" rel="noopener">Original RNGdle</a></p></div>
+<p>Made by AI · <a href="https://www.rngdle.com/">Original RNGdle</a></p></div>
 </main>
 <script>
 //=== HOW TO ADD A BADGE ===========================================
@@ -1517,7 +1518,7 @@ function twiceSquaredDiagram(n,colors){
 }
 function stroboGlyphs(s,colors){
  const segments=[[8,5,32,5],[35,8,35,28],[35,32,35,52],[8,55,32,55],[5,32,5,52],[5,8,5,28],[8,30,32,30],[20,8,20,52]],sets={'0':[0,1,2,3,4,5],'1':[7],'6':[0,2,3,4,5,6],'8':[0,1,2,3,4,5,6],'9':[0,1,2,3,5,6]};
- return '<svg aria-hidden="true" viewBox="0 0 '+(44*s.length)+' 60" width="'+(44*s.length)+'" style="max-width:100%">'+[...s].map((d,i)=>'<g transform="translate('+(44*i+2)+' 0)" stroke="'+colors[Math.min(i,s.length-1-i)%6]+'" stroke-width="4" stroke-linecap="round">'+sets[d].map(k=>{const [a,b,c,e]=segments[k];return '<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+e+'"/>'}).join('')+'</g>').join('')+'</svg>';
+ return '<svg aria-hidden="true" viewBox="0 0 '+(44*s.length)+' 60" width="'+(44*s.length)+'" style="max-width:100%">'+[...s].map((d,i)=>'<g transform="translate('+(44*i+2)+' 0)" stroke="'+(colors[Math.min(i,s.length-1-i)%6]||'currentColor')+'" stroke-width="4" stroke-linecap="round">'+sets[d].map(k=>{const [a,b,c,e]=segments[k];return '<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+e+'"/>'}).join('')+'</g>').join('')+'</svg>';
 }
 // Select the same consecutive-number witness used in the source badge. A carry from all nines can put both neighboring digits in the second term.
 function consecutiveNeighborWitness(x){
@@ -1688,12 +1689,12 @@ function stopTimer(){if(rollTimer!==null)clearTimeout(rollTimer);rollTimer=null}
 function later(fn,ms){rollTimer=setTimeout(()=>{rollTimer=null;fn()},ms)}
 function finishReveal(){
  stopTimer();if(!pending)return;
- $('num').textContent=pending.n;$('got').innerHTML=pending.result.html;let tier=0;while(cuts&&tier<cuts.length&&pending.result.total>cuts[tier])tier++;const color=tier===7?'#ffb6bb':tier===0?'#888888':tierCol(RC[tier]);$('num').style.background='radial-gradient(ellipse,'+color+'44,transparent 75%)';pending=null;busy=false;flushAchievements();
+ $('num').textContent=pending.n;$('got').innerHTML=pending.result.html;let tier=0;while(cuts&&tier<cuts.length&&pending.result.total>cuts[tier])tier++;const color=tier===7?'#ffb6bb':tier===0?'#888888':tierCol(RC[tier]);$('num').style.background='radial-gradient(ellipse,'+'color-mix(in srgb,'+color+' 24%,transparent),transparent 75%)';$('num').style.color=color;pending=null;busy=false;flushAchievements();
  $('go').disabled=!ready;$('again').disabled=!ready;$('skipReveal').hidden=true;$('againWrap').hidden=false;
 }
 function roll(){
  if(busy||!ready)return;
- busy=true;$('num').style.background='';$('go').disabled=true;$('again').disabled=true;$('againWrap').hidden=true;$('got').innerHTML='';
+ busy=true;$('num').style.background='';$('num').style.color='';$('go').disabled=true;$('again').disabled=true;$('againWrap').hidden=true;$('got').innerHTML='';
  const n=Math.floor(Math.random()*N),result=rollPreview(n,true);
  st.rolls++;st.ep+=result.total;save();let tier=0;while(cuts&&tier<cuts.length&&result.total>cuts[tier])tier++;checkAchievements(cuts?tier:-1,true);render();
  pending={n,result};
@@ -1759,13 +1760,13 @@ $('coll').onclick=e=>{const b=e.target.closest('[data-example]');if(b)analyzeExa
 function analyzeNumber(){const t=$('testNumber').value.trim();if(!ready){$('testStatus').textContent='Odds are still calculating.';return}if(!/^\d{1,6}$/.test(t)){ $('testStatus').textContent='Enter an integer from 0 to 999999.';return}const n=Number(t);$('testStatus').textContent='Preview of '+n+' · progress unchanged';$('testResults').innerHTML=rollPreview(n).html}
 $('testForm').onsubmit=e=>{e.preventDefault();analyzeNumber()};
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll('.tabs button').forEach(y=>y.classList.toggle('on',y===b));render()});
-$('reset').onclick=()=>{if(confirm('Reset all progress?')){stopTimer();pending=null;busy=false;$('skipReveal').hidden=true;$('againWrap').hidden=true;$('go').disabled=!ready;st={rolls:0,ep:0,found:{}};activity={earned:{},solved:0,perfect:0,attempted:0};queue.length=0;if(toastTimer!==null)clearTimeout(toastTimer);toastBusy=false;$('achievementToast').hidden=true;saveActivity();renderAchievements();newPuzzle();save();$('got').innerHTML='';$('num').textContent='–';$('num').style.background='';render()}};
+$('reset').onclick=()=>{if(confirm('Reset all progress?')){stopTimer();pending=null;busy=false;$('skipReveal').hidden=true;$('againWrap').hidden=true;$('go').disabled=!ready;st={rolls:0,ep:0,found:{}};activity={earned:{},solved:0,perfect:0,attempted:0};queue.length=0;if(toastTimer!==null)clearTimeout(toastTimer);toastBusy=false;$('achievementToast').hidden=true;saveActivity();renderAchievements();newPuzzle();save();$('got').innerHTML='';$('num').textContent='–';$('num').style.background='';$('num').style.color='';render()}};
 // Fill in anything missing from PRECALC / CUTS (one-time, cached).
 const missing=BADGES.filter(b=>!(b.id in counts)),needCuts=!cuts||missing.length>0;
 const extraKey=KEY+'-activities';
 let activity={earned:{},solved:0,perfect:0,attempted:0};
 try{const v=JSON.parse(localStorage.getItem(extraKey)||'null');if(v&&typeof v==='object'){for(const k of ['solved','perfect','attempted'])if(natural(v[k]))activity[k]=v[k];if(record(v.earned))activity.earned=v.earned}}catch(e){}
-const achievements=[['first','First Roll','Roll once',()=>st.rolls>=1],['fifty','First Fifty','Discover 50 badges',()=>Object.keys(st.found).length>=50],['hundred','Centurion','Discover 100 badges',()=>Object.keys(st.found).length>=100],['half','Halfway There','Discover half the badges',()=>Object.keys(st.found).length>=Math.ceil(BADGES.length/2)],...RN.map((n,i)=>['tier'+i,n+' Roll','Roll a '+n+' number',()=>false,i===7]),['solution','First Solution','Solve a Missing Digit puzzle',()=>activity.solved>=1],['pattern','Pattern Recognition','Solve 10 puzzles',()=>activity.solved>=10],['flawless','Flawless','Solve 5 puzzles on the first try',()=>activity.perfect>=5],['explorer','Explorer','Roll and solve a puzzle',()=>st.rolls>0&&activity.solved>0]];
+const achievements=[['first','First Roll','Roll once',()=>st.rolls>=1],['fifty','First Fifty','Discover 50 badges',()=>Object.keys(st.found).length>=50],['hundred','Centurion','Discover 100 badges',()=>Object.keys(st.found).length>=100],['twohundred','Bicenturion','Discover 200 badges',()=>Object.keys(st.found).length>=200],['half','Halfway There','Discover half the badges',()=>Object.keys(st.found).length>=Math.ceil(BADGES.length/2)],...RN.map((n,i)=>['tier'+i,n+' Roll','Roll a '+n+' number',()=>false,i===7]),['solution','First Solution','Solve a Missing Digit puzzle',()=>activity.solved>=1],['pattern','Pattern Recognition','Solve 10 puzzles',()=>activity.solved>=10],['flawless','Flawless','Solve 5 puzzles on the first try',()=>activity.perfect>=5],['explorer','Explorer','Roll and solve a puzzle',()=>st.rolls>0&&activity.solved>0]];
 const queue=[];let toastBusy=false,toastTimer=null;
 function saveActivity(){try{localStorage.setItem(extraKey,JSON.stringify(activity))}catch(e){}}
 function renderAchievements(){$('achievementList').innerHTML=achievements.filter(a=>!a[4]||activity.earned[a[0]]).map(a=>'<div class="achievement-row">'+(activity.earned[a[0]]?'🏆 ':'○ ')+esc(a[1])+'<small>'+esc(a[2])+'</small></div>').join('')}

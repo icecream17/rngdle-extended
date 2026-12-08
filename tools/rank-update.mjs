@@ -82,7 +82,7 @@ export function prepareRankUpdate(baseHtml,targetHtml,baseline,review){
  // Validate new/possibly invalid strict edges globally, including source-only rolls.
  for(const e of curr)if(e.kind==='strict'&&(!pm.has(key(e))||changed.has(e.a)||changed.has(e.b)))strict.push(e);
  const reviewHash=rankDigest(JSON.stringify({schema:'rank-review-v3',base:old.sourceHash,target:next.sourceHash,summary:baseline.summaryHash,changed:[...changed].sort(),qualifications:!!review.reviewQualifications,helpers:!!review.reviewHelpers,graph:!!review.reviewGraph,witnessDependencies:!!review.reviewWitnessDependencies,rankPolicy:!!review.reviewRankPolicy,capPolicy:!!review.reviewCapPolicy,epPolicy:!!review.reviewEPPolicy}));
- return {old,next,baseline,review,reviewHash,epChanged,changed:[...changed],oldIds:[...oldIds],newIds:[...newIds],oldPairs,newPairs,strict,oldCap,a,b};
+ return {old,next,baseline,review,reviewHash,epChanged,changed:[...changed],oldIds:[...oldIds],newIds:[...newIds],oldPairs,newPairs,strict,oldCap,a,b,sharedQualifications:p.helper===q.helper&&p.declaration===q.declaration&&changed.size===0};
 }
 
 // The candidate scan evaluates only changed predicates and graph endpoints.
@@ -139,11 +139,13 @@ export function rankScoreCandidates(plan,selection,from=0,to=selection.candidate
  checkSelection(plan,selection);
  if(from<0||to>selection.candidates.length||from>to||!Number.isInteger(from)||!Number.isInteger(to))throw Error('Invalid selection/slice');
  const nums=selection.candidates.slice(from,to),changes=[],stats={checks:0,strictChecks:0,strictSubsetChecks:0,cycleChecks:0};
+ const sharedQualifications=plan.sharedQualifications===true;
+ let sharedBits=null;
  function calculate(game,counts){
   const ep=Object.fromEntries(game.BADGES.map(b=>[b.id,game.epOf(counts,b.id)])),cap=game.singleDigitCap(game.BADGES,ep),len=nums.length;
   if(!len)return {cap,values:[]};
-  const bits=new Map(game.BADGES.map(b=>[b.id,new Uint8Array(Math.ceil(len/8))]));
-  for(let i=0;i<len;i++){const x=game.ctx(nums[i]);for(const b of game.BADGES)if(b.fn(x))bits.get(b.id)[i>>3]|=1<<(i&7)}
+  const bits=sharedBits||new Map(game.BADGES.map(b=>[b.id,new Uint8Array(Math.ceil(len/8))]));
+  if(!sharedBits){for(let i=0;i<len;i++){const x=game.ctx(nums[i]);for(const b of game.BADGES)if(b.fn(x))bits.get(b.id)[i>>3]|=1<<(i&7)}if(sharedQualifications)sharedBits=bits;}
   const chunk={...game,N:len,ctx:i=>game.ctx(nums[i]),singleDigitCap:()=>cap,cappedTotal:(i,t,c)=>game.cappedTotal(nums[i],t,c)};
   const k=indexedScorer(chunk,counts,bits),values=nums.map((n,i)=>k.at(i,true));
   for(const [id,value] of Object.entries(k.stats()))stats[id]+=value;

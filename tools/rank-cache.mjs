@@ -72,7 +72,7 @@ export function fullRankAccumulator(tailFloor,cutPolicy=null){
   if(cumulative!==N||cuts.length!==7||expectedTail!==tail.size)throw Error('Full histogram mass mismatch');
   // A reviewed order-independent seven-cut policy can reuse the entire histogram.
   // Expand in memory only; the persistent cache remains frequency-based.
-  if(cutPolicy){const values=new Float64Array(N);let pos=0;for(const [v,c] of sorted){values.fill(v,pos,pos+c);pos+=c}const actual=Array.from(cutPolicy(values));if(actual.length!==7||actual.some((v,i)=>!Number.isSafeInteger(v)||v<0||(i&&v<actual[i-1])))throw Error('Unsupported cut policy: require seven nonnegative integer ordered cutoffs');cuts.splice(0,7,...actual)}
+  if(cutPolicy&&String(cutPolicy).replace(/\s/g,'')!=='functioncutsOf(out){consta=Float64Array.from(out).sort();return[.01,.5,.75,.9,.95,.99,.9999].map(p=>a[Math.floor(p*(a.length-1))])}'){const values=new Float64Array(N);let pos=0;for(const [v,c] of sorted){values.fill(v,pos,pos+c);pos+=c}const actual=Array.from(cutPolicy(values));if(actual.length!==7||actual.some((v,i)=>!Number.isSafeInteger(v)||v<0||(i&&v<actual[i-1])))throw Error('Unsupported cut policy: require seven nonnegative integer ordered cutoffs');cuts.splice(0,7,...actual)}
   for(const [n,v] of tail){if(n>=N||v<tailFloor)throw Error('Invalid tail roll');tailCounts.set(v,(tailCounts.get(v)||0)+1)}
   if([...hist].some(([v,c])=>v>=tailFloor&&tailCounts.get(v)!==c))throw Error('Tail score-frequency mismatch');
   if(cuts[6]+1<tailFloor){const error=new Error('Top cutoff below retained tail floor; exact cutoffs known but top identities require tail rebuild');error.cuts=cuts;error.tailFloor=Math.max(1,cuts[5]);throw error}

@@ -1,10 +1,10 @@
 import {rankDigest} from './rank-identity.mjs';
 import {gameFromSource} from './rank-bootstrap.mjs';
 import {fullRankAccumulator} from './rank-cache.mjs';
-import {bakeRankUpdate,incrementalRankUpdate} from './rank-update.mjs';
+import {bakeRankUpdate,incrementalRankUpdate,prepareRankUpdate,rankCandidateChunk,mergeRankCandidates,rankScoreCandidates,finalizeRankRelease} from './rank-update.mjs';
 import {encodeScoreShard,decodeScoreShard,buildScoreShard,summarizeScoreCheckpoints,verifyScoreGroups,patchScoreShard} from './score-shards.mjs';
 import {prepareGraphDelta,graphDeltaChunk,finishGraphDelta,graphPayoutChunk,graphPayoutIdentity,applyGraphPayoutChunk} from './graph-delta.mjs';
-import {verifyScoreManifestBinding,makePatchedScoreManifest} from './score-cache-connector.mjs';
+import {verifyScoreManifestBinding,makePatchedScoreManifest,prepareRankScorePatch,applyRankScorePatch} from './score-cache-connector.mjs';
 export function testScoreShards(productionHtml){
  let passed=0;const assert=(v,m)=>{if(!v)throw Error(m);passed++},eq=(a,b,m)=>assert(JSON.stringify(a)===JSON.stringify(b),m),fail=(f,re)=>{let e;try{f()}catch(x){e=x}assert(e&&re.test(String(e)),'Expected '+re+' got '+e)};
  const v=[0,1,31,32,1023,1024,65535,2**32-1,2**32,Number.MAX_SAFE_INTEGER],sh=encodeScoreShard(10,v);
@@ -47,6 +47,28 @@ export function testScoreShards(productionHtml){
  eq(nextManifest.shards.map(d=>d.hash),patched.map(d=>d.hash),label+' patched manifest hashes');eq(nextManifest.bytes,patched.reduce((a,d)=>a+d.data.length,0),label+' patched bytes');eq(nextManifest.max,Math.max(...expect),label+' patched max');
  fail(()=>verifyScoreManifestBinding(oldManifest,newRank),/Stale/);fail(()=>makePatchedScoreManifest(oldManifest,oldRank,newRank,s.baseline,{...cold.baseline,changedScores:plain.changedScores+1},receipts,cold.game.cutsOf),/histogram mismatch/);
  fail(()=>finishGraphDelta(plan,[{...parts[0],checks:0},parts[1]],{scoreManifest:m}),/checkpoint mismatch/);
+ }
+
+ const original=fixture(),changedPredicate=original.replace('x.n%3===0','x.n%5===0'),added=original.replace('{id:"e",fam:"E",fn:x=>x.n===0||x.n===2}]','{id:"e",fam:"E",fn:x=>x.n===0||x.n===2},{id:"f",fam:"F",fn:x=>x.n%7===0}]');
+ const family=original.replace('id:"b",fam:"B"','id:"b",fam:"A"'),epPolicy=original.replace('Math.round(100*N/c[id])','Math.round(100*N/c[id])+(id==="a"?5:0)'),capPolicy=original.replace('return 2*max;','return Math.floor(max/2);');
+ const general=[['predicate',original,changedPredicate,['b'],{reviewQualifications:true}],['add badge',original,added,['f'],{reviewQualifications:true}],['remove badge',added,original,['f'],{reviewQualifications:true}],['family',original,family,[],{reviewQualifications:true}],['EP policy',original,epPolicy,[],{reviewEPPolicy:true}],['cap policy',original,capPolicy,[],{reviewCapPolicy:true}],['presentation',original,original+'\\n<!-- visual only -->',[],{}]];
+ for(const [label,raw,target,changed,flags] of general){
+  const base=setup(raw),review={base:base.baseline.sourceIdentity,target:rankDigest(target),targetHash:rankDigest(target),changed,...flags},plan=prepareRankUpdate(base.html,target,base.baseline,review);
+  const selection=mergeRankCandidates(plan,[rankCandidateChunk(plan,0,333),rankCandidateChunk(plan,333,1000)]),mid=Math.floor(selection.candidates.length/2),parts=[rankScoreCandidates(plan,selection,0,mid),rankScoreCandidates(plan,selection,mid)];
+  const cps=[buildScoreShard(base.game,0,400),buildScoreShard(base.game,400,1000)],manifest=verifyScoreGroups(base.game,base.baseline,cps.map(c=>summarizeScoreCheckpoints(base.game,[c],0)));
+  const oldRank={repository:'fixture/game',version:1,ref:'a'.repeat(64),sourceHash:base.baseline.sourceHash,summaryHash:base.baseline.summaryHash,N:1000};
+  const m={...manifest,repository:oldRank.repository,version:1,rankRef:oldRank.ref,manifestRef:'c'.repeat(64),shards:manifest.shards.map(d=>({...d,ref:oldRank.ref,path:'scores/'+d.from+'.json'}))};
+  const p=prepareRankScorePatch(plan,selection,parts,m),release=finalizeRankRelease(target,p.report),cold=setup(target),expected=decodeScoreShard(buildScoreShard(cold.game,0,1000).shard);
+  eq(p.report.summary,cold.baseline.summary,label+' general histogram parity');
+  const result=p.shardParts.map((part,i)=>applyRankScorePatch(part,p.identity,m.shards[i],part.changes.length?cps[i].shard:null));
+  eq(result.flatMap((v,i)=>[...decodeScoreShard(v.patched||cps[i].shard)]),[...expected],label+' general per-roll parity');
+  const newRank={...oldRank,ref:'b'.repeat(64),sourceHash:release.baseline.sourceHash,summaryHash:release.baseline.summaryHash};
+  const receipts=result.map((v,i)=>({part:v.part,descriptor:v.patched?{...v.descriptor,hash:v.patched.hash,ref:newRank.ref}:v.descriptor,byteDelta:v.byteDelta}));
+  const next=makePatchedScoreManifest(m,oldRank,newRank,base.baseline,release.baseline,receipts,cold.game.cutsOf);
+  eq(next.proof.mode,'rank-delta',label+' generic mode');eq(next.shards.map(d=>d.hash),result.map((v,i)=>(v.patched||cps[i].shard).hash),label+' manifest parity');
+  fail(()=>prepareRankScorePatch(plan,selection,[{...parts[0],cap:parts[0].cap+1},parts[1]],m),/checkpoint hash/);
+  fail(()=>applyRankScorePatch({...p.shardParts[0],targetHash:'bad'},p.identity,m.shards[0],null),/identity mismatch/);
+  if(label==='presentation')eq(next.shards,m.shards,'Presentation reuses all score shards');
  }
  const bad=fixture({strict:"{a:['b']}"}),badReview={base:base.baseline.sourceIdentity,target:rankDigest(bad),targetHash:rankDigest(bad),changed:[],reviewGraph:true,reviewWitnessDependencies:true};
  fail(()=>graphDeltaChunk(prepareGraphDelta(base.html,bad,base.baseline,badReview),0,1000),/Strict implication/);

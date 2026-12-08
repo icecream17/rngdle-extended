@@ -32,6 +32,8 @@ export function testScoreShards(productionHtml){
  ['cap change',{}, {conditional:"[['e','a']]"}]
  ];
  for(const [label,b,t] of trials){const s=setup(fixture(b)),target=fixture(t),review={base:s.baseline.sourceIdentity,target:rankDigest(target),targetHash:rankDigest(target),changed:[],reviewGraph:true,reviewWitnessDependencies:true},plan=prepareGraphDelta(s.html,target,s.baseline,review),generic=incrementalRankUpdate(s.html,target,s.baseline,review),cold=setup(target);
+ const shared=prepareGraphDelta(s.html,target,s.baseline,{...review,reviewSharedInitialization:true});
+ const sharedReport=finishGraphDelta(shared,[graphDeltaChunk(shared,0,1000)]);eq(sharedReport.summary,generic.summary,label+' shared init parity');
  const plain=finishGraphDelta(plan,[graphDeltaChunk(plan,0,400),graphDeltaChunk(plan,400,1000)]);eq(plain.summary,generic.summary,label+' plain parity');eq(plain.summary,cold.baseline.summary,label+' cold parity');eq(plain.cap,cold.baseline.cap,label+' cap parity');
  const chunks=[buildScoreShard(s.game,0,400),buildScoreShard(s.game,400,1000)],m=verifyScoreGroups(s.game,s.baseline,chunks.map(c=>summarizeScoreCheckpoints(s.game,[c],0))),parts=chunks.map(c=>graphDeltaChunk(plan,c.shard.from,c.shard.to,{shard:c.shard,verifyEvery:101}));
  const cached=finishGraphDelta(plan,parts,{scoreManifest:m});eq(cached.summary,plain.summary,label+' cached parity');

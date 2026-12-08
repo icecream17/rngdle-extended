@@ -1,0 +1,24 @@
+{
+  "toolRef": "61ae4e19dd979fc445d3a1b9ef1d68ec780b0266ad632cf667416b96f53dbc04",
+  "sourceVersion": 46,
+  "sandboxVersion": 47,
+  "restoresVersion": 45,
+  "changed": 28764,
+  "checks": 2026,
+  "payoutChecks": 63491,
+  "strictChecks": 0,
+  "summaryHash": "c20cd8f0f575f6eb84f21595514791345303d36fb5e9df615456344d36a4200d",
+  "cuts": [
+    3453,
+    12555,
+    24691,
+    51202,
+    92059,
+    366476,
+    26346074
+  ],
+  "topCount": 100,
+  "shardsReversed": 12,
+  "liveGameChanged": false,
+  "bakedSandboxVerified": true
+}

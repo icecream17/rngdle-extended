@@ -24,33 +24,51 @@ export function prepareGraphDelta(baseHtml,targetHtml,baseline,review){
  const cap=next.singleDigitCap(next.BADGES,ep);
  return {plan,ep,added,removed,affected,cap,strict:added.filter(e=>e.kind==='strict')};
 }
-export function graphDeltaChunk(g,from,to,{shard=null,verifyEvery=997}={}){
+function scanGraphPayouts(g,from,to,{verifyEvery=997,verifyChanged=false}={}){
  const {plan,ep,affected,strict,cap}=g,{old,next,baseline}=plan;
  if(!Number.isInteger(from)||!Number.isInteger(to)||from<0||to>old.N||from>=to||!Number.isInteger(verifyEvery)||verifyEvery<1)throw Error('Invalid graph delta range');
- const cached=shard?decodeScoreShard(shard):null;if(shard&&(shard.from!==from||shard.to!==to))throw Error('Score shard range mismatch');
- const changes=[];let checks=0,strictChecks=0,payoutChecks=0,changedPayouts=0;
+ const deltas=[],samples=[];let strictChecks=0,payoutChecks=0,changedPayouts=0;
  for(let n=from;n<to;n++){
   let x,y;const hits=new Map(),earned=id=>{if(!hits.has(id))hits.set(id,!!plan.a.get(id).fn(x??=old.ctx(n)));return hits.get(id)};
   for(const e of strict)if(earned(e.a)){strictChecks++;if(!earned(e.b))throw Error('Strict implication failed at '+n+': '+e.a+'→'+e.b)}
   const active=(e,side)=>earned(e.a)&&(!e.test||e.test(side==='old'?(x??=old.ctx(n)):(y??=next.ctx(n))));
   let delta=0;const toggled=new Set();
   for(const t of affected){
-   // No incoming change can matter unless a changed edge is co-earned.
    if(!t.changed.some(e=>earned(e.a))||!earned(t.id))continue;
    payoutChecks++;const before=t.old.some(e=>active(e,'old')),after=t.next.some(e=>active(e,'next'));
    if(before!==after){changedPayouts++;toggled.add(t.id);delta+=(before?1:-1)*ep[t.id]}
   }
-  // 0/1 may have truncated totals and cap may change due to 2..9. Always compare boundary.
-  const verify=n<10||n%verifyEvery===0||(!cached&&delta!==0);
-  let a=cached?cached[n-from]:null,b=a===null?null:a+delta;
-  if(verify){const oldHits=old.BADGES.filter(v=>earned(v.id)),newHits=next.BADGES.filter(v=>earned(v.id));x??=old.ctx(n);y??=next.ctx(n);
+  if(n<10||n%verifyEvery===0||(verifyChanged&&delta!==0)){
+   const oldHits=old.BADGES.filter(v=>earned(v.id)),newHits=next.BADGES.filter(v=>earned(v.id));x??=old.ctx(n);y??=next.ctx(n);
    const before=old.score(oldHits,ep,x),after=next.score(newHits,ep,y),av=old.cappedTotal(n,before.total,baseline.cap),bv=next.cappedTotal(n,after.total,cap);
-   if(a!==null&&a!==av||after.total-before.total!==delta||oldHits.some(v=>(before.suppressed.has(v.id)!==after.suppressed.has(v.id))!==toggled.has(v.id)))throw Error('Graph payout/reference mismatch at '+n);
-   a=av;b=bv;checks++;
+   if(after.total-before.total!==delta||oldHits.some(v=>(before.suppressed.has(v.id)!==after.suppressed.has(v.id))!==toggled.has(v.id)))throw Error('Graph payout/reference mismatch at '+n);
+   samples.push([n,av,bv]);delta=bv-av;
   }
-  if(a!==null&&a!==b){if(!Number.isSafeInteger(b)||b<0)throw Error('Invalid changed total');changes.push([n,a,b])}
+  if(delta!==0){if(!Number.isSafeInteger(delta))throw Error('Invalid payout delta');deltas.push([n,delta])}
  }
- const payload={reviewHash:plan.reviewHash,from,to,cap,shardHash:shard?.hash??null,checks,strictChecks,payoutChecks,changedPayouts,changes};return {...payload,checkpointHash:rankDigest(JSON.stringify(payload))};
+ const payload={format:'graph-payout-v1',reviewHash:plan.reviewHash,baseHash:old.sourceHash,targetHash:next.sourceHash,N:old.N,from,to,cap,checks:samples.length,strictChecks,payoutChecks,changedPayouts,deltas,samples};return {...payload,checkpointHash:rankDigest(JSON.stringify(payload))};
+}
+export function graphPayoutChunk(g,from,to,options={}){return scanGraphPayouts(g,from,to,options)}
+export function graphPayoutIdentity(g){return {reviewHash:g.plan.reviewHash,baseHash:g.plan.old.sourceHash,targetHash:g.plan.next.sourceHash,N:g.plan.old.N,cap:g.cap}}
+function verifyPayoutCheckpoint(p,identity){
+ const {checkpointHash,...payload}=p;if(p.format!=='graph-payout-v1'||checkpointHash!==rankDigest(JSON.stringify(payload))||['reviewHash','baseHash','targetHash','N','cap'].some(k=>p[k]!==identity[k])||!Number.isInteger(p.from)||!Number.isInteger(p.to)||p.from<0||p.to<=p.from||p.to>p.N||p.checks!==p.samples.length)throw Error('Payout checkpoint mismatch');
+ for(const k of ['checks','strictChecks','payoutChecks','changedPayouts'])if(!Number.isSafeInteger(p[k])||p[k]<0)throw Error('Invalid payout statistic');
+ let last=p.from-1;const ds=new Map();for(const [n,d] of p.deltas){if(!Number.isSafeInteger(n)||n<=last||n>=p.to||!Number.isSafeInteger(d)||d===0)throw Error('Invalid payout delta');ds.set(n,d);last=n}
+ last=p.from-1;for(const [n,a,b] of p.samples){if(!Number.isSafeInteger(n)||n<=last||n>=p.to||!Number.isSafeInteger(a)||a<0||!Number.isSafeInteger(b)||b<0||b-a!==(ds.get(n)||0))throw Error('Invalid payout sample');last=n}
+}
+export function applyGraphPayoutChunk(p,identity,{descriptor=null,shard=null}={}){
+ verifyPayoutCheckpoint(p,identity);
+ if(descriptor&&(descriptor.from!==p.from||descriptor.to!==p.to||!/^[a-f0-9]{64}$/.test(descriptor.hash)))throw Error('Score descriptor mismatch');
+ if(shard&&(!descriptor||shard.hash!==descriptor.hash||shard.from!==p.from||shard.to!==p.to))throw Error('Score shard range/hash mismatch');
+ if(descriptor&&p.deltas.length&&!shard)throw Error('Changed payout range needs cached scores');
+ const cached=shard?decodeScoreShard(shard):null,refs=new Map(p.samples.map(([n,a,b])=>[n,[a,b]]));
+ if(cached)for(const [n,a] of p.samples)if(cached[n-p.from]!==a)throw Error('Cached score/reference mismatch at '+n);
+ const changes=p.deltas.map(([n,d])=>{const a=cached?cached[n-p.from]:refs.get(n)?.[0],b=a+d;if(!Number.isSafeInteger(a)||a<0||!Number.isSafeInteger(b)||b<0)throw Error('Missing/invalid old score at '+n);return [n,a,b]});
+ const payload={reviewHash:p.reviewHash,from:p.from,to:p.to,cap:p.cap,shardHash:descriptor?.hash??null,checks:p.checks,strictChecks:p.strictChecks,payoutChecks:p.payoutChecks,changedPayouts:p.changedPayouts,changes};return {...payload,checkpointHash:rankDigest(JSON.stringify(payload))};
+}
+export function graphDeltaChunk(g,from,to,{shard=null,verifyEvery=997}={}){
+ const p=scanGraphPayouts(g,from,to,{verifyEvery,verifyChanged:!shard});
+ return applyGraphPayoutChunk(p,graphPayoutIdentity(g),{descriptor:shard,shard});
 }
 export function finishGraphDelta(g,parts,{scoreManifest=null}={}){
  const {plan,cap}=g;let pos=0,checks=0,strictChecks=0,payoutChecks=0,changedPayouts=0;const changes=[];

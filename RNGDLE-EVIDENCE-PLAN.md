@@ -1,4 +1,7 @@
 # Pending evidence and scoring suggestions
+
+## Imported conversation reconciliation (2026-12-09)
+See [current gameplay design checkpoint](docs/gameplay-depth-ideas.md#current-design-checkpoint--imported-conversation-reconciliation-2026-12-09). P1 remains gameplay expansion; Missing Digit feedback is the main open design problem. C+D progression agreed, no mandatory gates or permanent layout selected. v47 supersedes historical v43–v46 status statements. No runtime changes authorized by this documentation reconciliation. Browser/mobile verification and light-mode Transcendant digit choice remain open.
 Live backlog, plus explicitly labeled rejected/deferred ideas. Current priority (2026-12-06): gameplay expansion/design, superseding the earlier general gameplay hold. Explore achievements, minigames, chapters and progression/adventure without committing to one overall structure. Only obvious, very small, low-risk existing tasks may precede this work. Required release validation and held/rejected decisions remain in force. See latest section and [rank-cache release guide](docs/rank-cache-release.md). Historical [implication review](RNGDLE-SUPERSESSION-REVIEW-2026-11-30.md) remains unchanged. Preserve uniform default, missing-vowel and base-palindrome presentation; no prime-permutation redesign.
 ## Current priority categories (2026-12-06)
 

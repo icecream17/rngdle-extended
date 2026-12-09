@@ -78,7 +78,7 @@ a{color:var(--acc)}
 <div class="stat"><b id="sEp">0</b><small>Total EP</small></div>
 <div class="stat"><b id="sRolls">0</b><small>Rolls</small></div>
 <div class="stat"><b id="sFound">0</b><small>Badges found</small></div></div>
-<div class="roll"><div class="num" id="num">––––––</div><div class="roll-controls"><button class="go" id="go">Roll</button><label>Reveal <select id="revealSpeed"><option value="standard">Standard</option><option value="instant">Instant</option><option value="adaptive">Adaptive</option></select></label><button class="mini" id="skipReveal" hidden>Skip reveal</button></div></div>
+<div class="roll"><div class="num" id="num">––––––</div><div class="roll-controls"><button class="go" id="go">Roll</button><label>Reveal <select id="revealSpeed"><option value="standard">Standard</option><option value="instant">Instant</option><option value="adaptive" selected>Adaptive</option></select></label><button class="mini" id="skipReveal" hidden>Skip reveal</button></div></div>
 <div class="got" id="got"></div>
 <div class="roll-again" id="againWrap" hidden><button class="go" id="again">Roll again</button></div></section><section id="page-collection" aria-label="Collection" hidden><h2>Collection <span class="tabs"><button data-f="all" class="on">All</button><button data-f="got">Found</button><button data-f="miss">Missing</button></span></h2>
 <div class="collection-tools"><span id="collectionCount"></span><input id="badgeSearch" type="search" placeholder="Search badges" aria-label="Search badges"></div><div class="got" id="coll"></div></section>
@@ -1717,7 +1717,7 @@ function roll(){
  st.rolls++;st.ep+=result.total;save();let tier=0;while(cuts&&tier<cuts.length&&result.total>cuts[tier])tier++;checkAchievements(cuts?tier:-1,true);render();
  pending={n,result};
  const mode=$('revealSpeed').value;
- if(mode==='instant'||reduced()||(mode==='adaptive'&&!result.fresh&&(!cuts||result.total<=cuts[4]))){finishReveal();return}
+ if(mode==='instant'||reduced()||(mode==='adaptive'&&!result.fresh&&(!cuts||result.total<=cuts[5]))){finishReveal();return}
  $('skipReveal').hidden=false;
  let tick=0;const target=String(n).padStart(6,'0');
  function animate(){
@@ -1758,10 +1758,10 @@ function reveal(n,mode){
  badges.reverse();let i=0;
  function next(){
   if(!pending)return;
-  if(i>=badges.length){later(finishReveal,180);return}
+  if(i>=badges.length){later(finishReveal,350);return}
   const el=badges[i++];el.classList.add('reveal-in');$('got').prepend(el);
   const fresh=!!el.querySelector('.new');
-  later(next,mode==='adaptive'&&!fresh?80:fresh?420:220);
+  later(next,mode==='adaptive'&&!fresh?180:fresh?750:450);
  }
  next();
 }

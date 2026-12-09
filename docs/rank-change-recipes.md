@@ -1,5 +1,7 @@
 # Calibration change recipes — read before editing RNGdle+
 
+> **Current release: v48 (2026-12-09).** Main calibrated with 512 badges, open/closed keypad split (928 regular and 32 iconic each), both closed variants cover Sandwich. Exact rank pointer current; optional score-shard pointer remains v47 and must not be used as current. 1,930 candidates, 1,920 changed totals, 3,860 checks, 20,320 strict checks. CUTS=[3453,12552,24689,51202,92050,368041,26346074], top 100, cap 500084360. See [release report](rank-release-v48-d9b08bebce05.json). Historical v47 notes below are not current state.
+
 Current canonical entry point for **every future change** (2026-12-04). Main v47 is fully calibrated; both rank and score pointers current. Other held proposals remain on hold; [next-agent calibration trial](next-agent-calibration-trial.md) is historical. This is tooling guidance, not permission to implement proposals. Read [handoff](developer-handoff.md), [current pinned cache](rank-cache-current.json), and [release procedure](rank-cache-release.md). Use the portable rank cache first; the adaptive membership/score-array CLI is an optional separate local path, not a prerequisite. Do not use historical v28/v35 chunk scripts.
 
 ## 1. Choose the route, not the tool by habit

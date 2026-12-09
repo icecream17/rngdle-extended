@@ -1,5 +1,7 @@
 # Roll-to-EP score cache workflow — current v47 (2026-12-08)
 
+> **Current release: v48 (2026-12-09).** Main calibrated with 512 badges, open/closed keypad split (928 regular and 32 iconic each), both closed variants cover Sandwich. Exact rank pointer current; optional score-shard pointer remains v47 and must not be used as current. 1,930 candidates, 1,920 changed totals, 3,860 checks, 20,320 strict checks. CUTS=[3453,12552,24689,51202,92050,368041,26346074], top 100, cap 500084360. See [release report](rank-release-v48-d9b08bebce05.json). Historical v47 notes below are not current state.
+
 **Use the [current rank manifest](rank-cache-current.json) and [current score manifest](score-cache-current.json), not historical paths.** The exact rank histogram is still the mandatory release authority. The score cache is an optional, verified companion; if its source/rank binding is stale, missing, or invalid, use the existing exact histogram path. Never make a live release uncalibrated while rebuilding the optional cache.
 
 ## Why this design

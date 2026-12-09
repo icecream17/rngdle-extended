@@ -1,5 +1,8 @@
 # RNGdle+ developer handoff
 
+## Imported conversation reconciliation (2026-12-09)
+See [current gameplay design checkpoint](gameplay-depth-ideas.md#current-design-checkpoint--imported-conversation-reconciliation-2026-12-09). P1 remains gameplay expansion; Missing Digit feedback is the main open design problem. C+D progression agreed, no mandatory gates or permanent layout selected. v47 supersedes historical v43–v46 status statements. No runtime changes authorized by this documentation reconciliation. Browser/mobile verification and light-mode Transcendant digit choice remain open.
+
 ## Current state
 - Source of truth: this repository, `index.html`, main branch. Live: https://icecream17.github.io/rngdle-extended/. The old personal-site URL redirects; do not edit its old source.
 - Version 47, 510 badges, BAKED_VERSION=47, DEFER_ROLL_CALIBRATION=false. CUTS=[3453,12552,24689,51202,92050,366476,26346074], 100 Transcendant, cap500084360. [v47 scoring report](rank-release-v47-788b389061c4.json). Rank and score manifests both current.
@@ -46,7 +49,7 @@ This consolidates historical numbering (older P1 validation references are histo
 
 ## Calibration: mandatory workflow for future developers and AI sessions
 
-**Current v43 is fully calibrated.** Both proposals in the historical [next-agent calibration trial](next-agent-calibration-trial.md) are approved and implemented, with Right Angle generalized to any split, alongside the new Pythagorean Triple badge. Do not implement other held ideas automatically.
+**Current v47 is fully calibrated; the following v43 reference is historical.** Both proposals in the historical [next-agent calibration trial](next-agent-calibration-trial.md) are approved and implemented, with Right Angle generalized to any split, alongside the new Pythagorean Triple badge. Do not implement other held ideas automatically.
 
 1. Read **[Calibration change recipes](rank-change-recipes.md)** first. This is the canonical change-type table, review flags, concrete connector code, checkpoint/recovery procedure, release/promotion checklist, and local commands. It covers presentation, badge additions/deletions, changed/captured predicates, generated reference pools, families/order, strict/conditional/witness edges, EP weights, cap, cutoff policy, and incompatible/global changes.
 2. Read [pinned current cache manifest](rank-cache-current.json) and [exact rank-cache release guide](rank-cache-release.md). The full exact histogram is already persisted, with 1,000,000 rolls and 10,122 identified high-score rolls; use the manifest rather than historical v37 statistics. Do not rebuild a baseline just because GitHub Actions or a local checkout is unavailable.

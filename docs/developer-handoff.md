@@ -1,5 +1,11 @@
 # RNGdle+ developer handoff
 
+## 2026-12-09 — reveal and gameplay exploration
+Adaptive is the default for new settings; explicit saved preferences retained. Familiar rolls through Anomaly resolve instantly, new discoveries and Mythic/Transcendant animate. Standard badge groups wait 450 ms familiar / 750 ms new; slow Adaptive 180 / 750 ms; final pause 350 ms. Single draw/save, skip and reduced motion unchanged. Presentation-only source change; v47 score distribution unchanged, pinned source manifests need presentation rebind before next scoring release. Browser timing not yet verified.
+Nearby and Contains already share the Consecutive numbers family; Nearby is rarer (63,491 vs 387,897) and wins over Contains when both qualify. Exhaustive predicate scan: 25,256 both, 38,235 Nearby only, 362,641 Contains only; 1019 both, 1009 Nearby only, 12 Contains only. No strict implication or new edge needed; family precedence already nullifies Contains EP. Both remain discoveries.
+Light-mode preview now includes 30 variants: A–V original border, W/Y/Z/X dark-to-exact border-matched digit gradient, AA–AD adjusted borders for O/A/R/B designs. Dark comparison: [dark labels](transcendent-label-dark-preview.html). No live style selection.
+P1 exploration: first test badge-first Missing Digit with a curated varied target pool and exact enumeration of all legal digits; avoid divisibility dominance, trivial all/none solutions and leading zero. Then test two compatible constraints, including optional forbidden badge, with difficulty based on number of solutions and reasoning rather than EP alone. Compare all-solutions and maximize-EP as separate variants; limited edits belong to a later Forge-like experiment. Keep puzzle records separate from Classic. These are design recommendations, not implementation authorization.
+
 ## Imported conversation reconciliation (2026-12-09)
 See [current gameplay design checkpoint](gameplay-depth-ideas.md#current-design-checkpoint--imported-conversation-reconciliation-2026-12-09). P1 remains gameplay expansion; Missing Digit feedback is the main open design problem. C+D progression agreed, no mandatory gates or permanent layout selected. v47 supersedes historical v43–v46 status statements. No runtime changes authorized by this documentation reconciliation. Browser/mobile verification and light-mode Transcendant digit choice remain open.
 
@@ -49,7 +55,7 @@ This consolidates historical numbering (older P1 validation references are histo
 
 ## Calibration: mandatory workflow for future developers and AI sessions
 
-**Current v47 is fully calibrated; the following v43 reference is historical.** Both proposals in the historical [next-agent calibration trial](next-agent-calibration-trial.md) are approved and implemented, with Right Angle generalized to any split, alongside the new Pythagorean Triple badge. Do not implement other held ideas automatically.
+Use the current state and pinned manifests above as the calibration baseline. Do not implement held ideas automatically.
 
 1. Read **[Calibration change recipes](rank-change-recipes.md)** first. This is the canonical change-type table, review flags, concrete connector code, checkpoint/recovery procedure, release/promotion checklist, and local commands. It covers presentation, badge additions/deletions, changed/captured predicates, generated reference pools, families/order, strict/conditional/witness edges, EP weights, cap, cutoff policy, and incompatible/global changes.
 2. Read [pinned current cache manifest](rank-cache-current.json) and [exact rank-cache release guide](rank-cache-release.md). The full exact histogram is already persisted, with 1,000,000 rolls and 10,122 identified high-score rolls; use the manifest rather than historical v37 statistics. Do not rebuild a baseline just because GitHub Actions or a local checkout is unavailable.

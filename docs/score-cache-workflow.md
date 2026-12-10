@@ -1,6 +1,6 @@
-# Roll-to-EP score cache workflow — current v47 (2026-12-08)
+# Roll-to-EP score cache workflow — current v50
 
-> **Current release: v49 (2026-12-09).** All four keypad shape badges share the Keypad shapes family. Exhaustive overlap scan found zero co-earned pairs; 1,930 candidate rolls checked, zero score changes from v48. Same 512 badges, histogram, cutoffs, cap and top 100. Rank manifest current; optional score shards still v47 (not valid for current source). See [v49 report](rank-release-v49-85067a574be9.json). Browser regression pending. Info rarity labels colored in both themes.
+> **Current release: v50 (2026-12-09).** 512 badges; Binary Soul covers Square Digits and Cubic Digits; four keypad shapes share one mutually exclusive family. Both rank and score manifests are current and verified. Cumulative v47→v50 recovery changed 1,984 scores, patched nine shards and reused three; all twelve immutable shard hashes decoded successfully and exact histogram matched v50. See [rank report](rank-release-v50-9533ed61d3d7.json), [rank pointer](rank-cache-current.json), [score pointer](score-cache-current.json). Browser regression remains pending. Historical release notes below are not current status.
 
 **Use the [current rank manifest](rank-cache-current.json) and [current score manifest](score-cache-current.json), not historical paths.** The exact rank histogram is still the mandatory release authority. The score cache is an optional, verified companion; if its source/rank binding is stale, missing, or invalid, use the existing exact histogram path. Never make a live release uncalibrated while rebuilding the optional cache.
 

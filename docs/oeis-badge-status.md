@@ -12,10 +12,10 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 
 | Status | Count |
 |---|---:|
-| exact | 97 |
-| missing boundary | 18 |
-| linked | 33 |
-| not looked at | 365 |
+| exact | 100 |
+| missing boundary | 26 |
+| linked | 34 |
+| not looked at | 353 |
 | Total | 513 |
 
 | Badge ID | Badge | Status | OEIS | Implemented | Evidence / remaining question |
@@ -31,7 +31,7 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 | `average` | Average | not looked at | — | No | No candidate recorded. |
 | `balanced` | Balanced | not looked at | — | No | No candidate recorded. |
 | `balancedpairs` | Balanced Pairs | not looked at | — | No | No candidate recorded. |
-| `base01_16` | Base 16 0/1 | not looked at | — | No | No candidate recorded. |
+| `base01_16` | Base 16 0/1 | exact | [A033052](https://oeis.org/A033052) | Yes | Full in-range set checked (32 terms, baked count agrees). Published list of all 32 in-range terms including 0 and 1. |
 | `base01_4` | Base 4 0/1 | exact | [A000695](https://oeis.org/A000695) | Yes | Full in-range set checked (1024 terms, baked count agrees). Binary digits interpreted in base 4. |
 | `base01_5` | Base 5 0/1 | exact | [A033042](https://oeis.org/A033042) | Yes | Full in-range set checked (512 terms, baked count agrees). Binary digits interpreted in base 5. |
 | `base01_6` | Base 6 0/1 | exact | [A033043](https://oeis.org/A033043) | Yes | Full in-range set checked (256 terms, baked count agrees). Binary digits interpreted in base 6; published OEIS formula. |
@@ -119,7 +119,7 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 | `dig7` | Seven | not looked at | — | No | No candidate recorded. |
 | `dig8` | Eight | not looked at | — | No | No candidate recorded. |
 | `dig9` | Nine | not looked at | — | No | No candidate recorded. |
-| `digdiv` | Digit Divisor | not looked at | — | No | No candidate recorded. |
+| `digdiv` | Digit Divisor | exact | [A002796](https://oeis.org/A002796) | Yes | Published initial distinct membership checked through 212 (61 terms); positive integer divisible by every nonzero digit. |
 | `digitalfossil` | Digital Fossil | not looked at | — | No | No candidate recorded. |
 | `digitquine` | Digit Quine | not looked at | — | No | No candidate recorded. |
 | `digitsdiv3` | Every Digit Divisible by 3 | not looked at | — | No | No candidate recorded. |
@@ -211,8 +211,8 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 | `hexalpha` | All-Letter Hex | not looked at | — | No | No candidate recorded. |
 | `hexnums` | All-Number Hex | not looked at | — | No | No candidate recorded. |
 | `hexomino` | Hexomino | not looked at | — | No | No candidate recorded. |
-| `hexpal` | Hex Palindrome | not looked at | — | No | No candidate recorded. |
-| `hexrep` | Hex Repdigit | not looked at | — | No | No candidate recorded. |
+| `hexpal` | Hex Palindrome | missing boundary | [A029730](https://oeis.org/A029730) | No | Full in-range nontrivial palindromes checked (4145 terms, baked count agrees). OEIS-only: 0–15 (one digit in base 16). |
+| `hexrep` | Hex Repdigit | linked | [A048340](https://oeis.org/A048340) | No | Candidate base-16 repdigits; compare definition and single-digit boundary. |
 | `hexword5` | Five-Letter Hex Word | not looked at | — | No | No candidate recorded. |
 | `hexwords` | Hex Words | not looked at | — | No | No candidate recorded. |
 | `hexwordx` | Exact Hex Word | not looked at | — | No | No candidate recorded. |
@@ -290,13 +290,13 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 | `pair` | Pair | not looked at | — | No | No candidate recorded. |
 | `pairedbook` | Paired Bookends | not looked at | — | No | No candidate recorded. |
 | `pal` | Palindrome | exact | [A002113](https://oeis.org/A002113) | Yes | Initial distinct membership checked through 121 (22 badge terms). |
-| `palbase3` | Base 3 Palindrome | not looked at | — | No | No candidate recorded. |
-| `palbase4` | Base 4 Palindrome | not looked at | — | No | No candidate recorded. |
-| `palbase5` | Base 5 Palindrome | not looked at | — | No | No candidate recorded. |
-| `palbase6` | Base 6 Palindrome | not looked at | — | No | No candidate recorded. |
-| `palbase7` | Base 7 Palindrome | not looked at | — | No | No candidate recorded. |
-| `palbase8` | Base 8 Palindrome | not looked at | — | No | No candidate recorded. |
-| `palbase9` | Base 9 Palindrome | not looked at | — | No | No candidate recorded. |
+| `palbase3` | Base 3 Palindrome | missing boundary | [A014190](https://oeis.org/A014190) | No | Full in-range nontrivial palindromes checked (2097 terms, baked count agrees). OEIS-only: 0–2 (one digit in base 3). |
+| `palbase4` | Base 4 Palindrome | missing boundary | [A014192](https://oeis.org/A014192) | No | Full in-range nontrivial palindromes checked (1996 terms, baked count agrees). OEIS-only: 0–3 (one digit in base 4). |
+| `palbase5` | Base 5 Palindrome | missing boundary | [A029952](https://oeis.org/A029952) | No | Full in-range nontrivial palindromes checked (2219 terms, baked count agrees). OEIS-only: 0–4 (one digit in base 5). |
+| `palbase6` | Base 6 Palindrome | missing boundary | [A029953](https://oeis.org/A029953) | No | Full in-range nontrivial palindromes checked (2061 terms, baked count agrees). OEIS-only: 0–5 (one digit in base 6). |
+| `palbase7` | Base 7 Palindrome | missing boundary | [A029954](https://oeis.org/A029954) | No | Full in-range nontrivial palindromes checked (2809 terms, baked count agrees). OEIS-only: 0–6 (one digit in base 7). |
+| `palbase8` | Base 8 Palindrome | missing boundary | [A029803](https://oeis.org/A029803) | No | Full in-range nontrivial palindromes checked (2456 terms, baked count agrees). OEIS-only: 0–7 (one digit in base 8). |
+| `palbase9` | Base 9 Palindrome | missing boundary | [A029955](https://oeis.org/A029955) | No | Full in-range nontrivial palindromes checked (2090 terms, baked count agrees). OEIS-only: 0–8 (one digit in base 9). |
 | `palprime` | Palindromic Prime | exact | [A002385](https://oeis.org/A002385) | Yes | Initial distinct membership checked through 383 (14 badge terms). |
 | `partitionnumber` | Partition Number | exact | [A000041](https://oeis.org/A000041) | Yes | Full in-range set checked (60 terms, baked count agrees). p(0)=p(1)=1. |
 | `penta` | Pentagonal | exact | [A000326](https://oeis.org/A000326) | Yes | Full in-range set checked (817 terms, baked count agrees). Closed-form sequence. |
@@ -372,7 +372,7 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 | `powersum9` | Sum of 9th Powers | not looked at | — | No | No candidate recorded. |
 | `ppower` | Prime Power | exact | [A246547](https://oeis.org/A246547) | Yes | Initial distinct membership checked through 256 (16 badge terms). |
 | `practical` | Practical Number | exact | [A005153](https://oeis.org/A005153) | Yes | Initial distinct membership checked through 48 (17 badge terms). |
-| `primarypseudo` | Primary Pseudoperfect | linked | [A054448](https://oeis.org/A054448) | No | Candidate: primary pseudoperfect numbers; verify offset and predicate. |
+| `primarypseudo` | Primary Pseudoperfect | exact | [A054377](https://oeis.org/A054377) | Yes | Full in-range set checked (5 terms, baked count agrees). Published OEIS prefix contains all in-range terms; both exclude 1. |
 | `prime` | Prime Number | exact | [A000040](https://oeis.org/A000040) | Yes | Initial distinct membership checked through 71 (20 badge terms). |
 | `primeassembly` | Prime Assembly | not looked at | — | No | No candidate recorded. |
 | `primeconvention` | Prime Convention | not looked at | — | No | No candidate recorded. |
@@ -482,7 +482,7 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 | `spy` | Spy Number | linked | [A034710](https://oeis.org/A034710) | No | Game adds 0; positive OEIS sequence, not a missing-boundary case. |
 | `sqdig` | Square Digits | not looked at | — | No | No candidate recorded. |
 | `sqfree` | Square-Free | exact | [A005117](https://oeis.org/A005117) | Yes | Initial distinct membership checked through 30 (19 badge terms). |
-| `sqprod` | Square Product | not looked at | — | No | No candidate recorded. |
+| `sqprod` | Square Product | linked | [A062371](https://oeis.org/A062371) | No | Related: OEIS ignores zeros in product, game excludes zeros; find exact nonzero-product entry. |
 | `sqtwice` | Twice Squared | not looked at | — | No | No candidate recorded. |
 | `squareanagram` | Square Anagram | not looked at | — | No | No candidate recorded. |
 | `squarepyramidal` | Square Pyramidal Number | missing boundary | [A000330](https://oeis.org/A000330) | No | Full in-range set checked (143 terms, baked count agrees). OEIS-only: 0. Formula sum of positive squares. |

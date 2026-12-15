@@ -12,10 +12,10 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 
 | Status | Count |
 |---|---:|
-| exact | 85 |
-| missing boundary | 16 |
-| linked | 44 |
-| not looked at | 368 |
+| exact | 97 |
+| missing boundary | 18 |
+| linked | 33 |
+| not looked at | 365 |
 | Total | 513 |
 
 | Badge ID | Badge | Status | OEIS | Implemented | Evidence / remaining question |
@@ -34,10 +34,10 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 | `base01_16` | Base 16 0/1 | not looked at | — | No | No candidate recorded. |
 | `base01_4` | Base 4 0/1 | exact | [A000695](https://oeis.org/A000695) | Yes | Full in-range set checked (1024 terms, baked count agrees). Binary digits interpreted in base 4. |
 | `base01_5` | Base 5 0/1 | exact | [A033042](https://oeis.org/A033042) | Yes | Full in-range set checked (512 terms, baked count agrees). Binary digits interpreted in base 5. |
-| `base01_6` | Base 6 0/1 | linked | [A033043](https://oeis.org/A033043) | No | Verify base-6 digits 0/1. |
-| `base01_7` | Base 7 0/1 | linked | [A033044](https://oeis.org/A033044) | No | Verify base-7 digits 0/1. |
-| `base01_8` | Base 8 0/1 | linked | [A033045](https://oeis.org/A033045) | No | Verify base-8 digits 0/1. |
-| `base01_9` | Base 9 0/1 | linked | [A033046](https://oeis.org/A033046) | No | Verify base-9 digits 0/1. |
+| `base01_6` | Base 6 0/1 | exact | [A033043](https://oeis.org/A033043) | Yes | Full in-range set checked (256 terms, baked count agrees). Binary digits interpreted in base 6; published OEIS formula. |
+| `base01_7` | Base 7 0/1 | exact | [A033044](https://oeis.org/A033044) | Yes | Full in-range set checked (256 terms, baked count agrees). Binary digits interpreted in base 7; published OEIS formula. |
+| `base01_8` | Base 8 0/1 | exact | [A033045](https://oeis.org/A033045) | Yes | Full in-range set checked (128 terms, baked count agrees). Binary digits interpreted in base 8; published OEIS formula. |
+| `base01_9` | Base 9 0/1 | exact | [A033046](https://oeis.org/A033046) | Yes | Full in-range set checked (128 terms, baked count agrees). Binary digits interpreted in base 9; published OEIS formula. |
 | `base10` | Power of Ten | exact | [A011557](https://oeis.org/A011557) | Yes | Full in-range set checked (6 terms, baked count agrees). Formula 10^n. |
 | `base2` | Power of Two | exact | [A000079](https://oeis.org/A000079) | Yes | Full in-range set checked (20 terms, baked count agrees). Formula 2^n. |
 | `base3` | Power of Three | exact | [A000244](https://oeis.org/A000244) | Yes | Full in-range set checked (13 terms, baked count agrees). Formula 3^n. |
@@ -69,7 +69,7 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 | `canyon` | Canyon | not looked at | — | No | No candidate recorded. |
 | `carmichael` | Carmichael Number | exact | [A002997](https://oeis.org/A002997) | Yes | Initial distinct membership checked through 15841 (9 badge terms). |
 | `cascade` | Cascade | not looked at | — | No | No candidate recorded. |
-| `catalan` | Catalan Number | linked | [A000108](https://oeis.org/A000108) | No | Comparison failed; do not implement. Catalan sequence. |
+| `catalan` | Catalan Number | exact | [A000108](https://oeis.org/A000108) | Yes | Full in-range set checked (13 terms, baked count agrees). Published OEIS values, including 742900. |
 | `centeredsquare` | Centered Square Number | exact | [A001844](https://oeis.org/A001844) | Yes | Full in-range set checked (707 terms, baked count agrees). Closed-form sequence. |
 | `century` | Century | not looked at | — | No | No candidate recorded. |
 | `cfullhouse` | Contiguous Full House | not looked at | — | No | No candidate recorded. |
@@ -94,7 +94,7 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 | `con4` | 4 Consecutive Numbers | not looked at | — | No | No candidate recorded. |
 | `con4c` | 4 Consecutive Numbers (Contains) | not looked at | — | No | No candidate recorded. |
 | `con4scr` | 4 Consecutive Numbers (Scrambled) | not looked at | — | No | No candidate recorded. |
-| `cousin` | Cousin Prime | not looked at | — | No | No candidate recorded. |
+| `cousin` | Cousin Prime | linked | [A023200](https://oeis.org/A023200) | No | Smaller member only; game accepts both members. Search for union sequence. |
 | `cpair` | Contiguous Pair | not looked at | — | No | No candidate recorded. |
 | `crescendo` | Crescendo | not looked at | — | No | No candidate recorded. |
 | `cshift` | Cyclic Shift | not looked at | — | No | No candidate recorded. |
@@ -168,8 +168,8 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 | `epoch` | Epoch | not looked at | — | No | No candidate recorded. |
 | `equation` | Equation | not looked at | — | No | No candidate recorded. |
 | `equilibrium` | Equilibrium | not looked at | — | No | No candidate recorded. |
-| `euler2` | Euler Pseudoprime | linked | [A047713](https://oeis.org/A047713) | No | Euler–Jacobi pseudoprimes base 2; initial membership not checked. |
-| `even` | Even | linked | [A005794](https://oeis.org/A005794) | No | Arithmetic progression candidate. |
+| `euler2` | Euler Pseudoprime | exact | [A047713](https://oeis.org/A047713) | Yes | Initial distinct membership checked through 104653 (37 terms). Published OEIS prefix and equivalent definition. |
+| `even` | Even | exact | [A005843](https://oeis.org/A005843) | Yes | Initial distinct membership checked through 60 (31 terms). Standard sequence of nonnegative even numbers. |
 | `evenabs` | Even Spacing (Absolute) | not looked at | — | No | No candidate recorded. |
 | `evensp` | Even Spacing | not looked at | — | No | No candidate recorded. |
 | `factorial` | Factorial | exact | [A000142](https://oeis.org/A000142) | Yes | Full in-range set checked (9 terms, baked count agrees). Factorials. |
@@ -227,7 +227,7 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 | `interleavedseq` | Interleaved Sequence | not looked at | — | No | No candidate recorded. |
 | `juggler` | Juggler | linked | [A071160](https://oeis.org/A071160) | No | Related subset; not equivalent. |
 | `kaprekarfixed` | Kaprekar Fixed Point | missing boundary | [A099009](https://oeis.org/A099009) | No | Initial distinct membership checked through 631764 (4 badge terms). OEIS-only: 0. Unpadded decimal digit sorting. |
-| `kaprekarnumber` | Kaprekar Number | linked | [A006886](https://oeis.org/A006886) | No | Check fixed split width against entry; likely missing 1. A053816 permits variable width and is not equivalent. |
+| `kaprekarnumber` | Kaprekar Number | missing boundary | [A006886](https://oeis.org/A006886) | No | Full in-range fixed-width set checked (49 terms, baked count agrees). OEIS-only: 1. A053816 is an alternate related convention; use A006886 fixed-width code. |
 | `keypadclosed` | Keypad Shape | not looked at | — | No | No candidate recorded. |
 | `keypadiconic` | Iconic Keypad Shape | not looked at | — | No | No candidate recorded. |
 | `keypadopen` | Open Keypad Shape | not looked at | — | No | No candidate recorded. |
@@ -270,7 +270,7 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 | `missingvowel` | Missing I | not looked at | — | No | No candidate recorded. |
 | `mountain` | Mountain | not looked at | — | No | No candidate recorded. |
 | `multilingual` | Pangram | not looked at | — | No | No candidate recorded. |
-| `munchausen` | Munchausen | linked | [A046253](https://oeis.org/A046253) | No | Check OEIS convention for 0^0; likely missing 1 and possibly 0. |
+| `munchausen` | Munchausen | missing boundary | [A046253](https://oeis.org/A046253) | No | Full in-range set checked (3435 only, baked count agrees). OEIS-only: 0, 1. Published list uses 0^0=0. |
 | `namedcolor` | Named Color | not looked at | — | No | No candidate recorded. |
 | `narc` | Narcissistic | exact | [A005188](https://oeis.org/A005188) | Yes | Full in-range set checked (21 terms, baked count agrees). |
 | `neighborchain` | Neighbor Chain | not looked at | — | No | No candidate recorded. |
@@ -283,7 +283,7 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 | `notrepdigitfactor` | Non-Repdigit Factor | not looked at | — | No | No candidate recorded. |
 | `octahedral` | Octahedral Number | missing boundary | [A005900](https://oeis.org/A005900) | No | Full in-range set checked (113 terms, baked count agrees). OEIS-only: 0, 1. Compare canonical figurate formula. |
 | `octomino` | Octomino | not looked at | — | No | No candidate recorded. |
-| `odd` | Odd | linked | [A005795](https://oeis.org/A005795) | No | Arithmetic progression candidate. |
+| `odd` | Odd | exact | [A005408](https://oeis.org/A005408) | Yes | Initial distinct membership checked through 61 (31 terms). Standard sequence of positive odd numbers. |
 | `oddone` | Odd One Out | not looked at | — | No | No candidate recorded. |
 | `oddreflection` | Odd Reflection | not looked at | — | No | No candidate recorded. |
 | `ouro` | Ouroboros | not looked at | — | No | No candidate recorded. |
@@ -372,7 +372,7 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 | `powersum9` | Sum of 9th Powers | not looked at | — | No | No candidate recorded. |
 | `ppower` | Prime Power | exact | [A246547](https://oeis.org/A246547) | Yes | Initial distinct membership checked through 256 (16 badge terms). |
 | `practical` | Practical Number | exact | [A005153](https://oeis.org/A005153) | Yes | Initial distinct membership checked through 48 (17 badge terms). |
-| `primarypseudo` | Primary Pseudoperfect | linked | [A005448](https://oeis.org/A005448) | No | Check n>1 convention. |
+| `primarypseudo` | Primary Pseudoperfect | linked | [A054448](https://oeis.org/A054448) | No | Candidate: primary pseudoperfect numbers; verify offset and predicate. |
 | `prime` | Prime Number | exact | [A000040](https://oeis.org/A000040) | Yes | Initial distinct membership checked through 71 (20 badge terms). |
 | `primeassembly` | Prime Assembly | not looked at | — | No | No candidate recorded. |
 | `primeconvention` | Prime Convention | not looked at | — | No | No candidate recorded. |
@@ -472,7 +472,7 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 | `seq3` | Sequence (3) | not looked at | — | No | No candidate recorded. |
 | `seq4` | Sequence (4) | not looked at | — | No | No candidate recorded. |
 | `seq6` | Sequence (6) | not looked at | — | No | No candidate recorded. |
-| `sexy` | Sexy Prime | not looked at | — | No | No candidate recorded. |
+| `sexy` | Sexy Prime | exact | [A136207](https://oeis.org/A136207) | Yes | Initial distinct membership checked through 337 (57 terms). Published OEIS prefix and equivalent definition. |
 | `sflush` | Straight Flush | not looked at | — | No | No candidate recorded. |
 | `slopes` | Slopes | missing boundary | [A009996](https://oeis.org/A009996) | No | Initial distinct membership checked through 33 (9 badge terms). OEIS-only: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9. |
 | `smith` | Smith Number | exact | [A006753](https://oeis.org/A006753) | Yes | Initial distinct membership checked through 378 (15 badge terms). |
@@ -507,14 +507,14 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 | `threefactors` | Consecutive Integer Product | missing boundary | [A007531](https://oeis.org/A007531) | No | Full in-range set checked (99 terms, baked count agrees). OEIS-only: 0. Three consecutive nonnegative integers. |
 | `threepair` | Three Pair | not looked at | — | No | No candidate recorded. |
 | `threeq` | Three-Quarter Century | not looked at | — | No | No candidate recorded. |
-| `totsq` | Totient Square | linked | [A039770](https://oeis.org/A039770) | No | Comparison failed; do not implement. |
+| `totsq` | Totient Square | exact | [A039770](https://oeis.org/A039770) | Yes | Initial distinct membership checked through 505 (56 terms). Published OEIS prefix and equivalent definition. |
 | `tri` | Triangular | exact | [A000217](https://oeis.org/A000217) | Yes | Full in-range set checked (1414 terms, baked count agrees). Closed-form sequence. |
 | `tribonacci` | Tribonacci Number | exact | [A000073](https://oeis.org/A000073) | Yes | Full in-range set checked (24 terms, baked count agrees). Index shift does not change distinct values. |
 | `trimorphic` | Trimorphic Number | exact | [A033819](https://oeis.org/A033819) | Yes | Initial distinct membership checked through 249 (15 badge terms). |
 | `trinity` | Trinity | not looked at | — | No | No candidate recorded. |
 | `triomino` | Triomino | not looked at | — | No | No candidate recorded. |
 | `turtle` | Turtle | not looked at | — | No | No candidate recorded. |
-| `twin` | Twin Prime | not looked at | — | No | No candidate recorded. |
+| `twin` | Twin Prime | exact | [A001097](https://oeis.org/A001097) | Yes | Initial distinct membership checked through 181 (25 terms). Published OEIS prefix and equivalent definition. |
 | `twinsand` | Twin Sandwich | not looked at | — | No | No candidate recorded. |
 | `twopair` | Two Pair | not looked at | — | No | No candidate recorded. |
 | `twotriples` | Two Triples | not looked at | — | No | No candidate recorded. |
@@ -523,7 +523,7 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 | `valley` | Valley | not looked at | — | No | No candidate recorded. |
 | `vampire` | Vampire Number | exact | [A014575](https://oeis.org/A014575) | Yes | Initial distinct membership checked through 105210 (10 badge terms). |
 | `veryabundant` | Highly Abundant | not looked at | — | No | No candidate recorded. |
-| `void` | Void | linked | [A052382](https://oeis.org/A052382) | No | Check no-zero definition and offset. |
+| `void` | Void | exact | [A052382](https://oeis.org/A052382) | Yes | Initial distinct membership checked through 29 (27 terms). Positive integers with no decimal zero. |
 | `void2` | Deep Void | not looked at | — | No | No candidate recorded. |
 | `void3` | Deep Void (3) | not looked at | — | No | No candidate recorded. |
 | `void4` | Deep Void (4) | not looked at | — | No | No candidate recorded. |

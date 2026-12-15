@@ -1695,16 +1695,22 @@ document.querySelectorAll('.page-nav button').forEach(b=>b.onclick=()=>showPage(
 window.addEventListener('hashchange',()=>showPage(location.hash.slice(1),false));
 showPage(location.hash.slice(1),false);
 $('badgeSearch').oninput=e=>{searchText=e.target.value.trim().toLowerCase();render()};
+function renderRollStats(){
+  const shown=pending?.shown||st;
+  $('sEp').textContent=fmt(shown.ep);$('sRolls').textContent=fmt(shown.rolls);
+  $('sFound').textContent=BADGES.filter(b=>shown.found[b.id]).length+' / '+BADGES.length;
+}
 function render(){
-  $('sEp').textContent=fmt(st.ep);$('sRolls').textContent=fmt(st.rolls);
-  const got=BADGES.filter(b=>st.found[b.id]).length;$('sFound').textContent=got+' / '+BADGES.length;$('collectionCount').textContent=got+' / '+BADGES.length+' discovered';
-const matches=b=>(filt==='all'||!!st.found[b.id]===(filt==='got'))&&(!searchText||[b.name,b.desc,b.fam].some(t=>t.toLowerCase().includes(searchText)));
+  renderRollStats();
+  const found=pending?.shown.found||st.found;
+  const got=BADGES.filter(b=>found[b.id]).length;$('collectionCount').textContent=got+' / '+BADGES.length+' discovered';
+const matches=b=>(filt==='all'||!!found[b.id]===(filt==='got'))&&(!searchText||[b.name,b.desc,b.fam].some(t=>t.toLowerCase().includes(searchText)));
   const fams={};for(const b of BADGES)(fams[b.fam]=fams[b.fam]||[]).push(b);
   const groups=Object.values(fams).map(g=>g.slice().sort((a,b)=>ep[a.id]-ep[b.id])).filter(g=>g.some(matches));
   groups.sort((a,b)=>ep[a[0].id]-ep[b[0].id]);
-  $('coll').innerHTML=groups.map(g=>{const f=g.filter(b=>st.found[b.id]),multi=g.length>1;
+  $('coll').innerHTML=groups.map(g=>{const f=g.filter(b=>found[b.id]),multi=g.length>1;
     const list=g.filter(matches);
-    return (multi?`<div class="ser">${esc(g[0].fam)} series · ${f.length}/${g.length}</div>`:'')+list.map(b=>row(b,st.found[b.id]?` <small>×${st.found[b.id]}</small>`:'',st.found[b.id]?'':'lock',null,'',null,true)).join('')}).join('')||'<p class="sub">Nothing here.</p>';
+    return (multi?`<div class="ser">${esc(g[0].fam)} series · ${f.length}/${g.length}</div>`:'')+list.map(b=>row(b,found[b.id]?` <small>×${found[b.id]}</small>`:'',found[b.id]?'':'lock',null,'',null,true)).join('')}).join('')||'<p class="sub">Nothing here.</p>';
 }
 let busy=false,ready=false,rollTimer=null,pending=null;
 const speedKey=KEY+'-reveal';
@@ -1716,15 +1722,16 @@ function presentTier(el,total){let tier=0;while(cuts&&tier<cuts.length&&total>cu
 function clearTier(el){el.classList.remove('roll-tier');delete el.dataset.tier;el.style.background='';el.style.color=''}
 function finishReveal(){
  stopTimer();if(!pending)return;
- $('num').textContent=pending.n;$('got').innerHTML=pending.result.html;presentTier($('num'),pending.result.total);pending=null;busy=false;flushAchievements();
+ $('num').textContent=pending.n;$('got').innerHTML=pending.result.html;presentTier($('num'),pending.result.total);pending=null;busy=false;render();flushAchievements();
  $('go').disabled=!ready;$('again').disabled=!ready;$('skipReveal').hidden=true;$('againWrap').hidden=false;
 }
 function roll(){
  if(busy||!ready)return;
  busy=true;clearTier($('num'));$('go').disabled=true;$('again').disabled=true;$('againWrap').hidden=true;$('got').innerHTML='';
+ const shown={ep:st.ep,rolls:st.rolls,found:{...st.found}};
  const n=Math.floor(Math.random()*N),result=rollPreview(n,true);
+ pending={n,result,shown,credited:0};
  st.rolls++;st.ep+=result.total;save();let tier=0;while(cuts&&tier<cuts.length&&result.total>cuts[tier])tier++;checkAchievements(cuts?tier:-1,true);render();
- pending={n,result};
  const mode=$('revealSpeed').value;
  if(mode==='instant'||reduced()||(mode==='adaptive'&&!result.fresh&&(!cuts||result.total<=cuts[5]))){finishReveal();return}
  $('skipReveal').hidden=false;
@@ -1762,6 +1769,7 @@ function rollPreview(n,record=false){
 function reveal(n,mode){
  if(!pending)return;
  $('num').textContent=n;
+ pending.shown.rolls=st.rolls;renderRollStats();
  const temp=document.createElement('div');temp.innerHTML=pending.result.html;
  const nodes=[...temp.children],badges=nodes.filter(el=>el.classList.contains('badge-group')||el.classList.contains('covered'));
  badges.reverse();let i=0;
@@ -1769,6 +1777,12 @@ function reveal(n,mode){
   if(!pending)return;
   if(i>=badges.length){later(finishReveal,350);return}
   const el=badges[i++];el.classList.add('reveal-in');$('got').prepend(el);
+  // Each visible group includes its covered discoveries; only its root can pay EP.
+  const root=el.classList.contains('badge-group')?el.firstElementChild:null;
+  const award=Math.min(pending.result.total-pending.credited,root?(ep[root.dataset.badge]||0):0);
+  pending.credited+=award;pending.shown.ep+=award;
+  for(const card of el.querySelectorAll('[data-badge]')){const id=card.dataset.badge;pending.shown.found[id]=(pending.shown.found[id]||0)+1;}
+  render();
   const fresh=!!el.querySelector('.new');
   later(next,mode==='adaptive'&&!fresh?80:fresh?750:450);
  }

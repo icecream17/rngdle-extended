@@ -5,17 +5,19 @@ Living inventory keyed by stable badge ID. Source: [index.html](../index.html), 
 - **exact**: canonical sequence definition and initial distinct values agree with the predicate; for formula/finite sequences marked full, all expected in-range members qualify and their number agrees with the baked count. Repeated terms and index offsets do not matter. Prefix checks are evidence, not a proof of all later terms.
 - **missing boundary**: same definition apart from explicit omitted terms at the boundary, verified against the current predicate. No scoring changes authorized.
 - **linked**: plausible or related candidate only, including unsuccessful checks; do not present as exact. A known non-equivalent reference is labeled in the note.
+- **no suitable match**: reviewed as a literal singleton, curated/game-specific predicate or otherwise unsuitable for a useful OEIS membership link. This is provisional, not proof the OEIS lacks such an entry.
 - **not looked at**: no candidate recorded; does not mean no sequence exists.
-- **Implemented**: a link is rendered in the shared badge metadata footer in Classic, Lab and Collection; only exact matches are enabled in this pass.
+- **Implemented**: a link is rendered in the shared badge metadata footer in Classic, Lab and Collection; only exact matches are enabled. The second audit classifies 100 formerly unreviewed badges; mathematical boundary extensions are separately recorded.
 
-Direct OEIS page fetching failed in this session; search-index excerpts, canonical mathematical definitions and known initial terms were used. Full set checks use the existing calibrated count as a negative-membership guard, not a fresh million-roll recount. See notes for individual checks. Candidate entries and offsets should be revisited as more OEIS data becomes available. All counts below are generated from the source badge array, including generated badges and reference badges. Rebuild this table when adding/removing badges; preserve stable IDs and do not assume a missing candidate is a rejection.
+Some direct OEIS pages were inaccessible during the first pass; the second audit used direct entries where accessible and search-index excerpts for definitions. search-index excerpts, canonical mathematical definitions and known initial terms were used. Full set checks use the existing calibrated count as a negative-membership guard, not a fresh million-roll recount. See notes for individual checks. Candidate entries and offsets should be revisited as more OEIS data becomes available. All counts below are generated from the source badge array, including generated badges and reference badges. Rebuild this table when adding/removing badges; preserve stable IDs and do not assume a missing candidate is a rejection.
 
 | Status | Count |
 |---|---:|
-| exact | 100 |
-| missing boundary | 26 |
-| linked | 34 |
-| not looked at | 353 |
+| exact | 123 |
+| missing boundary | 12 |
+| linked | 50 |
+| no suitable match | 75 |
+| not looked at | 253 |
 | Total | 513 |
 
 | Badge ID | Badge | Status | OEIS | Implemented | Evidence / remaining question |
@@ -25,10 +27,10 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 | `almostpal` | Almost Palindrome | not looked at | — | No | No candidate recorded. |
 | `alternator` | Alternator | not looked at | — | No | No candidate recorded. |
 | `amicable` | Amicable Number | exact | [A063990](https://oeis.org/A063990) | Yes | Initial distinct membership checked through 6368 (10 badge terms). |
-| `aper3` | Root Climber | not looked at | — | No | No candidate recorded. |
-| `asc` | Ascension | missing boundary | [A009993](https://oeis.org/A009993) | No | Initial distinct membership checked through 23 (9 badge terms). OEIS-only: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9. |
+| `aper3` | Root Climber | linked | [A031286](https://oeis.org/A031286) | No | Candidate additive persistence values, not membership threshold. |
+| `asc` | Ascension | exact | [A009993](https://oeis.org/A009993) | Yes | Prior mathematical membership check plus newly included 0–9; new boundary predicates tested. Calibrated count after extension: 466. |
 | `auto` | Automorphic | exact | [A003226](https://oeis.org/A003226) | Yes | Initial distinct membership checked through 890625 (12 badge terms). |
-| `average` | Average | not looked at | — | No | No candidate recorded. |
+| `average` | Average | no suitable match | — | No | Game-specific construction, threshold, curated alphabet or presentation convention. No sufficiently specific mathematical entry identified in this pass; revisit if a matching sequence is found. |
 | `balanced` | Balanced | not looked at | — | No | No candidate recorded. |
 | `balancedpairs` | Balanced Pairs | not looked at | — | No | No candidate recorded. |
 | `base01_16` | Base 16 0/1 | exact | [A033052](https://oeis.org/A033052) | Yes | Full in-range set checked (32 terms, baked count agrees). Published list of all 32 in-range terms including 0 and 1. |
@@ -79,9 +81,9 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 | `collatz500` | Collatz (500+) | linked | [A006577](https://oeis.org/A006577) | No | Stopping-time values, not membership. |
 | `collatzrank100` | Collatz Top 1% | linked | [A006577](https://oeis.org/A006577) | No | Stopping-time values, not membership. |
 | `collatzrank7000` | Collatz Top 1 in 7,000 | linked | [A006577](https://oeis.org/A006577) | No | Stopping-time values, not membership. |
-| `colorless` | Colorless | not looked at | — | No | No candidate recorded. |
+| `colorless` | Colorless | no suitable match | — | No | Game-specific construction, threshold, curated alphabet or presentation convention. No sufficiently specific mathematical entry identified in this pass; revisit if a matching sequence is found. |
 | `colossal` | Colossal | not looked at | — | No | No candidate recorded. |
-| `compdig` | Composite Digits | not looked at | — | No | No candidate recorded. |
+| `compdig` | Composite Digits | linked | [A046035](https://oeis.org/A046035) | No | Candidate digit alphabet; check title/terms. |
 | `complement` | Complement | not looked at | — | No | No candidate recorded. |
 | `compositetriple` | Consecutive Composite Factors | not looked at | — | No | No candidate recorded. |
 | `con2` | 2 Consecutive Numbers | not looked at | — | No | No candidate recorded. |
@@ -102,23 +104,23 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 | `ctwopair` | Contiguous Two Pair | not looked at | — | No | No candidate recorded. |
 | `ctwotriples` | Two Contiguous Triples | not looked at | — | No | No candidate recorded. |
 | `cubeanagram` | Cube Anagram | not looked at | — | No | No candidate recorded. |
-| `cubedig` | Cubic Digits | not looked at | — | No | No candidate recorded. |
+| `cubedig` | Cubic Digits | linked | [A046033](https://oeis.org/A046033) | No | Candidate digit alphabet; check title/terms. |
 | `cubesum` | Sum of Cubes | exact | [A003325](https://oeis.org/A003325) | Yes | Initial distinct membership checked through 217 (15 badge terms). |
-| `cunn3` | Cunningham Chain (3) | not looked at | — | No | No candidate recorded. |
-| `cunn4` | Cunningham Chain (4) | not looked at | — | No | No candidate recorded. |
-| `darkmode` | Dark Mode | not looked at | — | No | No candidate recorded. |
-| `dec` | Decay | missing boundary | [A009995](https://oeis.org/A009995) | No | Initial distinct membership checked through 43 (10 badge terms). OEIS-only: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9. |
+| `cunn3` | Cunningham Chain (3) | linked | [A059762](https://oeis.org/A059762) | No | Related: exact maximal chain starts, not all length >=3 subchains. |
+| `cunn4` | Cunningham Chain (4) | linked | [A059763](https://oeis.org/A059763) | No | Related: exact maximal chain starts, not all length >=4 subchains. |
+| `darkmode` | Dark Mode | no suitable match | — | No | Game-specific construction, threshold, curated alphabet or presentation convention. No sufficiently specific mathematical entry identified in this pass; revisit if a matching sequence is found. |
+| `dec` | Decay | exact | [A009995](https://oeis.org/A009995) | Yes | Prior mathematical membership check plus newly included 0–9; new boundary predicates tested. Calibrated count after extension: 847. |
 | `deficient` | Deficient | exact | [A005100](https://oeis.org/A005100) | Yes | Initial distinct membership checked through 25 (20 badge terms). |
-| `dig0` | Zero | not looked at | — | No | No candidate recorded. |
-| `dig1` | One | not looked at | — | No | No candidate recorded. |
-| `dig2` | Two | not looked at | — | No | No candidate recorded. |
-| `dig3` | Three | not looked at | — | No | No candidate recorded. |
-| `dig4` | Four | not looked at | — | No | No candidate recorded. |
-| `dig5` | Five | not looked at | — | No | No candidate recorded. |
-| `dig6` | Six | not looked at | — | No | No candidate recorded. |
-| `dig7` | Seven | not looked at | — | No | No candidate recorded. |
-| `dig8` | Eight | not looked at | — | No | No candidate recorded. |
-| `dig9` | Nine | not looked at | — | No | No candidate recorded. |
+| `dig0` | Zero | no suitable match | — | No | Literal equality to a chosen number (Exactly 0.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `dig1` | One | no suitable match | — | No | Literal equality to a chosen number (Exactly 1.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `dig2` | Two | no suitable match | — | No | Literal equality to a chosen number (Exactly 2.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `dig3` | Three | no suitable match | — | No | Literal equality to a chosen number (Exactly 3.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `dig4` | Four | no suitable match | — | No | Literal equality to a chosen number (Exactly 4.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `dig5` | Five | no suitable match | — | No | Literal equality to a chosen number (Exactly 5.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `dig6` | Six | no suitable match | — | No | Literal equality to a chosen number (Exactly 6.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `dig7` | Seven | no suitable match | — | No | Literal equality to a chosen number (Exactly 7.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `dig8` | Eight | no suitable match | — | No | Literal equality to a chosen number (Exactly 8.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `dig9` | Nine | no suitable match | — | No | Literal equality to a chosen number (Exactly 9.); a constant/singleton entry would not be a useful mathematical membership reference. |
 | `digdiv` | Digit Divisor | exact | [A002796](https://oeis.org/A002796) | Yes | Published initial distinct membership checked through 212 (61 terms); positive integer divisible by every nonzero digit. |
 | `digitalfossil` | Digital Fossil | not looked at | — | No | No candidate recorded. |
 | `digitquine` | Digit Quine | not looked at | — | No | No candidate recorded. |
@@ -126,23 +128,23 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 | `digitsdiv4` | Every Digit Divisible by 4 | not looked at | — | No | No candidate recorded. |
 | `digitsymphony` | Digit Symphony | not looked at | — | No | No candidate recorded. |
 | `disarium` | Disarium | missing boundary | [A032799](https://oeis.org/A032799) | No | Full in-range set checked (8 terms, baked count agrees). OEIS-only: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9. All in-range terms. |
-| `div11` | Eleven | not looked at | — | No | No candidate recorded. |
-| `div12` | Dozen | not looked at | — | No | No candidate recorded. |
-| `div13` | Baker’s Dozen | not looked at | — | No | No candidate recorded. |
+| `div11` | Eleven | exact | [A008593](https://oeis.org/A008593) | Yes | Checked initial membership through 319 (30 terms). OEIS multiples of 11 including zero; predicate exactly n % 11 = 0. |
+| `div12` | Dozen | exact | [A008594](https://oeis.org/A008594) | Yes | Checked initial membership through 348 (30 terms). OEIS multiples of 12 including zero; predicate exactly n % 12 = 0. |
+| `div13` | Baker’s Dozen | exact | [A008595](https://oeis.org/A008595) | Yes | Checked initial membership through 377 (30 terms). OEIS multiples of 13 including zero; predicate exactly n % 13 = 0. |
 | `div144` | Gross | not looked at | — | No | No candidate recorded. |
 | `div1440` | Full Day | not looked at | — | No | No candidate recorded. |
 | `div1728` | Full Chest | not looked at | — | No | No candidate recorded. |
 | `div256` | Byte Boundary | not looked at | — | No | No candidate recorded. |
-| `div3` | Divisible by Three | not looked at | — | No | No candidate recorded. |
+| `div3` | Divisible by Three | exact | [A008585](https://oeis.org/A008585) | Yes | Checked initial membership through 87 (30 terms). OEIS multiples of 3 including zero; predicate exactly n % 3 = 0. |
 | `div3456` | Double Chest | not looked at | — | No | No candidate recorded. |
 | `div365` | Annual | not looked at | — | No | No candidate recorded. |
 | `div52` | Full Deck | not looked at | — | No | No candidate recorded. |
 | `div5280` | Mile | not looked at | — | No | No candidate recorded. |
 | `div60` | Sexagesimal | not looked at | — | No | No candidate recorded. |
 | `div64` | Full Stack | not looked at | — | No | No candidate recorded. |
-| `div7` | Lucky Seven (Divisible) | not looked at | — | No | No candidate recorded. |
+| `div7` | Lucky Seven (Divisible) | exact | [A008589](https://oeis.org/A008589) | Yes | Checked initial membership through 203 (30 terms). OEIS multiples of 7 including zero; predicate exactly n % 7 = 0. |
 | `div86400` | Daily | not looked at | — | No | No candidate recorded. |
-| `div9` | Divisible by Nine | not looked at | — | No | No candidate recorded. |
+| `div9` | Divisible by Nine | exact | [A008591](https://oeis.org/A008591) | Yes | Checked initial membership through 261 (30 terms). OEIS multiples of 9 including zero; predicate exactly n % 9 = 0. |
 | `dodecahedral` | Dodecahedral Number | missing boundary | [A006566](https://oeis.org/A006566) | No | Full in-range set checked (59 terms, baked count agrees). OEIS-only: 0, 1. Compare canonical figurate formula. |
 | `doublefactorial` | Double Factorial | exact | [A006882](https://oeis.org/A006882) | Yes | Full in-range set checked (14 terms, baked count agrees). Even and odd double factorials. |
 | `doubleidentity` | Self-Portrait | not looked at | — | No | No candidate recorded. |
@@ -183,7 +185,7 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 | `fibslice4` | Fibonacci Slice (4) | linked | [A000045](https://oeis.org/A000045) | No | Concatenation reference, not membership. |
 | `fibslice5` | Fibonacci Slice (5) | linked | [A000045](https://oeis.org/A000045) | No | Concatenation reference, not membership. |
 | `firefly` | Firefly | not looked at | — | No | No candidate recorded. |
-| `flush` | Flush | not looked at | — | No | No candidate recorded. |
+| `flush` | Flush | linked | [A014261](https://oeis.org/A014261) | No | Related: all odd digits; game also all even digits and length >=2. |
 | `foursq` | Four Squares | exact | [A004215](https://oeis.org/A004215) | Yes | Initial distinct membership checked through 95 (15 badge terms). |
 | `framed3` | Framed Triple | not looked at | — | No | No candidate recorded. |
 | `framed4` | Framed Quad | not looked at | — | No | No candidate recorded. |
@@ -191,7 +193,7 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 | `framedpair` | Framed Pair | not looked at | — | No | No candidate recorded. |
 | `fullcircle` | Full Circle | not looked at | — | No | No candidate recorded. |
 | `fullhouse` | Full House | not looked at | — | No | No candidate recorded. |
-| `funny2` | Funny Numbers | not looked at | — | No | No candidate recorded. |
+| `funny2` | Funny Numbers | no suitable match | — | No | Curated cultural reference or token pool; no suitable mathematical OEIS membership identified. Generic substring sequences may exist, but would not explain the curated reference. |
 | `gapone` | Gap One | not looked at | — | No | No candidate recorded. |
 | `ghost` | Ghost | not looked at | — | No | No candidate recorded. |
 | `grounded` | Takeoff | not looked at | — | No | No candidate recorded. |
@@ -206,18 +208,18 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 | `heavy` | Heavy | not looked at | — | No | No candidate recorded. |
 | `heavymetal` | Heavy Metal | not looked at | — | No | No candidate recorded. |
 | `heptomino` | Heptomino | not looked at | — | No | No candidate recorded. |
-| `hetero` | Heterogeneous | missing boundary | [A010784](https://oeis.org/A010784) | No | Initial distinct membership checked through 20 (10 badge terms). OEIS-only: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9. |
+| `hetero` | Heterogeneous | exact | [A010784](https://oeis.org/A010784) | Yes | Prior mathematical membership check plus newly included 0–9; new boundary predicates tested. Calibrated count after extension: 168571. |
 | `hexa` | Hexagonal | exact | [A000384](https://oeis.org/A000384) | Yes | Full in-range set checked (708 terms, baked count agrees). Closed-form sequence. |
 | `hexalpha` | All-Letter Hex | not looked at | — | No | No candidate recorded. |
 | `hexnums` | All-Number Hex | not looked at | — | No | No candidate recorded. |
 | `hexomino` | Hexomino | not looked at | — | No | No candidate recorded. |
-| `hexpal` | Hex Palindrome | missing boundary | [A029730](https://oeis.org/A029730) | No | Full in-range nontrivial palindromes checked (4145 terms, baked count agrees). OEIS-only: 0–15 (one digit in base 16). |
+| `hexpal` | Hex Palindrome | exact | [A029730](https://oeis.org/A029730) | Yes | Prior mathematical membership check plus newly included 0–15; new boundary predicates tested. Calibrated count after extension: 4161. |
 | `hexrep` | Hex Repdigit | linked | [A048340](https://oeis.org/A048340) | No | Candidate base-16 repdigits; compare definition and single-digit boundary. |
-| `hexword5` | Five-Letter Hex Word | not looked at | — | No | No candidate recorded. |
-| `hexwords` | Hex Words | not looked at | — | No | No candidate recorded. |
-| `hexwordx` | Exact Hex Word | not looked at | — | No | No candidate recorded. |
+| `hexword5` | Five-Letter Hex Word | no suitable match | — | No | Game-specific construction, threshold, curated alphabet or presentation convention. No sufficiently specific mathematical entry identified in this pass; revisit if a matching sequence is found. |
+| `hexwords` | Hex Words | no suitable match | — | No | Game-specific construction, threshold, curated alphabet or presentation convention. No sufficiently specific mathematical entry identified in this pass; revisit if a matching sequence is found. |
+| `hexwordx` | Exact Hex Word | no suitable match | — | No | Game-specific construction, threshold, curated alphabet or presentation convention. No sufficiently specific mathematical entry identified in this pass; revisit if a matching sequence is found. |
 | `highroller` | High Roller | not looked at | — | No | No candidate recorded. |
-| `hills` | Hills | not looked at | — | No | No candidate recorded. |
+| `hills` | Hills | linked | [A032865](https://oeis.org/A032865) | No | Related: one orientation of strict zigzag; game accepts both with at least three digits. |
 | `homog` | Homogeneous | missing boundary | [A010785](https://oeis.org/A010785) | No | Initial distinct membership checked through 111 (10 badge terms). OEIS-only: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9. |
 | `hop2` | Hopscotch | not looked at | — | No | No candidate recorded. |
 | `hop3` | Double Hop | not looked at | — | No | No candidate recorded. |
@@ -228,8 +230,8 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 | `juggler` | Juggler | linked | [A071160](https://oeis.org/A071160) | No | Related subset; not equivalent. |
 | `kaprekarfixed` | Kaprekar Fixed Point | missing boundary | [A099009](https://oeis.org/A099009) | No | Initial distinct membership checked through 631764 (4 badge terms). OEIS-only: 0. Unpadded decimal digit sorting. |
 | `kaprekarnumber` | Kaprekar Number | missing boundary | [A006886](https://oeis.org/A006886) | No | Full in-range fixed-width set checked (49 terms, baked count agrees). OEIS-only: 1. A053816 is an alternate related convention; use A006886 fixed-width code. |
-| `keypadclosed` | Keypad Shape | not looked at | — | No | No candidate recorded. |
-| `keypadiconic` | Iconic Keypad Shape | not looked at | — | No | No candidate recorded. |
+| `keypadclosed` | Keypad Shape | no suitable match | — | No | Game-specific construction, threshold, curated alphabet or presentation convention. No sufficiently specific mathematical entry identified in this pass; revisit if a matching sequence is found. |
+| `keypadiconic` | Iconic Keypad Shape | no suitable match | — | No | Game-specific construction, threshold, curated alphabet or presentation convention. No sufficiently specific mathematical entry identified in this pass; revisit if a matching sequence is found. |
 | `keypadopen` | Open Keypad Shape | not looked at | — | No | No candidate recorded. |
 | `keypadopeniconic` | Open Iconic Keypad Shape | not looked at | — | No | No candidate recorded. |
 | `kind3` | Three of a Kind | not looked at | — | No | No candidate recorded. |
@@ -246,15 +248,15 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 | `leyland` | Leyland Number | linked | [A076980](https://oeis.org/A076980) | No | Different definition (equal bases and exceptional 3); look for distinct-base variant. |
 | `liftoff` | Touchdown | not looked at | — | No | No candidate recorded. |
 | `liftoffextreme` | Perfect Landing | not looked at | — | No | No candidate recorded. |
-| `lightmode` | Light Mode | not looked at | — | No | No candidate recorded. |
+| `lightmode` | Light Mode | no suitable match | — | No | Game-specific construction, threshold, curated alphabet or presentation convention. No sufficiently specific mathematical entry identified in this pass; revisit if a matching sequence is found. |
 | `longname` | Long Name | not looked at | — | No | No candidate recorded. |
 | `lookandsay` | Look and Say | exact | [A005150](https://oeis.org/A005150) | Yes | Full in-range set checked (6 terms, baked count agrees). Next term has eight digits; subsequent lengths do not decrease. |
 | `lowball` | Low Ball | not looked at | — | No | No candidate recorded. |
 | `lucas` | Lucas Number | exact | [A000032](https://oeis.org/A000032) | Yes | Full in-range set checked (29 terms, baked count agrees). Lucas recurrence. |
 | `lucky7` | Lucky Seven | not looked at | — | No | No candidate recorded. |
 | `lychrelescape` | Lychrel Recoil | not looked at | — | No | No candidate recorded. |
-| `maximum` | Maximum | not looked at | — | No | No candidate recorded. |
-| `meaningfulbytes` | Meaningful Bytes | not looked at | — | No | No candidate recorded. |
+| `maximum` | Maximum | no suitable match | — | No | Literal equality to a chosen number (Exactly 999,999, the highest roll.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `meaningfulbytes` | Meaningful Bytes | no suitable match | — | No | Game-specific construction, threshold, curated alphabet or presentation convention. No sufficiently specific mathematical entry identified in this pass; revisit if a matching sequence is found. |
 | `mersenne` | Mersenne Prime | exact | [A000668](https://oeis.org/A000668) | Yes | Full in-range set checked (7 terms, baked count agrees). |
 | `mesa` | Mesa | not looked at | — | No | No candidate recorded. |
 | `metronome` | Metronome | not looked at | — | No | No candidate recorded. |
@@ -269,9 +271,9 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 | `missinge` | Missing E | not looked at | — | No | No candidate recorded. |
 | `missingvowel` | Missing I | not looked at | — | No | No candidate recorded. |
 | `mountain` | Mountain | not looked at | — | No | No candidate recorded. |
-| `multilingual` | Pangram | not looked at | — | No | No candidate recorded. |
+| `multilingual` | Pangram | no suitable match | — | No | Game-specific construction, threshold, curated alphabet or presentation convention. No sufficiently specific mathematical entry identified in this pass; revisit if a matching sequence is found. |
 | `munchausen` | Munchausen | missing boundary | [A046253](https://oeis.org/A046253) | No | Full in-range set checked (3435 only, baked count agrees). OEIS-only: 0, 1. Published list uses 0^0=0. |
-| `namedcolor` | Named Color | not looked at | — | No | No candidate recorded. |
+| `namedcolor` | Named Color | no suitable match | — | No | Game-specific construction, threshold, curated alphabet or presentation convention. No sufficiently specific mathematical entry identified in this pass; revisit if a matching sequence is found. |
 | `narc` | Narcissistic | exact | [A005188](https://oeis.org/A005188) | Yes | Full in-range set checked (21 terms, baked count agrees). |
 | `neighborchain` | Neighbor Chain | not looked at | — | No | No candidate recorded. |
 | `neighbors` | Neighbors | not looked at | — | No | No candidate recorded. |
@@ -286,24 +288,24 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 | `odd` | Odd | exact | [A005408](https://oeis.org/A005408) | Yes | Initial distinct membership checked through 61 (31 terms). Standard sequence of positive odd numbers. |
 | `oddone` | Odd One Out | not looked at | — | No | No candidate recorded. |
 | `oddreflection` | Odd Reflection | not looked at | — | No | No candidate recorded. |
-| `ouro` | Ouroboros | not looked at | — | No | No candidate recorded. |
-| `pair` | Pair | not looked at | — | No | No candidate recorded. |
+| `ouro` | Ouroboros | exact | [A000312](https://oeis.org/A000312) | Yes | Checked initial membership through 823543 (7 terms). OEIS n^n; JavaScript 0^0=1 duplicates 1. |
+| `pair` | Pair | linked | [A109303](https://oeis.org/A109303) | No | Candidate complement of distinct digit numbers; verify offset. |
 | `pairedbook` | Paired Bookends | not looked at | — | No | No candidate recorded. |
 | `pal` | Palindrome | exact | [A002113](https://oeis.org/A002113) | Yes | Initial distinct membership checked through 121 (22 badge terms). |
-| `palbase3` | Base 3 Palindrome | missing boundary | [A014190](https://oeis.org/A014190) | No | Full in-range nontrivial palindromes checked (2097 terms, baked count agrees). OEIS-only: 0–2 (one digit in base 3). |
-| `palbase4` | Base 4 Palindrome | missing boundary | [A014192](https://oeis.org/A014192) | No | Full in-range nontrivial palindromes checked (1996 terms, baked count agrees). OEIS-only: 0–3 (one digit in base 4). |
-| `palbase5` | Base 5 Palindrome | missing boundary | [A029952](https://oeis.org/A029952) | No | Full in-range nontrivial palindromes checked (2219 terms, baked count agrees). OEIS-only: 0–4 (one digit in base 5). |
-| `palbase6` | Base 6 Palindrome | missing boundary | [A029953](https://oeis.org/A029953) | No | Full in-range nontrivial palindromes checked (2061 terms, baked count agrees). OEIS-only: 0–5 (one digit in base 6). |
-| `palbase7` | Base 7 Palindrome | missing boundary | [A029954](https://oeis.org/A029954) | No | Full in-range nontrivial palindromes checked (2809 terms, baked count agrees). OEIS-only: 0–6 (one digit in base 7). |
-| `palbase8` | Base 8 Palindrome | missing boundary | [A029803](https://oeis.org/A029803) | No | Full in-range nontrivial palindromes checked (2456 terms, baked count agrees). OEIS-only: 0–7 (one digit in base 8). |
-| `palbase9` | Base 9 Palindrome | missing boundary | [A029955](https://oeis.org/A029955) | No | Full in-range nontrivial palindromes checked (2090 terms, baked count agrees). OEIS-only: 0–8 (one digit in base 9). |
+| `palbase3` | Base 3 Palindrome | exact | [A014190](https://oeis.org/A014190) | Yes | Prior mathematical membership check plus newly included 0–2; new boundary predicates tested. Calibrated count after extension: 2100. |
+| `palbase4` | Base 4 Palindrome | exact | [A014192](https://oeis.org/A014192) | Yes | Prior mathematical membership check plus newly included 0–3; new boundary predicates tested. Calibrated count after extension: 2000. |
+| `palbase5` | Base 5 Palindrome | exact | [A029952](https://oeis.org/A029952) | Yes | Prior mathematical membership check plus newly included 0–4; new boundary predicates tested. Calibrated count after extension: 2224. |
+| `palbase6` | Base 6 Palindrome | exact | [A029953](https://oeis.org/A029953) | Yes | Prior mathematical membership check plus newly included 0–5; new boundary predicates tested. Calibrated count after extension: 2067. |
+| `palbase7` | Base 7 Palindrome | exact | [A029954](https://oeis.org/A029954) | Yes | Prior mathematical membership check plus newly included 0–6; new boundary predicates tested. Calibrated count after extension: 2816. |
+| `palbase8` | Base 8 Palindrome | exact | [A029803](https://oeis.org/A029803) | Yes | Prior mathematical membership check plus newly included 0–7; new boundary predicates tested. Calibrated count after extension: 2464. |
+| `palbase9` | Base 9 Palindrome | exact | [A029955](https://oeis.org/A029955) | Yes | Prior mathematical membership check plus newly included 0–8; new boundary predicates tested. Calibrated count after extension: 2099. |
 | `palprime` | Palindromic Prime | exact | [A002385](https://oeis.org/A002385) | Yes | Initial distinct membership checked through 383 (14 badge terms). |
 | `partitionnumber` | Partition Number | exact | [A000041](https://oeis.org/A000041) | Yes | Full in-range set checked (60 terms, baked count agrees). p(0)=p(1)=1. |
 | `penta` | Pentagonal | exact | [A000326](https://oeis.org/A000326) | Yes | Full in-range set checked (817 terms, baked count agrees). Closed-form sequence. |
 | `pentomino` | Pentomino | not looked at | — | No | No candidate recorded. |
-| `per3` | Persistent | not looked at | — | No | No candidate recorded. |
-| `per5` | Tenacious | not looked at | — | No | No candidate recorded. |
-| `per7` | Relentless | not looked at | — | No | No candidate recorded. |
+| `per3` | Persistent | linked | [A003001](https://oeis.org/A003001) | No | Related: multiplicative persistence records, not membership threshold. |
+| `per5` | Tenacious | linked | [A003001](https://oeis.org/A003001) | No | Related: multiplicative persistence records, not membership threshold. |
+| `per7` | Relentless | linked | [A003001](https://oeis.org/A003001) | No | Related: multiplicative persistence records, not membership threshold. |
 | `perfect` | Perfect Number | exact | [A000396](https://oeis.org/A000396) | Yes | Full in-range set checked (4 terms, baked count agrees). |
 | `perpetualmotion` | Perpetual Motion | not looked at | — | No | No candidate recorded. |
 | `phi` | Golden Ratio | linked | [A001622](https://oeis.org/A001622) | No | Decimal expansion reference. |
@@ -376,70 +378,70 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 | `prime` | Prime Number | exact | [A000040](https://oeis.org/A000040) | Yes | Initial distinct membership checked through 71 (20 badge terms). |
 | `primeassembly` | Prime Assembly | not looked at | — | No | No candidate recorded. |
 | `primeconvention` | Prime Convention | not looked at | — | No | No candidate recorded. |
-| `primedig` | Prime Digits | not looked at | — | No | No candidate recorded. |
+| `primedig` | Prime Digits | linked | [A046034](https://oeis.org/A046034) | No | Candidate digit alphabet; check title/terms. |
 | `primelegion` | Prime Legion | not looked at | — | No | No candidate recorded. |
 | `primemosaic` | Prime Mosaic | not looked at | — | No | No candidate recorded. |
 | `primepermutations` | Prime Permutations | not looked at | — | No | No candidate recorded. |
 | `primesum` | Prime Sum | exact | [A007504](https://oeis.org/A007504) | Yes | Initial distinct membership checked through 381 (16 badge terms). |
 | `primesupreme` | Prime Supreme | not looked at | — | No | No candidate recorded. |
-| `primitivepyth` | Primitive Pythagorean | not looked at | — | No | No candidate recorded. |
+| `primitivepyth` | Primitive Pythagorean | linked | [A008846](https://oeis.org/A008846) | No | Primitive hypotenuse set; verify offset (1) and terms. |
 | `primorial` | Primorial | exact | [A002110](https://oeis.org/A002110) | Yes | Full in-range set checked (8 terms, baked count agrees). Products of consecutive primes starting at 2. |
 | `pronic` | Pronic Number | exact | [A002378](https://oeis.org/A002378) | Yes | Full in-range set checked (1000 terms, baked count agrees). Closed-form sequence. |
-| `purehue` | Pure Hue | not looked at | — | No | No candidate recorded. |
-| `pyth` | Pythagorean | not looked at | — | No | No candidate recorded. |
+| `purehue` | Pure Hue | no suitable match | — | No | Game-specific construction, threshold, curated alphabet or presentation convention. No sufficiently specific mathematical entry identified in this pass; revisit if a matching sequence is found. |
+| `pyth` | Pythagorean | exact | [A009003](https://oeis.org/A009003) | Yes | Checked initial membership through 50 (18 terms). OEIS hypotenuse numbers; positive integers divisible by some prime 1 mod 4. |
 | `pythtriple` | Pythagorean Triple | not looked at | — | No | No candidate recorded. |
 | `quarter` | Quarter-Century | not looked at | — | No | No candidate recorded. |
 | `quartet` | Quartet | not looked at | — | No | No candidate recorded. |
 | `readablebytes` | Readable Bytes | not looked at | — | No | No candidate recorded. |
-| `refc007` | Secret Agent | not looked at | — | No | No candidate recorded. |
-| `refc07734` | Hello | not looked at | — | No | No candidate recorded. |
-| `refc1337` | Leet | not looked at | — | No | No candidate recorded. |
-| `refc1984` | Big Brother | not looked at | — | No | No candidate recorded. |
-| `refc39` | Miku | not looked at | — | No | No candidate recorded. |
-| `refc404` | Error | not looked at | — | No | No candidate recorded. |
-| `refc42` | Meaning | not looked at | — | No | No candidate recorded. |
-| `refc420` | Botanist | not looked at | — | No | No candidate recorded. |
-| `refc666` | Devil | not looked at | — | No | No candidate recorded. |
-| `refc67` | Six-Seven | not looked at | — | No | No candidate recorded. |
-| `refc69` | Nice | not looked at | — | No | No candidate recorded. |
-| `refc727` | WYSI | not looked at | — | No | No candidate recorded. |
-| `refc777` | Jackpot | not looked at | — | No | No candidate recorded. |
-| `refc8008` | Boob | not looked at | — | No | No candidate recorded. |
-| `refc911` | Emergency | not looked at | — | No | No candidate recorded. |
-| `refhigh` | High Selective Exact | not looked at | — | No | No candidate recorded. |
-| `reflow` | Low Selective Exact | not looked at | — | No | No candidate recorded. |
-| `refselectivec` | Selective Contains | not looked at | — | No | No candidate recorded. |
-| `refslopc` | Contains Slop | not looked at | — | No | No candidate recorded. |
-| `refslopx` | Exact Slop | not looked at | — | No | No candidate recorded. |
-| `refx13` | Exact Unlucky | not looked at | — | No | No candidate recorded. |
-| `refx1337` | Exact Leet | not looked at | — | No | No candidate recorded. |
-| `refx142857` | Exact Cyclic | not looked at | — | No | No candidate recorded. |
-| `refx1729` | Exact Ramanujan number | not looked at | — | No | No candidate recorded. |
-| `refx1969` | Exact Year of Love / Moon Landing | not looked at | — | No | No candidate recorded. |
-| `refx1984` | Exact Big Brother | not looked at | — | No | No candidate recorded. |
-| `refx2000` | Exact Y2K | not looked at | — | No | No candidate recorded. |
-| `refx2048` | Exact Mobile game | not looked at | — | No | No candidate recorded. |
-| `refx21` | Exact 9+10; Blackjack | not looked at | — | No | No candidate recorded. |
-| `refx255` | Exact Integer limits | not looked at | — | No | No candidate recorded. |
-| `refx273` | Exact Absolute zero | not looked at | — | No | No candidate recorded. |
-| `refx299792` | Exact Speed of Light | not looked at | — | No | No candidate recorded. |
-| `refx360` | Exact No-Scope | not looked at | — | No | No candidate recorded. |
-| `refx39` | Exact Miku | not looked at | — | No | No candidate recorded. |
-| `refx404` | Exact Error | not looked at | — | No | No candidate recorded. |
-| `refx42` | Exact Meaning | not looked at | — | No | No candidate recorded. |
-| `refx420` | Exact Botanist | not looked at | — | No | No candidate recorded. |
-| `refx42069` | Exact Funny Numbers | not looked at | — | No | No candidate recorded. |
-| `refx451` | Exact Fahrenheit | not looked at | — | No | No candidate recorded. |
-| `refx51` | Exact Area | not looked at | — | No | No candidate recorded. |
-| `refx666` | Exact Devil | not looked at | — | No | No candidate recorded. |
-| `refx67` | Exact Six-Seven | not looked at | — | No | No candidate recorded. |
-| `refx69` | Exact Nice | not looked at | — | No | No candidate recorded. |
-| `refx69420` | Exact Funny Numbers | not looked at | — | No | No candidate recorded. |
-| `refx727` | Exact WYSI | not looked at | — | No | No candidate recorded. |
-| `refx777` | Exact Jackpot | not looked at | — | No | No candidate recorded. |
-| `refx8008` | Exact Boob | not looked at | — | No | No candidate recorded. |
-| `refx9001` | Exact Over 9000 | not looked at | — | No | No candidate recorded. |
-| `refx911` | Exact Emergency | not looked at | — | No | No candidate recorded. |
+| `refc007` | Secret Agent | no suitable match | — | No | Curated cultural reference or token pool; no suitable mathematical OEIS membership identified. Generic substring sequences may exist, but would not explain the curated reference. |
+| `refc07734` | Hello | no suitable match | — | No | Curated cultural reference or token pool; no suitable mathematical OEIS membership identified. Generic substring sequences may exist, but would not explain the curated reference. |
+| `refc1337` | Leet | no suitable match | — | No | Curated cultural reference or token pool; no suitable mathematical OEIS membership identified. Generic substring sequences may exist, but would not explain the curated reference. |
+| `refc1984` | Big Brother | no suitable match | — | No | Curated cultural reference or token pool; no suitable mathematical OEIS membership identified. Generic substring sequences may exist, but would not explain the curated reference. |
+| `refc39` | Miku | no suitable match | — | No | Curated cultural reference or token pool; no suitable mathematical OEIS membership identified. Generic substring sequences may exist, but would not explain the curated reference. |
+| `refc404` | Error | no suitable match | — | No | Curated cultural reference or token pool; no suitable mathematical OEIS membership identified. Generic substring sequences may exist, but would not explain the curated reference. |
+| `refc42` | Meaning | no suitable match | — | No | Curated cultural reference or token pool; no suitable mathematical OEIS membership identified. Generic substring sequences may exist, but would not explain the curated reference. |
+| `refc420` | Botanist | no suitable match | — | No | Curated cultural reference or token pool; no suitable mathematical OEIS membership identified. Generic substring sequences may exist, but would not explain the curated reference. |
+| `refc666` | Devil | no suitable match | — | No | Curated cultural reference or token pool; no suitable mathematical OEIS membership identified. Generic substring sequences may exist, but would not explain the curated reference. |
+| `refc67` | Six-Seven | no suitable match | — | No | Curated cultural reference or token pool; no suitable mathematical OEIS membership identified. Generic substring sequences may exist, but would not explain the curated reference. |
+| `refc69` | Nice | no suitable match | — | No | Curated cultural reference or token pool; no suitable mathematical OEIS membership identified. Generic substring sequences may exist, but would not explain the curated reference. |
+| `refc727` | WYSI | no suitable match | — | No | Curated cultural reference or token pool; no suitable mathematical OEIS membership identified. Generic substring sequences may exist, but would not explain the curated reference. |
+| `refc777` | Jackpot | no suitable match | — | No | Curated cultural reference or token pool; no suitable mathematical OEIS membership identified. Generic substring sequences may exist, but would not explain the curated reference. |
+| `refc8008` | Boob | no suitable match | — | No | Curated cultural reference or token pool; no suitable mathematical OEIS membership identified. Generic substring sequences may exist, but would not explain the curated reference. |
+| `refc911` | Emergency | no suitable match | — | No | Curated cultural reference or token pool; no suitable mathematical OEIS membership identified. Generic substring sequences may exist, but would not explain the curated reference. |
+| `refhigh` | High Selective Exact | no suitable match | — | No | Curated cultural reference or token pool; no suitable mathematical OEIS membership identified. Generic substring sequences may exist, but would not explain the curated reference. |
+| `reflow` | Low Selective Exact | no suitable match | — | No | Curated cultural reference or token pool; no suitable mathematical OEIS membership identified. Generic substring sequences may exist, but would not explain the curated reference. |
+| `refselectivec` | Selective Contains | no suitable match | — | No | Curated cultural reference or token pool; no suitable mathematical OEIS membership identified. Generic substring sequences may exist, but would not explain the curated reference. |
+| `refslopc` | Contains Slop | no suitable match | — | No | Curated cultural reference or token pool; no suitable mathematical OEIS membership identified. Generic substring sequences may exist, but would not explain the curated reference. |
+| `refslopx` | Exact Slop | no suitable match | — | No | Curated cultural reference or token pool; no suitable mathematical OEIS membership identified. Generic substring sequences may exist, but would not explain the curated reference. |
+| `refx13` | Exact Unlucky | no suitable match | — | No | Literal equality to a chosen number (Exactly 13: Unlucky.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `refx1337` | Exact Leet | no suitable match | — | No | Literal equality to a chosen number (Exactly 1337: Leet.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `refx142857` | Exact Cyclic | no suitable match | — | No | Literal equality to a chosen number (Exactly 142857: Cyclic.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `refx1729` | Exact Ramanujan number | no suitable match | — | No | Literal equality to a chosen number (Exactly 1729: Ramanujan number.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `refx1969` | Exact Year of Love / Moon Landing | no suitable match | — | No | Literal equality to a chosen number (Exactly 1969: Year of Love / Moon Landing.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `refx1984` | Exact Big Brother | no suitable match | — | No | Literal equality to a chosen number (Exactly 1984: Big Brother.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `refx2000` | Exact Y2K | no suitable match | — | No | Literal equality to a chosen number (Exactly 2000: Y2K.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `refx2048` | Exact Mobile game | no suitable match | — | No | Literal equality to a chosen number (Exactly 2048: Mobile game.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `refx21` | Exact 9+10; Blackjack | no suitable match | — | No | Literal equality to a chosen number (Exactly 21: 9+10; Blackjack.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `refx255` | Exact Integer limits | no suitable match | — | No | Literal equality to a chosen number (Exactly 255: Integer limits.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `refx273` | Exact Absolute zero | no suitable match | — | No | Literal equality to a chosen number (Exactly 273: Absolute zero.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `refx299792` | Exact Speed of Light | no suitable match | — | No | Literal equality to a chosen number (Exactly 299792: Speed of Light.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `refx360` | Exact No-Scope | no suitable match | — | No | Literal equality to a chosen number (Exactly 360: No-Scope.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `refx39` | Exact Miku | no suitable match | — | No | Literal equality to a chosen number (Exactly 39: Miku.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `refx404` | Exact Error | no suitable match | — | No | Literal equality to a chosen number (Exactly 404: Error.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `refx42` | Exact Meaning | no suitable match | — | No | Literal equality to a chosen number (Exactly 42: Meaning.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `refx420` | Exact Botanist | no suitable match | — | No | Literal equality to a chosen number (Exactly 420: Botanist.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `refx42069` | Exact Funny Numbers | no suitable match | — | No | Literal equality to a chosen number (Exactly 42069: Funny Numbers.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `refx451` | Exact Fahrenheit | no suitable match | — | No | Literal equality to a chosen number (Exactly 451: Fahrenheit.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `refx51` | Exact Area | no suitable match | — | No | Literal equality to a chosen number (Exactly 51: Area.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `refx666` | Exact Devil | no suitable match | — | No | Literal equality to a chosen number (Exactly 666: Devil.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `refx67` | Exact Six-Seven | no suitable match | — | No | Literal equality to a chosen number (Exactly 67: Six-Seven.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `refx69` | Exact Nice | no suitable match | — | No | Literal equality to a chosen number (Exactly 69: Nice.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `refx69420` | Exact Funny Numbers | no suitable match | — | No | Literal equality to a chosen number (Exactly 69420: Funny Numbers.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `refx727` | Exact WYSI | no suitable match | — | No | Literal equality to a chosen number (Exactly 727: WYSI.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `refx777` | Exact Jackpot | no suitable match | — | No | Literal equality to a chosen number (Exactly 777: Jackpot.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `refx8008` | Exact Boob | no suitable match | — | No | Literal equality to a chosen number (Exactly 8008: Boob.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `refx9001` | Exact Over 9000 | no suitable match | — | No | Literal equality to a chosen number (Exactly 9001: Over 9000.); a constant/singleton entry would not be a useful mathematical membership reference. |
+| `refx911` | Exact Emergency | no suitable match | — | No | Literal equality to a chosen number (Exactly 911: Emergency.); a constant/singleton entry would not be a useful mathematical membership reference. |
 | `repdigitfactor` | Repdigit Factor | not looked at | — | No | No candidate recorded. |
 | `repdigitunlimited` | Repdigit Factor (Any Length) | not looked at | — | No | No candidate recorded. |
 | `reptend` | Full Reptend Prime | exact | [A001913](https://oeis.org/A001913) | Yes | Initial distinct membership checked through 131 (12 badge terms). |
@@ -474,20 +476,20 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 | `seq6` | Sequence (6) | not looked at | — | No | No candidate recorded. |
 | `sexy` | Sexy Prime | exact | [A136207](https://oeis.org/A136207) | Yes | Initial distinct membership checked through 337 (57 terms). Published OEIS prefix and equivalent definition. |
 | `sflush` | Straight Flush | not looked at | — | No | No candidate recorded. |
-| `slopes` | Slopes | missing boundary | [A009996](https://oeis.org/A009996) | No | Initial distinct membership checked through 33 (9 badge terms). OEIS-only: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9. |
+| `slopes` | Slopes | exact | [A009996](https://oeis.org/A009996) | Yes | Prior mathematical membership check plus newly included 0–9; new boundary predicates tested. Calibrated count after extension: 8002. |
 | `smith` | Smith Number | exact | [A006753](https://oeis.org/A006753) | Yes | Initial distinct membership checked through 378 (15 badge terms). |
 | `snake` | Snake Eyes | not looked at | — | No | No candidate recorded. |
 | `sophie` | Sophie Germain Prime | exact | [A005384](https://oeis.org/A005384) | Yes | Initial distinct membership checked through 131 (12 badge terms). |
 | `sphenic` | Sphenic | exact | [A007304](https://oeis.org/A007304) | Yes | Initial distinct membership checked through 165 (13 badge terms). |
 | `spy` | Spy Number | linked | [A034710](https://oeis.org/A034710) | No | Game adds 0; positive OEIS sequence, not a missing-boundary case. |
-| `sqdig` | Square Digits | not looked at | — | No | No candidate recorded. |
+| `sqdig` | Square Digits | exact | [A046030](https://oeis.org/A046030) | Yes | Checked initial membership through 109 (20 terms). OEIS digits that are squares. |
 | `sqfree` | Square-Free | exact | [A005117](https://oeis.org/A005117) | Yes | Initial distinct membership checked through 30 (19 badge terms). |
 | `sqprod` | Square Product | linked | [A062371](https://oeis.org/A062371) | No | Related: OEIS ignores zeros in product, game excludes zeros; find exact nonzero-product entry. |
-| `sqtwice` | Twice Squared | not looked at | — | No | No candidate recorded. |
+| `sqtwice` | Twice Squared | linked | [A025426](https://oeis.org/A025426) | No | Candidate numbers expressible as two squares in multiple ways; verify positive/unordered convention. |
 | `squareanagram` | Square Anagram | not looked at | — | No | No candidate recorded. |
 | `squarepyramidal` | Square Pyramidal Number | missing boundary | [A000330](https://oeis.org/A000330) | No | Full in-range set checked (143 terms, baked count agrees). OEIS-only: 0. Formula sum of positive squares. |
 | `starnumber` | Star Number | exact | [A003154](https://oeis.org/A003154) | Yes | Full in-range set checked (408 terms, baked count agrees). Closed-form sequence. |
-| `steps` | Steps | missing boundary | [A009994](https://oeis.org/A009994) | No | Initial distinct membership checked through 22 (10 badge terms). OEIS-only: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9. |
+| `steps` | Steps | exact | [A009994](https://oeis.org/A009994) | Yes | Prior mathematical membership check plus newly included 0–9; new boundary predicates tested. Calibrated count after extension: 5005. |
 | `straight` | Straight | not looked at | — | No | No candidate recorded. |
 | `strobo` | Strobogrammatic | exact | [A000787](https://oeis.org/A000787) | Yes | Initial distinct membership checked through 16191 (47 badge terms). OEIS published prefix, 6↔9. |
 | `strobo7seg` | Seven-Segment Strobogrammatic | exact | [A018846](https://oeis.org/A018846) | Yes | Initial distinct membership checked through 2882 (54 badge terms). OEIS published prefix, calculator digits. |
@@ -515,14 +517,14 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 | `triomino` | Triomino | not looked at | — | No | No candidate recorded. |
 | `turtle` | Turtle | not looked at | — | No | No candidate recorded. |
 | `twin` | Twin Prime | exact | [A001097](https://oeis.org/A001097) | Yes | Initial distinct membership checked through 181 (25 terms). Published OEIS prefix and equivalent definition. |
-| `twinsand` | Twin Sandwich | not looked at | — | No | No candidate recorded. |
+| `twinsand` | Twin Sandwich | linked | [A014574](https://oeis.org/A014574) | No | Candidate twin-prime means; verify sequence including 4. |
 | `twopair` | Two Pair | not looked at | — | No | No candidate recorded. |
 | `twotriples` | Two Triples | not looked at | — | No | No candidate recorded. |
 | `unearthedfossil` | Unearthed Fossil | not looked at | — | No | No candidate recorded. |
-| `unicodesoul` | Unicode Soul | not looked at | — | No | No candidate recorded. |
+| `unicodesoul` | Unicode Soul | no suitable match | — | No | Game-specific construction, threshold, curated alphabet or presentation convention. No sufficiently specific mathematical entry identified in this pass; revisit if a matching sequence is found. |
 | `valley` | Valley | not looked at | — | No | No candidate recorded. |
 | `vampire` | Vampire Number | exact | [A014575](https://oeis.org/A014575) | Yes | Initial distinct membership checked through 105210 (10 badge terms). |
-| `veryabundant` | Highly Abundant | not looked at | — | No | No candidate recorded. |
+| `veryabundant` | Highly Abundant | linked | [A023196](https://oeis.org/A023196) | No | Candidate sigma(n)>=3n; confirm threshold and offset. |
 | `void` | Void | exact | [A052382](https://oeis.org/A052382) | Yes | Initial distinct membership checked through 29 (27 terms). Positive integers with no decimal zero. |
 | `void2` | Deep Void | not looked at | — | No | No candidate recorded. |
 | `void3` | Deep Void (3) | not looked at | — | No | No candidate recorded. |
@@ -532,6 +534,6 @@ Direct OEIS page fetching failed in this session; search-index excerpts, canonic
 | `weird` | Weird Number | exact | [A006037](https://oeis.org/A006037) | Yes | Initial distinct membership checked through 10570 (9 badge terms). |
 | `wilson` | Wilson Prime | exact | [A007540](https://oeis.org/A007540) | Yes | Full in-range set checked (3 terms, baked count agrees). Three known terms; no further term in game range. |
 | `zipper` | Zipper | not looked at | — | No | No candidate recorded. |
-| `zuckerman` | Zuckerman Number | missing boundary | [A007602](https://oeis.org/A007602) | No | Initial distinct membership checked through 36 (5 badge terms). OEIS-only: 1, 2, 3, 4, 5, 6, 7, 8, 9. |
+| `zuckerman` | Zuckerman Number | exact | [A007602](https://oeis.org/A007602) | Yes | Prior mathematical membership check plus newly included 1–9; new boundary predicates tested. Calibrated count after extension: 476. |
 
 See [boundary extensions and proposed supersessions](oeis-boundary-proposals.md) for design discussion. Keep the badge definition, OEIS metadata, and scoring review independent.

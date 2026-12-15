@@ -4,7 +4,7 @@ Proposal only. No qualification, EP, supersession or cap changes have been made.
 
 ## Candidate boundary extensions
 
-All 18 candidates listed as missing boundary at the time of this audit. Counts and per-badge EP below assume only the listed missing values are added. EP is the existing rounded 100,000,000/count formula, before suppression and the single-digit cap. Adding even one value to a rare badge reprices every existing qualifying roll.
+The first 18 missing-boundary candidates; see the separate base-palindrome section below for eight more. Counts and per-badge EP below assume only the listed missing values are added. EP is the existing rounded 100,000,000/count formula, before suppression and the single-digit cap. Adding even one value to a rare badge reprices every existing qualifying roll.
 
 | Badge | Add | Count before → after | EP before → after |
 |---|---|---:|---:|
@@ -63,6 +63,23 @@ Actual production scoring function evaluated on the ten single-digit rolls with 
 | 9 | 141926770 | 147871745 | 140073331 | 141926770 | 147871745 | 140073331 |
 
 Single-digit cap in each scenario: 500425076, 512496708, 496899880 respectively. The cap for 0 and 1 depends on the maximum score of 2–9, so nerfing trivial single-digit rolls also indirectly lowers that cap. Do not rely on this small experiment for release cutoffs: recalibrate the entire affected membership union and score histogram, including all rolls repriced by count changes.
+
+## Additional boundary family: base palindromes
+
+These eight badges deliberately require at least two digits in their respective bases. OEIS permits one-digit representations; do not confuse a single hexadecimal digit (0–15) with a single decimal digit (0–9). All nontrivial members were generated independently and checked against the baked counts.
+
+| Badge | Add | Count before → after | EP before → after |
+|---|---|---:|---:|
+| Base 3 Palindrome | 0–2 | 2097 → 2100 | 47687 → 47619 |
+| Base 4 Palindrome | 0–3 | 1996 → 2000 | 50100 → 50000 |
+| Base 5 Palindrome | 0–4 | 2219 → 2224 | 45065 → 44964 |
+| Base 6 Palindrome | 0–5 | 2061 → 2067 | 48520 → 48379 |
+| Base 7 Palindrome | 0–6 | 2809 → 2816 | 35600 → 35511 |
+| Base 8 Palindrome | 0–7 | 2456 → 2464 | 40717 → 40584 |
+| Base 9 Palindrome | 0–8 | 2090 → 2099 | 47847 → 47642 |
+| Hex Palindrome | 0–15 | 4145 → 4161 | 24125 → 24033 |
+
+For bases 3–9, Single Digit → corresponding Base Palindrome only when n < base. For Hex Palindrome, use Single Digit at 0–9 and, optionally, All-Letter Hex → Hex Palindrome at 10–15 only, where A–F are one-digit hexadecimal palindromes. No unrestricted edge from Single Digit: e.g. 3 is not a base-3 palindrome. Avoid automatically broadening Base-N Palindrome or Base-N Repdigit: their multi-digit requirements intentionally prevent trivial membership in many large bases. The earlier numerical experiment does not include these eight extensions. Recompute scores including 10–15 if considered.
 
 ## Follow-up review
 

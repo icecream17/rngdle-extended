@@ -2,6 +2,8 @@
 
 ## Active exploration — badge-first construction and meaningful choices
 
+The immediate design work is to curate and playtest multi-hole deductions in the [Missing Digit deduction notebook](missing-digit-deductions.md). The concepts below are future directions. An overarching progression goal is still open.
+
 Target-badge Missing Digit selects a category and target first, then chooses a qualifying number from a deterministic offline seed pool (up to 128 per target, or every qualifying multi-digit seed when fewer exist). It hides a digit and enumerates legal completions live, rejecting trivial all-valid masks. No Classic scoring changes. Regenerate when target predicates change. This removes rare-target fallback repetition without making the puzzles inherently deeper.
 
 Next experiments (design only, not an approved roadmap):

@@ -24,6 +24,8 @@ Current gameplay direction and unresolved decisions belong in the gameplay desig
 
 ## Gameplay and browser verification
 
+The [OEIS badge inventory](oeis-badge-status.md) tracks exact, boundary, candidate and unreviewed links for every stable badge ID. See [boundary extension proposals](oeis-boundary-proposals.md) before changing any qualifying boundary or cover. Keep the registry and shared footer mapping synchronized.
+
 The [Missing Digit deduction notebook](missing-digit-deductions.md) collects hand-picked, verified puzzle examples.
 
 The [gameplay design checkpoint](gameplay-depth-ideas.md) records current design decisions and experiments. For browser coverage see [browser regression checklist](browser-regression-v29.md); historical checklists and audit results are in the historical log. Record testing scope and limitations per release; a mock DOM test is not a visual or real-browser test.

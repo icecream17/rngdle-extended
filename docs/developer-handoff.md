@@ -38,6 +38,10 @@ The [gameplay design checkpoint](gameplay-depth-ideas.md) records current design
 - Review source and adaptive-cache dependency signatures, calibrate and verify exact scores before release.
 - Refresh qualifying examples and badge-first puzzle seed pools when affected predicates change; run `node tools/generate-puzzle-seeds.mjs --check`.
 
-## Latest verification record (2026-12-10)
+## Power and boundary checks
+
+Run `node tools/test-power-boundaries.mjs` with the rank tests. See the [v53 decisions and verification](power-coverage-v53.md) for the family cutoff, original-game credits, active-path checks and the equal-sum cycle. Release versions and cache identities always come from the manifests.
+
+## Historical verification record (2026-12-10)
 
 Node 24: 48 rank and 174 score tests, adaptive codec and ten incremental filesystem integration scenarios passed. All 512 badge examples qualified on the audited v50 source; cap and six of seven public examples matched, with the Mythic example corrected to 3,818,734 EP for 100001. Live Chrome smoke test: 512 badges, Lab scoring, Binary Soul coverage, target and Max EP puzzle answer reveal, Max EP Lab inspection, and unchanged Classic progress passed; no game-origin errors observed. Full animation, mobile, reduced-motion, persistence and migration regression still outstanding. This is a dated test record, not a promise about subsequent releases.

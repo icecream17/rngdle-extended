@@ -1,20 +1,20 @@
 # OEIS badge status
 
-Living inventory keyed by stable badge ID. Source: [index.html](../index.html), audited against [source commit 2f58b9576987](https://github.com/icecream17/rngdle-extended/commit/2f58b95769871bc6dad9c8a05dd347eca5a0b4ed502adfaa4cb946a4d6eba1b1). This is a link audit, not an authorization to alter badge scoring.
+Living inventory keyed by stable badge ID. Source: [index.html](../index.html), first audited against [source commit 2f58b9576987](https://github.com/icecream17/rngdle-extended/commit/2f58b95769871bc6dad9c8a05dd347eca5a0b4ed502adfaa4cb946a4d6eba1b1). This is a link audit, not an authorization to alter badge scoring.
 
 - **exact**: canonical sequence definition and initial distinct values agree with the predicate; for formula/finite sequences marked full, all expected in-range members qualify and their number agrees with the baked count. Repeated terms and index offsets do not matter. Prefix checks are evidence, not a proof of all later terms.
 - **missing boundary**: same definition apart from explicit omitted terms at the boundary, verified against the current predicate. No scoring changes authorized.
 - **linked**: plausible or related candidate only, including unsuccessful checks; do not present as exact. A known non-equivalent reference is labeled in the note.
 - **no suitable match**: reviewed as a literal singleton, curated/game-specific predicate or otherwise unsuitable for a useful OEIS membership link. This is provisional, not proof the OEIS lacks such an entry.
 - **not looked at**: no candidate recorded; does not mean no sequence exists.
-- **Implemented**: a link is rendered in the shared badge metadata footer in Classic, Lab and Collection; only exact matches are enabled. The second audit classifies 100 formerly unreviewed badges; mathematical boundary extensions are separately recorded.
+- **Implemented**: a link is rendered in the shared badge metadata footer in Classic, Lab and Collection; only exact matches are enabled. See [boundary decisions](oeis-boundary-proposals.md) for subsequent extensions.
 
-Some direct OEIS pages were inaccessible during the first pass; the second audit used direct entries where accessible and search-index excerpts for definitions. search-index excerpts, canonical mathematical definitions and known initial terms were used. Full set checks use the existing calibrated count as a negative-membership guard, not a fresh million-roll recount. See notes for individual checks. Candidate entries and offsets should be revisited as more OEIS data becomes available. All counts below are generated from the source badge array, including generated badges and reference badges. Rebuild this table when adding/removing badges; preserve stable IDs and do not assume a missing candidate is a rejection.
+Some direct OEIS pages were inaccessible during the first pass; the second audit used direct entries where accessible and search-index excerpts for definitions. Full set checks use the existing calibrated count as a negative-membership guard, not a fresh million-roll recount. See notes for individual checks. Candidate entries and offsets should be revisited as more OEIS data becomes available. All counts below are generated from the source badge array, including generated badges and reference badges. Rebuild this table when adding/removing badges; preserve stable IDs and do not assume a missing candidate is a rejection.
 
 | Status | Count |
 |---|---:|
-| exact | 123 |
-| missing boundary | 12 |
+| exact | 128 |
+| missing boundary | 7 |
 | linked | 50 |
 | no suitable match | 75 |
 | not looked at | 253 |
@@ -145,7 +145,7 @@ Some direct OEIS pages were inaccessible during the first pass; the second audit
 | `div7` | Lucky Seven (Divisible) | exact | [A008589](https://oeis.org/A008589) | Yes | Checked initial membership through 203 (30 terms). OEIS multiples of 7 including zero; predicate exactly n % 7 = 0. |
 | `div86400` | Daily | not looked at | — | No | No candidate recorded. |
 | `div9` | Divisible by Nine | exact | [A008591](https://oeis.org/A008591) | Yes | Checked initial membership through 261 (30 terms). OEIS multiples of 9 including zero; predicate exactly n % 9 = 0. |
-| `dodecahedral` | Dodecahedral Number | missing boundary | [A006566](https://oeis.org/A006566) | No | Full in-range set checked (59 terms, baked count agrees). OEIS-only: 0, 1. Compare canonical figurate formula. |
+| `dodecahedral` | Dodecahedral Number | exact | [A006566](https://oeis.org/A006566) | Yes | 61 distinct values after restoring the missing initial terms to the previously checked sequence. Index starts at zero. |
 | `doublefactorial` | Double Factorial | exact | [A006882](https://oeis.org/A006882) | Yes | Full in-range set checked (14 terms, baked count agrees). Even and odd double factorials. |
 | `doubleidentity` | Self-Portrait | not looked at | — | No | No candidate recorded. |
 | `dstair` | Double Staircase | not looked at | — | No | No candidate recorded. |
@@ -220,12 +220,12 @@ Some direct OEIS pages were inaccessible during the first pass; the second audit
 | `hexwordx` | Exact Hex Word | no suitable match | — | No | Game-specific construction, threshold, curated alphabet or presentation convention. No sufficiently specific mathematical entry identified in this pass; revisit if a matching sequence is found. |
 | `highroller` | High Roller | not looked at | — | No | No candidate recorded. |
 | `hills` | Hills | linked | [A032865](https://oeis.org/A032865) | No | Related: one orientation of strict zigzag; game accepts both with at least three digits. |
-| `homog` | Homogeneous | missing boundary | [A010785](https://oeis.org/A010785) | No | Initial distinct membership checked through 111 (10 badge terms). OEIS-only: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9. |
+| `homog` | Homogeneous | exact | [A010785](https://oeis.org/A010785) | Yes | All 55 decimal repdigits, including 0–9. The original prefix check through 111 now agrees. |
 | `hop2` | Hopscotch | not looked at | — | No | No candidate recorded. |
 | `hop3` | Double Hop | not looked at | — | No | No candidate recorded. |
 | `humble` | Humble Number | exact | [A002473](https://oeis.org/A002473) | Yes | Initial distinct membership checked through 30 (22 badge terms). |
-| `icosahedral` | Icosahedral Number | missing boundary | [A006564](https://oeis.org/A006564) | No | Full in-range set checked (73 terms, baked count agrees). OEIS-only: 0, 1. Compare canonical figurate formula. |
-| `idempotent` | Idempotent | not looked at | — | No | No candidate recorded. |
+| `icosahedral` | Icosahedral Number | exact | [A006564](https://oeis.org/A006564) | Yes | 75 distinct values after restoring the missing initial terms to the previously checked sequence. Index starts at zero. |
+| `idempotent` | Bit | not looked at | — | No | No candidate recorded. |
 | `interleavedseq` | Interleaved Sequence | not looked at | — | No | No candidate recorded. |
 | `juggler` | Juggler | linked | [A071160](https://oeis.org/A071160) | No | Related subset; not equivalent. |
 | `kaprekarfixed` | Kaprekar Fixed Point | missing boundary | [A099009](https://oeis.org/A099009) | No | Initial distinct membership checked through 631764 (4 badge terms). OEIS-only: 0. Unpadded decimal digit sorting. |
@@ -283,7 +283,7 @@ Some direct OEIS pages were inaccessible during the first pass; the second audit
 | `nine5` | Quint Nine | not looked at | — | No | No candidate recorded. |
 | `norepeats` | No Repeats | not looked at | — | No | No candidate recorded. |
 | `notrepdigitfactor` | Non-Repdigit Factor | not looked at | — | No | No candidate recorded. |
-| `octahedral` | Octahedral Number | missing boundary | [A005900](https://oeis.org/A005900) | No | Full in-range set checked (113 terms, baked count agrees). OEIS-only: 0, 1. Compare canonical figurate formula. |
+| `octahedral` | Octahedral Number | exact | [A005900](https://oeis.org/A005900) | Yes | 115 distinct values after restoring the missing initial terms to the previously checked sequence. Index starts at zero. |
 | `octomino` | Octomino | not looked at | — | No | No candidate recorded. |
 | `odd` | Odd | exact | [A005408](https://oeis.org/A005408) | Yes | Initial distinct membership checked through 61 (31 terms). Standard sequence of positive odd numbers. |
 | `oddone` | Odd One Out | not looked at | — | No | No candidate recorded. |
@@ -487,7 +487,7 @@ Some direct OEIS pages were inaccessible during the first pass; the second audit
 | `sqprod` | Square Product | linked | [A062371](https://oeis.org/A062371) | No | Related: OEIS ignores zeros in product, game excludes zeros; find exact nonzero-product entry. |
 | `sqtwice` | Twice Squared | linked | [A025426](https://oeis.org/A025426) | No | Candidate numbers expressible as two squares in multiple ways; verify positive/unordered convention. |
 | `squareanagram` | Square Anagram | not looked at | — | No | No candidate recorded. |
-| `squarepyramidal` | Square Pyramidal Number | missing boundary | [A000330](https://oeis.org/A000330) | No | Full in-range set checked (143 terms, baked count agrees). OEIS-only: 0. Formula sum of positive squares. |
+| `squarepyramidal` | Square Pyramidal Number | exact | [A000330](https://oeis.org/A000330) | Yes | 144 distinct values after restoring the missing initial terms to the previously checked sequence. Index starts at zero. |
 | `starnumber` | Star Number | exact | [A003154](https://oeis.org/A003154) | Yes | Full in-range set checked (408 terms, baked count agrees). Closed-form sequence. |
 | `steps` | Steps | exact | [A009994](https://oeis.org/A009994) | Yes | Prior mathematical membership check plus newly included 0–9; new boundary predicates tested. Calibrated count after extension: 5005. |
 | `straight` | Straight | not looked at | — | No | No candidate recorded. |

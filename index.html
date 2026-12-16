@@ -73,6 +73,11 @@ a{color:var(--acc)}
 #labNumber{margin:12px 0;text-align:center}
 #puzzleNext,#puzzleReveal{padding:10px 18px;font-size:inherit;min-height:44px;margin-top:8px;background:var(--card)}#puzzleNext{background:var(--acc);color:var(--accink)}
 .b,.evidence,.evline,.evdigits,.covered,.badge-group{box-sizing:border-box;min-width:0;max-width:100%}.evidence{width:100%;flex:0 0 100%;overflow-wrap:anywhere}.evidence>*{min-width:0;max-width:100%;box-sizing:border-box}.evdigits{width:100%;overflow-x:auto}.b .t{overflow-wrap:anywhere}.b .ep{max-width:100%;white-space:normal;overflow-wrap:anywhere}.evidence svg,.evidence canvas,.evidence img{max-width:100%;height:auto}.evidence pre,.evidence table{display:block;max-width:100%;overflow-x:auto}.covered{max-width:calc(100% - 14px)}
+
+.word-curse{margin:8px 0 12px;padding:12px 8px;border-radius:12px;border:1px solid var(--madoka-pink);background:radial-gradient(ellipse at top,#522b51,#23172e 78%);color:#fff;text-align:center}
+.word-curse small{display:block;font-size:11px;letter-spacing:.14em;color:#ffdae1}
+.word-curse strong{display:block;margin:5px 0;font-size:clamp(16px,4.8vw,22px);color:var(--trans-label-ink);text-shadow:var(--trans-label-shadow)}
+.word-curse span{font-size:13px;color:#ffdae1}
 </style></head><body><main>
 <h1>RNG<span>dle</span>+</h1>
 
@@ -1741,9 +1746,16 @@ function stopTimer(){if(rollTimer!==null)clearTimeout(rollTimer);rollTimer=null}
 function later(fn,ms){rollTimer=setTimeout(()=>{rollTimer=null;fn()},ms)}
 function presentTier(el,total){let tier=0;while(cuts&&tier<cuts.length&&total>cuts[tier])tier++;el.classList.remove('roll-tier');el.style.background='';el.style.color='';el.style.setProperty('--roll-color',tier===0?'var(--trash-ink)':tier===7?'#ffb6bb':tierCol(RC[tier]));el.dataset.tier=String(tier);void el.offsetWidth;el.classList.add('roll-tier')}
 function clearTier(el){el.classList.remove('roll-tier');delete el.dataset.tier;el.style.background='';el.style.color=''}
+// Classic reveal only. Keep these outside the badge, achievement and preview pipelines.
+function wordCurse(n){
+ const phrase=n===55432?'Never Gonna Give You Up':n===3434?'You Lost the Game':'';
+ if(!phrase)return '';
+ const lengths=phrase.split(' ').map(word=>word.length).join(' · ');
+ return '<aside class="word-curse"><small>✦ CURSED ✦ &nbsp; 0 EP</small><strong>'+phrase+'</strong><span>Letters per word &nbsp; '+lengths+'</span></aside>';
+}
 function finishReveal(){
  stopTimer();if(!pending)return;
- $('num').textContent=pending.n;$('got').innerHTML=pending.result.html;presentTier($('num'),pending.result.total);pending=null;busy=false;render();flushAchievements();
+ $('num').textContent=pending.n;$('got').innerHTML=wordCurse(pending.n)+pending.result.html;presentTier($('num'),pending.result.total);pending=null;busy=false;render();flushAchievements();
  $('go').disabled=!ready;$('again').disabled=!ready;$('skipReveal').hidden=true;$('againWrap').hidden=false;
 }
 function roll(){

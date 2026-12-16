@@ -65,7 +65,7 @@ The [third pass](rank-release-v53-7b6eb4715d8e.json) reviewed the remaining 253 
 | `binaryblaze` | Binary Blaze | no suitable match | — | No | Specific binary run or overlapping-window threshold. Starts 255, 510, 511, 767, … |
 | `binaryinferno` | Binary Inferno | no suitable match | — | No | Specific binary run or overlapping-window threshold. Starts 4095, 8190, 8191, 12287, … |
 | `binaryrainbow` | Binary Rainbow | no suitable match | — | No | Specific binary run or overlapping-window threshold. Starts 135902, 135918, 135926, 136030, … |
-| `binecho` | Binary Echo | exact | [A121016](https://oeis.org/A121016) | Yes | First 51 terms agree. |
+| `binecho` | Binary Echo | exact | [A121016](https://oeis.org/A121016) | Yes | First 51 terms agree. A nontrivial cyclic rotation fixes the word exactly when a shorter block tiles it. Independent block generation matched all 1,048 hits across the million rolls (tools/test-roll-surprises.mjs). |
 | `binpal` | Binary Palindrome | exact | [A006995](https://oeis.org/A006995) | Yes | Initial distinct membership checked through 65 (16 badge terms). |
 | `blackjack` | Blackjack | no suitable match | — | No | No matching decimal digit-sum value or threshold confirmed. Starts 399, 489, 498, 579, … |
 | `bookends` | Bookends | linked | [A369347](https://oeis.org/A369347) | No | An identical two-digit border need not cover the entire word by overlapping prefixes. |

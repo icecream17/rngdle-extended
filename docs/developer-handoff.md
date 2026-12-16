@@ -24,7 +24,7 @@ Current gameplay direction and unresolved decisions belong in the gameplay desig
 
 ## Gameplay and browser verification
 
-The [OEIS badge inventory](oeis-badge-status.md) tracks exact, boundary, candidate, no-suitable-match and unreviewed links for every stable badge ID. See [boundary extension proposals](oeis-boundary-proposals.md) before changing any qualifying boundary or cover. Keep the registry and shared footer mapping synchronized.
+The [OEIS badge inventory](oeis-badge-status.md) tracks exact, boundary, candidate, no-suitable-match and unreviewed links for every stable badge ID. See [boundary extension proposals](oeis-boundary-proposals.md) before changing any qualifying boundary or cover. Run `node tools/test-oeis-inventory.mjs` to check the registry IDs, status totals and exact-only footer mapping. An isolated footer change needs a presentation-only source rebind. The [third audit](oeis-badge-status.md) checked the remaining predicates, including provisional search misses.
 
 The [Missing Digit deduction notebook](missing-digit-deductions.md) collects hand-picked, verified puzzle examples.
 

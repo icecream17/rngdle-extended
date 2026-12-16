@@ -36,7 +36,7 @@ See [power scoring and verification](power-coverage-v53.md) for the family and c
 
 ## Undecided extensions
 
-These seven missing-boundary candidates are retained for discussion. Figures are individual badge EP weights under the hypothetical extension, calculated from the current counts. No new qualification or edge below is implemented.
+These seven candidates from the earlier reviews are retained for discussion. Figures are individual badge EP weights under the hypothetical extension, calculated from the current counts. No new qualification or edge below is implemented.
 
 | Badge | Missing values | EP before → after | Reason for holding / potential cover |
 |---|---|---:|---|
@@ -49,6 +49,35 @@ These seven missing-boundary candidates are retained for discussion. Figures are
 | Munchausen | 0, 1 | 100,000,000 → 33,333,333 | Bit could cover trivial self-powers; 66.7% EP loss for 3435 is too substantial without a deliberate redesign. |
 
 For 0/1 sequence extensions, prefer a genuine shared witness to an arbitrary cross-family balancing edge. If deliberately adopting a generalized degenerate-boundary policy, explain the actual empty or unit construction in each card, preserve discoverability, and explicitly authorize the larger changes to rare badges. A link can also be implemented later with a boundary note instead of changing qualification; the current exact-only policy leaves it off.
+
+### Additional candidates from the 253-badge review
+
+All 17 remain unchanged. Percentages use unrounded inverse-frequency EP and ignore family precedence and suppression. The [inventory](oeis-badge-status.md) gives sequence IDs and the evidence for each cutoff.
+
+| Badge | Additional rolls | Current count | Extended count | Base EP loss |
+|---|---|---:|---:|---:|
+| Alternator | 0–9 | 35,145 | 35,155 | 0.03% |
+| Cascade | 1–9 | 30 | 39 | 23.08% |
+| Waterfall | 0–9 | 35 | 45 | 22.22% |
+| Neighbor Chain | 1–9 | 448 | 457 | 1.97% |
+| Scramble | 0–9 | 4,401 | 4,411 | 0.23% |
+| Mountain | 1–9 | 16,992 | 17,001 | 0.05% |
+| 3 Consecutive Numbers | 12 | 97 | 98 | 1.02% |
+| Missing E | 19 rolls ≤ 1000 | 380 | 399 | 4.76% |
+| Missing I | 175 rolls ≤ 1000 | 30,101 | 30,276 | 0.58% |
+| Sum of 4th Powers | 2 | 459 | 460 | 0.22% |
+| Sum of 5th Powers | 2 | 114 | 115 | 0.87% |
+| Sum of 6th Powers | 2 | 43 | 44 | 2.27% |
+| Sum of 7th Powers | 2 | 25 | 26 | 3.85% |
+| Sum of 8th Powers | 2 | 14 | 15 | 6.67% |
+| Sum of 9th Powers | 2 | 9 | 10 | 10.00% |
+| Sum of 10th Powers | 2 | 5 | 6 | 16.67% |
+| Sum of 11th Powers | 2 | 5 | 6 | 16.67% |
+
+- Single Digit could cover some one-digit extensions. Cascade, Waterfall and Neighbor Chain describe a step, and Mountain describes a turn. Check the meaning of a missing step or turn and all outgoing implications before extending them.
+- The initial OEIS value 12 for three consecutive integers comes from 0, 1, 2. The game cannot show that initial zero. The existing split and evidence both require three visible integers.
+- Missing E and Missing I deliberately exclude short names. Consider the same cutoff for Missing Both if that policy changes. The I-free prefix ends before the game starts. Its full published count agrees after subtracting the 175 qualifying names below 1001.
+- At 2, every higher sum uses the same unit witness. Extending a sum badge changes its weight even if the boundary is covered. The Power of Two rule currently handles 1³ + 1³ only. Recheck exponent-divisibility paths and the family before changing any of these eight predicates.
 
 ## Calibration and reproducibility
 

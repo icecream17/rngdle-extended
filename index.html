@@ -44,7 +44,7 @@ a{color:var(--acc)}
 #testForm{display:flex;gap:8px;align-items:center}#testNumber{min-width:0;width:180px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px}#testForm button{padding:8px 16px}#testResults .sup{opacity:1}#testResults .sup .t,#testResults .sup .ep{opacity:.55}
 .badge-group{min-width:0}.covered{margin:4px 0 10px 14px;padding-left:10px;border-left:2px solid var(--line)}.covered summary{cursor:pointer;color:var(--mut);font-size:12px;padding:5px 0}.covered .b{margin-top:6px}
 :root{--madoka-pink:#ffb6bb;--c6:var(--madoka-pink);--trans-label-ink:var(--madoka-pink);--trans-label-shadow:1px 1px 2px pink,#ffcc00 1px 0 10px}.covered{margin-top:2px;margin-bottom:2px}
-.coverage-why{grid-column:1/-1;font-size:12px;color:var(--mut);line-height:1.45;margin:4px 0 0}.coverage-why strong{color:var(--fg,currentColor)}
+.coverage-why{flex:0 0 100%;min-width:0;box-sizing:border-box;font-size:12px;color:var(--mut);line-height:1.45;margin:4px 0 0}.coverage-why strong{color:var(--fg,currentColor)}
 .evtable{border-collapse:collapse;font:12px monospace;margin:6px 0}.evtable th,.evtable td{padding:4px 7px;border:1px solid var(--line);text-align:center}.evtable th{text-align:left;color:var(--mut);font-weight:normal}.juggle-evidence{margin:6px 0;max-width:520px}.juggle-timeline,.juggle-demo svg{display:block;width:100%;height:auto;max-width:520px}.juggle-demo svg{max-width:300px}.juggle-play{font-size:12px;padding:5px 10px;margin:5px 0}.juggle-demo[hidden]{display:none}
 
 .evdigits{flex-wrap:nowrap;max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--mut) var(--bg);padding-bottom:3px}
@@ -1783,6 +1783,11 @@ function evidenceHTML(b,x,overrideGroups=null){
 
 function coverageWhy(b,hits,x){
  const has=id=>hits.some(a=>a.id===id);
+ if(b.id==='odd'){
+  if(has('starnumber'))return x.n===1?'Bit covers the one-point star. Every star number is odd because 6k(k−1) is even and the center adds 1.':'Every star number is odd because 6k(k−1) is even and the center adds 1.';
+  if(has('semiclean'))return 'Semi-Clean ends in 5, so the number is odd.';
+  if(has('primitivepyth'))return 'A primitive right triangle has one even leg and one odd leg, so its hypotenuse is odd.';
+ }
  if((b.id==='collatz500'||b.id==='collatzrecord')&&has('collatzchamp'))return 'The 524-athlon holds the outright record below one million.';
  if(b.id==='collatzrank100'&&has('collatz300'))return 'Collatz (300+) covers this rank when both qualify.';
  if(b.id==='collatzrank7000'&&has('collatz400'))return 'Collatz (400+) covers this rank when both qualify.';
@@ -1929,9 +1934,29 @@ function rollPreview(n,record=false){
   const cards=new Map(),roots=hits.filter(b=>winners[b.fam]===b.id),children=new Map(roots.map(b=>[b.id,[]]));
 
   const covers=(a,b)=>familyPrecedes(a,b,ep)||(SUPERSEDES[a.id]||[]).includes(b.id)||CONDITIONAL_SUPERSEDES.some(([u,v])=>a.id===u&&b.id===v)||WITNESS_SUPERSEDES.some(([u,v,test])=>a.id===u&&b.id===v&&test(x));
-  const orphan=[];for(const b of hits){if(roots.includes(b))continue;const seen=new Set([b.id]);let frontier=[b],owner;while(frontier.length&&!owner){const next=[];for(const c of frontier)for(const a of hits)if(!seen.has(a.id)&&covers(a,c)){seen.add(a.id);next.push(a)}owner=roots.find(a=>seen.has(a.id));frontier=next}if(owner)children.get(owner.id).push(b);else orphan.push(b)}
+  // Keep the shortest earned path to the same winning root used for grouping.
+  const orphan=[],via=new Map();
+  for(const b of hits){
+    if(roots.includes(b))continue;
+    const toward=new Map([[b,null]]);
+    let frontier=[b],owner;
+    while(frontier.length&&!owner){
+      const next=[];
+      for(const c of frontier)for(const a of hits)if(!toward.has(a)&&covers(a,c)){
+        toward.set(a,c);
+        next.push(a);
+      }
+      owner=roots.find(a=>toward.has(a));
+      frontier=next;
+    }
+    if(!owner){orphan.push(b);continue}
+    children.get(owner.id).push(b);
+    const path=[];
+    for(let step=toward.get(owner);step!==b;step=toward.get(step))path.push(step.name);
+    if(path.length)via.set(b.id,path.join(' → '));
+  }
   for(const b of hits){const fresh=record&&!st.found[b.id];if(record)st.found[b.id]=(st.found[b.id]||0)+1;const incoming=suppressed.has(b.id)?hits.filter(a=>covers(a,b)):[],w=b.id==='neighbors'&&incoming.some(a=>a.id==='con2c')?consecutiveNeighborWitness(x):null;cards.set(b.id,row(b,fresh?'<span class="new">NEW</span>':'',winners[b.fam]===b.id?'':'sup',x,coverageWhy(b,incoming,x),w?[w.pair]:null,false,record))}
-  const fold=bs=>bs.map(b=>'<details class="covered"><summary>Covers '+esc(b.name)+'</summary>'+cards.get(b.id)+'</details>').join('');
+  const fold=bs=>bs.map(b=>'<details class="covered"><summary>Covers '+esc(b.name)+(via.has(b.id)?' via '+esc(via.get(b.id)):'')+'</summary>'+cards.get(b.id)+'</details>').join('');
   const html=roots.map(b=>'<div class="badge-group">'+cards.get(b.id)+fold(children.get(b.id))+'</div>').join('')+fold(orphan);
   let rar=DEFER_ROLL_CALIBRATION?' · rarity pending':'';if(cuts){let i=0;while(i<cuts.length&&total>cuts[i])i++;rar=` · <span style="${i===7?'color:var(--trans-label-ink);text-shadow:var(--trans-label-shadow);':i===0?'color:var(--trash-ink)':'color:'+tierCol(RC[i])}">${RN[i]}</span> roll`}
   const capNotice=total<uncapped?`<p class="sub" style="text-align:center">EP cap for ${n}: −${fmt(uncapped-total)} EP. All badges still count toward your collection.</p>`:'';

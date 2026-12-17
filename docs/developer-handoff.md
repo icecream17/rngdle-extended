@@ -34,7 +34,7 @@ The [OEIS badge inventory](oeis-badge-status.md) tracks exact, boundary, candida
 
 The [Missing Digit deduction notebook](missing-digit-deductions.md) collects hand-picked, verified puzzle examples.
 
-The [gameplay design checkpoint](gameplay-depth-ideas.md) records current design decisions and experiments. For browser coverage see [browser regression checklist](browser-regression-v29.md); historical checklists and audit results are in the historical log. Record testing scope and limitations per release; a mock DOM test is not a visual or real-browser test.
+The [gameplay design checkpoint](gameplay-depth-ideas.md) records current design decisions and experiments. For browser coverage see [browser regression checklist](browser-regression.md); historical checklists and audit results are in the historical log. Record testing scope and limitations per release; a mock DOM test is not a visual or real-browser test.
 
 ## Badge changes checklist
 
@@ -48,12 +48,7 @@ The [gameplay design checkpoint](gameplay-depth-ideas.md) records current design
 
 Read the [design checkpoint](gameplay-depth-ideas.md) for shipped behavior, deferred Lab concealment, duplicate policy discussion and record presentation ideas. Run `node tools/test-records.mjs` and `node tools/test-roll-surprises.mjs`. The former runs real handlers with a simulated DOM and storage. See the [v54 calibration report](rank-release-v54-5c7cc0704219.json). Eleven rolls changed. Four new OEIS rows await review.
 
-Outstanding browser checks, alongside the existing [regression checklist](browser-regression-v29.md):
-
-- Use an isolated save to check old discoveries, search and locked filters, simultaneous discoveries, and the ordinary completion denominator. Confirm Lab never records discoveries or rolls.
-- Inspect the color mapping of scrambled 12 · 10 · 11 versus 10 · 11 · 12, Cyclic rotations, both fang pairs, and light/dark contrast on a narrow screen.
-- Check normal, adaptive, instant, reduced motion and skip paths, Cursed cards, achievement toast timing, reload mid-reveal, reset, tie order, overflow of the tenth entry and historical values across score changes.
-- Check deployed Pages independently of repository verification. The local Chromium launcher lacked its executable during these checks.
+The [current browser checklist](browser-regression.md) tracks unresolved work. The author closed the old v29 checklist. The [records presentation release](rank-release-v54-8ca9710752cb.json) adds bottom-ten tracking and placement notices with no score changes. See [Collatz proposals](gameplay-depth-ideas.md#collatz-records) before changing relative rank.
 
 ## Power and boundary checks
 

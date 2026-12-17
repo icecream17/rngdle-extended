@@ -19,16 +19,31 @@
 
 Achievements → Personal records ranks the ten highest-scoring Classic roll events by credited EP. Each stores the rolled number, lifetime roll ordinal, credited EP after the cap, original roll tier and calculation version. Recording happens in the same save as the award, before the animation. Equal EP sorts by earlier roll. Lab, puzzle answers and previews never enter the list. Old aggregate saves start with an empty list. Reset clears it. The original award stays fixed across balance updates. Cursed metadata is never stored.
 
-**Duplicates undecided.** No comparison by rolled number is made. If a number is buffed, a new roll can earn a higher place legitimately. A first-seen-only rule would hide that improvement. After a nerf, latest-only would erase the better actual award. A future distinct-number view could keep the highest actual award per number, with the earlier roll winning equal scores. Another option is to count once per scoring version. Keeping only ten events cannot recover older distinct entries displaced by repeats. Decide whether to retain a deeper history before promising a complete distinct leaderboard.
+**Lowest EP and placements shipped.** The bottom ten use the same event format, lowest first. A top-only save starts the bottom list on its next Classic roll. Each list starts announcing new placements after 99 tracked rolls. Older saves lack an exact tracking start, so the earliest retained roll is a conservative starting point. First place shows how many rolls the prior record stood. Other entries show the placement and EP. Notices belong to the completed reveal and do not replay on reload. A tie can enter below an earlier equal score.
+
+**Duplicates undecided.** Both lists still rank events. A possible distinct-number view would show an occurrence count, the highest original credited EP for the top list and the lowest for the bottom list. Keep the version, tier and ordinal of each extreme separately, retaining the earliest tie. A buff can replace the high and a nerf can replace the low. Only a new placement or improvement merits a notice. Repeat counts alone should update quietly. Never infer lifetime counts from the ten retained events. For true counts from a known start, maintain a separate per-number store even after eviction, consider IndexedDB and reset behavior, and avoid rewriting a growing history on each roll. A bounded alternative can only promise counts while tracked. Keep this decision open.
 
 ### Future presentation and Museum ideas (discussion only)
 
-- Give first place a special reveal after the roll settles. Example — **New personal best! Your previous record stood for 12,847 rolls.** Calculate the interval from the previous best's roll ordinal. Treat the first tracked roll separately and avoid replaying a toast on reload.
-- Use a small “New #3 personal record” for other placements. Consider “First Mythic in 8,214 rolls”, “Your first Transcendent roll” and “Highest-scoring roll since v54”. These need explicit milestone tracking or a known start date. A truncated list cannot establish a lifetime first or a dry spell.
+- Consider “First Mythic in 8,214 rolls”, “Your first Transcendent roll” and “Highest-scoring roll since v54”. These need explicit milestone tracking or a known start date. A truncated list cannot establish a lifetime first or a dry spell.
 - Expand a row to revisit the number, original circumstances, badges and math. Keep the old EP and rarity visible beside an explicitly labeled current Lab valuation. For example, 524288 earned 88,376,888 in v52 and 33,339,228 in v53. Store timestamps, new discoveries, individual payouts or versioned evidence only if historical reconstruction is wanted. Never persist rendered HTML. Replaying evidence should not roll, unlock, award EP or reproduce Cursed surprises.
-- **Lowest EP** deserves its own record. Show the least rewarded number and what little it qualified for. Consider longest-standing best, most earned badges, most independently scoring badges, most covered badges and most first discoveries on one roll. Specify whether a record measures a single event or the span before it was beaten.
+- Expand the lowest EP entry to show what little it qualified for. Consider longest-standing best, most earned badges, most independently scoring badges, most covered badges and most first discoveries on one roll. Specify whether a record measures a single event or the span before it was beaten.
 - A manual shelf of perhaps ten favorites with optional nicknames and notes can preserve low-scoring numbers, first discoveries, beautiful overlaps and multiple witnesses. Keep this independent of automatic displacement. Distinguish origins if expanded beyond Classic. See the Museum section below.
-- Suggested order after the initial records list is personal-best feedback and expandable evidence, then favorites, then secondary records. No additional features are approved by this ordering.
+- Suggested order after the initial records list is expandable evidence, then favorites, then secondary records. No additional features are approved by this ordering.
+
+## Collatz records
+
+Only the 1-in-7,000 description changed. Rank counts all starts from 1 through n with at least as many steps as n. It is always at least one, so rank × 7,000 ≤ n already requires n ≥ 7,000. The first hit is 10,971 (267 steps), with 356 hits below one million.
+
+Design study, no new rule approved. The full positive range has 44 strict records including the trivial 1. Ten further rolls tie the standing maximum. Use strict rank 1 for a record breaker. Filtering the candidate roll never resets the comparison pool.
+
+| Eligible starts | Strict records | Base EP | Also top 1% | Also top 1 in 7,000 |
+|---|---:|---:|---:|---:|
+| ≥ 2 | 43 | 2,325,581 | 32 | 18 |
+| ≥ 100 | 32 | 3,125,000 | 32 | 18 |
+| ≥ 7,000 | 18 | 5,555,556 | 18 | 18 |
+
+Prefer a Collatz Record in the existing relative-rank family. Rank 1 is stronger than either relative threshold and family priority handles both without redundant edges. Start at 2 to keep 27 (111 steps) or 100 to align with the family. The step-count family measures absolute duration. Covering it would erase 25,000,000 EP on 626331 and 837799, even though only four rolls exceed 500 steps. As a score-neutral alternative show the previous record, margin and reign in the trajectory detail. For 837799 the previous record was 626331, 508 → 524 steps after 211468 starts. Flag an unbeaten record at the range limit as still standing.
 
 ## Active exploration — badge-first construction and meaningful choices
 

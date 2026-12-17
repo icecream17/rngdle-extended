@@ -1,0 +1,17 @@
+# Browser checks still open
+
+The author reported all items in the [archived v29 checklist](browser-regression-v29.md) resolved on 2026-12-16. Its historical EP examples are retired. The checks below concern later changes. Use an isolated save and record the tested commit, browser, theme and viewport.
+
+## Personal records
+
+- Open Achievements → Personal records on a narrow screen. Confirm both lists fit, including six-digit rolls, long EP totals and roll ordinals.
+- Load a top-only save. Check that the lower list begins with the next Classic roll. Verify different tracking ages, quiet first 99 rolls, placement at 100, the previous record duration, and no replay after reload.
+- Verify notices appear after the reveal, below any Cursed card. Check skip, rapid rerolls and achievement toasts. Confirm no notice on a tie that misses tenth place.
+
+## Discovery and reveal
+
+- Use an isolated save to check old discoveries, search and locked filters, simultaneous discoveries, and the ordinary completion denominator. Confirm Lab never records discoveries or rolls.
+- Inspect the color mapping of scrambled 12 · 10 · 11 versus 10 · 11 · 12, Cyclic rotations, both fang pairs, and light/dark contrast on a narrow screen.
+- Check normal, adaptive, instant, reduced motion and skip paths, Cursed cards, achievement toast timing, reload mid-reveal, reset, tie order, overflow of the tenth entry and historical values across score changes.
+- Check deployed Pages independently of repository verification. The local Chromium launcher lacked its executable during these checks.
+

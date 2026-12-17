@@ -1,4 +1,7 @@
-# Current browser regression checklist — v29
+# Archived browser regression checklist — v29
+
+Resolved by author review on 2026-12-16. See [current checks](browser-regression.md). Historical examples follow.
+
 Use Test a number, confirm progress unchanged. Both themes. Expected EP computed with reference scorer before latest presentation-only fix.
 | Roll | EP | Check |
 |---:|---:|---|

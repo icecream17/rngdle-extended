@@ -53,6 +53,10 @@ The [current browser checklist](browser-regression.md) tracks unresolved work. T
 
 [v56 calibration](rank-release-v56-6779a16bf36a.json) includes 1, The 524-athlon, and revised 300+/400+ coverage. See [Collatz records and reveal design](gameplay-depth-ideas.md#collatz-records). The records suite drives digit timers and checks signed placement changes. Actual browser timing and chart layout remain open.
 
+## Coverage display
+
+The [v57 presentation update](rank-release-v57-f12227d39102.json) preserves scoring and all shard references. Classic and Lab show one shortest active path from the displayed winner through any intermediate badges. On 1, Bit covers Odd via Star Number. The one-point star qualifies and 6k(k−1)+1 is always odd. The shared coverage explanation occupies a full flex row. Run `node tools/test-records.mjs` for direct and indirect coverage checks.
+
 ## Power and boundary checks
 
 [v57 calibration](rank-release-v57-a00b84cb5632.json) adds [Bit and Single Digit coverage](oeis-boundary-proposals.md#bit-and-single-digit-coverage-v57). The records suite checks the [connected-term palette](gameplay-depth-ideas.md#classic-reveal-and-digit-colors) in rendered HTML. Check visual contrast separately.

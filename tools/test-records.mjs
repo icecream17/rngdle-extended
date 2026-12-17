@@ -104,6 +104,18 @@ assert.match(champion,/The 524-athlon/);
 assert.match(champion,/at step 58/);
 assert.match(champion,/Previous record · 508/);
 const firstRecord=app.roll(1);
+assert.match(firstRecord,/Covers Odd via Star Number<\/summary>/);
+assert.match(firstRecord,/Bit covers the one-point star/);
+assert.match(firstRecord,/Covers Feather via Single Digit<\/summary>/);
+assert.match(firstRecord,/A single digit sums to at most 9/);
+assert.match(fs.readFileSync(new URL('../index.html',import.meta.url),'utf8'),/\.coverage-why\{[^}]*flex:0 0 100%/);
+for(const [n,expected] of [[0,null],[1,'Covers Odd via Star Number'],[5,'Semi-Clean ends in 5'],[13,'Every star number is odd'],[17,'A primitive right triangle']]){
+ app.get('testNumber').value=String(n);
+ app.get('testForm').onsubmit({preventDefault:noop});
+ const result=app.get('testResults').innerHTML;
+ if(expected)assert(result.includes(expected),n+' missing '+expected);
+ else assert(!result.includes('Covers Odd<')&&!result.includes('Covers Odd via'));
+}
 assert.match(firstRecord,/0 steps · First record/);
 assert.doesNotMatch(firstRecord,/NaN|undefined/);
 assert.match(champion,/524 steps · \+16 over 626331 \(508\)/);

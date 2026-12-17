@@ -25,3 +25,4 @@ The author reported all items in the [archived v29 checklist](browser-regression
 
 - In both themes compare 101112, 91011 and 121011. Verify hue separation, unchanged hue within each term and stable scrambled-to-sorted correspondence. Compare 117733 and 123321 for independent groups and symmetry.
 - Expand Bit on 0 and 1 and Single Digit on 5. Confirm coverage explanations and zero EP for covered discoveries.
+- On 1 check “Covers Odd via Star Number” and “Covers Feather via Single Digit” in Classic and Lab. Verify that short explanations including Feather begin beneath EP even on wide screens, and that longer paths wrap on mobile.

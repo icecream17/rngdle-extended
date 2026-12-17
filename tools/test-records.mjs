@@ -200,3 +200,18 @@ app.get('records').onclick({target:{closest:()=>({dataset:{recordNumber:'497092'
 assert.match(app.get('testStatus').textContent,/497092/);
 assert.equal(JSON.stringify(saved()),savedAfterRoll);
 console.log('Settings, exact rank placeholders, Lab routes, stale preview/clear, sorting, search and record inspection passed');
+
+// Collection Example opens a qualifying result in Lab without crediting it.
+// A direct example is normally a root; the two v57 unavoidable fallbacks
+// still appear as covered badges, with the existing auto-expand behavior.
+const exampleMap=JSON.parse(src.match(/^const BADGE_EXAMPLES=(.*);$/m)[1]);
+for(const id of ['pal','heaviest','eon']){
+ app.get('coll').onclick({target:{closest:()=>({dataset:{example:id}})}});
+ assert.match(app.get('testStatus').textContent,new RegExp('Preview of '+exampleMap[id]+' · progress unchanged'));
+ const card=app.get('testResults').innerHTML.match(new RegExp('<div class="b ([^"]*)" data-badge="'+id+'"'));
+ assert(card,'Example must display '+id);
+ if(id==='pal')assert(!card[1].startsWith('sup'));
+ if(src.includes('const CALC_VERSION=57;')&&id!=='pal')assert(card[1].startsWith('sup'));
+ assert.equal(JSON.stringify(saved()),savedAfterRoll);
+}
+console.log('Collection direct and covered fallback examples passed');

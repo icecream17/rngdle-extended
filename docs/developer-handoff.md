@@ -43,7 +43,7 @@ The [gameplay design checkpoint](gameplay-depth-ideas.md) records current design
 - Review strict/conditional/witness edges, family precedence, active-cycle safety and discovery independence. Do not add mathematical implications without a design decision.
 - Review badgeEvidence, badgeDetail, evidenceHTML, coverageWhy, UI, and save compatibility.
 - Review source and adaptive-cache dependency signatures, calibrate and verify exact scores before release.
-- Refresh qualifying examples and badge-first puzzle seed pools when affected predicates change; run `node tools/generate-puzzle-seeds.mjs --check`.
+- Refresh Collection examples after calibration when predicates, scoring, coverage or rarity cuts change. Use `node tools/generate-badge-examples.mjs --write`, then run without `--write` for the exhaustive check; follow [example selection and fallback rules](badge-examples.md). Refresh badge-first puzzle seed pools when affected predicates change; run `node tools/generate-puzzle-seeds.mjs --check`.
 
 ## Classic records and hidden discoveries
 

@@ -53,7 +53,7 @@ The 524-athlon is a hidden scoring discovery for 837799. The range stays fixed b
 
 During animated reveals only, each leading zero already locked increases the next digit's tick interval (80, 92, 116, 152, 200, 260 ms). Resume 80 ms after locking a nonzero. Preserve Skip, reduced motion and instant reveals.
 
-Palette proposal only. Try a related lightness ramp for adjacent runs such as 11|22|11, where position distinguishes instances. Keep distinct hues for interleaved Three Pair groups and matching term colors across scrambled and sorted rows. Mirror colors should imply actual symmetry. Check light and dark contrast and supplement subtle shades with spacing or borders.
+v57 uses the palindrome OKLCH hue shift for three and four consecutive terms (whole, contained and scrambled). Palindromes move inward from both ends. Consecutive terms move from the smallest to the largest, with one hue per integer even across a change of width. Scrambled and sorted rows share colors by value. Independent pairs like 11|77|33 retain categorical colors. No other family changed.
 
 ## Active exploration — badge-first construction and meaningful choices
 

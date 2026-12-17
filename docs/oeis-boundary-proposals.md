@@ -89,3 +89,9 @@ All 17 remain unchanged. Percentages use unrounded inverse-frequency EP and igno
 ## Collatz Record (v56)
 
 Include 1 as the initial zero-step record. The 44 qualifying starts now match A006877 and the badge links to it. Ties remain excluded.
+
+## Bit and Single Digit coverage (v57)
+
+Bit covers Single Digit, Binary Soul and the 0/1 representations in bases 5, 6, 7, 8, 9 and 16 directly. Base 16 reaches Base 4, and Base 9 reaches Ternary through family priority on both 0 and 1. Power of Two already reaches several targets on 1 but cannot do so on 0. Repunit retains its independent payout on 1.
+
+Single Digit covers Spy Number and Feather. A lone digit equals both its sum and product and never reaches 15. Existing paths already handle the v52–53 digit extensions, including the short base palindrome witnesses. Narcissistic is another automatic case but was outside those extensions and remains a separate design choice. Dark Mode follows the RGB encoding and stays independent. No predicates changed. Only 0–9 change EP.

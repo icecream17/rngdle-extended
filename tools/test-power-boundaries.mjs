@@ -11,10 +11,13 @@ function roll(n){
 }
 for(let n=0;n<10;n++){
  const r=roll(n);
+ r.covered('spy','feather');
+ if(n>=2)r.pays('len1');
  r.covered('homog','hetero','asc','dec','steps','slopes','pal','repdigitfactor');
  for(const id of ['cpair','turtle'])assert(!r.ids.has(id));
  if(n<2){
   r.pays('idempotent');
+  r.covered('len1','binary','tern01',...[4,5,6,7,8,9,16].map(k=>'base01_'+k));
   r.covered('hexa','tri','tetra','penta','squarepyramidal','octahedral','dodecahedral','icosahedral',...Array.from({length:18},(_,i)=>'pow'+(i+2)));
   if(n)r.covered('starnumber','centeredsquare','base2');
  }

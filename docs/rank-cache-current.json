@@ -1,17 +1,17 @@
 {
   "format": "full-rank-v1",
-  "version": 56,
+  "version": 57,
   "repository": "icecream17/rngdle-extended",
-  "ref": "cf96b518c6fd2e6e5b66e610330c26f631716a60b1b852c026530327f6499fd1",
-  "branch": "calibration/athlon-v56",
+  "ref": "1e3282e6a679aed17a74efa09f9582b28752977d620198b7098b11ba64732ced",
+  "branch": "calibration/bit-v57",
   "sourcePath": "index.html",
-  "baselinePath": "calibration-cache/baseline-v56.json",
-  "sourceBlob": "8e717d0cabd3b12830da9b0f62efec0a414683fe5264de0275834b4c578a6a13",
-  "baselineBlob": "de7903b8f7b481d0bc48440f6719a03d18fbd1292fcf3de656dbdf1489f88267",
-  "sourceHash": "6779a16bf36a5746a70aecf22613a7d3801c987ba7193739f12b7def4097f7c6",
-  "summaryHash": "ab6dbf1e4aa1e2d3d21153543b68a5d0d48e6006e13cf276f1e148cdc2dbbbb2",
-  "fileHash": "f7bd6155311d577365e9e2ae7493e6db3b496caa0f6facd022501e4e202c182b",
-  "bytes": 684370,
+  "baselinePath": "calibration-cache/baseline-v57.json",
+  "sourceBlob": "457a57792e675ce5cc1bceaf8634154c5ff7fd1d949a4972cc45b4973c9dbea0",
+  "baselineBlob": "2eaa02756b9adb46c380cfe896b5b9cf46eb8db4540bb56e2a86d09673e8c4c9",
+  "sourceHash": "a00b84cb5632b51120bbe4f6f31dff194878bc52b1618e2f60d02dca44ed6f68",
+  "summaryHash": "83bb308589ad0f91bc3ac4c0d042ba2ebacdb35c154c814773e3e767e1ab7c5a",
+  "fileHash": "8ceec1fd76b9b031dee12b0749831acd125d7433749b5b2bd802861e56fadcc1",
+  "bytes": 684329,
   "N": 1000000,
   "badgeCount": 519,
   "cuts": [
@@ -23,11 +23,11 @@
     370704,
     27951133
   ],
-  "cap": 504153048,
+  "cap": 502127512,
   "topCount": 100,
   "tailFloor": 348692,
   "tailCount": 11339,
-  "checks": 11302,
-  "strictChecks": 60864,
-  "cycleChecks": 11302
+  "checks": 20,
+  "strictChecks": 704,
+  "cycleChecks": 20
 }

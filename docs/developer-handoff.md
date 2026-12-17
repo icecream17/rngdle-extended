@@ -55,6 +55,8 @@ The [current browser checklist](browser-regression.md) tracks unresolved work. T
 
 ## Power and boundary checks
 
+[v57 calibration](rank-release-v57-a00b84cb5632.json) adds [Bit and Single Digit coverage](oeis-boundary-proposals.md#bit-and-single-digit-coverage-v57). The records suite checks the [connected-term palette](gameplay-depth-ideas.md#classic-reveal-and-digit-colors) in rendered HTML. Check visual contrast separately.
+
 Run `node tools/test-power-boundaries.mjs` with the rank tests. See the [v53 decisions and verification](power-coverage-v53.md) for the family cutoff, original-game credits, active-path checks and the equal-sum cycle. Release versions and cache identities always come from the manifests.
 
 ## Historical verification record (2026-12-10)

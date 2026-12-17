@@ -9,8 +9,8 @@ function load(timer=noop){
  const doc={getElementById:get,querySelectorAll:()=>[],documentElement:get('root')};
  const win={addEventListener:noop,matchMedia:()=>({matches:timer===noop})};
  const math=Object.create(Math);
- new Function('document','window','location','localStorage','Math','confirm','setTimeout','clearTimeout',src)(doc,win,{hash:''},storage,math,()=>true,timer,noop);
- return {get,roll:n=>{math.random=()=>(n+.5)/1e6;get('go').onclick();return get('got').innerHTML}};
+ new Function('document','window','location','localStorage','Math','confirm','setTimeout','clearTimeout',src.replace('function evidenceHTML(', 'window.evidence=(id,n)=>evidenceHTML(BADGES.find(b=>b.id===id),ctx(n));function evidenceHTML('))(doc,win,{hash:''},storage,math,()=>true,timer,noop);
+ return {get,evidence:win.evidence,roll:n=>{math.random=()=>(n+.5)/1e6;get('go').onclick();return get('got').innerHTML}};
 }
 const saved=()=>JSON.parse(data.get(key));
 data.set(key,JSON.stringify({rolls:29,ep:123,found:{reverseengineer:1}}));
@@ -138,3 +138,20 @@ for(const low of [false,true]){
  assert(html.includes((low?'−':'+')+'2 EP vs previous #7'));
  assert(notify(event(102,low?158:142)).includes('8th '));
 }
+
+// Consecutive terms keep their hue across the source and sorted rows.
+const hues=(id,n)=>Array.from(app.evidence(id,n).matchAll(/--ev:([^;]+)/g),m=>m[1]);
+const ordered=hues('con3',101112);
+assert.equal(ordered.length,6);
+assert.equal(new Set(ordered).size,3);
+assert(ordered.every((h,i)=>h.startsWith('oklch(')&&h===ordered[i-i%2]));
+const scrambled=hues('con3scr',121011);
+assert.equal(scrambled.length,12);
+assert.deepEqual(scrambled.slice(6),[...scrambled.slice(2,6),...scrambled.slice(0,2)]);
+assert.equal(hues('con3',91011).length,5);
+assert.equal(new Set(hues('con4',891011)).size,4);
+assert.deepEqual(hues('con3c',789001).length,3);
+assert(!hues('cthreepair',117733).some(h=>h.startsWith('oklch(')));
+const mirrored=hues('pal',123321);
+assert.deepEqual(mirrored,[...mirrored].reverse());
+console.log('Connected terms, carries, independent pairs and symmetry passed');

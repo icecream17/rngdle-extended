@@ -94,6 +94,12 @@ a{color:var(--acc)}
  .secret-hit.reveal-spark{animation:discovery 1s ease-out}
  @keyframes discovery{from{box-shadow:0 0 28px #ffcc0099,inset 0 0 36px #ffb6bb99}}
 }
+.settings-panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.settings-panel label{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:14px 0}.settings-panel select,.collection-tools select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px}
+.danger{background:#c92a2a;color:#fff;border-color:#c92a2a;padding:8px 12px}.danger:hover{background:#a51111}
+.collection-tools #collectionCount{flex:0 0 100%}.collection-side{flex:none;max-width:44%;display:flex;align-items:flex-end;flex-direction:column;gap:6px}.collection-side .example-link{white-space:nowrap}.b:has(.collection-side){align-items:flex-start}.b:has(.collection-side) .t{flex:1 1 0}
+.collection-section{font-size:16px;margin:12px 0 0}.percentile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:center;font-size:14px}.percentile strong{display:block;font-size:16px}.percentile small{display:block;color:var(--mut)}.percentile details{margin-top:6px;color:var(--mut);font-size:12px}.percentile summary{cursor:pointer}.percentile details p{margin:5px 0}
+#testForm{flex-wrap:wrap}#testNumber{flex:1 1 140px;max-width:230px}.record-row .record-lab{grid-column:2 / -1;justify-self:end}.record-row small{overflow-wrap:anywhere}
 </style>
 <noscript><style>body>main{display:none}</style></noscript>
 </head><body>
@@ -101,16 +107,17 @@ a{color:var(--acc)}
 <main>
 <h1>RNG<span>dle</span>+</h1>
 
-<nav class="page-nav" aria-label="Game pages"><button data-page="classic" aria-current="page">Classic</button><button data-page="collection">Collection</button><button data-page="lab">Lab</button><button data-page="games">Games</button><button data-page="achievements">Achievements</button></nav><section id="page-classic" aria-label="Classic"><div class="stats">
+<nav class="page-nav" aria-label="Game pages"><button data-page="classic" aria-current="page">Classic</button><button data-page="collection">Collection</button><button data-page="lab">Lab</button><button data-page="games">Games</button><button data-page="achievements">Achievements</button><button data-page="settings">Settings</button></nav><section id="page-classic" aria-label="Classic"><div class="stats">
 <div class="stat"><b id="sEp">0</b><small>Total EP</small></div>
 <div class="stat"><b id="sRolls">0</b><small>Rolls</small></div>
 <div class="stat"><b id="sFound">0</b><small>Badges found</small></div></div>
-<div class="roll"><div class="num" id="num">––––––</div><div class="roll-controls"><button class="go" id="go">Roll</button><label>Reveal <select id="revealSpeed"><option value="standard">Standard</option><option value="instant">Instant</option><option value="adaptive" selected>Adaptive</option></select></label><button class="mini" id="skipReveal" hidden>Skip reveal</button></div></div>
+<div class="roll"><div class="num" id="num">––––––</div><div class="roll-controls"><button class="go" id="go">Roll</button><button class="mini" id="skipReveal" hidden>Skip reveal</button></div></div>
 <div class="got" id="got"></div>
-<div class="roll-again" id="againWrap" hidden><button class="go" id="again">Roll again</button></div></section><section id="page-collection" aria-label="Collection" hidden><h2>Collection <span class="tabs"><button data-f="all" class="on">All</button><button data-f="got">Found</button><button data-f="miss">Missing</button></span></h2>
-<div class="collection-tools"><span id="collectionCount"></span><input id="badgeSearch" type="search" placeholder="Search badges" aria-label="Search badges"></div><div class="got" id="coll"></div></section>
-<section id="page-games" hidden><h2>Missing Digit</h2><label>Variant <select id="puzzleMode"><option value="badge">Target badge</option><option value="max">Max EP (experimental)</option></select></label><p class="sub">Complete the number to satisfy the objective. Classic progress is unchanged.</p><p id="puzzleStats"></p><h3 id="puzzleTarget"></h3><div class="puzzle-digits" id="puzzleDigits"></div><div class="puzzle-keys" id="puzzleKeys"></div><p id="puzzleFeedback" role="status"></p><div id="puzzleOptions" hidden></div><button class="mini" id="puzzleNext">New puzzle</button> <button class="mini" id="puzzleReveal">Show answer</button></section><section id="page-achievements" hidden><h2>Achievements</h2><details class="records"><summary>Personal records · Classic</summary><p class="sub">Original EP and tier when rolled. Earlier rolls win ties.</p><h3>Highest EP · Top 10</h3><div id="records"></div><h3>Lowest EP · Bottom 10</h3><div id="lowRecords"></div></details><div id="achievementList"></div></section><div id="achievementToast" class="achievement-toast" role="status" hidden></div><section id="page-lab" aria-label="Lab" hidden><h2>Lab · Test a number</h2><p class="sub">Preview badges and EP without changing progress.</p><form id="testForm"><input id="testNumber" type="text" inputmode="numeric" pattern="[0-9]{1,6}" maxlength="6" required aria-label="Number from 0 to 999999" placeholder="0–999999"><button class="mini" type="submit">Test</button></form><p id="testStatus" role="status" class="sub"></p><div class="got" id="testResults"></div></section>
-<div class="foot"><details><summary>Settings</summary><p>Reset Classic discoveries, rolls, EP, achievements and puzzle progress.</p><button class="mini" id="reset">Reset progress</button></details>
+<div class="roll-again" id="againWrap" hidden><button class="go" id="again">Roll again</button></div></section><section id="page-collection" aria-label="Collection" hidden><h2>Collection <span class="tabs"><button data-f="all" class="on" aria-pressed="true">All</button><button data-f="got" aria-pressed="false">Found</button><button data-f="miss" aria-pressed="false">Missing</button></span></h2>
+<div class="collection-tools"><span id="collectionCount"></span><input id="badgeSearch" type="search" placeholder="Search badges" aria-label="Search badges"><button class="mini" id="clearSearch" hidden>Clear search</button><label>Sort <select id="collectionSort"><option value="series">Series / standalone</option><option value="ep-desc">EP (high to low)</option><option value="ep-asc">EP (low to high)</option><option value="name">Name (A–Z)</option><option value="found">Times found</option></select></label></div><div class="got" id="coll"></div></section>
+<section id="page-games" hidden><h2>Missing Digit</h2><label>Variant <select id="puzzleMode"><option value="badge">Target badge</option><option value="max">Max EP (experimental)</option></select></label><p class="sub">Complete the number to satisfy the objective. Classic progress is unchanged.</p><p id="puzzleStats"></p><h3 id="puzzleTarget"></h3><div class="puzzle-digits" id="puzzleDigits"></div><div class="puzzle-keys" id="puzzleKeys"></div><p id="puzzleFeedback" role="status"></p><div id="puzzleOptions" hidden></div><button class="mini" id="puzzleNext">New puzzle</button> <button class="mini" id="puzzleReveal">Show answer</button></section><section id="page-achievements" hidden><h2>Achievements</h2><details class="records"><summary>Personal records · Classic</summary><p class="sub">Original EP and tier when rolled. Earlier rolls win ties. Inspect in Lab uses current scoring.</p><h3>Highest EP · Top 10</h3><div id="records"></div><h3>Lowest EP · Bottom 10</h3><div id="lowRecords"></div></details><div id="achievementList"></div></section><div id="achievementToast" class="achievement-toast" role="status" hidden></div><section id="page-lab" aria-label="Lab" hidden><h2>Lab · Test a number</h2><p class="sub">Preview badges and EP without changing progress.</p><form id="testForm"><input id="testNumber" type="text" inputmode="numeric" maxlength="64" aria-label="Number from 0 to 999999" placeholder="0–999999"><button class="mini" type="submit">Test</button><button class="mini" type="button" id="clearLab">Clear</button></form><p id="testStatus" role="status" class="sub"></p><div class="got" id="testResults"></div></section>
+<section id="page-settings" aria-label="Settings" hidden><h2>Settings</h2><div class="settings-panel"><h3>Display</h3><label>Reveal <select id="revealSpeed"><option value="standard">Standard</option><option value="instant">Instant</option><option value="adaptive" selected>Adaptive</option></select></label><label>Badge odds <select id="oddsFormat"><option value="ratio">1 in …</option><option value="percent">Exact percentage</option></select></label></div><div class="settings-panel"><h3>Reset progress</h3><p>Reset Classic discoveries, rolls, EP, achievements and puzzle progress. Display settings are retained.</p><button class="mini danger" id="reset">Reset progress</button></div></section>
+<div class="foot">
 <p id="status"></p><div id="pre"></div>
 <p>Made by AI · <a href="https://www.rngdle.com/">Original RNGdle</a></p></div>
 </main>
@@ -1332,7 +1339,7 @@ function rankedRolls(list,rolls,low=false){
   .sort((a,b)=>(low?a.ep-b.ep:b.ep-a.ep)||a.roll-b.roll).slice(0,10);
 }
 function renderRecords(){
- const rows=list=>list.map((r,i)=>'<div class="record-row"><b>#'+(i+1)+'</b><span><b>'+r.n+'</b><small>Roll '+fmt(r.roll)+'</small></span><span><b>'+fmt(r.ep)+' EP</b><small>'+RN[r.tier]+' · v'+r.version+'</small></span></div>').join('')||'<p class="sub">Your next Classic roll will start this list.</p>';
+ const rows=list=>list.map((r,i)=>'<div class="record-row"><b>#'+(i+1)+'</b><span><b>'+r.n+'</b><small>Roll '+fmt(r.roll)+'</small></span><span><b>'+fmt(r.ep)+' EP</b><small>'+RN[r.tier]+' · v'+r.version+'</small></span><button class="mini record-lab" data-record-number="'+r.n+'">Inspect in Lab</button></div>').join('')||'<p class="sub">Your next Classic roll will start this list.</p>';
  $('records').innerHTML=rows(st.top);
  $('lowRecords').innerHTML='<p class="sub">Tracking from roll #'+fmt(st.lowStart+1)+'.</p>'+rows(st.bottom);
 }
@@ -1400,7 +1407,12 @@ const tierCol=i=>`var(--c${i})`;
 const fmt=x=>x.toLocaleString('en-US');
 const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const chance=id=>counts[id]/N;
-const oddsTxt=id=>{if(!counts[id])return'';const r=N/counts[id];return'1 in '+fmt(r>=10?Math.round(r):+r.toFixed(1))};
+const oddsKey=KEY+'-odds';
+let oddsFormat='ratio';
+try{if(localStorage.getItem(oddsKey)==='percent')oddsFormat='percent'}catch(e){}
+$('oddsFormat').value=oddsFormat;
+const exactPercent=count=>String(Number((count/10000).toFixed(4)))+'%';
+const oddsTxt=id=>{if(!counts[id])return'';if(oddsFormat==='percent')return exactPercent(counts[id]);const r=N/counts[id];return'1 in '+fmt(r>=10?Math.round(r):+r.toFixed(1))};
 
 function badgeEvidence(b,x){
  const {s,d,L,cnt,run}=x,g=[];
@@ -1848,38 +1860,67 @@ function row(b,extra,cls,x,why='',groups=null,example=false,classic=false){
   const secret=secretIds.has(b.id)&&(classic||!!st.found[b.id]);
   if(secret)cls=(cls||'')+' secret-hit'+(classic?' reveal-spark':'');
   const e=ep[b.id],t=rarity(chance(b.id));
-  return `<div class="b ${cls||''}" data-badge="${b.id}" style="--col:${tierCol(t)}"><div class="t"><strong><span class="badge-name">${esc(b.name)}</span>${extra||''}</strong><small>${esc(b.desc)}</small></div><div class="ep"><span>${e?(cls.startsWith('sup')?'+0':'+'+fmt(e))+' EP':'…'}</span><small>${secret?'✦ Transcendent':RNAME[t]} · ${oddsTxt(b.id)}</small></div>${why?'<div class="evdetail coverage-why"><strong>Why:</strong> '+esc(why)+'</div>':''}${x?evidenceHTML(b,x,groups):''}${badgeMetadata(b,x)}${example?`<button class="mini example-link" data-example="${b.id}">Example</button>`:''}</div>`;
+  const odds=`<div class="ep"><span>${e?(cls.startsWith('sup')?'+0':'+'+fmt(e))+' EP':'…'}</span><small>${secret?'✦ Transcendent':RNAME[t]} · <span data-odds="${b.id}">${oddsTxt(b.id)}</span></small></div>`;
+  const side=example?`<div class="collection-side">${odds}<button class="mini example-link" data-example="${b.id}">Example</button></div>`:odds;
+  return `<div class="b ${cls||''}" data-badge="${b.id}" style="--col:${tierCol(t)}"><div class="t"><strong><span class="badge-name">${esc(b.name)}</span>${extra||''}</strong><small>${esc(b.desc)}</small></div>${side}${why?'<div class="evdetail coverage-why"><strong>Why:</strong> '+esc(why)+'</div>':''}${x?evidenceHTML(b,x,groups):''}${badgeMetadata(b,x)}</div>`;
 }
-let filt='all',searchText='';
+let filt='all',searchText='',collectionSort='series',lastLab=null;
+const pages=['classic','collection','lab','games','achievements','settings'];
 function showPage(page,write=true){
- if(!['classic','collection','lab','games','achievements'].includes(page))page='classic';
- for(const p of ['classic','collection','lab','games','achievements'])$('page-'+p).hidden=p!==page;
+ if(!pages.includes(page))page='classic';
+ for(const p of pages)$('page-'+p).hidden=p!==page;
  document.querySelectorAll('.page-nav button').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
- if(write&&location.hash!=='#'+page)location.hash=page;
+ const route=page==='lab'&&lastLab!==null?'lab/'+lastLab:page;
+ if(write&&location.hash!=='#'+route)location.hash=route;
+}
+function routePage(){
+ const hash=location.hash.replace(/^#/,'');
+ const match=hash.match(/^lab\/(\d{1,6})$/);
+ if(match){showPage('lab',false);const n=Number(match[1]);if(lastLab!==n||$('testNumber').value!==String(n)){$('testNumber').value=String(n);analyzeNumber(false)}}
+ else showPage(hash.startsWith('lab/')?'lab':hash,false);
 }
 document.querySelectorAll('.page-nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-window.addEventListener('hashchange',()=>showPage(location.hash.slice(1),false));
-showPage(location.hash.slice(1),false);
+window.addEventListener('hashchange',routePage);
 $('badgeSearch').oninput=e=>{searchText=e.target.value.trim().toLowerCase();render()};
+$('clearSearch').onclick=()=>{$('badgeSearch').value='';searchText='';render();$('badgeSearch').focus()};
+$('collectionSort').onchange=()=>{collectionSort=$('collectionSort').value;render()};
+$('oddsFormat').onchange=()=>{
+ oddsFormat=$('oddsFormat').value==='percent'?'percent':'ratio';
+ try{localStorage.setItem(oddsKey,oddsFormat)}catch(e){}
+ render();
+ // Refresh displayed previews; pending reveal markup is refreshed at completion.
+ for(const el of document.querySelectorAll('[data-odds]'))el.textContent=oddsTxt(el.dataset.odds);
+};
 function renderRollStats(){
   const shown=pending?.shown||st;
   $('sEp').textContent=fmt(shown.ep);$('sRolls').textContent=fmt(shown.rolls);
   $('sFound').textContent=collected(shown.found)+' / '+ordinary.length;
 }
 function render(){
-  renderRollStats();
-  const found=pending?.shown.found||st.found;
-  const got=collected(found);$('collectionCount').textContent=got+' / '+ordinary.length+' discovered';
-const matches=b=>(filt==='all'||!!found[b.id]===(filt==='got'))&&(!searchText||[b.name,b.desc,b.fam].some(t=>t.toLowerCase().includes(searchText)));
-  const fams={};for(const b of ordinary)(fams[b.fam]=fams[b.fam]||[]).push(b);
-  const groups=Object.values(fams).map(g=>g.slice().sort((a,b)=>ep[a.id]-ep[b.id])).filter(g=>g.some(matches));
-  groups.sort((a,b)=>ep[a[0].id]-ep[b[0].id]);
-  if(!pending)renderRecords();
-  const secrets=BADGES.filter(b=>secretIds.has(b.id)&&found[b.id]&&matches(b));
-  const shelf=secrets.length?'<h3 class="secret-title">✦ Transcendent discoveries</h3>'+secrets.map(b=>row(b,' <small>×'+found[b.id]+'</small>','',null,'',null,true)).join(''):'';
-  $('coll').innerHTML=shelf+groups.map(g=>{const f=g.filter(b=>found[b.id]),multi=g.length>1;
-    const list=g.filter(matches);
-    return (multi?`<div class="ser">${esc(g[0].fam)} series · ${f.length}/${g.length}</div>`:'')+list.map(b=>row(b,found[b.id]?` <small>×${found[b.id]}</small>`:'',found[b.id]?'':'lock',null,'',null,true)).join('')}).join('')||'<p class="sub">Nothing here.</p>';
+ renderRollStats();
+ const found=pending?.shown.found||st.found;
+ const got=collected(found);
+ const matches=b=>(filt==='all'||!!found[b.id]===(filt==='got'))&&(!searchText||[b.name,b.desc,b.fam,b.id].some(t=>t.toLowerCase().includes(searchText)));
+ const matching=ordinary.filter(matches);
+ const secrets=BADGES.filter(b=>secretIds.has(b.id)&&found[b.id]&&matches(b));
+ $('collectionCount').textContent=got+' / '+ordinary.length+' discovered'+(searchText||filt!=='all'?' · '+(matching.length+secrets.length)+' matches':'');
+ $('clearSearch').hidden=!$('badgeSearch').value;
+ if(!pending)renderRecords();
+ const card=b=>row(b,found[b.id]?` <small>×${found[b.id]}</small>`:'',found[b.id]?'':'lock',null,'',null,true);
+ const order=(a,b)=>ep[a.id]-ep[b.id]||a.name.localeCompare(b.name);
+ const shelf=secrets.length?'<h3 class="secret-title">✦ Transcendent discoveries</h3>'+secrets.map(card).join(''):'';
+ let content='';
+ if(collectionSort==='series'){
+  const fams=new Map();for(const b of ordinary){if(!fams.has(b.fam))fams.set(b.fam,[]);fams.get(b.fam).push(b)}
+  const series=[...fams.values()].filter(g=>g.length>1&&g.some(matches)).map(g=>g.sort(order)).sort((a,b)=>order(a[0],b[0]));
+  const singles=matching.filter(b=>fams.get(b.fam).length===1).sort(order);
+  if(series.length)content+='<h3 class="collection-section">Series</h3>'+series.map(g=>`<div class="ser">${esc(g[0].fam)} series · ${g.filter(b=>found[b.id]).length}/${g.length}</div>`+g.filter(matches).map(card).join('')).join('');
+  if(singles.length)content+='<h3 class="collection-section">Standalone badges</h3>'+singles.map(card).join('');
+ }else{
+  const compare=collectionSort==='ep-desc'?(a,b)=>ep[b.id]-ep[a.id]||a.name.localeCompare(b.name):collectionSort==='name'?(a,b)=>a.name.localeCompare(b.name):collectionSort==='found'?(a,b)=>(found[b.id]||0)-(found[a.id]||0)||order(a,b):order;
+  content=matching.sort(compare).map(card).join('');
+ }
+ $('coll').innerHTML=shelf+content||'<p class="sub">No matching badges.</p>';
 }
 let busy=false,ready=false,rollTimer=null,pending=null;
 const speedKey=KEY+'-reveal';
@@ -1898,7 +1939,7 @@ function wordCurse(n){
 }
 function finishReveal(){
  stopTimer();if(!pending)return;
- $('num').textContent=pending.n;$('got').innerHTML=wordCurse(pending.n)+pending.result.html;presentTier($('num'),pending.result.total);pending=null;busy=false;render();flushAchievements();
+ $('num').textContent=pending.n;$('got').innerHTML=wordCurse(pending.n)+pending.result.html;presentTier($('num'),pending.result.total);pending=null;busy=false;render();flushAchievements();for(const el of document.querySelectorAll('[data-odds]'))el.textContent=oddsTxt(el.dataset.odds);renderPercentiles();
  $('go').disabled=!ready;$('again').disabled=!ready;$('skipReveal').hidden=true;$('againWrap').hidden=false;
 }
 function roll(){
@@ -1930,6 +1971,40 @@ $('revealSpeed').onchange=()=>{try{localStorage.setItem(speedKey,$('revealSpeed'
 $('skipReveal').onclick=finishReveal;
 $('again').onclick=()=>{roll();$('num').scrollIntoView({block:'nearest'})};
 const RN=['Trash','Common','Uncommon','Rare','Epic','Anomaly','Mythic','Transcendent'],RC=[5,0,1,2,3,4,5,6];
+// The public frequency payload contains score counts only, never roll identities.
+function decodePercentiles(data){
+ if(data?.version!==CALC_VERSION||data.N!==N||data.format!=='rank-hist-v1'||JSON.stringify(data.cuts)!==JSON.stringify(CUTS)||typeof data.hist!=='string')throw Error('Incompatible percentile data');
+ const scores=[],ends=[];let score=0,mass=0;
+ for(const token of data.hist.split(',')){
+  if(!/^[0-9a-z]+\.[0-9a-z]+$/.test(token))throw Error('Invalid percentile data');
+  const [delta,count]=token.split('.').map(t=>parseInt(t,36));
+  score+=delta;mass+=count;
+  if(!natural(score)||!natural(mass)||count<1||mass>N||(scores.length&&delta===0))throw Error('Invalid percentile frequency');
+  scores.push(score);ends.push(mass);
+ }
+ if(mass!==N)throw Error('Incomplete percentile data');
+ for(let i=0;i<CUTS.length;i++){const rank=Math.floor([.01,.5,.75,.9,.95,.99,.9999][i]*(N-1));const at=ends.findIndex(v=>v>rank);if(scores[at]!==CUTS[i])throw Error('Invalid percentile cutoffs')}
+ return {scores,ends};
+}
+function percentileCounts(table,total){
+ let lo=0,hi=table.scores.length;
+ while(lo<hi){const mid=(lo+hi)>>>1;if(table.scores[mid]<total)lo=mid+1;else hi=mid}
+ if(table.scores[lo]!==total)return null;
+ const below=lo?table.ends[lo-1]:0,equal=table.ends[lo]-below,above=N-table.ends[lo];
+ return {below,equal,above};
+}
+function percentileHTML({below,equal,above}){
+ const low=below+equal,high=above+equal,lower=low<=high,count=lower?low:high;
+ const name=below===0?(equal===1?'Lowest possible EP':'Tied for lowest possible EP'):above===0?(equal===1?'Highest possible EP':'Tied for highest possible EP'):(lower?'Bottom ':'Top ')+exactPercent(count)+' by EP';
+ return '<strong>'+name+'</strong><small>'+fmt(count)+' of '+fmt(N)+' possible rolls score '+(lower?'this low or lower':'this high or higher')+' ('+exactPercent(count)+').</small><details><summary>Exact score comparison</summary><p>Lower: '+fmt(below)+' · Same: '+fmt(equal)+' · Higher: '+fmt(above)+'</p><p>Includes ties; compares credited EP under v'+CALC_VERSION+' scoring.</p></details>';
+}
+let percentileRequest=null;
+function renderPercentiles(){
+ const elements=[...document.querySelectorAll('[data-percentile]')];
+ if(!elements.length||!bakedComplete||DEFER_ROLL_CALIBRATION)return;
+ if(!percentileRequest)percentileRequest=fetch('percentiles-v'+CALC_VERSION+'.json').then(r=>{if(!r.ok)throw Error('Percentiles unavailable');return r.json()}).then(decodePercentiles).catch(()=>{percentileRequest=null;return null});
+ percentileRequest.then(table=>{for(const el of elements){if(!el.isConnected)continue;const rank=table&&percentileCounts(table,Number(el.dataset.percentile));el.innerHTML=rank?percentileHTML(rank):'Exact EP comparison unavailable.'}});
+}
 function rollPreview(n,record=false){
   const x=ctx(n);
   const hits=BADGES.filter(b=>b.fn(x)),{winners,suppressed,total:uncapped}=score(hits,ep,x);
@@ -1964,7 +2039,7 @@ function rollPreview(n,record=false){
   const html=roots.map(b=>'<div class="badge-group">'+cards.get(b.id)+fold(children.get(b.id))+'</div>').join('')+fold(orphan);
   let rar=DEFER_ROLL_CALIBRATION?' · rarity pending':'';if(cuts){let i=0;while(i<cuts.length&&total>cuts[i])i++;rar=` · <span style="${i===7?'color:var(--trans-label-ink);text-shadow:var(--trans-label-shadow);':i===0?'color:var(--trash-ink)':'color:'+tierCol(RC[i])}">${RN[i]}</span> roll`}
   const capNotice=total<uncapped?`<p class="sub" style="text-align:center">EP cap for ${n}: −${fmt(uncapped-total)} EP. All badges still count toward your collection.</p>`:'';
-  return {total,fresh:record&&[...cards.values()].some(h=>h.includes('class="new"')),html:`<p class="sub" style="text-align:center">Roll total: <b>${fmt(total)} EP</b>${rar}</p>`+capNotice+(html||'<p class="sub" style="text-align:center">No badges.</p>')+
+  return {total,fresh:record&&[...cards.values()].some(h=>h.includes('class="new"')),html:`<p class="sub" style="text-align:center">Roll total: <b>${fmt(total)} EP</b>${rar}</p>`+(bakedComplete&&!DEFER_ROLL_CALIBRATION?'<div class="percentile" data-percentile="'+total+'">Calculating exact EP comparison…</div>':'')+capNotice+(html||'<p class="sub" style="text-align:center">No badges.</p>')+
     (hits.some(b=>winners[b.fam]!==b.id)?'<p class="sub" style="text-align:center">Dimmed badges are covered through series and supersession chains; covered badges still count as discoveries.</p>':'')};
 }
 function reveal(n,mode){
@@ -1994,14 +2069,32 @@ $('got').onclick=toggleJuggling;$('testResults').onclick=toggleJuggling;
 function analyzeExample(id){
  const b=BADGES.find(b=>b.id===id),n=BADGE_EXAMPLES[id];
  if(!ready||!b||!Number.isInteger(n)||!b.fn(ctx(n)))return;
- showPage('lab');$('testNumber').value=n;analyzeNumber();
+ openLab(n);
  const target=[...$('testResults').querySelectorAll('[data-badge]')].find(el=>el.dataset.badge===id);
  if(target){for(let p=target.parentElement;p&&p!==$('testResults');p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;target.classList.add('example-target');target.scrollIntoView({block:'nearest'});}
 }
 $('coll').onclick=e=>{const b=e.target.closest('[data-example]');if(b)analyzeExample(b.dataset.example)};
-function analyzeNumber(){const t=$('testNumber').value.trim();if(!ready){$('testStatus').textContent='Odds are still calculating.';return}if(!/^\d{1,6}$/.test(t)){ $('testStatus').textContent='Enter an integer from 0 to 999999.';return}const n=Number(t);$('testStatus').textContent='Preview of '+n+' · progress unchanged';const result=rollPreview(n);$('testResults').innerHTML='<div id="labNumber" class="num">'+n+'</div>'+result.html;presentTier($('labNumber'),result.total)}
+function parseLabNumber(raw){
+ const t=String(raw).trim();
+ if(!/^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+|[0-9]{1,3}(?:[ \u00a0\u202f][0-9]{3})+)$/.test(t))return null;
+ const n=Number(t.replace(/[, \u00a0\u202f]/g,''));
+ return natural(n)&&n<N?n:null;
+}
+function analyzeNumber(write=true){
+ if(!ready){$('testStatus').textContent='Odds are still calculating.';return}
+ const n=parseLabNumber($('testNumber').value);
+ if(n===null){$('testStatus').textContent='Enter an integer from 0 to 999999.';return}
+ lastLab=n;$('testNumber').value=String(n);
+ $('testStatus').textContent='Preview of '+n+' · progress unchanged';
+ const result=rollPreview(n);$('testResults').innerHTML='<div id="labNumber" class="num">'+n+'</div>'+result.html;presentTier($('labNumber'),result.total);renderPercentiles();
+ if(write&&location.hash!=='#lab/'+n)location.hash='lab/'+n;
+}
+function openLab(n){showPage('lab',false);$('testNumber').value=String(n);analyzeNumber()}
 $('testForm').onsubmit=e=>{e.preventDefault();analyzeNumber()};
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll('.tabs button').forEach(y=>y.classList.toggle('on',y===b));render()});
+$('clearLab').onclick=()=>{lastLab=null;$('testNumber').value='';$('testStatus').textContent='';$('testResults').innerHTML='';showPage('lab')};
+const inspectRecord=e=>{const btn=e.target.closest('[data-record-number]');if(btn)openLab(Number(btn.dataset.recordNumber))};
+$('records').onclick=inspectRecord;$('lowRecords').onclick=inspectRecord;
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll('.tabs button').forEach(y=>{y.classList.toggle('on',y===b);y.setAttribute('aria-pressed',String(y===b))});render()});
 $('reset').onclick=()=>{if(confirm('Reset all progress?')){stopTimer();pending=null;busy=false;$('skipReveal').hidden=true;$('againWrap').hidden=true;$('go').disabled=!ready;st={rolls:0,ep:0,found:{},top:[],bottom:[],topStart:0,lowStart:0};activity={earned:{},solved:0,perfect:0,attempted:0};queue.length=0;if(toastTimer!==null)clearTimeout(toastTimer);toastBusy=false;$('achievementToast').hidden=true;saveActivity();renderAchievements();newPuzzle();save();$('got').innerHTML='';$('num').textContent='–';clearTier($('num'));render()}};
 // Fill in anything missing from PRECALC / CUTS (one-time, cached).
 const missing=BADGES.filter(b=>!(b.id in counts)),needCuts=!cuts||missing.length>0;
@@ -2021,7 +2114,7 @@ const puzzleSeeds={"pal":[908809,855558,937739,623326,881188,51415,14341,477774,
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 function puzzleStats(){$('puzzleStats').textContent=$('puzzleMode').value==='max'?'Experimental · no Classic or puzzle achievement progress':'Solved: '+activity.solved+' · First try: '+activity.perfect}
 function puzzleCompletions(str,pos){return Array.from({length:10},(_,d)=>d).filter(d=>pos!==0||d!==0).map(d=>({d,n:Number(str.slice(0,pos)+d+str.slice(pos+1))}))}
-function showMaxOptions(chosen=null){const box=$('puzzleOptions');box.hidden=false;box.replaceChildren();const heading=document.createElement('h3');heading.textContent='Compare completions in Lab';box.append(heading);for(const v of [...puzzle.values].sort((a,b)=>b.ep-a.ep||a.d-b.d)){const row=document.createElement('p'),btn=document.createElement('button');btn.className='mini';btn.textContent='Inspect '+v.n;btn.onclick=()=>{showPage('lab');$('testNumber').value=String(v.n);analyzeNumber()};row.append(btn,document.createTextNode(' · '+fmt(v.ep)+' EP'+(v.ep===puzzle.best?' · Best':'')+(v.d===chosen?' · Your choice':'')));box.append(row)}}
+function showMaxOptions(chosen=null){const box=$('puzzleOptions');box.hidden=false;box.replaceChildren();const heading=document.createElement('h3');heading.textContent='Compare completions in Lab';box.append(heading);for(const v of [...puzzle.values].sort((a,b)=>b.ep-a.ep||a.d-b.d)){const row=document.createElement('p'),btn=document.createElement('button');btn.className='mini';btn.textContent='Inspect '+v.n;btn.onclick=()=>{openLab(v.n)};row.append(btn,document.createTextNode(' · '+fmt(v.ep)+' EP'+(v.ep===puzzle.best?' · Best':'')+(v.d===chosen?' · Your choice':'')));box.append(row)}}
 function puzzleScore(n){const x=ctx(n);return cappedTotal(n,score(BADGES.filter(b=>b.fn(x)),ep,x).total,digitCap)}
 function newPuzzle(){
  let p=null;
@@ -2049,10 +2142,11 @@ if(!missing.length&&DEFER_ROLL_CALIBRATION){ready=true;$('go').disabled=false;$(
     else{scoreRange(BADGES,ep,out,n,Math.min(n+CH,N));n+=CH;if(n>=N){cuts=cutsOf(out);
       try{localStorage.setItem(KEY+'c',JSON.stringify({signature:cacheSignature,counts:Object.fromEntries(BADGES.map(b=>[b.id,counts[b.id]])),cuts}))}catch(e){}
       $('status').textContent='';$('go').disabled=false;ready=true;
-      $('pre').style.display='block';$('pre').textContent='PRECALC: '+BADGES.map(b=>`${b.id}:${counts[b.id]}`).join(',')+'  |  CUTS: ['+cuts.join(',')+']';return}}
+      $('pre').style.display='block';$('pre').textContent='PRECALC: '+BADGES.map(b=>`${b.id}:${counts[b.id]}`).join(',')+'  |  CUTS: ['+cuts.join(',')+']';routePage();return}}
     $('status').textContent=`Pre-calculating odds (pass ${phase}/2)… ${Math.min(100,Math.round(n/N*100))}%`;setTimeout(step,0)};
   step();
 }
+routePage();
 })();
 </script><footer style="text-align:center;padding:1rem;font-size:.8rem"><a href="info.html">Info</a> · <a href="credits.html">Credits</a> · <a href="https://www.rngdle.com/">Original RNGdle</a></footer>
 </body></html>

@@ -81,6 +81,9 @@ a{color:var(--acc)}
 
 .records{padding:12px;margin:12px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .records summary{font-weight:700;cursor:pointer}
+.placement{padding:10px 12px;border-radius:10px;text-align:center;font-weight:700;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c3)}
+.placement.low{border-left-color:var(--trash-edge)}
+.placement small{display:block;color:var(--mut);font-weight:400;margin-top:3px}
 .record-row{display:grid;grid-template-columns:2em 1fr auto;align-items:center;gap:6px;padding:10px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
 .record-row small{display:block;color:var(--mut);font-size:12px}
 .record-row>span:last-child{text-align:right}
@@ -102,7 +105,7 @@ a{color:var(--acc)}
 <div class="got" id="got"></div>
 <div class="roll-again" id="againWrap" hidden><button class="go" id="again">Roll again</button></div></section><section id="page-collection" aria-label="Collection" hidden><h2>Collection <span class="tabs"><button data-f="all" class="on">All</button><button data-f="got">Found</button><button data-f="miss">Missing</button></span></h2>
 <div class="collection-tools"><span id="collectionCount"></span><input id="badgeSearch" type="search" placeholder="Search badges" aria-label="Search badges"></div><div class="got" id="coll"></div></section>
-<section id="page-games" hidden><h2>Missing Digit</h2><label>Variant <select id="puzzleMode"><option value="badge">Target badge</option><option value="max">Max EP (experimental)</option></select></label><p class="sub">Complete the number to satisfy the objective. Classic progress is unchanged.</p><p id="puzzleStats"></p><h3 id="puzzleTarget"></h3><div class="puzzle-digits" id="puzzleDigits"></div><div class="puzzle-keys" id="puzzleKeys"></div><p id="puzzleFeedback" role="status"></p><div id="puzzleOptions" hidden></div><button class="mini" id="puzzleNext">New puzzle</button> <button class="mini" id="puzzleReveal">Show answer</button></section><section id="page-achievements" hidden><h2>Achievements</h2><details class="records"><summary>Personal records · Top 10 Classic rolls</summary><p class="sub">Ranked by EP when rolled. Tracking began with v54.</p><div id="records"></div></details><div id="achievementList"></div></section><div id="achievementToast" class="achievement-toast" role="status" hidden></div><section id="page-lab" aria-label="Lab" hidden><h2>Lab · Test a number</h2><p class="sub">Preview badges and EP without changing progress.</p><form id="testForm"><input id="testNumber" type="text" inputmode="numeric" pattern="[0-9]{1,6}" maxlength="6" required aria-label="Number from 0 to 999999" placeholder="0–999999"><button class="mini" type="submit">Test</button></form><p id="testStatus" role="status" class="sub"></p><div class="got" id="testResults"></div></section>
+<section id="page-games" hidden><h2>Missing Digit</h2><label>Variant <select id="puzzleMode"><option value="badge">Target badge</option><option value="max">Max EP (experimental)</option></select></label><p class="sub">Complete the number to satisfy the objective. Classic progress is unchanged.</p><p id="puzzleStats"></p><h3 id="puzzleTarget"></h3><div class="puzzle-digits" id="puzzleDigits"></div><div class="puzzle-keys" id="puzzleKeys"></div><p id="puzzleFeedback" role="status"></p><div id="puzzleOptions" hidden></div><button class="mini" id="puzzleNext">New puzzle</button> <button class="mini" id="puzzleReveal">Show answer</button></section><section id="page-achievements" hidden><h2>Achievements</h2><details class="records"><summary>Personal records · Classic</summary><p class="sub">Original EP and tier when rolled. Earlier rolls win ties.</p><h3>Highest EP · Top 10</h3><div id="records"></div><h3>Lowest EP · Bottom 10</h3><div id="lowRecords"></div></details><div id="achievementList"></div></section><div id="achievementToast" class="achievement-toast" role="status" hidden></div><section id="page-lab" aria-label="Lab" hidden><h2>Lab · Test a number</h2><p class="sub">Preview badges and EP without changing progress.</p><form id="testForm"><input id="testNumber" type="text" inputmode="numeric" pattern="[0-9]{1,6}" maxlength="6" required aria-label="Number from 0 to 999999" placeholder="0–999999"><button class="mini" type="submit">Test</button></form><p id="testStatus" role="status" class="sub"></p><div class="got" id="testResults"></div></section>
 <div class="foot"><details><summary>Settings</summary><p>Reset Classic discoveries, rolls, EP, achievements and puzzle progress.</p><button class="mini" id="reset">Reset progress</button></details>
 <p id="status"></p><div id="pre"></div>
 <p>Made by AI · <a href="https://www.rngdle.com/">Original RNGdle</a></p></div>
@@ -470,7 +473,7 @@ B('','compositetriple','Consecutive Composite Factors','Three adjacent entries i
 ]),
 ...F('Collatz relative rank',[
  ['collatzrank100','Collatz Top 1%','At least 100; its Collatz step count ranks in the top 1% among positive integers up to the roll, counting all ties.',x=>collatzRelative(x.n,100)],
- ['collatzrank7000','Collatz Top 1 in 7,000','At least 100; its Collatz step count ranks in the top 1/7000 among positive integers up to the roll, counting all ties.',x=>collatzRelative(x.n,7000)],
+ ['collatzrank7000','Collatz Top 1 in 7,000','At least 7,000. Among positive starts up to this roll, at most 1 in 7,000 take as many Collatz steps or more, including ties.',x=>collatzRelative(x.n,7000)],
 ]),
 B('Keypad shapes','keypadopen','Open Keypad Shape','The digits trace a triangle, trapezoid or small square on a phone keypad without repeating the first key.',x=>['Triangle','Trapezoid','Small Square'].includes(keypadShape(x.d,false))),
 B('Keypad shapes','keypadopeniconic','Open Iconic Keypad Shape','The digits trace a diamond, star or square on a phone keypad without repeating the first key.',x=>['Diamond','Star','Square'].includes(keypadShape(x.d,false))),
@@ -1312,21 +1315,47 @@ const record=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const secretIds=new Set(['secondbite','returnaddress','closedcircuit','mutual','munchausen','digitquine','reverseengineer','refx142857']);
 const ordinary=BADGES.filter(b=>!secretIds.has(b.id));
 const collected=found=>ordinary.filter(b=>found[b.id]).length;
-function topRolls(list,rolls){
+function rankedRolls(list,rolls,low=false){
  if(!Array.isArray(list))return [];
  return list.filter(r=>record(r)&&natural(r.n)&&r.n<N&&natural(r.ep)&&natural(r.roll)&&r.roll>0&&r.roll<=rolls&&natural(r.version)&&r.version>=54&&natural(r.tier)&&r.tier<8)
   .map(({n,ep,roll,version,tier})=>({n,ep,roll,version,tier}))
-  .sort((a,b)=>b.ep-a.ep||a.roll-b.roll).slice(0,10);
+  .sort((a,b)=>(low?a.ep-b.ep:b.ep-a.ep)||a.roll-b.roll).slice(0,10);
 }
 function renderRecords(){
- $('records').innerHTML=st.top.map((r,i)=>'<div class="record-row"><b>#'+(i+1)+'</b><span><b>'+r.n+'</b><small>Roll '+fmt(r.roll)+'</small></span><span><b>'+fmt(r.ep)+' EP</b><small>'+RN[r.tier]+' · v'+r.version+'</small></span></div>').join('')||'<p class="sub">Your next Classic roll will start this list.</p>';
+ const rows=list=>list.map((r,i)=>'<div class="record-row"><b>#'+(i+1)+'</b><span><b>'+r.n+'</b><small>Roll '+fmt(r.roll)+'</small></span><span><b>'+fmt(r.ep)+' EP</b><small>'+RN[r.tier]+' · v'+r.version+'</small></span></div>').join('')||'<p class="sub">Your next Classic roll will start this list.</p>';
+ $('records').innerHTML=rows(st.top);
+ $('lowRecords').innerHTML='<p class="sub">Tracking from roll #'+fmt(st.lowStart+1)+'.</p>'+rows(st.bottom);
 }
-let st={rolls:0,ep:0,found:{},top:[]};
+function recordPlacement(entry){
+ // Only a lower bound on the previous tracking period survives in legacy top-ten saves.
+ const start=st.topStart,lowStart=st.lowStart;
+ let notice='';
+ for(const key of ['top','bottom']){
+  const low=key==='bottom',prior=st[key],tracked=entry.roll-(low?lowStart:start);
+  const ranked=rankedRolls([...prior,entry],entry.roll,low);
+  st[key]=ranked;
+  const place=ranked.findIndex(r=>r.roll===entry.roll)+1;
+  if(!place||prior.length<10||tracked<100)continue;
+  const title=place===1?(low?'New personal worst!':'New personal best!'):(low?'Lowest EP':'Highest EP')+' · New #'+place;
+  const age=entry.roll-prior[0].roll;
+  const detail=place===1?'Previous record stood for '+fmt(age)+(age===1?' roll.':' rolls.'):fmt(entry.ep)+' EP · Classic roll #'+fmt(entry.roll);
+  notice+='<div role="status" class="placement'+(low?' low':'')+'">'+title+'<small>'+detail+'</small></div>';
+ }
+ return notice;
+}
+let st={rolls:0,ep:0,found:{},top:[],bottom:[],topStart:0,lowStart:0};
 try{
   const saved=JSON.parse(localStorage.getItem(KEY)||'null');
   if(record(saved)){
     if(natural(saved.rolls))st.rolls=saved.rolls;
-    st.top=topRolls(saved.top,st.rolls);
+    st.top=rankedRolls(saved.top,st.rolls);
+    st.bottom=rankedRolls(saved.bottom,st.rolls,true);
+    const startOf=(v,list)=>{
+     const latest=list.length?Math.min(...list.map(r=>r.roll))-1:st.rolls;
+     return natural(v)&&v<=latest?v:latest;
+    };
+    st.topStart=startOf(saved.topStart,st.top);
+    st.lowStart=startOf(saved.lowStart,st.bottom);
     if(natural(saved.ep))st.ep=saved.ep;
     if(record(saved.found))for(const b of BADGES)if(natural(saved.found[b.id])&&saved.found[b.id]>0)st.found[b.id]=saved.found[b.id];
   }
@@ -1836,7 +1865,7 @@ function roll(){
  pending={n,result,shown,credited:0};
  st.rolls++;st.ep+=result.total;
  let tier=0;while(cuts&&tier<cuts.length&&result.total>cuts[tier])tier++;
- if(cuts)st.top=topRolls([...st.top,{n,ep:result.total,roll:st.rolls,version:CALC_VERSION,tier}],st.rolls);
+ if(cuts)result.html=recordPlacement({n,ep:result.total,roll:st.rolls,version:CALC_VERSION,tier})+result.html;
  save();checkAchievements(cuts?tier:-1,true);render();
  const mode=$('revealSpeed').value;
  if(mode==='instant'||reduced()||(mode==='adaptive'&&!result.fresh&&(!cuts||result.total<=cuts[5]))){finishReveal();return}
@@ -1907,7 +1936,7 @@ $('coll').onclick=e=>{const b=e.target.closest('[data-example]');if(b)analyzeExa
 function analyzeNumber(){const t=$('testNumber').value.trim();if(!ready){$('testStatus').textContent='Odds are still calculating.';return}if(!/^\d{1,6}$/.test(t)){ $('testStatus').textContent='Enter an integer from 0 to 999999.';return}const n=Number(t);$('testStatus').textContent='Preview of '+n+' · progress unchanged';const result=rollPreview(n);$('testResults').innerHTML='<div id="labNumber" class="num">'+n+'</div>'+result.html;presentTier($('labNumber'),result.total)}
 $('testForm').onsubmit=e=>{e.preventDefault();analyzeNumber()};
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{filt=b.dataset.f;document.querySelectorAll('.tabs button').forEach(y=>y.classList.toggle('on',y===b));render()});
-$('reset').onclick=()=>{if(confirm('Reset all progress?')){stopTimer();pending=null;busy=false;$('skipReveal').hidden=true;$('againWrap').hidden=true;$('go').disabled=!ready;st={rolls:0,ep:0,found:{},top:[]};activity={earned:{},solved:0,perfect:0,attempted:0};queue.length=0;if(toastTimer!==null)clearTimeout(toastTimer);toastBusy=false;$('achievementToast').hidden=true;saveActivity();renderAchievements();newPuzzle();save();$('got').innerHTML='';$('num').textContent='–';clearTier($('num'));render()}};
+$('reset').onclick=()=>{if(confirm('Reset all progress?')){stopTimer();pending=null;busy=false;$('skipReveal').hidden=true;$('againWrap').hidden=true;$('go').disabled=!ready;st={rolls:0,ep:0,found:{},top:[],bottom:[],topStart:0,lowStart:0};activity={earned:{},solved:0,perfect:0,attempted:0};queue.length=0;if(toastTimer!==null)clearTimeout(toastTimer);toastBusy=false;$('achievementToast').hidden=true;saveActivity();renderAchievements();newPuzzle();save();$('got').innerHTML='';$('num').textContent='–';clearTier($('num'));render()}};
 // Fill in anything missing from PRECALC / CUTS (one-time, cached).
 const missing=BADGES.filter(b=>!(b.id in counts)),needCuts=!cuts||missing.length>0;
 const extraKey=KEY+'-activities';

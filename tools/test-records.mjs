@@ -89,3 +89,17 @@ assert.doesNotMatch(app.get('got').innerHTML||'',/placement/);
 app.get('reset').onclick();
 assert.deepEqual(saved().bottom,[]);
 console.log('Bottom ten, migration, threshold, record ages, ties and reload passed');
+// Existing saves earn Tricenturion at 300 ordinary discoveries, excluding secrets.
+const ordinary=JSON.parse(src.match(/^const BADGE_EXAMPLES=(.*);$/m)[1]);
+const secrets=new Set(JSON.parse(src.match(/const secretIds=new Set\((.*?)\);/)[1].replaceAll("'",'"')));
+const ids=Object.keys(ordinary).filter(id=>!secrets.has(id));
+for(const count of [299,300]){
+ data.clear();
+ data.set(key,JSON.stringify({rolls:500,ep:1000000,found:Object.fromEntries([...ids.slice(0,count),...secrets].map(id=>[id,1]))}));
+ app=load();
+ assert.equal(!!JSON.parse(data.get(key+'-activities')).earned.threehundred,count===300);
+}
+assert.match(app.roll(837799),/524 steps · \+16 over 626331 \(508\)/);
+assert.match(app.roll(2),/1 steps? · \+1 over 1 \(0\)/);
+assert.doesNotMatch(app.roll(19),/data-badge="collatzrecord"/);
+console.log('Tricenturion and record evidence passed');

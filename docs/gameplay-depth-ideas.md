@@ -33,9 +33,9 @@ Achievements → Personal records ranks the ten highest-scoring Classic roll eve
 
 ## Collatz records
 
-Only the 1-in-7,000 description changed. Rank counts all starts from 1 through n with at least as many steps as n. It is always at least one, so rank × 7,000 ≤ n already requires n ≥ 7,000. The first hit is 10,971 (267 steps), with 356 hits below one million.
+Rank counts all starts from 1 through n with at least as many steps as n. It is always at least one, so rank × 7,000 ≤ n already requires n ≥ 7,000. The first hit is 10,971 (267 steps), with 356 hits below one million.
 
-Design study, no new rule approved. The full positive range has 44 strict records including the trivial 1. Ten further rolls tie the standing maximum. Use strict rank 1 for a record breaker. Filtering the candidate roll never resets the comparison pool.
+The full positive range has 44 strict records including the trivial 1. Ten further rolls tie the standing maximum. v55 uses strict rank 1 for a record breaker. Filtering the candidate roll never resets the comparison pool.
 
 | Eligible starts | Strict records | Base EP | Also top 1% | Also top 1 in 7,000 |
 |---|---:|---:|---:|---:|
@@ -43,7 +43,13 @@ Design study, no new rule approved. The full positive range has 44 strict record
 | ≥ 100 | 32 | 3,125,000 | 32 | 18 |
 | ≥ 7,000 | 18 | 5,555,556 | 18 | 18 |
 
-Prefer a Collatz Record in the existing relative-rank family. Rank 1 is stronger than either relative threshold and family priority handles both without redundant edges. Start at 2 to keep 27 (111 steps) or 100 to align with the family. The step-count family measures absolute duration. Covering it would erase 25,000,000 EP on 626331 and 837799, even though only four rolls exceed 500 steps. As a score-neutral alternative show the previous record, margin and reign in the trajectory detail. For 837799 the previous record was 626331, 508 → 524 steps after 211468 starts. Flag an unbeaten record at the range limit as still standing.
+v55 starts at 2, preserving 27 and its 111 steps. The relative family pays the strongest qualifying rank. Collatz 500+ covers Top 1 in 7,000 when both qualify, while a strict Record can still score alongside 500+. The evidence line gives the margin and previous holder, for example “524 steps · +16 over 626331 (508)”.
+
+### Absolute champion (proposal only)
+
+837799 is #103. Six strict records make the top 100, all at 27 or below. No 500+ start makes it. Of 100 Transcendent rolls, 22 are below 100 and 44 score a singleton. The eight hidden scoring badges span 21 rolls, with only 11 in the top 100. These are separate design decisions.
+
+Consider a hidden “The Long Way Home” for the longest trip below one million. Show the peak at step 58 (2,974,984,576), the prior record and the return to 1. Pin the range so a future expansion preserves the discovery. The trajectory supplies surprise even for players who recognize the champion. A singleton that covers both 500+ and Record scores 100,033,858 total (#40), displacing 28. Stacking all three gives 127,359,439 (#15) for closely related evidence. A special chart alone preserves the current balance.
 
 ## Active exploration — badge-first construction and meaningful choices
 

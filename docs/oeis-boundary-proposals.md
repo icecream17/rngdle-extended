@@ -85,3 +85,7 @@ All 17 remain unchanged. Percentages use unrounded inverse-frequency EP and igno
 - Candidate compaction: 195,191 ordinary affected candidates, 163,241 proved unchanged, 31,950 independently scored old/new. The compaction tool is [boundary-delta.mjs](../tools/boundary-delta.mjs). It preserves all candidate recount/strict checks; skips only where changed memberships and earned weights, families/order, and changed active edges are identical. The complete recount must confirm the expected counts before scoring.
 - Score delta: 31,845 changed rolls, 63,900 old/new reference and cycle checks, 429,870 strict checks; all 12 old score shards patched and decoded, and independent histogram consistency verified.
 - See the [current rank pointer](rank-cache-current.json) and [score pointer](score-cache-current.json) for live values. Development checkpoints and the calibrated cache are retained on their separate branches, not merged as raw files into main.
+
+## Collatz Record (v55)
+
+Keep 1 outside Collatz Record. A006877 starts there, but a record breaker needs a predecessor. Roll 2 breaks the zero-step mark set by 1.

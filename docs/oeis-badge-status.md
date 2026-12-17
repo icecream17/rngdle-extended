@@ -16,11 +16,11 @@ The [third pass](rank-release-v53-7b6eb4715d8e.json) reviewed the remaining 253 
 | Status | Count |
 |---|---:|
 | exact | 172 |
-| missing boundary | 24 |
+| missing boundary | 25 |
 | linked | 103 |
 | no suitable match | 214 |
 | not looked at | 4 |
-| Total | 517 |
+| Total | 518 |
 
 | Badge ID | Badge | Status | OEIS | Implemented | Evidence / remaining question |
 |---|---|---|---|---|---|
@@ -82,6 +82,7 @@ The [third pass](rank-release-v53-7b6eb4715d8e.json) reviewed the remaining 253 
 | `collatz300` | Collatz (300+) | linked | [A006577](https://oeis.org/A006577) | No | Stopping-time values, not membership. |
 | `collatz400` | Collatz (400+) | linked | [A006577](https://oeis.org/A006577) | No | Stopping-time values, not membership. |
 | `collatz500` | Collatz (500+) | linked | [A006577](https://oeis.org/A006577) | No | Stopping-time values, not membership. |
+| `collatzrecord` | Collatz Record | missing boundary | [A006877](https://oeis.org/A006877) | No | All 43 strict records from 2 through 999999 agree. OEIS includes 1 as the initial record. |
 | `collatzrank100` | Collatz Top 1% | linked | [A006577](https://oeis.org/A006577) | No | Stopping-time values, not membership. |
 | `collatzrank7000` | Collatz Top 1 in 7,000 | linked | [A006577](https://oeis.org/A006577) | No | Stopping-time values, not membership. |
 | `colorless` | Colorless | no suitable match | — | No | Game-specific construction, threshold, curated alphabet or presentation convention. No sufficiently specific mathematical entry identified in this pass; revisit if a matching sequence is found. |

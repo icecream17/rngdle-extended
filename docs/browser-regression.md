@@ -26,3 +26,10 @@ The author reported all items in the [archived v29 checklist](browser-regression
 - In both themes compare 101112, 91011 and 121011. Verify hue separation, unchanged hue within each term and stable scrambled-to-sorted correspondence. Compare 117733 and 123321 for independent groups and symmetry.
 - Expand Bit on 0 and 1 and Single Digit on 5. Confirm coverage explanations and zero EP for covered discoveries.
 - On 1 check “Covers Odd via Star Number” and “Covers Feather via Single Digit” in Classic and Lab. Verify that short explanations including Feather begin beneath EP even on wide screens, and that longer paths wrap on mobile.
+
+## v57 quality-of-life browser checks (open)
+
+- At 320–440px, all Collection Example buttons remain in the EP/odds column; metadata wraps below both columns. Check discovered/locked/secret rows, longest descriptions, standalone/series headings, sort and match counts.
+- Classic and Lab show the same exact rank for the same credited EP (minimum ties and high/low/median); details count lower/equal/higher. Check initial fetch, simultaneous preview/roll, slow/offline data, changing views and rolling again; no late response overwrites a newer result.
+- Deep link and back/forward; grouped pasted integers, failed validation leaving explicit old result, Clear, badge examples and personal record inspection. No Lab save mutation.
+- Settings navigation, reveal speed persistence and exact odds on existing result cards, reset confirmation/red style; preferences survive reset. Narrow nav and keyboard focus.

@@ -4,12 +4,12 @@ import assert from 'node:assert/strict';
 const src=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8').split('<script>').pop().split('</script>')[0];
 const key='rngdle+v3',data=new Map();
 const noop=()=>{},storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
-function load(timer=noop){
- const el={},get=id=>el[id]??={value:'',style:{setProperty:noop},dataset:{},classList:{add:noop,remove:noop},replaceChildren:noop,querySelectorAll:()=>[]};
+function load(timer=noop,hash=''){
+ const el={},get=id=>el[id]??={value:'',style:{setProperty:noop},dataset:{},classList:{add:noop,remove:noop},replaceChildren:noop,focus:noop,querySelectorAll:()=>[]};
  const doc={getElementById:get,querySelectorAll:()=>[],documentElement:get('root')};
  const win={addEventListener:noop,matchMedia:()=>({matches:timer===noop})};
  const math=Object.create(Math);
- new Function('document','window','location','localStorage','Math','confirm','setTimeout','clearTimeout',src.replace('function evidenceHTML(', 'window.evidence=(id,n)=>evidenceHTML(BADGES.find(b=>b.id===id),ctx(n));function evidenceHTML('))(doc,win,{hash:''},storage,math,()=>true,timer,noop);
+ new Function('document','window','location','localStorage','Math','confirm','setTimeout','clearTimeout',src.replace('function evidenceHTML(', 'window.evidence=(id,n)=>evidenceHTML(BADGES.find(b=>b.id===id),ctx(n));function evidenceHTML('))(doc,win,{hash},storage,math,()=>true,timer,noop);
  return {get,evidence:win.evidence,roll:n=>{math.random=()=>(n+.5)/1e6;get('go').onclick();return get('got').innerHTML}};
 }
 const saved=()=>JSON.parse(data.get(key));
@@ -167,3 +167,36 @@ assert(!hues('cthreepair',117733).some(h=>h.startsWith('oklch(')));
 const mirrored=hues('pal',123321);
 assert.deepEqual(mirrored,[...mirrored].reverse());
 console.log('Connected terms, carries, independent pairs and symmetry passed');
+
+// New controls never mutate the existing progress or award discoveries.
+data.clear();
+app=load(noop,'#lab/497092');
+assert.match(app.get('testResults').innerHTML,/data-percentile="\d+"/);
+assert.match(app.get('testStatus').textContent,/Preview of 497092/);
+assert.equal(app.get('page-lab').hidden,false);
+assert.equal(app.get('page-classic').hidden,true);
+app.get('testNumber').value=' 123,456 ';app.get('testForm').onsubmit({preventDefault:noop});
+assert.match(app.get('testStatus').textContent,/123456/);
+const preview=app.get('testResults').innerHTML;
+app.get('testNumber').value='1,00';app.get('testForm').onsubmit({preventDefault:noop});
+assert.equal(app.get('testResults').innerHTML,preview);
+app.get('clearLab').onclick();assert.equal(app.get('testResults').innerHTML,'');
+app.get('oddsFormat').value='percent';app.get('oddsFormat').onchange();
+assert.equal(data.get(key+'-odds'),'percent');
+assert.match(app.get('coll').innerHTML,/data-odds="even">50%/);
+assert.match(app.get('coll').innerHTML,/Standalone badges/);
+app.get('collectionSort').value='name';app.get('collectionSort').onchange();
+assert.doesNotMatch(app.get('coll').innerHTML,/Standalone badges/);
+app.get('badgeSearch').value='light mode';app.get('badgeSearch').oninput({target:app.get('badgeSearch')});
+assert.match(app.get('collectionCount').textContent,/matches/);
+app.get('clearSearch').onclick();assert.equal(app.get('badgeSearch').value,'');
+assert.equal(app.get('clearSearch').hidden,true);
+assert.equal(data.has(key),false);
+app.roll(497092);
+assert.match(app.get('got').innerHTML,/data-percentile="\d+"/);
+assert.match(app.get('records').innerHTML,/data-record-number="497092"/);
+const savedAfterRoll=JSON.stringify(saved());
+app.get('records').onclick({target:{closest:()=>({dataset:{recordNumber:'497092'}})}});
+assert.match(app.get('testStatus').textContent,/497092/);
+assert.equal(JSON.stringify(saved()),savedAfterRoll);
+console.log('Settings, exact rank placeholders, Lab routes, stale preview/clear, sorting, search and record inspection passed');

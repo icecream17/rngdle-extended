@@ -11,10 +11,10 @@ for(let width=1;2*width<=(g.N-1).toString(2).length;width++){
   for(let n=block*radix+block;n<g.N;n=n*radix+block)periodic.add(n);
 }
 const src=html.slice(html.indexOf('function wordCurse('),html.indexOf('function roll(){'));
-const run=new Function('pending','ready','$','stopTimer','presentTier','render','flushAchievements',
+const run=new Function('pending','ready','$','stopTimer','presentTier','render','flushAchievements','document','renderPercentiles',
  'let busy=true;'+src+';return {wordCurse,finishReveal}');
 const el={},noop=()=>{},get=id=>el[id]??={};
-const {wordCurse}=run(null,true,get,noop,noop,noop,noop);
+const {wordCurse}=run(null,true,get,noop,noop,noop,noop,{querySelectorAll:()=>[]},noop);
 const triggers=[];
 for(let n=0;n<g.N;n++){
  assert.equal(echo.fn({n}),periodic.has(n),'Binary Echo '+n);
@@ -25,7 +25,7 @@ assert.deepEqual(triggers,[3434,55432]);
 for(const n of [...triggers,34340,155432,554320,0]){
  const result=Object.freeze({html:'<p>normal</p>',total:123});
  let tier;
- run({n,result},true,get,noop,(_,v)=>{tier=v},noop,noop).finishReveal();
+ run({n,result},true,get,noop,(_,v)=>{tier=v},noop,noop,{querySelectorAll:()=>[]},noop).finishReveal();
  assert.equal(tier,result.total);
  assert.equal(el.got.innerHTML,wordCurse(n)+result.html);
  if(!triggers.includes(n))continue;

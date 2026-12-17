@@ -71,3 +71,7 @@ Run `node tools/test-power-boundaries.mjs` with the rank tests. See the [v53 dec
 ## Historical verification record (2026-12-10)
 
 Node 24: 48 rank and 174 score tests, adaptive codec and ten incremental filesystem integration scenarios passed. All 512 badge examples qualified on the audited v50 source; cap and six of seven public examples matched, with the Mythic example corrected to 3,818,734 EP for 100001. Live Chrome smoke test: 512 badges, Lab scoring, Binary Soul coverage, target and Max EP puzzle answer reveal, Max EP Lab inspection, and unchanged Classic progress passed; no game-origin errors observed. Full animation, mobile, reduced-motion, persistence and migration regression still outstanding. This is a dated test record, not a promise about subsequent releases.
+
+## Exact percentiles and usability
+
+See [v57 quality-of-life design and verification](qol-v57-percentiles-settings.md) for the Classic/Lab percentiles, Settings, collection ordering/Example layout, Lab deep links and input, and record inspection. The exact histogram-only public asset is versioned separately: regenerate on scoring changes as described in the rank recipes. Export/import, cross-tab protection, badge tree, actual historical replay and badge-update changelog are explicitly deferred; the four accepted OEIS audits and witness work remain open. Do not infer new scoring rules from these changes.

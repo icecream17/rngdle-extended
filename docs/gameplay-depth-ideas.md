@@ -4,18 +4,31 @@
 
 **Implemented.** [Cursed cards](https://github.com/icecream17/rngdle-extended/commit/c8d9af777a602eee105412575a76cce01610199c552a0860d37891a432e1adb3) appear only on the completed Classic reveal. They leave no discovery or achievement record and add no EP. Run `node tools/test-roll-surprises.mjs`. Visual verification is outstanding. Keep the triggers out of player-facing notes.
 
-**Held.** Hidden scoring Transcendent badges and their Lab treatment remain exploratory. The author is open to concealing them in Lab if the Transcendent styling is also concealed. No Lab behavior change is approved. If revisited, decide how a correct total can be explained without spoiling the discovery. Keep the existing roll tier separate from badge visibility. Consider revealing a permanent entry only on a natural Classic find, with no locked slots, secret total or effect on ordinary completion. A repeat should still show the evidence.
+**Implemented in v54.** Transcendent discoveries award ordinary rarity-derived EP. Classic unlocks their own collection section, with no undiscovered slots or denominator. The ordinary collection and achievement thresholds exclude them. Existing discoveries of Munchausen, Digit Quine, Reverse Engineer and Exact Cyclic migrate via stable IDs. Cyclic now shows the rotations under multiplication by 2 through 6. The overall roll tier remains score-based. A roll can unlock two secrets together, as 2178 does.
 
-**Candidate ideas only.** Exhaustive checks over 0–999999 gave the following counts. Names and scoring are provisional.
+**Lab concealment remains on hold.** Lab previews accurate EP and ordinary badge details without unlocking secrets. It withholds Transcendent badge styling until discovered. Hiding the identity altogether is still open. Consider how to reconcile an unexplained EP amount with Lab's role in checking results. Cursed cards are separate and absent from Lab.
 
-- Second Bite (1). Under the existing Vampire rules, 125460 alone has two unordered fang pairs, 204 × 615 and 246 × 510. Show the same six digits regrouping. The existing witness map stops at one pair. Review coverage of Vampire.
-- Return Address (1). For a multi-digit number ending in d > 1, multiplication by d moves precisely that digit to the front. Only 102564 × 4 = 410256. Review Turntable coverage.
+**Four new scoring discoveries.** Exhaustive enumeration over 0–999999 and the new calibrated counts agree.
+
+- Second Bite (1). Under the existing Vampire rules, 125460 alone has two unordered fang pairs, 204 × 615 and 246 × 510. Show the same six digits regrouping. The second witness is stored separately. Second Bite covers Vampire.
+- Return Address (1). For a multi-digit number ending in d > 1, multiplication by d moves precisely that digit to the front. Only 102564 × 4 = 410256. It covers Turntable.
 - Closed Circuit (3). Exact period three under the sum of digit factorials, starting on the cycle. 169 → 363601 → 1454 → 169. Entering later does not qualify.
 - Mutual Admiration (6). Two distinct k-digit numbers map to each other by summing kth powers of digits. Pairs are 136 ↔ 244, 2178 ↔ 6514 and 58618 ↔ 76438. The partner can be shown as evidence without granting a second discovery.
 
-Avoid duplicating the existing 142857 Cyclic reference. Check payout concentration and all active supersessions before selecting any candidate. A private discovery need not force the overall roll into the highest tier.
+### Personal records in v54
 
-**Personal bests proposal, unapproved.** A small first step toward the Museum below is a local top ten by actual credited Classic EP, one slot per distinct number. Keep a higher-scoring repeat and prefer the earlier roll on ties. Record number, lifetime roll ordinal, awarded EP, original tier and scoring version with the same save that credits the roll, before animation. Preserve historical values through recalibration. Mark current Lab comparisons clearly. Existing aggregate saves cannot reconstruct past rolls. Validate loaded entries and clear them on reset. Never count Lab, puzzles or replay. Do not archive Cursed metadata. Consider a separate manual favorites shelf for low-scoring stories.
+Achievements → Personal records ranks the ten highest-scoring Classic roll events by credited EP. Each stores the rolled number, lifetime roll ordinal, credited EP after the cap, original roll tier and calculation version. Recording happens in the same save as the award, before the animation. Equal EP sorts by earlier roll. Lab, puzzle answers and previews never enter the list. Old aggregate saves start with an empty list. Reset clears it. The original award stays fixed across balance updates. Cursed metadata is never stored.
+
+**Duplicates undecided.** No comparison by rolled number is made. If a number is buffed, a new roll can earn a higher place legitimately. A first-seen-only rule would hide that improvement. After a nerf, latest-only would erase the better actual award. A future distinct-number view could keep the highest actual award per number, with the earlier roll winning equal scores. Another option is to count once per scoring version. Keeping only ten events cannot recover older distinct entries displaced by repeats. Decide whether to retain a deeper history before promising a complete distinct leaderboard.
+
+### Future presentation and Museum ideas (discussion only)
+
+- Give first place a special reveal after the roll settles. Example — **New personal best! Your previous record stood for 12,847 rolls.** Calculate the interval from the previous best's roll ordinal. Treat the first tracked roll separately and avoid replaying a toast on reload.
+- Use a small “New #3 personal record” for other placements. Consider “First Mythic in 8,214 rolls”, “Your first Transcendent roll” and “Highest-scoring roll since v54”. These need explicit milestone tracking or a known start date. A truncated list cannot establish a lifetime first or a dry spell.
+- Expand a row to revisit the number, original circumstances, badges and math. Keep the old EP and rarity visible beside an explicitly labeled current Lab valuation. For example, 524288 earned 88,376,888 in v52 and 33,339,228 in v53. Store timestamps, new discoveries, individual payouts or versioned evidence only if historical reconstruction is wanted. Never persist rendered HTML. Replaying evidence should not roll, unlock, award EP or reproduce Cursed surprises.
+- **Lowest EP** deserves its own record. Show the least rewarded number and what little it qualified for. Consider longest-standing best, most earned badges, most independently scoring badges, most covered badges and most first discoveries on one roll. Specify whether a record measures a single event or the span before it was beaten.
+- A manual shelf of perhaps ten favorites with optional nicknames and notes can preserve low-scoring numbers, first discoveries, beautiful overlaps and multiple witnesses. Keep this independent of automatic displacement. Distinguish origins if expanded beyond Classic. See the Museum section below.
+- Suggested order after the initial records list is personal-best feedback and expandable evidence, then favorites, then secondary records. No additional features are approved by this ordering.
 
 ## Active exploration — badge-first construction and meaningful choices
 

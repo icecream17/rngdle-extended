@@ -19,8 +19,8 @@ The [third pass](rank-release-v53-7b6eb4715d8e.json) reviewed the remaining 253 
 | missing boundary | 24 |
 | linked | 103 |
 | no suitable match | 214 |
-| not looked at | 0 |
-| Total | 513 |
+| not looked at | 4 |
+| Total | 517 |
 
 | Badge ID | Badge | Status | OEIS | Implemented | Evidence / remaining question |
 |---|---|---|---|---|---|
@@ -78,6 +78,7 @@ The [third pass](rank-release-v53-7b6eb4715d8e.json) reviewed the remaining 253 
 | `century` | Century | no suitable match | — | No | Literal zero suffix requires a positive prefix. A multiples entry including zero would differ. Starts 100, 200, 300, 400, … |
 | `cfullhouse` | Contiguous Full House | linked | [A291312](https://oeis.org/A291312) | No | Exact 3+2 frequencies exclude 4+2 or 3+3. The contiguous version also restricts order. |
 | `clean` | Clean | exact | [A008592](https://oeis.org/A008592) | Yes | First 54 terms agree. |
+| `closedcircuit` | Closed Circuit | not looked at | — | No | Added in v54. Sequence review pending. |
 | `collatz300` | Collatz (300+) | linked | [A006577](https://oeis.org/A006577) | No | Stopping-time values, not membership. |
 | `collatz400` | Collatz (400+) | linked | [A006577](https://oeis.org/A006577) | No | Stopping-time values, not membership. |
 | `collatz500` | Collatz (500+) | linked | [A006577](https://oeis.org/A006577) | No | Stopping-time values, not membership. |
@@ -275,6 +276,7 @@ The [third pass](rank-release-v53-7b6eb4715d8e.json) reviewed the remaining 253 
 | `mountain` | Mountain | missing boundary | [A134853](https://oeis.org/A134853) | No | OEIS also includes 1–9. Next 42 terms agree. |
 | `multilingual` | Pangram | no suitable match | — | No | Game-specific construction, threshold, curated alphabet or presentation convention. No sufficiently specific mathematical entry identified in this pass; revisit if a matching sequence is found. |
 | `munchausen` | Munchausen | missing boundary | [A046253](https://oeis.org/A046253) | No | Full in-range set checked (3435 only, baked count agrees). OEIS-only: 0, 1. Published list uses 0^0=0. |
+| `mutual` | Mutual Admiration | not looked at | — | No | Added in v54. Sequence review pending. |
 | `namedcolor` | Named Color | no suitable match | — | No | Game-specific construction, threshold, curated alphabet or presentation convention. No sufficiently specific mathematical entry identified in this pass; revisit if a matching sequence is found. |
 | `narc` | Narcissistic | exact | [A005188](https://oeis.org/A005188) | Yes | Full in-range set checked (21 terms, baked count agrees). |
 | `neighborchain` | Neighbor Chain | missing boundary | [A033075](https://oeis.org/A033075) | No | OEIS also includes 1–9. Next 45 terms agree. |
@@ -448,6 +450,7 @@ The [third pass](rank-release-v53-7b6eb4715d8e.json) reviewed the remaining 253 
 | `repdigitunlimited` | Repdigit Factor (Any Length) | linked | [A083118](https://oeis.org/A083118) | No | Opposite polarity. The entry lists positive nondivisors. The game includes zero. |
 | `reptend` | Full Reptend Prime | exact | [A001913](https://oeis.org/A001913) | Yes | Initial distinct membership checked through 131 (12 badge terms). |
 | `repunit` | Repunit | exact | [A002275](https://oeis.org/A002275) | Yes | Full in-range set checked (6 terms, baked count agrees). |
+| `returnaddress` | Return Address | not looked at | — | No | Added in v54. Sequence review pending. |
 | `revdiv` | Reverse Divisible | exact | [A031877](https://oeis.org/A031877) | Yes | All 6 in-range terms agree. |
 | `reverseengineer` | Reverse Engineer | exact | [A008919](https://oeis.org/A008919) | Yes | All 6 in-range terms agree. |
 | `rhyme` | Rhyme | no suitable match | — | No | No equivalent entry established for this test. The same 2-3 digit chunk appears twice without overlap. Starts 1010, 1111, 1212, 1313, … |
@@ -467,6 +470,7 @@ The [third pass](rank-release-v53-7b6eb4715d8e.json) reviewed the remaining 253 
 | `safe` | Safe Prime | exact | [A005385](https://oeis.org/A005385) | Yes | Initial distinct membership checked through 227 (11 badge terms). |
 | `sandwich` | Sandwich | no suitable match | — | No | First and last positions determine the test. Adjacent-digit or sorted-digit variants differ. Starts 101, 121, 131, 141, … |
 | `scramble` | Scramble | missing boundary | [A215014](https://oeis.org/A215014) | No | OEIS also includes 0–9. Next 58 terms agree. |
+| `secondbite` | Second Bite | not looked at | — | No | Added in v54. Sequence review pending. |
 | `semi` | Semiprime | exact | [A001358](https://oeis.org/A001358) | Yes | Initial distinct membership checked through 49 (17 badge terms). |
 | `semicent` | Semi-Century | no suitable match | — | No | Specific decimal suffix. Containing the string anywhere would be broader. Starts 50, 150, 250, 350, … |
 | `semiclean` | Semi-Clean | exact | [A017329](https://oeis.org/A017329) | Yes | First 54 terms agree. |

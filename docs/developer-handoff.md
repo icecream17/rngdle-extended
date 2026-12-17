@@ -12,6 +12,7 @@ Put details in the owning document and link it from here when needed. For unfini
 - **Current release:** read [rank-cache-current.json](rank-cache-current.json) for version, badge count, cuts, cap, source identity, exact histogram location and tail coverage. Read [score-cache-current.json](score-cache-current.json) for the matching roll-to-EP shard manifest. Do not copy these values into prose.
 - The immutable release report is named `rank-release-v{version}-{first 12 characters of sourceHash}.json` in this directory. Verify the live index blob, rank manifest and score manifest before beginning calibration.
 - [Live evidence backlog](../RNGDLE-EVIDENCE-PLAN.md), [supersession guidelines](../RNGDLE-SUPERSESSION-GUIDELINES.md), [badge ideas](../RNGDLE-IDEAS.md), [gameplay design and decisions](gameplay-depth-ideas.md), [visual audit](visual-audit-v40.md).
+- [Tangential audit and proposals (2026-12-17)](tangential-audit-2026-12-17.md): small site/tooling fixes, exact score extrema utility, and scoped quality-of-life proposals. Gameplay design stays P1.
 - [Historical development log](developer-history.md) preserves earlier decisions and release evidence; it is not the task queue.
 
 ## Priorities and authorization

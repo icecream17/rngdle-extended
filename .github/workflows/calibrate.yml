@@ -69,6 +69,7 @@ jobs:
           node tools/test-adaptive-cache.mjs
           node tools/test-incremental.mjs
           node tools/run-rank-tests.mjs
+          node tools/test-score-extremes.mjs
       - uses: actions/cache/restore@v4
         with:
           path: .rngdle-cache

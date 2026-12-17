@@ -1,6 +1,6 @@
 # RNGdle+ — Ideas for improvement
 
-Living backlog for future chats. Game: rngdle-extended.html. Read current source before implementing; preserve IDs and progress, avoid duplicate predicates, add evidence, regenerate counts and score cutoffs over 0–999999, validate and commit to main.
+Living backlog for future chats. Game source: [index.html](index.html). Follow the [developer handoff](docs/developer-handoff.md) for current release and calibration. Read current source before implementing; preserve IDs and progress, avoid duplicate predicates, add evidence, regenerate counts and score cutoffs over 0–999999, validate and commit to main.
 
 See [gameplay depth and interest ideas](docs/gameplay-depth-ideas.md) for the separate mode/progression design discussion and comparison table (not authorization to implement).
 
@@ -39,7 +39,7 @@ Review remaining Discord ideas against current v42 inventory; retrieve missing d
 Juggler, Pentomino, Kaprekar Fixed Point; two contiguous triples, 360 family, two-digit consecutive numbers, prime sum, star number; amicable, trimorphic, Kaprekar number, distinct-base Leyland, dodecahedral/octahedral/icosahedral, subfactorial, self-describing, harmonic divisor, partition, Zuckerman; 32-bit limit, anti-fallacy, Fibonacci, gamma, gravitational, ln(2), Planck slices.
 
 ## Next-agent calibration trial (pending approval)
-See [measured Right Angle badge and Automorphic→Trimorphic proposal](docs/next-agent-calibration-trial.md). Both are deliberately unimplemented; use current v38 cache and change recipes only after approval.
+See [measured Right Angle badge and Automorphic→Trimorphic proposal](docs/next-agent-calibration-trial.md). Both are deliberately unimplemented; the original trial used the v38 cache; if approved, re-evaluate against the current manifest and change recipes.
 
 ## v43 follow-up
 See [v43 decisions and calibration](docs/discord-badge-decisions-v43.md). Collatz, keypad, composite factors, connected ominoes and Semiprime supersession implemented; free-polyomino counting sequence deferred. Prior v42 pending investigations superseded by this decision record. Browser integration remains untested.

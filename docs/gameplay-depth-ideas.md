@@ -1,5 +1,22 @@
 # RNGdle+ — gameplay depth and interest ideas
 
+## 2026-12-16 — secret discoveries and personal records
+
+**Implemented.** [Cursed cards](https://github.com/icecream17/rngdle-extended/commit/c8d9af777a602eee105412575a76cce01610199c552a0860d37891a432e1adb3) appear only on the completed Classic reveal. They leave no discovery or achievement record and add no EP. Run `node tools/test-roll-surprises.mjs`. Visual verification is outstanding. Keep the triggers out of player-facing notes.
+
+**Held.** Hidden scoring Transcendent badges and their Lab treatment remain exploratory. The author is open to concealing them in Lab if the Transcendent styling is also concealed. No Lab behavior change is approved. If revisited, decide how a correct total can be explained without spoiling the discovery. Keep the existing roll tier separate from badge visibility. Consider revealing a permanent entry only on a natural Classic find, with no locked slots, secret total or effect on ordinary completion. A repeat should still show the evidence.
+
+**Candidate ideas only.** Exhaustive checks over 0–999999 gave the following counts. Names and scoring are provisional.
+
+- Second Bite (1). Under the existing Vampire rules, 125460 alone has two unordered fang pairs, 204 × 615 and 246 × 510. Show the same six digits regrouping. The existing witness map stops at one pair. Review coverage of Vampire.
+- Return Address (1). For a multi-digit number ending in d > 1, multiplication by d moves precisely that digit to the front. Only 102564 × 4 = 410256. Review Turntable coverage.
+- Closed Circuit (3). Exact period three under the sum of digit factorials, starting on the cycle. 169 → 363601 → 1454 → 169. Entering later does not qualify.
+- Mutual Admiration (6). Two distinct k-digit numbers map to each other by summing kth powers of digits. Pairs are 136 ↔ 244, 2178 ↔ 6514 and 58618 ↔ 76438. The partner can be shown as evidence without granting a second discovery.
+
+Avoid duplicating the existing 142857 Cyclic reference. Check payout concentration and all active supersessions before selecting any candidate. A private discovery need not force the overall roll into the highest tier.
+
+**Personal bests proposal, unapproved.** A small first step toward the Museum below is a local top ten by actual credited Classic EP, one slot per distinct number. Keep a higher-scoring repeat and prefer the earlier roll on ties. Record number, lifetime roll ordinal, awarded EP, original tier and scoring version with the same save that credits the roll, before animation. Preserve historical values through recalibration. Mark current Lab comparisons clearly. Existing aggregate saves cannot reconstruct past rolls. Validate loaded entries and clear them on reset. Never count Lab, puzzles or replay. Do not archive Cursed metadata. Consider a separate manual favorites shelf for low-scoring stories.
+
 ## Active exploration — badge-first construction and meaningful choices
 
 The immediate design work is to curate and playtest multi-hole deductions in the [Missing Digit deduction notebook](missing-digit-deductions.md). The concepts below are future directions. An overarching progression goal is still open.

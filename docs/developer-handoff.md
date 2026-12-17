@@ -1,5 +1,11 @@
 # RNGdle+ developer handoff
 
+## Keep the next conversation able to resume
+
+Always update the relevant repository documentation as work proceeds, including design-only conversations. Record decisions, holds and rejected options when they happen. Leave a durable checkpoint after each meaningful milestone, before long operations or context pressure, and before ending the session. A conversation may hit its limit without another turn.
+
+Put details in the owning document and link it from here when needed. For unfinished work record the last verified state, relevant branch and commit or checkpoint, outstanding checks or blockers, and the next concrete action. Distinguish proposals from approved changes and staged work from published work. Save partial work on a work branch when needed. Keep main calibrated and never rely on chat history or a local scratch file as the only handoff.
+
 ## Start here
 
 - Source of truth: [main branch](https://github.com/icecream17/rngdle-extended/blob/main/index.html). Live: https://icecream17.github.io/rngdle-extended/. Do not edit the old personal-site redirect.

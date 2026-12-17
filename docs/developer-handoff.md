@@ -49,7 +49,9 @@ The [gameplay design checkpoint](gameplay-depth-ideas.md) records current design
 Read the [design checkpoint](gameplay-depth-ideas.md) for shipped behavior, deferred Lab concealment, duplicate policy discussion and record presentation ideas. Run `node tools/test-records.mjs` and `node tools/test-roll-surprises.mjs`. The former runs real handlers with a simulated DOM and storage. See the [v54 calibration report](rank-release-v54-5c7cc0704219.json). Eleven rolls changed. Four new OEIS rows await review.
 
 The [current browser checklist](browser-regression.md) tracks unresolved work. The author closed the old v29 checklist. The [records presentation release](rank-release-v54-8ca9710752cb.json) adds bottom-ten tracking and placement notices with no score changes. 
-[v55 calibration](rank-release-v55-6c854f0be013.json) adds [Collatz Record](gameplay-depth-ideas.md#collatz-records), conditional 500+ coverage and Tricenturion at 300 ordinary discoveries. The absolute champion is discussion only. Run `node tools/test-collatz.mjs` for full-range record membership and payout checks and `node tools/test-records.mjs` for simulated DOM evidence and achievement boundaries. Check actual narrow-screen wrapping and achievement display in a browser separately.
+[v55 calibration](rank-release-v55-6c854f0be013.json) adds [Collatz Record](gameplay-depth-ideas.md#collatz-records), conditional 500+ coverage and Tricenturion at 300 ordinary discoveries. The champion shipped in v56. Run `node tools/test-collatz.mjs` for full-range record membership and payout checks and `node tools/test-records.mjs` for simulated DOM evidence and achievement boundaries. Check actual narrow-screen wrapping and achievement display in a browser separately.
+
+[v56 calibration](rank-release-v56-6779a16bf36a.json) includes 1, The 524-athlon, and revised 300+/400+ coverage. See [Collatz records and reveal design](gameplay-depth-ideas.md#collatz-records). The records suite drives digit timers and checks signed placement changes. Actual browser timing and chart layout remain open.
 
 ## Power and boundary checks
 

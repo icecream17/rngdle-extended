@@ -15,3 +15,8 @@ The author reported all items in the [archived v29 checklist](browser-regression
 - Check normal, adaptive, instant, reduced motion and skip paths, Cursed cards, achievement toast timing, reload mid-reveal, reset, tie order, overflow of the tenth entry and historical values across score changes.
 - Check deployed Pages independently of repository verification. The local Chromium launcher lacked its executable during these checks.
 
+
+## v56 Classic and Collatz
+
+- Compare 837799, 12345, 1 and 0 in Standard. Check progressive suspense, skip midway, reduced motion, and return to normal speed after a nonzero. Inspect both signs on placement notices.
+- On narrow screens check the champion chart peak and 508 marker, nested coverage, and the zero-step first record without an empty graph.

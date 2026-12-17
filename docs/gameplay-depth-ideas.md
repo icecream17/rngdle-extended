@@ -19,7 +19,7 @@
 
 Achievements → Personal records ranks the ten highest-scoring Classic roll events by credited EP. Each stores the rolled number, lifetime roll ordinal, credited EP after the cap, original roll tier and calculation version. Recording happens in the same save as the award, before the animation. Equal EP sorts by earlier roll. Lab, puzzle answers and previews never enter the list. Old aggregate saves start with an empty list. Reset clears it. The original award stays fixed across balance updates. Cursed metadata is never stored.
 
-**Lowest EP and placements shipped.** The bottom ten use the same event format, lowest first. A top-only save starts the bottom list on its next Classic roll. Each list starts announcing new placements after 99 tracked rolls. Older saves lack an exact tracking start, so the earliest retained roll is a conservative starting point. First place shows how many rolls the prior record stood. Other entries show the placement and EP. Notices belong to the completed reveal and do not replay on reload. A tie can enter below an earlier equal score.
+**Lowest EP and placements shipped.** The bottom ten use the same event format, lowest first. A top-only save starts the bottom list on its next Classic roll. Each list starts announcing new placements after 99 tracked rolls. Older saves lack an exact tracking start, so the earliest retained roll is a conservative starting point. First place shows how many rolls the prior record stood. Places 2–10 show an ordinal and signed EP change against the previous occupant of that slot. A lower score shows a minus sign. Notices belong to the completed reveal and do not replay on reload. A tie can enter below an earlier equal score.
 
 **Duplicates undecided.** Both lists still rank events. A possible distinct-number view would show an occurrence count, the highest original credited EP for the top list and the lowest for the bottom list. Keep the version, tier and ordinal of each extreme separately, retaining the earliest tie. A buff can replace the high and a nerf can replace the low. Only a new placement or improvement merits a notice. Repeat counts alone should update quietly. Never infer lifetime counts from the ten retained events. For true counts from a known start, maintain a separate per-number store even after eviction, consider IndexedDB and reset behavior, and avoid rewriting a growing history on each roll. A bounded alternative can only promise counts while tracked. Keep this decision open.
 
@@ -35,7 +35,7 @@ Achievements → Personal records ranks the ten highest-scoring Classic roll eve
 
 Rank counts all starts from 1 through n with at least as many steps as n. It is always at least one, so rank × 7,000 ≤ n already requires n ≥ 7,000. The first hit is 10,971 (267 steps), with 356 hits below one million.
 
-The full positive range has 44 strict records including the trivial 1. Ten further rolls tie the standing maximum. v55 uses strict rank 1 for a record breaker. Filtering the candidate roll never resets the comparison pool.
+The full positive range has 44 strict records including the trivial 1. Ten further rolls tie the standing maximum. v56 includes the initial record at 1 and requires a strict increase thereafter. Filtering the candidate roll never resets the comparison pool.
 
 | Eligible starts | Strict records | Base EP | Also top 1% | Also top 1 in 7,000 |
 |---|---:|---:|---:|---:|
@@ -43,13 +43,17 @@ The full positive range has 44 strict records including the trivial 1. Ten furth
 | ≥ 100 | 32 | 3,125,000 | 32 | 18 |
 | ≥ 7,000 | 18 | 5,555,556 | 18 | 18 |
 
-v55 starts at 2, preserving 27 and its 111 steps. The relative family pays the strongest qualifying rank. Collatz 500+ covers Top 1 in 7,000 when both qualify, while a strict Record can still score alongside 500+. The evidence line gives the margin and previous holder, for example “524 steps · +16 over 626331 (508)”.
+v56 pays 2,272,727 EP for 44 records. The initial record has no predecessor or trajectory segment. Later holders see the previous holder, total and margin. All 5,617 starts over 300 steps reach Top 1%, and all 101 over 400 reach Top 1 in 7,000. Pair these by conditional coverage because these implications depend on the range. The 500+ path now goes through 400+. Both absolute and relative families retain their own discovery evidence. Of non-records, 5,269 lose the 1% payout and 94 lose the 1-in-7,000 payout. The 238 over 300 but under the next threshold with the stronger relative award retain it.
 
-### Absolute champion (proposal only)
+### Absolute champion
 
-837799 is #103. Six strict records make the top 100, all at 27 or below. No 500+ start makes it. Of 100 Transcendent rolls, 22 are below 100 and 44 score a singleton. The eight hidden scoring badges span 21 rolls, with only 11 in the top 100. These are separate design decisions.
+The 524-athlon is a hidden scoring discovery for 837799. The range stays fixed below one million. It covers 500+ and Record, reaching both lower families through them. The log chart highlights the peak at step 58 and marks the final 16 steps beyond the previous record. The roll ranks #40 at 100,033,858 EP, displacing 28 from the top 100. Nine hidden badges span 22 numbers, 12 of which make that tier.
 
-Consider a hidden “The Long Way Home” for the longest trip below one million. Show the peak at step 58 (2,974,984,576), the prior record and the return to 1. Pin the range so a future expansion preserves the discovery. The trajectory supplies surprise even for players who recognize the champion. A singleton that covers both 500+ and Record scores 100,033,858 total (#40), displacing 28. Stacking all three gives 127,359,439 (#15) for closely related evidence. A special chart alone preserves the current balance.
+### Classic reveal and digit colors
+
+During animated reveals only, each leading zero already locked increases the next digit's tick interval (80, 92, 116, 152, 200, 260 ms). Resume 80 ms after locking a nonzero. Preserve Skip, reduced motion and instant reveals.
+
+Palette proposal only. Try a related lightness ramp for adjacent runs such as 11|22|11, where position distinguishes instances. Keep distinct hues for interleaved Three Pair groups and matching term colors across scrambled and sorted rows. Mirror colors should imply actual symmetry. Check light and dark contrast and supplement subtle shades with spacing or borders.
 
 ## Active exploration — badge-first construction and meaningful choices
 

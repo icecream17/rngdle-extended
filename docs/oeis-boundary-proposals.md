@@ -86,6 +86,6 @@ All 17 remain unchanged. Percentages use unrounded inverse-frequency EP and igno
 - Score delta: 31,845 changed rolls, 63,900 old/new reference and cycle checks, 429,870 strict checks; all 12 old score shards patched and decoded, and independent histogram consistency verified.
 - See the [current rank pointer](rank-cache-current.json) and [score pointer](score-cache-current.json) for live values. Development checkpoints and the calibrated cache are retained on their separate branches, not merged as raw files into main.
 
-## Collatz Record (v55)
+## Collatz Record (v56)
 
-Keep 1 outside Collatz Record. A006877 starts there, but a record breaker needs a predecessor. Roll 2 breaks the zero-step mark set by 1.
+Include 1 as the initial zero-step record. The 44 qualifying starts now match A006877 and the badge links to it. Ties remain excluded.

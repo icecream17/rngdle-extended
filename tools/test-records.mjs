@@ -4,12 +4,12 @@ import assert from 'node:assert/strict';
 const src=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8').split('<script>').pop().split('</script>')[0];
 const key='rngdle+v3',data=new Map();
 const noop=()=>{},storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)};
-function load(){
+function load(timer=noop){
  const el={},get=id=>el[id]??={value:'',style:{setProperty:noop},dataset:{},classList:{add:noop,remove:noop},replaceChildren:noop,querySelectorAll:()=>[]};
  const doc={getElementById:get,querySelectorAll:()=>[],documentElement:get('root')};
- const win={addEventListener:noop,matchMedia:()=>({matches:true})};
+ const win={addEventListener:noop,matchMedia:()=>({matches:timer===noop})};
  const math=Object.create(Math);
- new Function('document','window','location','localStorage','Math','confirm','setTimeout','clearTimeout',src)(doc,win,{hash:''},storage,math,()=>true,noop,noop);
+ new Function('document','window','location','localStorage','Math','confirm','setTimeout','clearTimeout',src)(doc,win,{hash:''},storage,math,()=>true,timer,noop);
  return {get,roll:n=>{math.random=()=>(n+.5)/1e6;get('go').onclick();return get('got').innerHTML}};
 }
 const saved=()=>JSON.parse(data.get(key));
@@ -79,7 +79,7 @@ const amount=saved().bottom[0].ep;
 const tied=Array.from({length:10},(_,i)=>event(360+i,amount+i));
 data.set(key,JSON.stringify({...baseline,rolls:449,bottom:tied,top:list.map((r,i)=>event(i+1,amount+10-i))}));
 app=load();
-assert.match(app.roll(4321),/Lowest EP · New #2/);
+assert.match(app.roll(4321),/2nd lowest EP.*−1 EP vs previous #2/);
 assert.equal(saved().bottom[0].roll,360);
 assert.equal(saved().bottom[1].roll,450);
 assert.equal(saved().bottom.at(-1).roll,368);
@@ -99,7 +99,42 @@ for(const count of [299,300]){
  app=load();
  assert.equal(!!JSON.parse(data.get(key+'-activities')).earned.threehundred,count===300);
 }
-assert.match(app.roll(837799),/524 steps · \+16 over 626331 \(508\)/);
+const champion=app.roll(837799);
+assert.match(champion,/The 524-athlon/);
+assert.match(champion,/at step 58/);
+assert.match(champion,/Previous record · 508/);
+const firstRecord=app.roll(1);
+assert.match(firstRecord,/0 steps · First record/);
+assert.doesNotMatch(firstRecord,/NaN|undefined/);
+assert.match(champion,/524 steps · \+16 over 626331 \(508\)/);
 assert.match(app.roll(2),/1 steps? · \+1 over 1 \(0\)/);
 assert.doesNotMatch(app.roll(19),/data-badge="collatzrecord"/);
 console.log('Tricenturion and record evidence passed');
+
+// Drive the real digit timers, then skip before the badge groups.
+const queue=[];
+app=load((fn,ms)=>{queue.push({fn,ms});return queue.length});
+app.get('revealSpeed').value='standard';
+for(const [n,expected] of [[837799,[80,80,80,80,80,80]],[12345,[80,92,80,80,80,80]],[1,[80,92,116,152,200,260]],[0,[80,92,116,152,200,260]]]){
+ queue.length=0;
+ app.roll(n);
+ for(let i=0;i<54;i++){
+  const task=queue.shift();
+  assert.equal(task.ms,expected[Math.floor(i/9)]);
+  if(i<53)task.fn();
+ }
+ app.get('skipReveal').onclick();
+ assert.equal(+app.get('num').textContent,n);
+}
+console.log('Leading-zero suspense and skip passed');
+// Compare against the displaced slot, including an equal-score run.
+const placement=new Function('st','rankedRolls','fmt',src.slice(src.indexOf('function recordPlacement('),src.indexOf('let st={rolls:'))+';return recordPlacement');
+for(const low of [false,true]){
+ const list=Array.from({length:10},(_,i)=>event(i+1,low?100+i*10:200-i*10));
+ const state={topStart:0,lowStart:0,top:low?[]:list,bottom:low?list:[]};
+ const notify=placement(state,(rows,_,asc)=>rows.sort((a,b)=>asc?a.ep-b.ep:b.ep-a.ep).slice(0,10),String);
+ const html=notify(event(101,low?158:142));
+ assert(html.includes(low?'7th lowest EP':'7th best EP'));
+ assert(html.includes((low?'−':'+')+'2 EP vs previous #7'));
+ assert(notify(event(102,low?158:142)).includes('8th '));
+}

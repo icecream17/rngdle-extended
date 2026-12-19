@@ -297,3 +297,19 @@ assert.equal(app.get('page-games').hidden,false);
 assert.deepEqual([app.get('puzzleTarget').textContent,app.get('puzzleDigits').textContent],oldPuzzle);
 assert.equal(data.has(key),false);
 console.log('Single-badge Collection deep links, secret protection, and non-mutating puzzle return passed');
+
+// Approved length coverage changes EP, not recorded discoveries; a plain six-digit example still pays.
+data.clear();
+app=load(noop,'#lab/111317');
+const lengthPreview=app.get('testResults').innerHTML;
+assert.match(lengthPreview,/<div class="b sup" data-badge="len6"/);
+assert.match(lengthPreview,/data-badge="primemosaic"/);
+assert.match(lengthPreview,/Covers Six Digits/);
+assert.equal(data.has(key),false);
+const lengthRoll=app.roll(111317);
+assert.match(lengthRoll,/<div class="b sup" data-badge="len6"/);
+assert(saved().found.len6&&saved().found.primemosaic);
+app.get('testNumber').value='100010';
+app.get('testForm').onsubmit({preventDefault:noop});
+assert.match(app.get('testResults').innerHTML,/<div class="b " data-badge="len6"/);
+console.log('Six Digits supersessions, discovery independence, and direct Collection example passed');

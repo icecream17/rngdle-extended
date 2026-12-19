@@ -1,6 +1,6 @@
-# Digit-length coverage inventory (v58)
+# Digit-length coverage inventory (v58 audit; v59 implementation)
 
-Audit of all 519 actual badge predicates over all 1,000,000 rolls. Exclude the six length badges themselves. Every badge has a validated example; a badge whose exact count exceeds the size of its example's length bucket cannot be length-exclusive. Check the remaining 297 candidates exhaustively for members outside that bucket, then recount each survivor and evaluate the actual earned conditional/witness/family graph and score on every match. 91 badge predicates imply precisely one digit length within this range, 86 ordinary and 5 hidden (hidden names and witnesses omitted). Counts and decisions are not authorization to change scoring.
+Audit of all 519 actual badge predicates over all 1,000,000 rolls. Exclude the six length badges themselves. Every badge has a validated example; a badge whose exact count exceeds the size of its example's length bucket cannot be length-exclusive. Check the remaining 297 candidates exhaustively for members outside that bucket, then recount each survivor and evaluate the actual earned conditional/witness/family graph and score on every match. 91 badge predicates imply precisely one digit length within this range, 86 ordinary and 5 hidden (hidden names and witnesses omitted). Counts and assessments in the table are the historical v58 audit; implementation status is recorded below.
 
 ## Recommendations and judgment
 
@@ -9,7 +9,7 @@ Audit of all 519 actual badge predicates over all 1,000,000 rolls. Exclude the s
 - **Consider**: Deep Void (5), Eon (a nonzero leading digit plus five zeros), Heavier and Heaviest (digit sum above the five-digit maximum), Colossal and Maximum (numeric upper-range threshold). Hello also requires six positions because the substring 07734 cannot be a canonical leading substring. These are less central to the properties.
 - Prime Permutations and its four tiers all happen to require six digits in this range; at most four choices of final prime digit times 4! = 96 possible distinct five-digit arrangements (fewer if there are repeated digits); therefore the tiers requiring at least 100 prime permutations have a direct combinatorial length bound. The base tier's exclusivity is verified exhaustively: an independent sieve of all five-digit primes grouped by digit multiset gives a maximum of 39 (signature 13789), below its threshold of 50. This is a finite exact result, not the same as an elementary structural bound. If accepted as a length cover, use the broad base family edge where valid rather than redundant tier edges. Binary Rainbow needs at least 18 binary digits, so six decimal digits; Pangram requires five distinct hex letters, with minimum 0xABCDE. These are meaningful size consequences but secondary to their actual representation.
 - Exact singleton numbers or exact references, powers/anagrams, Collatz thresholds, byte encodings, and other finite-range or alternate-representation coincidences do not automatically deserve covers. Bit already strictly covers Single Digit. Zero and One have the length EP suppressed independently by Bit.
-- No new length edges added in this release. Retain Zipper → Even Spacing (Absolute); remove only its displayed rationale.
+- No new length edges were added in v58. The three candidate categories were approved and implemented in v59 (see below). Retain Zipper → Even Spacing (Absolute); remove only its displayed rationale.
 
 ## All ordinary matches
 
@@ -103,3 +103,15 @@ Matches: exact badge predicate count. Paid: matches where its digit-length badge
 | 6 | [Three Pair](https://icecream17.github.io/rngdle-extended/#collection/threepair) | 9720 | 9720 | 0 | Recommend |
 | 6 | [Two Triples](https://icecream17.github.io/rngdle-extended/#collection/twotriples) | 810 | 810 | 0 | Recommend |
 | 6 | [Deep Void (5)](https://icecream17.github.io/rngdle-extended/#collection/void5) | 9 | 9 | 0 | Consider |
+
+## v59 implemented — 2026-12-18
+
+The author approved all Recommend, Consider and Secondary size consequence candidates: 28 badges. All cover Six Digits through 20 added strict edges or eight verified active indirect paths. Exact predicates and rarity/EP per badge remain unchanged.
+
+- Direct: Prime Mosaic, Balanced Pairs, Interleaved Sequence, Polydivisible (6), Sequence (6), Contiguous Sixes, Three Pair, Contiguous Three Pair, Two Triples, Framed Quad, Framed Double, Digit Symphony, Rollercoaster, Eon, Heavier, Colossal, Hello, Binary Rainbow, Pangram, Prime Permutations.
+- Indirect: Two Contiguous Triples → Two Triples; Deep Void (5) → Eon (equal-count same family, declaration order gives Deep Void priority); Heaviest → Heavier; Maximum → Heaviest → Heavier; the four higher Prime Permutations tiers → Prime Permutations. The existing game guarantees activation of these paths on each match. Eon is the direct edge precisely because Deep Void (5) precedes it and both coincide in the current roll range.
+- All 20 direct edges have at least one witness where omitting just that edge loses attribution from the source to Six Digits. `node tools/test-digit-length-coverage.mjs` verifies all 28 complete memberships, active paths, necessity, and the exact union. No new edges for the other categories or hidden badges.
+- Exactly 291,195 rolls lose 111 EP each, with unchanged badge counts and cap. The complete rank histogram and public percentiles were regenerated; ten changed score shards are pinned and read back, two unchanged shards reused. Six Digits is still discovered when covered. Its Collection example was refreshed from 100001 to a paying 100010. The Rare public example was replaced with 100102 because its previous example crossed the revised tier boundary.
+- New explanatory text is limited to the less obvious Binary Rainbow, Pangram, Prime Permutations, Heavier, and Hello implications. The prior Zipper explanation stays removed.
+
+See [v59 release report](rank-release-v59-45d53d1b37e9.json). The table above retains the original v58 payout and path audit, not new v59 counts of paid length EP.

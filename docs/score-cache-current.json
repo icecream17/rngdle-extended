@@ -1,10 +1,10 @@
 {
   "format": "score-manifest-v1",
   "repository": "icecream17/rngdle-extended",
-  "version": 58,
-  "rankRef": "93e8d0e86f9e4c1bcf9b1e38f1c410e24fb91bddbe8a3173ab73f1ae55ad8d15",
-  "sourceHash": "bbb097693213e57c3d3a57a929199f8447d5de5514e8907f3a5940a7dcdc3d1f",
-  "summaryHash": "f551b643d09232d6eb3996c121a6a30bfa91a97addaa273ca55f7494c54c5c4c",
+  "version": 59,
+  "rankRef": "50e3e13dd0ed85e4f9dc0ffe5b83e5f9303dde607c96db13534c068bd2eda9d0",
+  "sourceHash": "45d53d1b37e94f8428ac7ae5fd44337bcb75f4a304c1ba586253e04bac63430a",
+  "summaryHash": "50802846cc4c7b7c6c56a61e3f2e13511442976e1926d0a78fcb96780e8e355c",
   "N": 1000000,
   "shards": [
     {
@@ -24,85 +24,85 @@
     {
       "from": 100000,
       "to": 175000,
-      "hash": "148ab83dc6f6c7edc309b5ef8003433932b132f1482b929db726d2776b8bddc1",
+      "hash": "c5491deafb2b5aef9fa496a7d64be805bb9d30e861b698796def4cf60b0a328b",
       "path": "scores/100000.json",
-      "ref": "80d796dc7b8acd3ea8cf9e3a6a80e2d2ed770f599bfee0caaa9403c9266a113f"
+      "ref": "c1222569f37c29c87c3b443046994917d5418b3cca1f9cb60d94dc0bc6a54401"
     },
     {
       "from": 175000,
       "to": 250000,
-      "hash": "c0e0713998927d15e1494bdd582622bb03b59d17d900857b532310c5af4f4931",
+      "hash": "a99d4a77c267a6f0c442bbd0865185eea344034587da234bc42f26bc5fde0507",
       "path": "scores/175000.json",
-      "ref": "80d796dc7b8acd3ea8cf9e3a6a80e2d2ed770f599bfee0caaa9403c9266a113f"
+      "ref": "c1222569f37c29c87c3b443046994917d5418b3cca1f9cb60d94dc0bc6a54401"
     },
     {
       "from": 250000,
       "to": 350000,
-      "hash": "8e741b6e39bd31704e68ccd05b73680cf29bd7a6746f5e8017d85f2093917291",
+      "hash": "d1a3bb6708075a9438f676d034ec513d625e8e9ba3e3f1ccea9eb27ede318862",
       "path": "scores/250000.json",
-      "ref": "23bd4d187e96eea40b4e9b3b455a9b5ff9ed4992200d1d8bbca31eca0f7340d8"
+      "ref": "c1222569f37c29c87c3b443046994917d5418b3cca1f9cb60d94dc0bc6a54401"
     },
     {
       "from": 350000,
       "to": 450000,
-      "hash": "9e0bd683d6166905f542863e53d20d352010d10d5c70ad54f4fb1dcc4bc8bb78",
+      "hash": "fca4e5c9a0267719c6f0a4c8e2bae94ada091dee4fe4910f86277ff8a1bf0095",
       "path": "scores/350000.json",
-      "ref": "23bd4d187e96eea40b4e9b3b455a9b5ff9ed4992200d1d8bbca31eca0f7340d8"
+      "ref": "003bbc7df6cdbc9031e3b7778e23625082280120c73506adc719c8f4f6e58637"
     },
     {
       "from": 450000,
       "to": 550000,
-      "hash": "19d69b5a45f6fc9936d9550edd79d6199264ea1f061ebb64cb229a655c6cdb1d",
+      "hash": "45fbe25f6bb0e855984d203b7b429ed210fed35a5897eeae2608f15e0c9a1c84",
       "path": "scores/450000.json",
-      "ref": "23bd4d187e96eea40b4e9b3b455a9b5ff9ed4992200d1d8bbca31eca0f7340d8"
+      "ref": "003bbc7df6cdbc9031e3b7778e23625082280120c73506adc719c8f4f6e58637"
     },
     {
       "from": 550000,
       "to": 650000,
-      "hash": "405230be0ba207fce1fd0415e4f349b1dd000460358d6362f9acbdf990e5d251",
+      "hash": "c27a00255beb63a21d8c5287f1cd0d73817c3bd27efbe65074477c1d38a01e18",
       "path": "scores/550000.json",
-      "ref": "23bd4d187e96eea40b4e9b3b455a9b5ff9ed4992200d1d8bbca31eca0f7340d8"
+      "ref": "003bbc7df6cdbc9031e3b7778e23625082280120c73506adc719c8f4f6e58637"
     },
     {
       "from": 650000,
       "to": 750000,
-      "hash": "3b8461b1a6987ed11ede438fcdce884a449a6a06f1429610d457913389d890f5",
+      "hash": "644fc8a95a76fa13d8436ce466cf98653a0e98e97d3b650a235e4726c1ad86ea",
       "path": "scores/650000.json",
-      "ref": "6319f7da7e4f4f83f10e283c1b13fe06c830b3ff0eabf891c6c8efcb01441acd"
+      "ref": "491d728a5fe8a94ee4c0d683f923782d20ceeb55a97f8ead9ccda4dfeb565d42"
     },
     {
       "from": 750000,
       "to": 850000,
-      "hash": "a142b2b53dc20cfc8af805790fcd25cfc55112d466a769e39ad7209b1f3b02d9",
+      "hash": "c1eb788abc903c655e84ce006164c57cb5f7013deb63a2560ae909ace03aedf8",
       "path": "scores/750000.json",
-      "ref": "6319f7da7e4f4f83f10e283c1b13fe06c830b3ff0eabf891c6c8efcb01441acd"
+      "ref": "491d728a5fe8a94ee4c0d683f923782d20ceeb55a97f8ead9ccda4dfeb565d42"
     },
     {
       "from": 850000,
       "to": 950000,
-      "hash": "7ce13741041d7d45e940a5f6bf7bc3d3b067edd708ba27f565d50a29a40daa71",
+      "hash": "45485280a91444b4f26aa59a3bf26f72d33626edecfe9d7cec49002310a750ad",
       "path": "scores/850000.json",
-      "ref": "6319f7da7e4f4f83f10e283c1b13fe06c830b3ff0eabf891c6c8efcb01441acd"
+      "ref": "491d728a5fe8a94ee4c0d683f923782d20ceeb55a97f8ead9ccda4dfeb565d42"
     },
     {
       "from": 950000,
       "to": 1000000,
-      "hash": "119e7613122205e4d417858aa169e9721b2d30965de87a1218bf463f0273f7fa",
+      "hash": "ceb0288aa9a06204a51e409931fa487b54880681ada25a4ce6c96ecedeedacb7",
       "path": "scores/950000.json",
-      "ref": "6319f7da7e4f4f83f10e283c1b13fe06c830b3ff0eabf891c6c8efcb01441acd"
+      "ref": "491d728a5fe8a94ee4c0d683f923782d20ceeb55a97f8ead9ccda4dfeb565d42"
     }
   ],
-  "bytes": 3182281,
+  "bytes": 3182052,
   "max": 360124464,
-  "checks": 20,
-  "strictChecks": 704,
-  "strictSubsetChecks": 478,
-  "cycleChecks": 20,
+  "checks": 2026,
+  "strictChecks": 333318,
+  "strictSubsetChecks": 0,
+  "cycleChecks": 0,
   "proof": {
-    "mode": "rank-delta",
-    "baseManifestRef": "f6019dbdb6c26a8817d88ec297c8fe036a328e6e3b3228e0bba81a6be924f6a8",
-    "reviewHash": "c8c0a193fcacea31218276b947109f35695f23ae3b510e09ade3120f3525a328",
-    "changedScores": 0
+    "mode": "graph-delta",
+    "baseManifestRef": "377883f4f3ff49aaf3f8f82127cc40e1142c6c062827ac8c252442566f13b6de",
+    "reviewHash": "b702635c071ad391b7b01273cd09094e63edbc7030f226f4a0f99143685fd58b",
+    "changedScores": 291195
   },
-  "manifestRef": "377883f4f3ff49aaf3f8f82127cc40e1142c6c062827ac8c252442566f13b6de"
+  "manifestRef": "cc8b28f3df1968b54f1cbfeec21b054a6a88b644a9dfee6b37f1276d3f216855"
 }

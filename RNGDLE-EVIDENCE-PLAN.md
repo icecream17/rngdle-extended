@@ -341,4 +341,8 @@ Author approved applying the prior decision. Added only the co-earned conditiona
 
 ### 2026-12-18 digit-length supersession audit
 
-[Exact inventory and recommendations](docs/digit-length-coverage.md): of all 519 badges, excluding six digit-count badges, 91 imply a single length in the current range (86 ordinary, five hidden). Fourteen strong structural Six Digits candidates including Prime Mosaic and Balanced Pairs, plus secondary possibilities from magnitude or representation. The 14 affect 154,538 distinct rolls, each still paid 111 EP for Six Digits. Do not adopt new edges without author decision. Existing Zipper → Even Spacing (Absolute) supersession retained; its explanatory callout alone removed.
+[Exact inventory and recommendations](docs/digit-length-coverage.md): of all 519 badges, excluding six digit-count badges, 91 imply a single length in the current range (86 ordinary, five hidden). Fourteen strong structural Six Digits candidates including Prime Mosaic and Balanced Pairs, plus secondary possibilities from magnitude or representation. The 14 affect 154,538 distinct rolls, each still paid 111 EP for Six Digits. Author decision received: all three proposed categories approved; implemented in v59 as described below. Existing Zipper → Even Spacing (Absolute) supersession retained; its explanatory callout alone removed.
+
+### v59 digit-length coverage — implemented
+
+All 28 Recommend, Consider and Secondary size consequence candidates were approved. 20 new strict Six Digits edges plus eight verified existing indirect paths; no other length candidates adopted. Exactly 291,195 rolls lose 111 EP each. Counts/cap unchanged; all earned discoveries remain independent. See [complete audit and implementation](docs/digit-length-coverage.md) and [calibration report](docs/rank-release-v59-45d53d1b37e9.json).

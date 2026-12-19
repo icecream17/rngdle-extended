@@ -1,5 +1,9 @@
 # RNGdle+ — gameplay depth and interest ideas
 
+## Appreciation-led chapter design — 2026-12-18
+
+The author clarifies that the goal is appreciating mathematical properties, not deduction as an end in itself. See [level design for mathematical appreciation](level-design.md) for the proposed progression, first chapter (including the author's all-unknown Deep Void + Complement puzzle), initial badge-by-badge interaction worklist and evaluation ideas. Fixed levels introduce badges in a pedagogically useful order, with separate puzzle exposure rather than Classic discoveries. No levels/UI, progression gates or new currencies shipped by this design discussion. The [notebook](missing-digit-deductions.md#mirrors-and-complements--first-chapter-fixtures) and fixture test record exact solutions.
+
 ## Authored levels and design discipline — 2026-12-18
 
 The author proposes levels instead of randomness in suitable minigames and flags the haphazard design/experiment cycle. Recommended direction: design fixed, progressively composed deduction levels first, preserve RNG for Classic and adaptation-focused modes. Establish a coherent desired experience and test one hypothesis at a time. See [level design and experiment discipline](mechanics-and-narrative.md#level-design-and-experiment-discipline--2026-12-18) and [the verified authored fixtures](missing-digit-deductions.md#authored-deduction-levels--2026-12-18). No actual level mode, progression or game mechanic has been added.

@@ -68,3 +68,9 @@ Proposed fixtures, not shipped levels. The current v57 predicates were exhaustiv
 ### Proposed leveling sequence
 
 Start with the first three fixtures as one small authored chapter: complete alternation, derive alternation from movement rules, combine alternation with arithmetic and parity. In the third encounter accept both answers, or explicitly ask for all answers. Later chapters can introduce balance, simultaneous structural constraints, prefix arithmetic, and cross-base reasoning. Impossible combinations belong only in explicitly labeled proof/contradiction challenges, never an ordinary fill-the-holes prompt. No level names, reward system, difficulty ratings or unlock gates have been approved. These fixtures are mathematically verified, not playtested.
+
+## Mirrors and complements — first chapter fixtures
+
+Author-proposed four-hole puzzle: **Deep Void + Complement**, four digits, all four unknown. Deep Void has 171 of the 9,000 candidates, and only **9900** also earns Complement. Leading 00 is impossible; a middle 00 contradicts the mirrored sum of nine; hence the final two digits must be 00 and the first two 99. This is an especially attractive authored level because there are no visible digits and the reasoning yields a unique answer without a numerical search.
+
+Additional opening fixtures, exhaustively checked in `tools/test-deduction-puzzles.mjs`: `12??` Palindrome (100→1: 1221); same mask Complement (100→1: 1278); `120?` Deep Void (10→1: 1200); explicit four-digit Palindrome + Complement impossibility (9000→90→0). The new [first chapter proposal](level-design.md#proposed-first-chapter-mirrors-and-complements) teaches the rules before the user's 9900 puzzle. The same logic proves Palindrome and Complement incompatible at every qualifying positive even length: matching digits cannot sum to nine.

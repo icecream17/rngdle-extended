@@ -83,3 +83,9 @@ Equation and Power Equation now link the three contiguous operands/results to di
 ## Deduction level design and Zipper decision
 
 See [level design and experiment discipline](mechanics-and-narrative.md#level-design-and-experiment-discipline--2026-12-18), the [deduction notebook](missing-digit-deductions.md#authored-deduction-levels--2026-12-18), and `node tools/test-deduction-puzzles.mjs`. Fixed level progression is a recommendation, not an implemented mode; candidate solutions are verified but not human-playtested. The [Zipper → Absolute Spacing decision](../RNGDLE-EVIDENCE-PLAN.md#zipper--even-spacing-absolute-decision--2026-12-18) favors a conditional edge, with exact overlap and hypothetical local score impact calculated; this discussion did not publish a scoring edit. Read current manifests before any later release.
+
+## v58 Zipper spacing and authored chapter design
+
+The prior Zipper decision is now implemented in v58. See [release report](rank-release-v58-2cd2f14fe9f0.json) and [backlog decision](../RNGDLE-EVIDENCE-PLAN.md#v58-zipper--even-spacing-absolute--implemented); both exact manifests and public frequency data updated. Predicate counts remain unchanged. Tests: rank/score, adaptive/incremental cache, examples (refresh + exhaustive check), public info/percentiles, puzzle seeds, mock DOM coverage and separate discovery, 15 deduction fixtures. Browser visual checks separate.
+
+The new [level design checkpoint](level-design.md) separates the goal of mathematical appreciation from deduction as one mechanism, describes badge introduction/progression, the authored first chapter and per-badge review/evaluation. No level UI or unlock system was added. The author-proposed four-hole Deep Void + Complement puzzle is verified as 9900. Continue badge review as a deliberate design process, not mandatory random-roll gates.

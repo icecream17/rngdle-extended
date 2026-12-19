@@ -247,3 +247,19 @@ for(const [id,n,ts] of [
 assert.match(app.evidence('halfdiv',1001),/\) = 91/);
 assert.match(app.evidence('con2near',1009),/<span class="evdigit">0<\/span>/);
 console.log('Arithmetic and sequence evidence term colors passed');
+
+// Zipper covers Absolute Spacing when the three-position rule is earned.
+data.clear();
+app=load(noop,'#lab/131');
+let zipperPreview=app.get('testResults').innerHTML;
+assert.match(zipperPreview,/Covers Even Spacing \(Absolute\)/);
+assert.match(zipperPreview,/Zipper: alternating the same two digits makes every adjacent absolute difference equal to 2\./);
+assert.match(zipperPreview,/<div class="b sup" data-badge="evenabs"/);
+assert.doesNotMatch(app.roll(13),/data-badge="evenabs"/);
+const zipperRoll=app.roll(131);
+assert.match(zipperRoll,/<div class="b sup" data-badge="evenabs"/);
+assert(saved().found.evenabs&&saved().found.zipper,'covered badge and source are both discovered');
+app.get('testNumber').value='1353';
+app.get('testForm').onsubmit({preventDefault:noop});
+assert.match(app.get('testResults').innerHTML,/<div class="b " data-badge="evenabs"/);
+console.log('Zipper length boundary, covered discovery, explanation, and direct Absolute Spacing example passed');

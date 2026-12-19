@@ -20,3 +20,7 @@ Refresh after any relevant qualification, scoring, supersession, or rarity-cut c
 - 519 qualifying examples checked; 110 numbers replaced. Of 510 ordinary badges, direct examples improved from 401 to 508. Of those 508, 443 avoid a Transcendent roll and unrelated hidden badges; 65 are necessarily Transcendent under these priorities. No selected ordinary example exposes an unrelated hidden badge.
 - The only two ordinary badges without a paying roll anywhere in the universe: **Heaviest** (999999: Maximum covers it) and **Eon** (e.g. 200000: Deep Void (5) covers it). Keep these as valid covered examples; don't change supersession merely to find a direct example. There are no ordinary examples left covered solely to avoid spoilers.
 - Exact score histogram, cuts, cap, rank and all 12 score-shard descriptors are unchanged. This is a presentation-only source rebind.
+
+## v58 Zipper spacing check
+
+Recalibrated after conditional Zipper → Absolute Spacing. Exactly one example changed (Absolute Spacing 131→1353). All 519 examples exhaustively rechecked; ordinary direct count remains 508, including 443 non-hidden-rarity and unrelated-secret-free examples. The same two unavoidable covered fallbacks remain. No further example changes needed.

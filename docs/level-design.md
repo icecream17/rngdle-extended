@@ -82,3 +82,18 @@ Use a few complementary signals:
 - **Retained relationships**: occasional later cross-chapter revisit, not compulsory memorization or a new badge XP system.
 
 For the first chapter, compare the contrast of levels 1–2, the preparation of level 3, and the surprise of level 4 with a shuffled or single-puzzle presentation of the same rules. Observe whether the player can explain 9900 and solve a new mirrored problem, and which part they find satisfying. A tiny sample gives directional evidence, not a statistical claim. No automated telemetry or difficulty ratings yet. Use a per-level decision record and make revisions accordingly.
+
+## Revised opening chapter — faster development (2026-12-18)
+
+The earlier three easy preparation levels are superseded as the preferred progression. One introductory level teaches the notation and clue interaction; level 2 already demands combination. Unknown ordinary badges should be immediately inspectable (inline short rule, optional focused Collection reference), not require random discovery, prior definitions memorized, or searching a 519-badge list. The exact direct route `#collection/<badge-id>` and a return-to-puzzle action now exist for the current Missing Digit activity; a future authored level can reuse them. Consider progressive inline expansion, and chapter branches or optional harder levels rather than making an expert replay all tutorials.
+
+| Level | Task | Intended reasoning / payoff | Answer |
+|---|---|---|---|
+| 1 | `12??`, Complement | Brief notation and mirrored sum rule | 1278 |
+| 2 | `????`, Deep Void (2) + Complement | The zero run's position is forced by complements and no leading zero | 9900 |
+| 3 | `????`, Complement + Zipper + Divisible by Seven | Repeating two-digit blocks reduce the factor constraint to divisibility of the block | 6363 |
+| 4 | `????`, Complement + Balanced; what additional badge is inevitable? | Equal half sums force echoed halves; proof/multiple solutions rather than search for one hidden answer | Echo; nine constructions |
+| 5 | `1??7??`, Interleaved Sequence + Complement | Combine two sequences and mirrored conditions | 162738 |
+| Bonus | Six-digit Complement + Balanced: possible? | Complement fixes total digit sum at 27; balanced halves require an even sum | Impossible |
+
+All appearance predicates in the numbered challenges are verified with the existing fixture runner; the Echo consequence follows algebraically (details in [Missing Digit deductions](missing-digit-deductions.md)). This is a proposed chapter, not a shipped level mode. Level 4 introduces another task form and would require appropriate objective/feedback; don't force unique-answer scoring on a construction or implication. Compare solving by arithmetic/structure against guess-and-check, not only completion time; get feedback from people who have not seen the badges, and offer optional hints to preserve curiosity without imposing lengthy basic preparation.

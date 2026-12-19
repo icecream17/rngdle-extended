@@ -253,7 +253,7 @@ data.clear();
 app=load(noop,'#lab/131');
 let zipperPreview=app.get('testResults').innerHTML;
 assert.match(zipperPreview,/Covers Even Spacing \(Absolute\)/);
-assert.match(zipperPreview,/Zipper: alternating the same two digits makes every adjacent absolute difference equal to 2\./);
+assert.doesNotMatch(zipperPreview,/Zipper: alternating the same two digits/);
 assert.match(zipperPreview,/<div class="b sup" data-badge="evenabs"/);
 assert.doesNotMatch(app.roll(13),/data-badge="evenabs"/);
 const zipperRoll=app.roll(131);
@@ -262,4 +262,38 @@ assert(saved().found.evenabs&&saved().found.zipper,'covered badge and source are
 app.get('testNumber').value='1353';
 app.get('testForm').onsubmit({preventDefault:noop});
 assert.match(app.get('testResults').innerHTML,/<div class="b " data-badge="evenabs"/);
-console.log('Zipper length boundary, covered discovery, explanation, and direct Absolute Spacing example passed');
+console.log('Zipper length boundary, covered discovery, omitted explanation, and direct Absolute Spacing example passed');
+
+// A focused Collection route shows exactly the requested discovered/ordinary badge.
+// Unknown and undiscovered secret ids never expose names/definitions.
+data.clear();
+app=load(noop,'#collection/primemosaic');
+assert.equal(app.get('page-collection').hidden,false);
+assert.equal(app.get('collectionFilters').hidden,true);
+assert.equal(app.get('badgeSearch').hidden,true);
+assert.deepEqual([...app.get('coll').innerHTML.matchAll(/data-badge="([^"]+)"/g)].map(m=>m[1]),['primemosaic']);
+assert.match(app.get('coll').innerHTML,/Prime Mosaic/);
+assert.equal(app.get('closeBadgeFocus').hidden,false);
+assert.equal(app.get('returnPuzzleFocus').hidden,true);
+assert.equal(data.has(key),false);
+app.get('closeBadgeFocus').onclick();
+assert.match(app.get('coll').innerHTML,/data-badge="pal"/);
+assert.equal(app.get('badgeSearch').hidden,false);
+for(const id of ['notarealbadge','secondbite']){
+ app=load(noop,'#collection/'+id);
+ assert.match(app.get('coll').innerHTML,/Badge unavailable/);
+ assert.doesNotMatch(app.get('coll').innerHTML,/data-badge=|Second Bite/);
+}
+app=load(noop,'#games');
+const oldPuzzle=[app.get('puzzleTarget').textContent,app.get('puzzleDigits').textContent];
+const badgeID=app.get('puzzleBadgeLink').href.split('/').at(-1);
+assert.equal(app.get('puzzleBadgeReference').hidden,false);
+app.get('puzzleBadgeLink').onclick({preventDefault:noop});
+assert.equal(app.get('page-collection').hidden,false);
+assert.equal(app.get('returnPuzzleFocus').hidden,false);
+assert.deepEqual([...app.get('coll').innerHTML.matchAll(/data-badge="([^"]+)"/g)].map(m=>m[1]),[badgeID]);
+app.get('returnPuzzleFocus').onclick();
+assert.equal(app.get('page-games').hidden,false);
+assert.deepEqual([app.get('puzzleTarget').textContent,app.get('puzzleDigits').textContent],oldPuzzle);
+assert.equal(data.has(key),false);
+console.log('Single-badge Collection deep links, secret protection, and non-mutating puzzle return passed');

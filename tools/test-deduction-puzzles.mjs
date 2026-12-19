@@ -6,6 +6,8 @@ import {gameFromSource} from './rank-bootstrap.mjs';
 const g=gameFromSource(fs.readFileSync(new URL('../index.html',import.meta.url),'utf8'));
 const badges=new Map(g.BADGES.map(b=>[b.id,b]));
 const cases=[
+ {mask:'????',clues:['complement','zipper','div7'],counts:[9000,90,9,1],answers:[6363]},
+ {mask:'????',clues:['complement','balanced'],counts:[9000,90,9],answers:[1818,2727,3636,4545,5454,6363,7272,8181,9090]},
  {mask:'12??',clues:['pal'],counts:[100,1],answers:[1221]},
  {mask:'12??',clues:['complement'],counts:[100,1],answers:[1278]},
  {mask:'120?',clues:['void2'],counts:[10,1],answers:[1200]},

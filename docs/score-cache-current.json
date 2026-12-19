@@ -2,8 +2,8 @@
   "format": "score-manifest-v1",
   "repository": "icecream17/rngdle-extended",
   "version": 58,
-  "rankRef": "756d2e4ce9f2d71d341d806b0cfcb6832175bc5e6fdc7b2210945ffa39857b78",
-  "sourceHash": "2cd2f14fe9f07ee664a36196ede309412ea066a5f061785ad6b628ac53b3f437",
+  "rankRef": "93e8d0e86f9e4c1bcf9b1e38f1c410e24fb91bddbe8a3173ab73f1ae55ad8d15",
+  "sourceHash": "bbb097693213e57c3d3a57a929199f8447d5de5514e8907f3a5940a7dcdc3d1f",
   "summaryHash": "f551b643d09232d6eb3996c121a6a30bfa91a97addaa273ca55f7494c54c5c4c",
   "N": 1000000,
   "shards": [
@@ -94,15 +94,15 @@
   ],
   "bytes": 3182281,
   "max": 360124464,
-  "checks": 668,
-  "strictChecks": 9336,
+  "checks": 20,
+  "strictChecks": 704,
   "strictSubsetChecks": 478,
-  "cycleChecks": 668,
+  "cycleChecks": 20,
   "proof": {
     "mode": "rank-delta",
-    "baseManifestRef": "1b0d60c1bfbc930709ed0c831f0ce9f68245fb88dc2bb61d708995c0cf274766",
-    "reviewHash": "db7a7cd60c757159683177b3d2d4ef3067d203b645fc436a7567cb048b4c8add",
-    "changedScores": 256
+    "baseManifestRef": "f6019dbdb6c26a8817d88ec297c8fe036a328e6e3b3228e0bba81a6be924f6a8",
+    "reviewHash": "c8c0a193fcacea31218276b947109f35695f23ae3b510e09ade3120f3525a328",
+    "changedScores": 0
   },
-  "manifestRef": "f6019dbdb6c26a8817d88ec297c8fe036a328e6e3b3228e0bba81a6be924f6a8"
+  "manifestRef": "377883f4f3ff49aaf3f8f82127cc40e1142c6c062827ac8c252442566f13b6de"
 }

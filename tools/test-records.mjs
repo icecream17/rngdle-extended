@@ -313,3 +313,69 @@ app.get('testNumber').value='100010';
 app.get('testForm').onsubmit({preventDefault:noop});
 assert.match(app.get('testResults').innerHTML,/<div class="b " data-badge="len6"/);
 console.log('Six Digits supersessions, discovery independence, and direct Collection example passed');
+
+// The mirrored hue progression is shared by the digit chips and both glyph
+// copies, including 6↔9, 2/5, an odd center, and single-digit witnesses.
+const evidenceColors=h=>[...h.matchAll(/--ev:([^;]+)/g)].map(m=>m[1]);
+const firstRow=h=>h.match(/<div class="evline evdigits"[^>]*>.*?<\/div>/)?.[0]||'';
+const firstColors=h=>evidenceColors(firstRow(h));
+const precalc=JSON.parse(src.match(/^const PRECALC=(.*);$/m)[1]);
+const rot=c=>c==='6'?'9':c==='9'?'6':c;
+let rotationChecks=0;
+for(const [id,alphabet] of [['strobo','01689'],['strobo7seg','0125689']]){
+ let seen=0;
+ for(let length=1;length<=6;length++){
+  const half=Math.ceil(length/2);
+  function visit(p){
+   if(p.length<half){for(const c of alphabet)if(p.length||length===1||c!=='0')visit(p+c);return}
+   if(length%2&&rot(p.at(-1))!==p.at(-1))return;
+   const n=Number(p+[...p.slice(0,Math.floor(length/2))].reverse().map(rot).join(''));
+   const html=app.evidence(id,n),chips=firstColors(html),glyphs=[...html.matchAll(/stroke="currentColor" style="color:([^"]+)" stroke-width="4"/g)].map(m=>m[1]);
+   assert.equal(chips.length,length);
+   assert.deepEqual(chips,[...chips].reverse());
+   assert.deepEqual(glyphs,[...chips,...chips],id+' mirrored SVG palette');
+   seen++;rotationChecks++;
+  }
+  visit('');
+ }
+ assert.equal(seen,precalc[id],id+' full membership');
+}
+console.log('All '+rotationChecks+' strobogrammatic renderings share mirrored chip and SVG colors');
+
+// Direction-colored graph lines use the destination digit accent; vertices
+// use their matching chip colors, also on flat moves and one-digit rolls.
+for(const [id,n] of [['mountain',1352],['valley',5314],['mesa',1552],['canyon',5114],['hills',2828],['dunes',2883],['roller',282828],['asc',123],['dec',321],['cascade',123],['waterfall',321],['steps',112],['slopes',221],['asc',1]]){
+ const html=app.evidence(id,n),chip=firstColors(html);
+ const edges=[...html.matchAll(/<line x1="[^"]+" y1="[^"]+" x2="[^"]+" y2="[^"]+" stroke="([^"]+)" stroke-width="2"\/>/g)].map(m=>m[1]);
+ const vertices=[...html.matchAll(/r="3" fill="var\(--card\)" stroke="([^"]+)" stroke-width="2"/g)].map(m=>m[1]);
+ assert.deepEqual(edges,chip.slice(1),id+' edges');
+ assert.deepEqual(vertices,chip,id+' points');
+ if(chip.length>1)assert.equal(chip[0],chip[1]);
+}
+for(const [id,n] of [['juggler',531],['perpetualmotion',441]]){
+ const html=app.evidence(id,n),chip=firstColors(html),demo=html.match(/data-juggle-colors="([^"]+)"/)[1].split(',');
+ const labels=[...html.matchAll(/font-weight="bold" fill="([^"]+)">\d<\/text>/g)].map(m=>m[1]);
+ assert.deepEqual(chip,labels,id+' timeline');
+ assert.deepEqual(chip,demo.slice(0,chip.length),id+' animation');
+ assert.equal(new Set(chip).size,String(n).length);
+}
+const examples=JSON.parse(src.match(/^const BADGE_EXAMPLES=(.*);$/m)[1]);
+for(const [id,n] of [['darkmode',1],['darkmode',123],['colorless',0],...['lightmode','darkmode','colorless','namedcolor','purehue'].map(id=>[id,examples[id]])]){
+ const html=app.evidence(id,n),all=evidenceColors(html),main=all.slice(0,String(n).length),padded=all.slice(String(n).length);
+ assert.deepEqual(padded,['#e5484d','#e5484d','#2eae61','#2eae61','#3689e6','#3689e6']);
+ assert.deepEqual(main,padded.slice(-String(n).length),id+' decimal-to-RGB alignment');
+}
+// Alternate factorization evidence uses a stable accent for each digit value.
+{
+ const html=app.evidence('secondbite',examples.secondbite),byDigit=new Map();
+ for(const [,color,digit] of html.matchAll(/--ev:([^;]+);[^"]*">(\d)<\/span>/g)){
+  if(byDigit.has(digit))assert.equal(color,byDigit.get(digit));else byDigit.set(digit,color);
+ }
+ assert.equal(byDigit.size,new Set(String(examples.secondbite)).size);
+}
+// Smoke every actual badge's chosen witness for malformed color values.
+for(const [id,n] of Object.entries(examples)){
+ const html=app.evidence(id,n);
+ assert.doesNotMatch(html,/(?:--ev|--term|color|stroke|fill|background):(?:undefined|null|NaN)(?:[;" ]|$)|(?:stroke|fill)="(?:undefined|null|NaN)"/,'invalid color on '+id);
+}
+console.log('Direction, juggling, RGB, alternative witness colors and '+Object.keys(examples).length+' badge-example color markup checks passed');

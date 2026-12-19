@@ -1,5 +1,9 @@
 # RNGdle+ — gameplay depth and interest ideas
 
+## Deduction as a game mechanic — 2026-12-18
+
+See [mechanics and narrative exploration](mechanics-and-narrative.md) for game-design research, the distinction between badge rules and player actions, connected deduction encounters, alternative action verbs, and a small playtest proposal. The author asks for possibilities; these are exploratory ideas and not a new mode or progression decision.
+
 ## Return to core gameplay — 2026-12-18
 
 The December quality-of-life sidetrack (exact percentiles, settings, collection/Lab navigation, direct badge examples and spoiler-free public guide) is complete for this pass; see [quality-of-life decisions](qol-v57-percentiles-settings.md) and [badge examples](badge-examples.md). The author asks what comes next. No new mode or overarching progression plan has been authorized here.

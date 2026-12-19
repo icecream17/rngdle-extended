@@ -75,3 +75,7 @@ Node 24: 48 rank and 174 score tests, adaptive codec and ten incremental filesys
 ## Exact percentiles and usability
 
 See [v57 quality-of-life design and verification](qol-v57-percentiles-settings.md) for the Classic/Lab percentiles, Settings, collection ordering/Example layout, Lab deep links and input, and record inspection. The exact histogram-only public asset is versioned separately: regenerate on scoring changes as described in the rank recipes. Export/import, cross-tab protection, badge tree, actual historical replay and badge-update changelog are explicitly deferred; the four accepted OEIS audits and witness work remain open. Do not infer new scoring rules from these changes.
+
+## Arithmetic evidence — v57
+
+Equation and Power Equation now link the three contiguous operands/results to distinct accents using the actual witness. Balanced, Balanced Pairs, Half Divisor, Interleaved Sequence, Pitch-shifted Echo, Two-Digit Consecutive, 2 Consecutive (Nearby), Right Angle, Pythagorean Triple, Sum Pairs and Complement share the same term-link pattern. In Right Angle the computed hypotenuse stays neutral; in Nearby only the witnessed substrings are tinted. No scoring predicates or layout of decimal digit rows changed. See `tools/test-records.mjs` for term-color regression tests; actual browser contrast and wrapping remain unverified. See [mechanics and narrative exploration](mechanics-and-narrative.md) for the new design discussion, not an approval to add game modes.

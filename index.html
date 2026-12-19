@@ -33,7 +33,7 @@ h2{font-size:18px;margin:26px 0 8px;display:flex;justify-content:space-between;a
 .foot{margin-top:24px;color:var(--mut);font-size:13px}
 a{color:var(--acc)}
 #pre{display:none;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;font:12px ui-monospace,monospace;word-break:break-all;max-height:140px;overflow:auto}
-.b{flex-wrap:wrap}.evidence{flex:0 0 100%;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}.evline{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:3px 0}.evdigit{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:30px;padding:0 3px;border:1px solid transparent;border-radius:5px;background:color-mix(in srgb,var(--mut) 12%,transparent);color:var(--mut);font:700 15px monospace}.evdigit.active{border-color:var(--ev-border,var(--ev));background:color-mix(in srgb,var(--ev) var(--ev-strength,23%),var(--card));color:inherit}.evlabel{font-size:11px;color:var(--mut);margin-right:4px}.badge-meta{flex:0 0 100%;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--mut);border-top:1px solid var(--line);padding-top:6px;margin-top:2px;line-height:1.45;overflow-wrap:anywhere}.badge-meta .evcredits{flex:1 1 12em;min-width:0}.badge-oeis{margin-left:auto;color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:2px}.evdetail{font-size:12px;color:var(--ink);overflow-wrap:anywhere;margin:5px 0;font-family:monospace}.evswatch{display:inline-block;width:32px;height:32px;border:1px solid var(--mut);border-radius:5px;box-shadow:0 0 0 2px var(--card)}
+.b{flex-wrap:wrap}.evidence{flex:0 0 100%;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}.evline{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:3px 0}.evdigit{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:30px;padding:0 3px;border:1px solid transparent;border-radius:5px;background:color-mix(in srgb,var(--mut) 12%,transparent);color:var(--mut);font:700 15px monospace}.evdigit.active{border-color:var(--ev-border,var(--ev));background:color-mix(in srgb,var(--ev) var(--ev-strength,23%),var(--card));color:inherit}.evlabel{font-size:11px;color:var(--mut);margin-right:4px}.badge-meta{flex:0 0 100%;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--mut);border-top:1px solid var(--line);padding-top:6px;margin-top:2px;line-height:1.45;overflow-wrap:anywhere}.badge-meta .evcredits{flex:1 1 12em;min-width:0}.badge-oeis{margin-left:auto;color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:2px}.evdetail{font-size:12px;color:var(--ink);overflow-wrap:anywhere;margin:5px 0;font-family:monospace}.evterm{font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--term) 16%,transparent);border-bottom:2px solid var(--term);border-radius:3px;padding:0 2px;white-space:nowrap}.evswatch{display:inline-block;width:32px;height:32px;border:1px solid var(--mut);border-radius:5px;box-shadow:0 0 0 2px var(--card)}
 .lightness-evidence{margin:8px 4px 4px;max-width:360px;font-size:12px}
 .lightness-caption{margin-bottom:10px}
 .lightness-track{position:relative;height:16px;border-radius:4px;background:#888;border:1px solid #888}
@@ -1517,12 +1517,7 @@ function badgeDetail(b,x){
  if(id==='mutual')for(const m of [n,admirationPartner(x)])line([...String(m)].map(v=>v+'^'+L).join(' + ')+' = '+(m===n?admirationPartner(x):n));
  if(id==='returnaddress')line(n+' × '+n%10+' = '+n*(n%10));
  if(id==='brilliant2'){const p=brilliantPair(n);if(p)line(n+' = '+p.join(' × ')+' (each prime has '+String(p[0]).length+' digits)')}
- if(id==='powerequation'){const w=powerEquationWitness(s);if(w)line(w.t[0]+' ^ '+w.t[1]+' = '+w.t[2])}
- if(id==='balancedpairs')line(d[0]+' + '+d[1]+' = '+d[2]+' + '+d[3]+' = '+d[4]+' + '+d[5]+' = '+(d[0]+d[1]))
- if(id==='interleavedseq'){line([d[0],d[2],d[4]].join(' → '));line([d[1],d[3],d[5]].join(' → '))}
- if(id==='pitchshiftecho'){const h=L/2,k=d[h]-d[0];line('Each digit shifts by '+(k>0?'+':'')+k);line(s.slice(0,h)+' '+(k>0?'+':'−')+' '+String(Math.abs(k)).repeat(h)+' = '+s.slice(h))}
- if(id==='equation'){const w=equationWitness(s);if(w)line(w.t[0]+' '+w.op+' '+w.t[1]+' = '+w.t[2])}
- if(['con2near','con3scr','con4scr'].includes(id)){const w=id==='con2near'?nearbyConsecutive(s):scrambledConsecutive(s,id==='con3scr'?3:4);if(w){line(w.terms.join(' · '));if(id!=='con2near')line('Sorted: '+[...w.terms].sort((a,b)=>a-b).join(' → '))}}
+ if(['con3scr','con4scr'].includes(id)){const w=scrambledConsecutive(s,id==='con3scr'?3:4);if(w){line(w.terms.join(' · '));line('Sorted: '+[...w.terms].sort((a,b)=>a-b).join(' → '))}}
  if(b.referenceMatches)for(const t of b.referenceMatches(x))line(t+' — '+b.referenceEntries[t]);
  if(/^(prime|mersenne|fermat|wilson|twin|cousin|sexy|safe|sophie|cunn[34]|emirp|palprime|reptend|smith|terminating|sqfree|ppower|semi|sphenic|deficient|abundant|veryabundant|perfect|hcn|super|weird|practical|carmichael|euler2|powerful|humble|rough|primorial|totsq)$/.test(id)){
  let m=n,f=[];while(m>1){f.push(spf[m]);m/=spf[m]}if(['sqfree','ppower','powerful'].includes(id)&&n>1){const terms=[...new Set(f)].map(p=>p+'^'+f.filter(v=>v===p).length);line(n+' = '+terms.join(' × '))}else if(!isP(n)&&id!=='smith')line(n>1?n+' = '+f.join(' × '):'1 has no prime factors');}
@@ -1539,7 +1534,6 @@ function badgeDetail(b,x){
  if(['spy','sqprod','doubleidentity'].includes(id))line(d.join(' × ')+' = '+p+(id==='sqprod'?' = '+Math.sqrt(p)+'^2':''));
  if(id==='average')line('Population variance: '+(d.reduce((a,v)=>a+(v-sum/L)**2,0)/L).toFixed(4));
  if(id==='digitsymphony')line('Absolute differences: '+d.slice(1).map((v,i)=>Math.abs(v-d[i])).join(', '));
- if(id==='balanced')line(d.slice(0,L/2).join(' + ')+' = '+d.slice(L/2).join(' + '));
 
 
 
@@ -1547,7 +1541,6 @@ function badgeDetail(b,x){
  if(/^pow\d+$/.test(id)){const k=+id.slice(3);line(n+' = '+Math.round(n**(1/k))+'^'+k)}
  if(/^base\d+$/.test(id)){const k=+id.slice(4);line(n+' = '+k+'^'+Math.round(Math.log(n)/Math.log(k)))}
  if(['per3','per5','per7','aper3','happy'].includes(id)){let t=n,a=[t];while((id==='happy'?t!==1:t>=10)&&a.length<30){t=[...String(t)].reduce((z,v)=>id==='happy'?z+(+v)**2:id==='aper3'?z+ +v:z* +v,id==='happy'||id==='aper3'?0:1);a.push(t)}line(a.join(' → '))}
- if(id==='rightangle'||id==='pythtriple'){const w=splitTriangle(s,id==='pythtriple');if(w)line(w.a+'² + '+w.b+'² = '+w.c+'²')}
  if(id==='pyth'||id==='primitivepyth'){const w=rightTriangleWitness(n,id==='primitivepyth');if(w)line(w[0]+'^2 + '+w[1]+'^2 = '+n+'^2')}
  if(['sqtwice','cubesum','taxi'].includes(id)){const k=id==='sqtwice'?2:3,limit=id==='cubesum'?1:2;let found=0;for(let a=1;a**k<=n/2&&found<limit;a++){const c=Math.round((n-a**k)**(1/k));if(a**k+c**k===n){line(a+'^'+k+' + '+c+'^'+k+' = '+n);found++}}}
  if(['missingvowel','missinge','missingboth','norepeats','longname'].includes(id)){const t=englishLetters(x);line(t);if(['missingvowel','missinge','missingboth'].includes(id))line('Missing vowels: '+[...'aeiou'].filter(v=>!t.includes(v)).join(', '));if(id==='longname')line(t.length+' letters')}
@@ -1567,7 +1560,6 @@ function badgeDetail(b,x){
 
  if(id==='primesum')line('Sum of the first '+primeSumIndex.get(n)+' primes');
  if(id==='starnumber'){const k=starIndex.get(n);line('6 × '+k+' × '+(k-1)+' + 1 = '+n)}
- if(id==='con2two'){const i=twoDigitConsecutiveAt(s);line(s.slice(i,i+2)+' → '+s.slice(i+2,i+4))}
 
 
  
@@ -1582,7 +1574,6 @@ function badgeDetail(b,x){
  if(id==='oddreflection')line(n+' + '+rev(n)+' = '+mirrorSum(x)+' (all digits odd)');
  if(['mirrorsquare','mirrorcube','mirrorpower'].includes(id)){const v=mirrorSum(x),[a,k]=MIRROR_POWERS[['mirrorsquare','mirrorcube','mirrorpower'].indexOf(id)].get(v);line(n+' + '+rev(n)+' = '+v+' = '+a+'^'+k)}
  if(id==='primarypseudo'){let m=n,f=[];while(m>1){const p=spf[m];f.push(p);while(m%p===0)m/=p}line(f.map(p=>'1/'+p).concat('1/'+n).join(' + ')+' = 1')}
- if(id==='halfdiv'){const a=+s.slice(0,L/2),c=+s.slice(L/2);line(n+' / ('+a+' + '+c+') = '+n/(a+c))}
  if(['crescendo','metronome','ladder','ladderdown','fibchain','primemosaic'].includes(id)){const g=badgeEvidence(b,x),t=g.map(a=>+a.map(i=>s[i]).join(''));if(t.length>=3){line('Terms: '+t.join(', '));const ds=t.slice(1).map((v,i)=>v-t[i]);if(id==='crescendo')line('Common ratio: '+t[1]/t[0]);else if(id==='metronome')line('Common difference: '+ds[0]);else if(id==='ladder'||id==='ladderdown'){line('Differences: '+ds.join(', '));line('Second difference: '+(ds[1]-ds[0]))}else if(id==='fibchain')line('Each term is the sum of the preceding two');else line('Distinct primes: '+t.join(', '))}}
 
  if(/^powersum\d+$/.test(id)){const k=+id.slice(8),[a,c]=POWER_SUMS.get(k).get(n);line(a+'^'+k+' + '+c+'^'+k+' = '+n)}
@@ -1678,8 +1669,8 @@ function consecutiveNeighborWitness(x){
 
 function evidenceHTML(b,x,overrideGroups=null){
  const groups=overrideGroups||badgeEvidence(b,x), colors=evidencePalette(b);
- // Explicit substring witnesses use a single color for all occurrences.
- const decimalColors=['valley','canyon'].includes(b.id)?groups.map((_,i)=>1-i):b.fn.evidence&&!/^con[34]scr$/.test(b.id)?groups.map(()=>0):['almostpal','almostecho'].includes(b.id)?[6,1]:groups.map((_,i)=>i%6);
+ // Repeated literal substring witnesses share an accent; distinct arithmetic operands do not.
+ const decimalColors=['valley','canyon'].includes(b.id)?groups.map((_,i)=>1-i):b.fn.evidence&&!['equation','con2near'].includes(b.id)&&!/^con[34]scr$/.test(b.id)?groups.map(()=>0):['almostpal','almostecho'].includes(b.id)?[6,1]:groups.map((_,i)=>i%6);
  const rows=[];
  const mirrorIds=['pal','strobo','strobo7seg','pocket','mirrorbook','palprime'];
  const mirrorStyle=(t,g,split=false)=>{const p=[...new Set(g.flat())].sort((a,b)=>a-b),m=p.length;return p.map((v,j)=>{const depth=Math.min(j,m-1-j),strength=t.length>6?depth/Math.max(1,Math.floor((m-1)/2)):depth/2,base=split&&j>=m/2?colors[1]:colors[0],tier=rarity(chance(b.id));if(split)return 'color-mix(in oklch,'+base+' '+(100-45*strength)+'%,'+(j>=m/2?colors[0]:colors[1])+')';return evidenceHue(base,tier,strength)})};
@@ -1688,6 +1679,26 @@ function evidenceHTML(b,x,overrideGroups=null){
  const addRow=(label,t,g,m=false,blendMirror=false)=>rows.push({label,t,g,indices:g.map((_,i)=>m?i%6:0),blendMirror});
  const renderRow=({label,t,g,indices,palette,blendMirror=false})=>'<div class="evline evdigits"'+(t.length>8?' tabindex="0" aria-label="'+esc(label||'Digit evidence')+' (scroll horizontally if needed)"':'')+'>'+(label?'<span class="evlabel"'+(b.id==='kaprekarfixed'?' style="display:inline-block;width:12px;text-align:center"':'')+'>'+esc(label)+'</span>':'')+chips(t,g,indices,palette,blendMirror)+'</div>';
  let extra='';
+ const term=(t,i)=>'<span class="evterm" style="--term:'+colors[i%6]+'">'+esc(String(t))+'</span>';
+ const termLine=t=>'<div class="evdetail">'+t+'</div>';
+ const splitTerms=()=>groups.map(g=>g.map(i=>x.s[i]).join(''));
+ if(b.id==='equation'||b.id==='powerequation'){
+  const w=b.id==='equation'?equationWitness(x.s):powerEquationWitness(x.s);
+  if(w)extra+=termLine(term(w.t[0],0)+' '+(w.op||'^')+' '+term(w.t[1],1)+' = '+term(w.t[2],2));
+ }
+ if(b.id==='balancedpairs'||b.id==='balanced'){
+  const t=groups.map(g=>g.map(i=>x.d[i]).join(' + '));
+  extra+=termLine(t.map((a,i)=>term(a,i)).join(' = ')+(b.id==='balancedpairs'?' = '+(x.d[0]+x.d[1]):''));
+ }
+ if(b.id==='halfdiv'){
+  const [a,c]=splitTerms();extra+=termLine(x.n+' / ('+term(a,0)+' + '+term(c,1)+') = '+x.n/(+a+ +c));
+ }
+ if(b.id==='interleavedseq')for(const [i,g] of groups.entries())extra+=termLine(term(g.map(j=>x.d[j]).join(' → '),i));
+ if(b.id==='pitchshiftecho'){
+  const [a,c]=splitTerms(),h=x.L/2,k=x.d[h]-x.d[0];
+  extra+=termLine('Each digit shifts by '+(k>0?'+':'')+k)+termLine(term(a,0)+' '+(k>0?'+':'−')+' '+String(Math.abs(k)).repeat(h)+' = '+term(c,1));
+ }
+ if(b.id==='con2near'||b.id==='con2two')extra+=termLine(splitTerms().map((t,i)=>term(t,i)).join(b.id==='con2near'?' · ':' → '));
  if(b.id==='compositetriple'){const w=compositeTripleWitness(x.n);if(w)extra+='<div class="evdetail" style="overflow-wrap:anywhere" aria-label="Sorted divisors with witness highlighted">'+w.ds.map((v,i)=>i>=w.i&&i<w.i+3?'<strong style="color:'+colors[0]+'">'+v+'</strong>':v).join(' · ')+'</div>'}
  if(b.id.startsWith('collatz')&&x.n>1){const path=[x.n];while(path[path.length-1]!==1){const v=path[path.length-1];path.push(v%2?3*v+1:v/2)}const peak=Math.max(...path),scale=Math.log10(peak),pts=path.map((v,i)=>(12+276*i/(path.length-1)).toFixed(2)+','+(90-76*Math.log10(v)/scale).toFixed(2)).join(' ');const champion=b.id==='collatzchamp',mark=12+276*508/524;
  const finish=champion?'<rect x="'+mark+'" y="14" width="'+(288-mark)+'" height="76" fill="currentColor" opacity=".12"/><path d="M'+mark+' 14v76" stroke="currentColor" stroke-dasharray="3 3"/><text x="'+(mark-3)+'" y="11" text-anchor="end" font-size="10" fill="currentColor">Previous record · 508</text><circle cx="'+(12+276*path.indexOf(peak)/524)+'" cy="14" r="3" fill="currentColor"/>':'';
@@ -1711,9 +1722,12 @@ function evidenceHTML(b,x,overrideGroups=null){
  if(['repdigitfactor','repdigitunlimited'].includes(b.id)){if(x.n===0)extra+='<div class="evdetail">Note: Zero qualifies by definition.</div>';else{const n=x.n,rem=Array(10).fill(0);let found=false;for(let k=1;k<=(b.id==='repdigitfactor'?6:n+6)&&!found;k++){for(let d=1;d<=9;d++){rem[d]=(rem[d]*10+d)%n;if(!rem[d]){extra+='<div class="evdetail">'+(k<=60?String(d).repeat(k):d+' repeated '+k+' times')+' ≡ 0 (mod '+n+')</div>';found=true;break}}}}}
  if(b.id==='amicable')extra+='<div class="evdetail">Proper divisor sums: <strong style="color:'+colors[0]+'">'+x.n+'</strong> ↔ <strong style="color:'+colors[1]+'">'+amicablePartner(x.n)+'</strong></div>';
  if(b.id==='strobo'||b.id==='strobo7seg'){const t=String(x.n),draw=stroboGlyphs(t,colors);extra+='<div class="strobo-evidence"><div class="evlabel">Original '+esc(t)+'</div>'+draw+'<div aria-hidden="true">↻ 180°</div><div class="strobo-turn">'+draw+'</div><div class="evdetail strobo-status" aria-live="polite">Original orientation: '+esc(t)+'</div><button type="button" data-rotate="'+esc(t)+'" aria-pressed="false">Rotate 180°</button></div>'}
- if(b.id==='rightangle'||b.id==='pythtriple'){const w=splitTriangle(x.s,b.id==='pythtriple');if(w)extra+=triangleEvidence(w.a,w.b,w.c,colors[0],colors[1],b.id==='pythtriple'?colors[2]:'currentColor')}
+ if(b.id==='rightangle'||b.id==='pythtriple'){const w=splitTriangle(x.s,b.id==='pythtriple');if(w){
+  extra+=triangleEvidence(w.a,w.b,w.c,colors[0],colors[1],b.id==='pythtriple'?colors[2]:'currentColor');
+  extra+=termLine(term(w.a+'²',0)+' + '+term(w.b+'²',1)+' = '+(b.id==='pythtriple'?term(w.c+'²',2):w.c+'²'));
+ }}
  if(b.id==='sqtwice')extra+=twiceSquaredDiagram(x.n,colors);
- if(['sumpairs','complement'].includes(b.id)){const pairs=Array.from({length:Math.ceil(x.L/2)},(_,i)=>x.d[i]+' + '+x.d[x.L-1-i]);extra+='<div class="evdetail">'+pairs.join(' = ')+' = '+(x.d[0]+x.d[x.L-1])+'</div>'}
+ if(['sumpairs','complement'].includes(b.id)){const pairs=Array.from({length:Math.ceil(x.L/2)},(_,i)=>term(x.d[i]+' + '+x.d[x.L-1-i],i));extra+=termLine(pairs.join(' = ')+' = '+(x.d[0]+x.d[x.L-1]))}
  if(/^polydiv[456]$/.test(b.id)){for(let j=1;j<=+b.id.slice(-1);j++)extra+='<div class="evdetail">'+[...x.s.slice(0,j)].map((v,i)=>'<span style="color:'+colors[i]+';font-weight:600">'+v+'</span>').join('')+' / <strong style="color:'+colors[j-1]+'">'+j+'</strong> = '+(+x.s.slice(0,j)/j)+'</div>'}
  if(b.id==='pyth'||b.id==='primitivepyth'){const w=rightTriangleWitness(x.n,b.id==='primitivepyth');if(w){const a=Math.min(...w),c=Math.max(...w),scale=130/c,h=a*scale,k=c*scale,base=h+15;extra+='<svg role="img" aria-label="Right triangle with legs '+a+', '+c+' and hypotenuse '+x.n+'" viewBox="0 0 220 '+(h+40)+'" width="220"><path d="M45 '+base+' h'+k+' L45 '+(base-h)+' Z" fill="color-mix(in srgb,var(--col) 15%,transparent)" stroke="var(--col)" stroke-width="2"/><text x="'+(45+k/2)+'" y="'+(base+18)+'" text-anchor="middle" fill="currentColor" font-size="11">'+c+'</text><text x="40" y="'+(base-h/2)+'" text-anchor="end" fill="currentColor" font-size="11">'+a+'</text><text x="'+(52+k/2)+'" y="'+(base-8-h/2)+'" fill="currentColor" font-size="11">'+x.n+'</text></svg>'}}
  if(b.id==='smith'){let m=x.n,f=[];while(m>1){f.push(spf[m]);m/=spf[m]}const distinct=[...new Set(f)],paint=(v,t)=>'<span style="color:'+colors[distinct.indexOf(v)%6]+';font-weight:600">'+t+'</span>';extra+='<div class="evdetail">'+x.n+' = '+f.map(v=>paint(v,v)).join(' × ')+'</div><div class="evdetail">'+f.map(v=>paint(v,String(v).split('').join('+'))).map((t,i)=>f[i]>=10?'('+t+')':t).join(' + ')+' = '+x.sum+'</div>'}

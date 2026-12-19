@@ -215,3 +215,35 @@ for(const id of ['pal','heaviest','eon']){
  assert.equal(JSON.stringify(saved()),savedAfterRoll);
 }
 console.log('Collection direct and covered fallback examples passed');
+
+// Arithmetic witnesses have a stable matching accent in the digit row and expression.
+const terms=(id,n)=>Array.from(app.evidence(id,n).matchAll(/class="evterm" style="--term:([^"]+)">([^<]+)<\/span>/g),m=>({hue:m[1],text:m[2]}));
+for(const [n,ts,op] of [[123,['1','2','3'],'+'],[312,['3','1','2'],'−'],[236,['2','3','6'],'×'],[632,['6','3','2'],'÷'],[81220,['8','12','20'],'+']]){
+ const t=terms('equation',n),h=hues('equation',n);
+ assert.deepEqual(t.map(v=>v.text),ts);
+ assert.equal(new Set(t.map(v=>v.hue)).size,3);
+ assert.deepEqual(h,t.flatMap(v=>Array(v.text.length).fill(v.hue)));
+ assert(app.evidence('equation',n).includes('</span> '+op+' <span'));
+}
+for(const [id,n,ts] of [
+ ['powerequation',238,['2','3','8']],
+ ['balancedpairs',123021,['1 + 2','3 + 0','2 + 1']],
+ ['balanced',1221,['1 + 2','2 + 1']],
+ ['halfdiv',1001,['10','01']],
+ ['interleavedseq',132435,['1 → 2 → 3','3 → 4 → 5']],
+ ['pitchshiftecho',123234,['123','234']],
+ ['con2two',1213,['12','13']],
+ ['con2near',1009,['10','9']],
+ ['rightangle',34,['3²','4²']],
+ ['pythtriple',345,['3²','4²','5²']],
+ ['sumpairs',123678,['1 + 8','2 + 7','3 + 6']],
+ ['complement',123678,['1 + 8','2 + 7','3 + 6']]
+]){
+ const t=terms(id,n),h=hues(id,n);
+ assert.deepEqual(t.map(v=>v.text),ts,id);
+ assert.equal(new Set(t.map(v=>v.hue)).size,t.length,id);
+ assert.deepEqual([...new Set(h)],[...new Set(t.map(v=>v.hue))],id);
+}
+assert.match(app.evidence('halfdiv',1001),/\) = 91/);
+assert.match(app.evidence('con2near',1009),/<span class="evdigit">0<\/span>/);
+console.log('Arithmetic and sequence evidence term colors passed');

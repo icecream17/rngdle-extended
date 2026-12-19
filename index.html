@@ -98,7 +98,7 @@ a{color:var(--acc)}
 .settings-panel label{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:14px 0}.settings-panel select,.collection-tools select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px}
 .danger{background:#c92a2a;color:#fff;border-color:#c92a2a;padding:8px 12px}.danger:hover{background:#a51111}
 .collection-tools #collectionCount{flex:0 0 100%}.collection-side{flex:none;max-width:44%;display:flex;align-items:flex-end;flex-direction:column;gap:6px}.collection-side .example-link{white-space:nowrap}.b:has(.collection-side){align-items:flex-start}.b:has(.collection-side) .t{flex:1 1 0}
-.collection-section{font-size:16px;margin:12px 0 0}.percentile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:center;font-size:14px}.percentile strong{display:block;font-size:16px}.percentile small{display:block;color:var(--mut)}.percentile details{margin-top:6px;color:var(--mut);font-size:12px}.percentile summary{cursor:pointer}.percentile details p{margin:5px 0}
+.collection-section{font-size:16px;margin:12px 0 0}.percentile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:center;font-size:14px}.percentile strong{display:block;font-size:16px}.percentile details{margin-top:6px;color:var(--mut);font-size:12px}.percentile summary{cursor:pointer}.percentile table{width:100%;max-width:360px;margin:8px auto 0;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}.percentile th,.percentile td{padding:3px 4px;text-align:center}.percentile th{font-weight:400}.percentile td{font-size:14px;font-weight:700;color:var(--ink)}
 #testForm{flex-wrap:wrap}#testNumber{flex:1 1 140px;max-width:230px}.record-row .record-lab{grid-column:2 / -1;justify-self:end}.record-row small{overflow-wrap:anywhere}
 </style>
 <noscript><style>body>main{display:none}</style></noscript>
@@ -1995,8 +1995,9 @@ function percentileCounts(table,total){
 }
 function percentileHTML({below,equal,above}){
  const low=below+equal,high=above+equal,lower=low<=high,count=lower?low:high;
- const name=below===0?(equal===1?'Lowest possible EP':'Tied for lowest possible EP'):above===0?(equal===1?'Highest possible EP':'Tied for highest possible EP'):(lower?'Bottom ':'Top ')+exactPercent(count)+' by EP';
- return '<strong>'+name+'</strong><small>'+fmt(count)+' of '+fmt(N)+' possible rolls score '+(lower?'this low or lower':'this high or higher')+' ('+exactPercent(count)+').</small><details><summary>Exact score comparison</summary><p>Lower: '+fmt(below)+' · Same: '+fmt(equal)+' · Higher: '+fmt(above)+'</p><p>Includes ties; compares credited EP under v'+CALC_VERSION+' scoring.</p></details>';
+ const rank=(lower?'Bottom ':'Top ')+exactPercent(count)+' by EP';
+ const name=below===0?(equal===1?'Lowest possible EP':'Tied for lowest possible EP')+' ('+rank+')':above===0?(equal===1?'Highest possible EP':'Tied for highest possible EP')+' ('+rank+')':rank;
+ return '<strong>'+name+'</strong><details><summary>Exact score comparison</summary><table><thead><tr><th scope="col">Lower</th><th scope="col">Same</th><th scope="col">Higher</th></tr></thead><tbody><tr><td>'+fmt(below)+'</td><td>'+fmt(equal)+'</td><td>'+fmt(above)+'</td></tr></tbody></table></details>';
 }
 let percentileRequest=null;
 function renderPercentiles(){

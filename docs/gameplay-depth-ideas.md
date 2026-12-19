@@ -1,5 +1,13 @@
 # RNGdle+ — gameplay depth and interest ideas
 
+## Return to core gameplay — 2026-12-18
+
+The December quality-of-life sidetrack (exact percentiles, settings, collection/Lab navigation, direct badge examples and spoiler-free public guide) is complete for this pass; see [quality-of-life decisions](qol-v57-percentiles-settings.md) and [badge examples](badge-examples.md). The author asks what comes next. No new mode or overarching progression plan has been authorized here.
+
+**Recommended immediate experiment:** curate and playtest a small set (roughly 6–10) of hand-picked two-hole, two-constraint number-construction puzzles from actual badge rules, rather than making a large random generator or adding progression gates. A good puzzle should have a reasoning chain: one condition forces a structural feature, another narrows the remaining possibilities. Use forbidden conditions only if they genuinely eliminate candidates. Check all legal completions; show the whole solution set and the intended reasoning after the attempt. A single unique answer is not necessary, but the choice should feel deducible rather than blind. Try a few distinct deduction types (mirror/rotation, arithmetic/divisibility, digit-count/adjacency, base representation) in the [deduction notebook](missing-digit-deductions.md).
+
+Compare this with one small Number Draft/contract experiment (three visible candidates per round, one meaningful multi-round objective, clear tradeoffs between EP and contract progress). The earlier one-hole challenge improved only to mildly interesting, and Max EP felt random; do not equate higher difficulty with improved agency. If reasoning puzzles are enjoyable, expand them into a reusable challenge library; if strategic selection is stronger, prototype Draft/Forge. Expedition/chapter progression can then connect proven activities through multiple routes instead of adding gates around unproven mechanics. Keep basic modes accessible and preserve separate assisted-mode state and uniform Classic RNG.
+
 ## 2026-12-16 — secret discoveries and personal records
 
 **Implemented.** [Cursed cards](https://github.com/icecream17/rngdle-extended/commit/c8d9af777a602eee105412575a76cce01610199c552a0860d37891a432e1adb3) appear only on the completed Classic reveal. They leave no discovery or achievement record and add no EP. Run `node tools/test-roll-surprises.mjs`. Visual verification is outstanding. Keep the triggers out of player-facing notes.

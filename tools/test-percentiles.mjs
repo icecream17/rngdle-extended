@@ -22,7 +22,11 @@ assert.throws(()=>decodePercentiles({...data,hist:data.hist+',0.1'}));
 assert.throws(()=>decodePercentiles({...data,hist:'1.1'}));
 const lowest=percentileCounts(table,table.scores[0]);
 assert.equal(lowest.below,0);assert.match(percentileHTML(lowest),/lowest possible EP/i);
-if(version===57){assert.equal(lowest.equal,4);assert.match(percentileHTML(lowest),/4 of 1,000,000.*0\.0004%/)}
+if(version===57){assert.equal(lowest.equal,4);assert.match(percentileHTML(lowest),/Bottom 0\.0004% by EP/);assert.match(percentileHTML(lowest),/<td>0<\/td><td>4<\/td><td>999,996<\/td>/)}
+const display=percentileHTML({below:267528,equal:1,above:732471});
+assert.match(display,/^<strong>Bottom 26\.7529% by EP<\/strong><details><summary>Exact score comparison<\/summary><table>/);
+assert.match(display,/<td>267,528<\/td><td>1<\/td><td>732,471<\/td>/);
+assert.doesNotMatch(display,/possible rolls score|Includes ties|scoring|<small>/);
 const highest=percentileCounts(table,table.scores.at(-1));
 assert.equal(highest.above,0);assert.match(percentileHTML(highest),/highest possible EP/i);
 const parse=new Function('N','natural',html.slice(html.indexOf('function parseLabNumber('),html.indexOf('function analyzeNumber('))+';return parseLabNumber')(N,v=>Number.isSafeInteger(v)&&v>=0);

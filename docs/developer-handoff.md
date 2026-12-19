@@ -56,7 +56,7 @@ The [current browser checklist](browser-regression.md) tracks unresolved work. T
 
 ## Public guide
 
-The [v57 guide update](rank-release-v57-8eaff45081ed.json) keeps scoring unchanged. The static info page explains series, the 0/1 cap and reveal modes. Run `node tools/check-public-info.mjs --write` after calibration to refresh the cap example and rarity table. The check also exercises the Repeated digits example. With scripting disabled, index.html hides the game and links to the guide and credits. Check the fallback in a browser with scripting disabled.
+The [v57 guide update](rank-release-v57-8eaff45081ed.json) keeps scoring unchanged. The static info page explains series, the 0/1 cap and reveal modes. Run `node tools/check-public-info.mjs --write` after calibration to refresh the visible rarity table. The check also verifies the cap rule and Repeated digits example. The public guide intentionally omits the hidden rarity name and revealing numeric cap examples; never reintroduce them. With scripting disabled, index.html hides the game and links to the guide and credits. Check the fallback in a browser with scripting disabled.
 
 ## Coverage display
 

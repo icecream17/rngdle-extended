@@ -1,5 +1,9 @@
 # RNGdle+ — gameplay depth and interest ideas
 
+## Authored levels and design discipline — 2026-12-18
+
+The author proposes levels instead of randomness in suitable minigames and flags the haphazard design/experiment cycle. Recommended direction: design fixed, progressively composed deduction levels first, preserve RNG for Classic and adaptation-focused modes. Establish a coherent desired experience and test one hypothesis at a time. See [level design and experiment discipline](mechanics-and-narrative.md#level-design-and-experiment-discipline--2026-12-18) and [the verified authored fixtures](missing-digit-deductions.md#authored-deduction-levels--2026-12-18). No actual level mode, progression or game mechanic has been added.
+
 ## Deduction as a game mechanic — 2026-12-18
 
 See [mechanics and narrative exploration](mechanics-and-narrative.md) for game-design research, the distinction between badge rules and player actions, connected deduction encounters, alternative action verbs, and a small playtest proposal. The author asks for possibilities; these are exploratory ideas and not a new mode or progression decision.

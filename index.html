@@ -113,9 +113,9 @@ a{color:var(--acc)}
 <div class="stat"><b id="sFound">0</b><small>Badges found</small></div></div>
 <div class="roll"><div class="num" id="num">––––––</div><div class="roll-controls"><button class="go" id="go">Roll</button><button class="mini" id="skipReveal" hidden>Skip reveal</button></div></div>
 <div class="got" id="got"></div>
-<div class="roll-again" id="againWrap" hidden><button class="go" id="again">Roll again</button></div></section><section id="page-collection" aria-label="Collection" hidden><h2>Collection <span class="tabs"><button data-f="all" class="on" aria-pressed="true">All</button><button data-f="got" aria-pressed="false">Found</button><button data-f="miss" aria-pressed="false">Missing</button></span></h2>
-<div class="collection-tools"><span id="collectionCount"></span><input id="badgeSearch" type="search" placeholder="Search badges" aria-label="Search badges"><button class="mini" id="clearSearch" hidden>Clear search</button><label>Sort <select id="collectionSort"><option value="series">Series / standalone</option><option value="ep-desc">EP (high to low)</option><option value="ep-asc">EP (low to high)</option><option value="name">Name (A–Z)</option><option value="found">Times found</option></select></label></div><div class="got" id="coll"></div></section>
-<section id="page-games" hidden><h2>Missing Digit</h2><label>Variant <select id="puzzleMode"><option value="badge">Target badge</option><option value="max">Max EP (experimental)</option></select></label><p class="sub">Complete the number to satisfy the objective. Classic progress is unchanged.</p><p id="puzzleStats"></p><h3 id="puzzleTarget"></h3><div class="puzzle-digits" id="puzzleDigits"></div><div class="puzzle-keys" id="puzzleKeys"></div><p id="puzzleFeedback" role="status"></p><div id="puzzleOptions" hidden></div><button class="mini" id="puzzleNext">New puzzle</button> <button class="mini" id="puzzleReveal">Show answer</button></section><section id="page-achievements" hidden><h2>Achievements</h2><details class="records"><summary>Personal records · Classic</summary><p class="sub">Original EP and tier when rolled. Earlier rolls win ties. Inspect in Lab uses current scoring.</p><h3>Highest EP · Top 10</h3><div id="records"></div><h3>Lowest EP · Bottom 10</h3><div id="lowRecords"></div></details><div id="achievementList"></div></section><div id="achievementToast" class="achievement-toast" role="status" hidden></div><section id="page-lab" aria-label="Lab" hidden><h2>Lab · Test a number</h2><p class="sub">Preview badges and EP without changing progress.</p><form id="testForm"><input id="testNumber" type="text" inputmode="numeric" maxlength="64" aria-label="Number from 0 to 999999" placeholder="0–999999"><button class="mini" type="submit">Test</button><button class="mini" type="button" id="clearLab">Clear</button></form><p id="testStatus" role="status" class="sub"></p><div class="got" id="testResults"></div></section>
+<div class="roll-again" id="againWrap" hidden><button class="go" id="again">Roll again</button></div></section><section id="page-collection" aria-label="Collection" hidden><h2>Collection <span class="tabs" id="collectionFilters"><button data-f="all" class="on" aria-pressed="true">All</button><button data-f="got" aria-pressed="false">Found</button><button data-f="miss" aria-pressed="false">Missing</button></span></h2>
+<div class="collection-tools"><span id="collectionCount"></span><input id="badgeSearch" type="search" placeholder="Search badges" aria-label="Search badges"><button class="mini" id="clearSearch" hidden>Clear search</button><button class="mini" id="closeBadgeFocus" hidden>Back to Collection</button><button class="mini" id="returnPuzzleFocus" hidden>Back to puzzle</button><label id="collectionSortLabel">Sort <select id="collectionSort"><option value="series">Series / standalone</option><option value="ep-desc">EP (high to low)</option><option value="ep-asc">EP (low to high)</option><option value="name">Name (A–Z)</option><option value="found">Times found</option></select></label></div><div class="got" id="coll"></div></section>
+<section id="page-games" hidden><h2>Missing Digit</h2><label>Variant <select id="puzzleMode"><option value="badge">Target badge</option><option value="max">Max EP (experimental)</option></select></label><p class="sub">Complete the number to satisfy the objective. Classic progress is unchanged.</p><p id="puzzleStats"></p><h3 id="puzzleTarget"></h3><p id="puzzleBadgeReference" hidden><a id="puzzleBadgeLink" href="#collection">View badge in Collection</a></p><div class="puzzle-digits" id="puzzleDigits"></div><div class="puzzle-keys" id="puzzleKeys"></div><p id="puzzleFeedback" role="status"></p><div id="puzzleOptions" hidden></div><button class="mini" id="puzzleNext">New puzzle</button> <button class="mini" id="puzzleReveal">Show answer</button></section><section id="page-achievements" hidden><h2>Achievements</h2><details class="records"><summary>Personal records · Classic</summary><p class="sub">Original EP and tier when rolled. Earlier rolls win ties. Inspect in Lab uses current scoring.</p><h3>Highest EP · Top 10</h3><div id="records"></div><h3>Lowest EP · Bottom 10</h3><div id="lowRecords"></div></details><div id="achievementList"></div></section><div id="achievementToast" class="achievement-toast" role="status" hidden></div><section id="page-lab" aria-label="Lab" hidden><h2>Lab · Test a number</h2><p class="sub">Preview badges and EP without changing progress.</p><form id="testForm"><input id="testNumber" type="text" inputmode="numeric" maxlength="64" aria-label="Number from 0 to 999999" placeholder="0–999999"><button class="mini" type="submit">Test</button><button class="mini" type="button" id="clearLab">Clear</button></form><p id="testStatus" role="status" class="sub"></p><div class="got" id="testResults"></div></section>
 <section id="page-settings" aria-label="Settings" hidden><h2>Settings</h2><div class="settings-panel"><h3>Display</h3><label>Reveal <select id="revealSpeed"><option value="standard">Standard</option><option value="instant">Instant</option><option value="adaptive" selected>Adaptive</option></select></label><label>Badge odds <select id="oddsFormat"><option value="ratio">1 in …</option><option value="percent">Exact percentage</option></select></label></div><div class="settings-panel"><h3>Reset progress</h3><p>Reset Classic discoveries, rolls, EP, achievements and puzzle progress. Display settings are retained.</p><button class="mini danger" id="reset">Reset progress</button></div></section>
 <div class="foot">
 <p id="status"></p><div id="pre"></div>
@@ -1813,7 +1813,6 @@ function evidenceHTML(b,x,overrideGroups=null){
 
 function coverageWhy(b,hits,x){
  const has=id=>hits.some(a=>a.id===id);
- if(b.id==='evenabs'&&has('zipper'))return 'Zipper: alternating the same two digits makes every adjacent absolute difference equal to '+Math.abs(x.d[1]-x.d[0])+'.';
  if(b.id==='odd'){
   if(has('starnumber'))return x.n===1?'Bit covers the one-point star. Every star number is odd because 6k(k−1) is even and the center adds 1.':'Every star number is odd because 6k(k−1) is even and the center adds 1.';
   if(has('semiclean'))return 'Semi-Clean ends in 5, so the number is odd.';
@@ -1879,17 +1878,28 @@ function row(b,extra,cls,x,why='',groups=null,example=false,classic=false){
   const side=example?`<div class="collection-side">${odds}<button class="mini example-link" data-example="${b.id}">Example</button></div>`:odds;
   return `<div class="b ${cls||''}" data-badge="${b.id}" style="--col:${tierCol(t)}"><div class="t"><strong><span class="badge-name">${esc(b.name)}</span>${extra||''}</strong><small>${esc(b.desc)}</small></div>${side}${why?'<div class="evdetail coverage-why"><strong>Why:</strong> '+esc(why)+'</div>':''}${x?evidenceHTML(b,x,groups):''}${badgeMetadata(b,x)}</div>`;
 }
-let filt='all',searchText='',collectionSort='series',lastLab=null;
+let filt='all',searchText='',collectionSort='series',lastLab=null,collectionFocus=null,collectionFromPuzzle=false;
 const pages=['classic','collection','lab','games','achievements','settings'];
 function showPage(page,write=true){
  if(!pages.includes(page))page='classic';
+ if(write&&collectionFocus!==null){collectionFocus=null;collectionFromPuzzle=false;render()}
  for(const p of pages)$('page-'+p).hidden=p!==page;
  document.querySelectorAll('.page-nav button').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  const route=page==='lab'&&lastLab!==null?'lab/'+lastLab:page;
  if(write&&location.hash!=='#'+route)location.hash=route;
 }
+function showCollectionBadge(id,write=true,fromPuzzle=false){
+ if(collectionFocus!==id)collectionFromPuzzle=false;
+ collectionFocus=id;collectionFromPuzzle=collectionFromPuzzle||fromPuzzle;
+ showPage('collection',false);render();
+ if(write&&location.hash!=='#collection/'+id)location.hash='collection/'+id;
+ if(write)$('page-collection').scrollIntoView?.({block:'start'});
+}
 function routePage(){
  const hash=location.hash.replace(/^#/,'');
+ const focus=hash.match(/^collection\/([a-z0-9_-]+)$/);
+ if(focus){showCollectionBadge(focus[1],false);return}
+ if(collectionFocus!==null){collectionFocus=null;collectionFromPuzzle=false;render()}
  const match=hash.match(/^lab\/(\d{1,6})$/);
  if(match){showPage('lab',false);const n=Number(match[1]);if(lastLab!==n||$('testNumber').value!==String(n)){$('testNumber').value=String(n);analyzeNumber(false)}}
  else showPage(hash.startsWith('lab/')?'lab':hash,false);
@@ -1899,6 +1909,9 @@ window.addEventListener('hashchange',routePage);
 $('badgeSearch').oninput=e=>{searchText=e.target.value.trim().toLowerCase();render()};
 $('clearSearch').onclick=()=>{$('badgeSearch').value='';searchText='';render();$('badgeSearch').focus()};
 $('collectionSort').onchange=()=>{collectionSort=$('collectionSort').value;render()};
+$('closeBadgeFocus').onclick=()=>showPage('collection');
+$('returnPuzzleFocus').onclick=()=>showPage('games');
+$('puzzleBadgeLink').onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();if(puzzle&&!puzzle.max)showCollectionBadge(puzzle.b.id,true,true)};
 $('oddsFormat').onchange=()=>{
  oddsFormat=$('oddsFormat').value==='percent'?'percent':'ratio';
  try{localStorage.setItem(oddsKey,oddsFormat)}catch(e){}
@@ -1915,13 +1928,22 @@ function render(){
  renderRollStats();
  const found=pending?.shown.found||st.found;
  const got=collected(found);
+ const focused=collectionFocus!==null;
+ $('collectionFilters').hidden=focused;$('badgeSearch').hidden=focused;$('collectionSortLabel').hidden=focused;
+ $('closeBadgeFocus').hidden=!focused;$('returnPuzzleFocus').hidden=!focused||!collectionFromPuzzle;
+ const card=b=>row(b,found[b.id]?` <small>×${found[b.id]}</small>`:'',found[b.id]?'':'lock',null,'',null,true);
+ if(!pending)renderRecords();
+ if(focused){
+  const b=BADGES.find(b=>b.id===collectionFocus&&(!secretIds.has(b.id)||found[b.id]));
+  $('collectionCount').textContent='Badge reference';$('clearSearch').hidden=true;
+  $('coll').innerHTML=b?card(b):'<p class="sub">Badge unavailable.</p>';
+  return
+ }
  const matches=b=>(filt==='all'||!!found[b.id]===(filt==='got'))&&(!searchText||[b.name,b.desc,b.fam,b.id].some(t=>t.toLowerCase().includes(searchText)));
  const matching=ordinary.filter(matches);
  const secrets=BADGES.filter(b=>secretIds.has(b.id)&&found[b.id]&&matches(b));
  $('collectionCount').textContent=got+' / '+ordinary.length+' discovered'+(searchText||filt!=='all'?' · '+(matching.length+secrets.length)+' matches':'');
  $('clearSearch').hidden=!$('badgeSearch').value;
- if(!pending)renderRecords();
- const card=b=>row(b,found[b.id]?` <small>×${found[b.id]}</small>`:'',found[b.id]?'':'lock',null,'',null,true);
  const order=(a,b)=>ep[a.id]-ep[b.id]||a.name.localeCompare(b.name);
  const shelf=secrets.length?'<h3 class="secret-title">✦ Transcendent discoveries</h3>'+secrets.map(card).join(''):'';
  let content='';
@@ -2144,7 +2166,7 @@ function newPuzzle(){
   if(!p){const b=BADGES.find(b=>b.id==='pal');p={b,str:'123321',pos:4,answers:[2],tries:0,done:false}}
   lastPuzzleTarget=p.b.id;
  }
- puzzle=p;$('puzzleOptions').hidden=true;$('puzzleOptions').replaceChildren();$('puzzleTarget').textContent=p.max?'Find the digit that maximizes total EP':p.b.name+' — '+p.b.desc;$('puzzleDigits').textContent=p.str.slice(0,p.pos)+'?'+p.str.slice(p.pos+1);$('puzzleFeedback').textContent='';$('puzzleKeys').innerHTML=Array.from({length:10},(_,d)=>'<button class="mini" data-digit="'+d+'"'+(p.pos===0&&d===0?' disabled':'')+'>'+d+'</button>').join('');puzzleStats()
+ puzzle=p;$('puzzleBadgeReference').hidden=!!p.max;$('puzzleBadgeLink').href=p.max?'#collection':'#collection/'+p.b.id;$('puzzleOptions').hidden=true;$('puzzleOptions').replaceChildren();$('puzzleTarget').textContent=p.max?'Find the digit that maximizes total EP':p.b.name+' — '+p.b.desc;$('puzzleDigits').textContent=p.str.slice(0,p.pos)+'?'+p.str.slice(p.pos+1);$('puzzleFeedback').textContent='';$('puzzleKeys').innerHTML=Array.from({length:10},(_,d)=>'<button class="mini" data-digit="'+d+'"'+(p.pos===0&&d===0?' disabled':'')+'>'+d+'</button>').join('');puzzleStats()
 }
 $('puzzleKeys').onclick=e=>{const key=e.target.closest('[data-digit]');if(!key||!puzzle||puzzle.done||key.disabled)return;const d=Number(key.dataset.digit);puzzle.tries++;if(puzzle.max){puzzle.done=true;const v=puzzle.values.find(v=>v.d===d);$('puzzleDigits').textContent=String(v.n);$('puzzleFeedback').textContent='Your EP: '+fmt(v.ep)+' · Best: '+fmt(puzzle.best)+' · Best digits: '+puzzle.answers.join(', ');showMaxOptions(d);return}if(!puzzle.answers.includes(d)){$('puzzleFeedback').textContent='Not quite. Try another digit.';return}puzzle.done=true;activity.solved++;activity.attempted++;if(puzzle.tries===1)activity.perfect++;$('puzzleDigits').textContent=puzzle.str.slice(0,puzzle.pos)+d+puzzle.str.slice(puzzle.pos+1);$('puzzleFeedback').textContent='Correct! Valid digits: '+puzzle.answers.join(', ');puzzleStats();checkAchievements()};
 $('puzzleMode').onchange=newPuzzle;

@@ -346,3 +346,7 @@ Author approved applying the prior decision. Added only the co-earned conditiona
 ### v59 digit-length coverage — implemented
 
 All 28 Recommend, Consider and Secondary size consequence candidates were approved. 20 new strict Six Digits edges plus eight verified existing indirect paths; no other length candidates adopted. Exactly 291,195 rolls lose 111 EP each. Counts/cap unchanged; all earned discoveries remain independent. See [complete audit and implementation](docs/digit-length-coverage.md) and [calibration report](docs/rank-release-v59-45d53d1b37e9.json).
+
+### v59 color consistency repair — implemented
+
+Both Strobogrammatic variants now reuse the decimal mirror-row palette for both glyph copies. Juggler and Perpetual Motion use one color per throw position across chips/timeline/animation. Direction graphs use each digit's incoming direction (first digit inherits first outgoing move; singleton uses primary) across chips, edges and vertices. RGB-based badges use RGB channel colors on actual decimal digits and padded pairs. Alternate-fang factor evidence uses stable digit-value accents across the distinct witnesses. No change to scoring, badge counts, save or example identities. Automated evidence tests cover every qualifying strobogrammatic render, all 519 example renderings and focused cross-representation mapping. Exact score caches rebound without a scoring-version change. Real-browser color/contrast verification remains separate.

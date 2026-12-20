@@ -1736,7 +1736,7 @@ function evidenceHTML(b,x,overrideGroups=null){
  const rows=[],tier=rarity(chance(b.id));
  const rankRow=(t,g)=>{const p=[...new Set(g.flat())].sort((a,b)=>a-b);return {g:p.map(i=>[i]),indices:p.map((_,i)=>i),...rankEvidenceGradient(tier,p.map(i=>parseInt(t[i],36)))}};
  const orderedTermIds=['con2two','con2near','crescendo','metronome','ladder','ladderdown','fibchain'];
- const termGradient=groups.length>1&&(orderedTermIds.includes(b.id)||/^con[34](?:c|scr)?$/.test(b.id))?rankEvidenceGradient(tier,['ladder','ladderdown','fibchain','crescendo','metronome'].includes(b.id)?groups.map((_,i)=>i):groups.map(g=>Number(g.map(i=>x.s[i]).join('')))):null;
+ const termGradient=groups.length>1&&(orderedTermIds.includes(b.id)||/^con[234](?:c|scr)?$/.test(b.id))?rankEvidenceGradient(tier,['ladder','ladderdown','fibchain','crescendo','metronome'].includes(b.id)?groups.map((_,i)=>i):groups.map(g=>Number(g.map(i=>x.s[i]).join('')))):null;
  const isMotion=['mountain','valley','mesa','canyon','hills','dunes','roller','cascade','waterfall','asc','dec','steps','slopes'].includes(b.id);
  const motionAccents=isMotion?x.d.map((_,i,d)=>{if(d.length===1)return 0;const j=Math.max(1,i),v=d[j]-d[j-1];return v>0?0:v<0?1:2}):null;
  const monotoneMotion=['cascade','waterfall','asc','dec','steps','slopes'].includes(b.id);

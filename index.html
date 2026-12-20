@@ -33,7 +33,8 @@ h2{font-size:18px;margin:26px 0 8px;display:flex;justify-content:space-between;a
 .foot{margin-top:24px;color:var(--mut);font-size:13px}
 a{color:var(--acc)}
 #pre{display:none;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;font:12px ui-monospace,monospace;word-break:break-all;max-height:140px;overflow:auto}
-.b{flex-wrap:wrap}.evidence{flex:0 0 100%;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}.evline{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:3px 0}.evdigit{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:30px;padding:0 3px;border:1px solid transparent;border-radius:5px;background:color-mix(in srgb,var(--mut) 12%,transparent);color:var(--mut);font:700 15px monospace}.evdigit.active{border-color:var(--ev-border,var(--ev));background:color-mix(in srgb,var(--ev) var(--ev-strength,23%),var(--card));color:inherit}.evlabel{font-size:11px;color:var(--mut);margin-right:4px}.badge-meta{flex:0 0 100%;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--mut);border-top:1px solid var(--line);padding-top:6px;margin-top:2px;line-height:1.45;overflow-wrap:anywhere}.badge-meta .evcredits{flex:1 1 12em;min-width:0}.badge-oeis{margin-left:auto;color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:2px}.evdetail{font-size:12px;color:var(--ink);overflow-wrap:anywhere;margin:5px 0;font-family:monospace}.evterm{font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--term) 16%,transparent);border-bottom:2px solid var(--term);border-radius:3px;padding:0 2px;white-space:nowrap}.evswatch{display:inline-block;width:32px;height:32px;border:1px solid var(--mut);border-radius:5px;box-shadow:0 0 0 2px var(--card)}
+.evidence{color-scheme:light}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .evidence{color-scheme:dark}}:root[data-theme="dark"] .evidence{color-scheme:dark}
+.b{flex-wrap:wrap}.evidence{flex:0 0 100%;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}.evline{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:3px 0}.evdigit{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:30px;padding:0 3px;border:1px solid transparent;border-radius:5px;background:color-mix(in srgb,var(--mut) 12%,transparent);color:var(--mut);font:700 15px monospace}.evdigit.active{border-color:var(--ev-border,var(--ev));background:var(--ev-fill,color-mix(in srgb,var(--ev) var(--ev-strength,23%),var(--card)));color:inherit}.evlabel{font-size:11px;color:var(--mut);margin-right:4px}.badge-meta{flex:0 0 100%;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--mut);border-top:1px solid var(--line);padding-top:6px;margin-top:2px;line-height:1.45;overflow-wrap:anywhere}.badge-meta .evcredits{flex:1 1 12em;min-width:0}.badge-oeis{margin-left:auto;color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:2px}.evdetail{font-size:12px;color:var(--ink);overflow-wrap:anywhere;margin:5px 0;font-family:monospace}.evterm{font-weight:700;color:var(--ink);background:var(--term-fill,color-mix(in srgb,var(--term) 16%,transparent));border-bottom:2px solid var(--term);border-radius:3px;padding:0 2px;white-space:nowrap}.evswatch{display:inline-block;width:32px;height:32px;border:1px solid var(--mut);border-radius:5px;box-shadow:0 0 0 2px var(--card)}
 .lightness-evidence{margin:8px 4px 4px;max-width:360px;font-size:12px}
 .lightness-caption{margin-bottom:10px}
 .lightness-track{position:relative;height:16px;border-radius:4px;background:#888;border:1px solid #888}
@@ -1599,7 +1600,55 @@ function badgeDetail(b,x){
 }
 
 const mirrorHueShift=[55,65,-85,-65,-45,-55];
-function evidenceHue(base,tier,strength){return 'oklch(from '+base+' l '+(tier===0?'calc(c + '+(.08*strength)+')':'c')+' calc(h + '+(mirrorHueShift[tier]*strength)+'))'}
+// Ordered evidence: equalize the RMS OKLab distance of the final border and
+// the card-mixed fill along a gamut-safe hue/lightness/chroma/tint path.
+// Explicit theme colors make the result independent of browser gamut mapping.
+const gradientBases=[['#8a877d','#2f9e44','#1c7ed6','#9c36b5','#e8590c','#e03131'],['#9a98a0','#51cf66','#4dabf7','#da77f2','#ff922b','#ff6b6b']];
+const gradientCards=['#ffffff','#202228'],gradientCache=new Map(),gradientPaths=new Map();
+const gradientRGB=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+const gradientHex=rgb=>'#'+rgb.map(v=>Math.round(255*Math.min(1,Math.max(0,v))).toString(16).padStart(2,'0')).join('');
+function gradientLab(rgb){
+ const [r,g,b]=rgb.map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+ const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);
+ return [.2104542553*l+.793617785*m-.0040720468*s,1.9779984951*l-2.428592205*m+.4505937099*s,.0259040371*l+.7827717662*m-.808675766*s];
+}
+function gradientLinear(L,C,h){
+ const a=C*Math.cos(h),b=C*Math.sin(h),l=(L+.3963377774*a+.2158037573*b)**3,m=(L-.1055613458*a-.0638541728*b)**3,s=(L-.0894841775*a-1.291485548*b)**3;
+ return [4.0767416621*l-3.3077115913*m+.2309699292*s,-1.2684380046*l+2.6097574011*m-.3413193965*s,-.0041960863*l-.7034186147*m+1.707614701*s];
+}
+function gradientSample(tier,theme,t){
+ const [L,a,b]=gradientLab(gradientRGB(gradientBases[theme][tier])),l=L+(theme?1:-1)*.06*t,h=Math.atan2(b,a)+mirrorHueShift[tier]*Math.PI/180*t,c=Math.hypot(a,b);
+ let lo=0,hi=.5;
+ for(let i=0;i<24;i++){const mid=(lo+hi)/2,v=gradientLinear(l,mid,h);if(v.every(x=>x>=0&&x<=1))lo=mid;else hi=mid}
+ const requested=tier===0?c+.08*t:c*(1+.15*t),chroma=Math.min(requested,lo*(1-.02*t));
+ const border=t===0?gradientRGB(gradientBases[theme][tier]):gradientLinear(l,chroma,h).map(v=>Math.min(1,Math.max(0,v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055)));
+ const tint=.23+.1*t,fill=gradientRGB(gradientCards[theme]).map((v,i)=>border[i]*tint+v*(1-tint));
+ return {border:gradientHex(border),fill:gradientHex(fill),feature:[...gradientLab(border),...gradientLab(fill)]};
+}
+function gradientDistance(a,b){return Math.sqrt(a.reduce((s,v,i)=>s+(v-b[i])**2,0)/2)}
+function gradientStops(tier,theme,count){
+ if(count===1)return [gradientSample(tier,theme,0)];
+ const key=tier+':'+theme,steps=256;
+ if(!gradientPaths.has(key))gradientPaths.set(key,Array.from({length:steps+1},(_,i)=>gradientSample(tier,theme,i/steps).feature));
+ const path=gradientPaths.get(key),at=t=>{const i=Math.min(steps-1,Math.floor(t*steps)),f=t*steps-i;return path[i].map((v,j)=>v+(path[i+1][j]-v)*f)};
+ // Solve equal chord lengths, not merely equal hue or equal path parameter.
+ const next=(t,d)=>{const a=at(t);if(gradientDistance(a,path[steps])<d)return null;let lo=t,hi=1;for(let i=0;i<20;i++){const m=(lo+hi)/2;if(gradientDistance(a,at(m))<d)lo=m;else hi=m}return (lo+hi)/2};
+ let lo=0,hi=gradientDistance(path[0],path[steps]);for(let i=0;i<22;i++){const d=(lo+hi)/2;let t=0;for(let k=1;k<count&&t!==null;k++)t=next(t,d);if(t===null)hi=d;else lo=d}
+ const ts=[0];for(let k=1;k<count-1;k++)ts.push(next(ts[k-1],lo)??k/(count-1));ts.push(1);
+ return ts.map(t=>gradientSample(tier,theme,t));
+}
+function evidenceGradient(tier,count){
+ const key=tier+':'+count;
+ if(!gradientCache.has(key)){
+  const light=gradientStops(tier,0,count),dark=gradientStops(tier,1,count),both=(a,b)=>'light-dark('+a+','+b+')';
+  gradientCache.set(key,{palette:light.map((v,i)=>both(v.border,dark[i].border)),fills:light.map((v,i)=>both(v.fill,dark[i].fill))});
+ }
+ return gradientCache.get(key);
+}
+function rankEvidenceGradient(tier,values){
+ const ordered=[...new Set(values)].sort((a,b)=>a-b),g=evidenceGradient(tier,Math.max(1,ordered.length));
+ return {palette:values.map(v=>g.palette[ordered.indexOf(v)]),fills:values.map(v=>g.fills[ordered.indexOf(v)])};
+}
 function evidencePalette(b){const tier=rarity(chance(b.id)),orders=[[3,2,4,1,5],[3,2,4,5,0],[4,1,5,3,0],[1,4,2,5,0],[2,3,1,5,0],[2,1,3,4,0]];return ['var(--col)',...orders[tier].map(i=>'var(--c'+i+')'),'var(--mut)']}
 function jugglerTimeline(x,colors){
  const d=x.d,L=d.length,max=Math.max(...d),last=Math.max(L-1,...d.map((v,i)=>i+v)),step=32,w=44+step*last,y=100,px=i=>22+step*i;
@@ -1684,19 +1733,25 @@ function evidenceHTML(b,x,overrideGroups=null){
  const groups=overrideGroups||badgeEvidence(b,x), colors=evidencePalette(b);
  // Repeated literal substring witnesses share an accent; distinct arithmetic operands do not.
  const decimalColors=['valley','canyon'].includes(b.id)?groups.map((_,i)=>1-i):b.fn.evidence&&!['equation','con2near'].includes(b.id)&&!/^con[34]scr$/.test(b.id)?groups.map(()=>0):['almostpal','almostecho'].includes(b.id)?[6,1]:groups.map((_,i)=>i%6);
- const rows=[];
+ const rows=[],tier=rarity(chance(b.id));
+ const rankRow=(t,g)=>{const p=[...new Set(g.flat())].sort((a,b)=>a-b);return {g:p.map(i=>[i]),indices:p.map((_,i)=>i),...rankEvidenceGradient(tier,p.map(i=>parseInt(t[i],36)))}};
+ const orderedTermIds=['con2two','con2near','crescendo','metronome','ladder','ladderdown','fibchain'];
+ const termGradient=groups.length>1&&(orderedTermIds.includes(b.id)||/^con[34](?:c|scr)?$/.test(b.id))?rankEvidenceGradient(tier,['ladder','ladderdown','fibchain','crescendo','metronome'].includes(b.id)?groups.map((_,i)=>i):groups.map(g=>Number(g.map(i=>x.s[i]).join('')))):null;
  const isMotion=['mountain','valley','mesa','canyon','hills','dunes','roller','cascade','waterfall','asc','dec','steps','slopes'].includes(b.id);
  const motionAccents=isMotion?x.d.map((_,i,d)=>{if(d.length===1)return 0;const j=Math.max(1,i),v=d[j]-d[j-1];return v>0?0:v<0?1:2}):null;
+ const monotoneMotion=['cascade','waterfall','asc','dec','steps','slopes'].includes(b.id);
+ const motionGradient=monotoneMotion?rankRow(x.s,[[...x.s].map((_,i)=>i)]):null;
+ const motionColor=i=>motionGradient?motionGradient.palette[i]:colors[motionAccents[i]];
  const mirrorIds=['pal','strobo','strobo7seg','pocket','mirrorbook','palprime'];
- const mirrorStyle=(t,g,split=false)=>{const p=[...new Set(g.flat())].sort((a,b)=>a-b),m=p.length;return p.map((v,j)=>{const depth=Math.min(j,m-1-j),strength=t.length>6?depth/Math.max(1,Math.floor((m-1)/2)):depth/2,base=split&&j>=m/2?colors[1]:colors[0],tier=rarity(chance(b.id));if(split)return 'color-mix(in oklch,'+base+' '+(100-45*strength)+'%,'+(j>=m/2?colors[0]:colors[1])+')';return evidenceHue(base,tier,strength)})};
- const mirrorRow=(t,g,split=false)=>{const p=[...new Set(g.flat())].sort((a,b)=>a-b);return {g:p.map(i=>[i]),indices:p.map((_,i)=>i),palette:mirrorStyle(t,g,split)}};
- const mainMirror=mirrorIds.includes(b.id)&&groups.length?mirrorRow(x.s,groups,b.id==='mirrorbook'):null;
+ const mirrorRow=(t,g)=>{const p=[...new Set(g.flat())].sort((a,b)=>a-b),m=p.length,depth=p.map((_,j)=>Math.min(j,m-1-j));return {g:p.map(i=>[i]),indices:p.map((_,i)=>i),...rankEvidenceGradient(tier,depth)}};
+ const mainMirror=mirrorIds.includes(b.id)&&groups.length?mirrorRow(x.s,groups):null;
+ const positionalGradient=b.id==='disarium'||/^polydiv[456]$/.test(b.id)?evidenceGradient(tier,b.id==='disarium'?x.L:+b.id.slice(-1)):null;
  const halfGroups=t=>[ [...t].flatMap((_,i)=>i<Math.ceil(t.length/2)?[i]:[]),[...t].flatMap((_,i)=>i>=Math.ceil(t.length/2)?[i]:[]) ];
- const chips=(s,gs,indices,palette=colors,blendMirror=false)=>[...s].map((v,i)=>{const k=gs.findIndex(g=>g.includes(i));if(/\s/.test(v)&&k<0)return ' ';const mirror=blendMirror&&gs.length===2&&gs[0].length===gs[1].length+1&&gs[0].every((v,j)=>v===j)&&gs[1].every((v,j)=>v===gs[0].length+j)&&indices[0]===0&&indices[1]===1,mid=mirror&&i===Math.floor(s.length/2),shade=indices[k]===6&&palette===colors?('color-mix(in srgb,var(--mut),var(--col) '+Math.round(8+12*(1-Math.abs(2*i/(s.length-1||1)-1)))+'%)'):mid?'color-mix(in srgb,'+palette[0]+','+palette[1]+')':palette[indices[k]??0];return '<span class="evdigit'+(k>=0?' active':'')+'"'+(k>=0?' style="--ev:'+shade+';--ev-strength:'+(indices[k]===6&&palette===colors?'5%;--ev-border:color-mix(in srgb,var(--mut) 25%,var(--card))':'23%')+'"':'')+'>'+esc(/\s/.test(v)?'␠':v)+'</span>'}).join('');
+ const chips=(s,gs,indices,palette=colors,blendMirror=false,fills=null)=>[...s].map((v,i)=>{const k=gs.findIndex(g=>g.includes(i));if(/\s/.test(v)&&k<0)return ' ';const mirror=blendMirror&&gs.length===2&&gs[0].length===gs[1].length+1&&gs[0].every((v,j)=>v===j)&&gs[1].every((v,j)=>v===gs[0].length+j)&&indices[0]===0&&indices[1]===1,mid=mirror&&i===Math.floor(s.length/2),shade=indices[k]===6&&palette===colors?('color-mix(in srgb,var(--mut),var(--col) '+Math.round(8+12*(1-Math.abs(2*i/(s.length-1||1)-1)))+'%)'):mid?'color-mix(in srgb,'+palette[0]+','+palette[1]+')':palette[indices[k]??0];return '<span class="evdigit'+(k>=0?' active':'')+'"'+(k>=0?' style="--ev:'+shade+';--ev-strength:'+(indices[k]===6&&palette===colors?'5%;--ev-border:color-mix(in srgb,var(--mut) 25%,var(--card))':'23%')+(fills?.[indices[k]??0]?';--ev-fill:'+fills[indices[k]??0]:'')+'"':'')+'>'+esc(/\s/.test(v)?'␠':v)+'</span>'}).join('');
  const addRow=(label,t,g,m=false,blendMirror=false)=>rows.push({label,t,g,indices:g.map((_,i)=>m?i%6:0),blendMirror});
- const renderRow=({label,t,g,indices,palette,blendMirror=false})=>'<div class="evline evdigits"'+(t.length>8?' tabindex="0" aria-label="'+esc(label||'Digit evidence')+' (scroll horizontally if needed)"':'')+'>'+(label?'<span class="evlabel"'+(b.id==='kaprekarfixed'?' style="display:inline-block;width:12px;text-align:center"':'')+'>'+esc(label)+'</span>':'')+chips(t,g,indices,palette,blendMirror)+'</div>';
+ const renderRow=({label,t,g,indices,palette,blendMirror=false,fills=null})=>'<div class="evline evdigits"'+(t.length>8?' tabindex="0" aria-label="'+esc(label||'Digit evidence')+' (scroll horizontally if needed)"':'')+'>'+(label?'<span class="evlabel"'+(b.id==='kaprekarfixed'?' style="display:inline-block;width:12px;text-align:center"':'')+'>'+esc(label)+'</span>':'')+chips(t,g,indices,palette,blendMirror,fills)+'</div>';
  let extra='';
- const term=(t,i)=>'<span class="evterm" style="--term:'+colors[i%6]+'">'+esc(String(t))+'</span>';
+ const term=(t,i)=>'<span class="evterm" style="--term:'+(termGradient?.palette[i]||colors[i%6])+(termGradient?';--term-fill:'+termGradient.fills[i]:'')+'">'+esc(String(t))+'</span>';
  const termLine=t=>'<div class="evdetail">'+t+'</div>';
  const splitTerms=()=>groups.map(g=>g.map(i=>x.s[i]).join(''));
  if(b.id==='equation'||b.id==='powerequation'){
@@ -1724,8 +1779,8 @@ function evidenceHTML(b,x,overrideGroups=null){
 
  const arithmeticIds=['narc','factorion','disarium','munchausen'];
  const rgbPalette=['#e5484d','#2eae61','#3689e6'];
- if(arithmeticIds.includes(b.id)){const terms=x.d.map((v,i)=>b.id==='narc'?v+'^'+x.L:b.id==='factorion'?v+'!':b.id==='disarium'?v+'^'+(i+1):v?v+'^'+v:'0');extra+='<div class="evdetail">'+terms.map((t,i)=>'<strong style="color:'+colors[i]+'">'+t+'</strong>').join(' + ')+' = '+x.n+'</div>'}
- if(isMotion){const d=x.d,lo=Math.min(...d),hi=Math.max(...d),w=36*(d.length-1)+32,h=18+9*(hi-lo),px=i=>16+36*i,py=v=>h-9*(v-lo);extra+='<svg role="img" aria-label="Digit height graph" viewBox="0 0 '+w+' '+(h+10)+'" width="'+w+'" style="max-width:100%">'+d.slice(1).map((v,i)=>'<line x1="'+px(i)+'" y1="'+py(d[i])+'" x2="'+px(i+1)+'" y2="'+py(v)+'" stroke="'+colors[motionAccents[i+1]]+'" stroke-width="2"/>').join('')+d.map((v,i)=>'<circle cx="'+px(i)+'" cy="'+py(v)+'" r="3" fill="var(--card)" stroke="'+colors[motionAccents[i]]+'" stroke-width="2"/><text x="'+px(i)+'" y="'+(py(v)-6)+'" text-anchor="middle" font-size="11" fill="var(--ink)">'+v+'</text>').join('')+'</svg>'}
+ if(arithmeticIds.includes(b.id)){const terms=x.d.map((v,i)=>b.id==='narc'?v+'^'+x.L:b.id==='factorion'?v+'!':b.id==='disarium'?v+'^'+(i+1):v?v+'^'+v:'0');extra+='<div class="evdetail">'+terms.map((t,i)=>'<strong style="color:'+(positionalGradient?.palette[i]||colors[i])+'">'+t+'</strong>').join(' + ')+' = '+x.n+'</div>'}
+ if(isMotion){const d=x.d,lo=Math.min(...d),hi=Math.max(...d),w=36*(d.length-1)+32,h=18+9*(hi-lo),px=i=>16+36*i,py=v=>h-9*(v-lo);extra+='<svg role="img" aria-label="Digit height graph" viewBox="0 0 '+w+' '+(h+10)+'" width="'+w+'" style="max-width:100%">'+d.slice(1).map((v,i)=>'<line x1="'+px(i)+'" y1="'+py(d[i])+'" x2="'+px(i+1)+'" y2="'+py(v)+'" stroke="'+motionColor(i+1)+'" stroke-width="2"/>').join('')+d.map((v,i)=>'<circle cx="'+px(i)+'" cy="'+py(v)+'" r="3" fill="var(--card)" stroke="'+motionColor(i)+'" stroke-width="2"/><text x="'+px(i)+'" y="'+(py(v)-6)+'" text-anchor="middle" font-size="11" fill="var(--ink)">'+v+'</text>').join('')+'</svg>'}
  const shapes={starnumber:[0,k=>6*k*(k-1)+1],tri:[3,k=>k*(k+1)/2],penta:[5,k=>k*(3*k-1)/2],hexa:[6,k=>k*(2*k-1)],tetra:[0,k=>k*(k+1)*(k+2)/6]};
  if(shapes[b.id]||figurateNew.has(b.id)){
   const spec=shapes[b.id],sides=spec?spec[0]:0;let k=figurateNew.has(b.id)?figurateNew.get(b.id).get(x.n):b.id==='starnumber'?1:0;if(spec)while(spec[1](k)<x.n)k++;
@@ -1746,7 +1801,7 @@ function evidenceHTML(b,x,overrideGroups=null){
  }}
  if(b.id==='sqtwice')extra+=twiceSquaredDiagram(x.n,colors);
  if(['sumpairs','complement'].includes(b.id)){const pairs=Array.from({length:Math.ceil(x.L/2)},(_,i)=>term(x.d[i]+' + '+x.d[x.L-1-i],i));extra+=termLine(pairs.join(' = ')+' = '+(x.d[0]+x.d[x.L-1]))}
- if(/^polydiv[456]$/.test(b.id)){for(let j=1;j<=+b.id.slice(-1);j++)extra+='<div class="evdetail">'+[...x.s.slice(0,j)].map((v,i)=>'<span style="color:'+colors[i]+';font-weight:600">'+v+'</span>').join('')+' / <strong style="color:'+colors[j-1]+'">'+j+'</strong> = '+(+x.s.slice(0,j)/j)+'</div>'}
+ if(/^polydiv[456]$/.test(b.id)){for(let j=1;j<=+b.id.slice(-1);j++)extra+='<div class="evdetail">'+[...x.s.slice(0,j)].map((v,i)=>'<span style="color:'+positionalGradient.palette[i]+';font-weight:600">'+v+'</span>').join('')+' / <strong style="color:'+positionalGradient.palette[j-1]+'">'+j+'</strong> = '+(+x.s.slice(0,j)/j)+'</div>'}
  if(b.id==='pyth'||b.id==='primitivepyth'){const w=rightTriangleWitness(x.n,b.id==='primitivepyth');if(w){const a=Math.min(...w),c=Math.max(...w),scale=130/c,h=a*scale,k=c*scale,base=h+15;extra+='<svg role="img" aria-label="Right triangle with legs '+a+', '+c+' and hypotenuse '+x.n+'" viewBox="0 0 220 '+(h+40)+'" width="220"><path d="M45 '+base+' h'+k+' L45 '+(base-h)+' Z" fill="color-mix(in srgb,var(--col) 15%,transparent)" stroke="var(--col)" stroke-width="2"/><text x="'+(45+k/2)+'" y="'+(base+18)+'" text-anchor="middle" fill="currentColor" font-size="11">'+c+'</text><text x="40" y="'+(base-h/2)+'" text-anchor="end" fill="currentColor" font-size="11">'+a+'</text><text x="'+(52+k/2)+'" y="'+(base-8-h/2)+'" fill="currentColor" font-size="11">'+x.n+'</text></svg>'}}
  if(b.id==='smith'){let m=x.n,f=[];while(m>1){f.push(spf[m]);m/=spf[m]}const distinct=[...new Set(f)],paint=(v,t)=>'<span style="color:'+colors[distinct.indexOf(v)%6]+';font-weight:600">'+t+'</span>';extra+='<div class="evdetail">'+x.n+' = '+f.map(v=>paint(v,v)).join(' × ')+'</div><div class="evdetail">'+f.map(v=>paint(v,String(v).split('').join('+'))).map((t,i)=>f[i]>=10?'('+t+')':t).join(' + ')+' = '+x.sum+'</div>'}
  if(b.id==='reptend'){const p=x.n;let rem=1,block='';for(let i=0;i<p-1;i++){rem*=10;block+=Math.floor(rem/p);rem%=p}extra+='<div class="evdetail">1/'+p+' = 0.<span style="text-decoration:overline;color:var(--col)">'+block.slice(0,60)+'</span>'+(block.length>60?'…':'')+' · period '+block.length+'</div>'+(block.length>60?'<details><summary>Show full repeating block</summary><div class="evdetail" style="word-break:break-all">1/'+p+' = 0.<span style="text-decoration:overline;color:var(--col)">'+block+'</span></div></details>':'')}
@@ -1763,7 +1818,7 @@ function evidenceHTML(b,x,overrideGroups=null){
  if(b.id==='kaprekarnumber'){const [a,c]=kaprekarSquare(x),t=String(x.n*x.n),cut=t.length-x.L,part=(v,i)=>'<span style="color:'+colors[i]+';font-weight:600">'+esc(String(v))+'</span>';extra+='<div class="evdetail">'+x.n+'² = '+part(t.slice(0,cut)||'0',0)+part(t.slice(cut),1)+'; '+part(a,0)+' + '+part(c,1)+' = '+x.n+'</div>'}
  if(b.id==='hcn'||b.id==='super'){const h=b.id==='hcn',n=x.n,prev=[...(h?HCN:SUPER)].filter(v=>v<n).pop(),value=v=>h?dc[v]:sig[v]/v,label=v=>h?dc[v]+' divisors':sig[v]+'/'+v+' ≈ '+value(v).toFixed(6),bar=(v,i)=>'<div class="evdetail">'+(i?'Current: ':'Previous record: ')+v+' · '+label(v)+'<div style="height:8px;border-radius:4px;background:'+colors[i?0:6]+';width:'+100*value(v)/value(n)+'%"></div></div>';extra+=(prev?bar(prev,0):'<div class="evdetail">First positive integer; no previous record.</div>')+bar(n,1)}
  const reverseIds=['mirrorsquare','mirrorcube','mirrorpower','revdiv','reverseengineer','emirp'];
- if(reverseIds.includes(b.id)){const t=[...x.s].reverse().join(''),g=[...t].map((_,i)=>[i]);addRow('Reversed',t,g,true);rows[rows.length-1].palette=mirrorStyle(x.s,g).reverse();rows[rows.length-1].indices=g.map((_,i)=>i)}
+ if(reverseIds.includes(b.id)){const t=[...x.s].reverse().join(''),g=[...t].map((_,i)=>[i]);rows.push({label:'Reversed',t,...mirrorRow(t,g)})}
  let alternateFangMain=null;
  if(b.id==='secondbite'){const digits=[...new Set(x.s)].sort();alternateFangMain=digitGroup(x.s,digits);for(const [a,f] of [VAMPIRE_WITNESS.get(x.n),otherFangs.get(x.n)]){const t=a+' × '+f;addRow('=',t,digitGroup(t,digits),true)}}
  if(b.id==='returnaddress')addRow('× '+x.n%10+' =',String(x.n*(x.n%10)),[[0]]);
@@ -1788,7 +1843,7 @@ function evidenceHTML(b,x,overrideGroups=null){
   const rgb=badgeRGB(x.n),l=(Math.min(...rgb)+Math.max(...rgb))/5.1,dark=b.id==='darkmode',cut=dark?16:88,h=badgeHexColor(x.n),gradient='linear-gradient(to right,#000 0%,#'+h+' '+l+'%,#fff 100%)';
   extra+='<div class="lightness-evidence" role="img" aria-label="HSL lightness '+l.toFixed(2)+' percent; qualifying cutoff '+cut+' percent"><div class="lightness-caption">HSL lightness <strong>'+l.toFixed(2)+'%</strong> · cutoff '+(dark?'≤ ':'≥ ')+cut+'%</div><div class="lightness-track" style="background:'+gradient+'"><div class="lightness-zone" style="left:'+(dark?0:cut)+'%;width:'+(dark?cut:100-cut)+'%"></div><div class="lightness-cut" style="left:'+cut+'%"></div><div class="lightness-current" style="left:'+l+'%"></div></div><div class="lightness-labels"><span>0%</span><span>100%</span></div></div>';
  }
- if(/^basestep\d+$/.test(b.id)){const k=+b.id.slice(8),t=x.n.toString(k);addRow('Base '+k,t,[[...t].map((_,i)=>i)],false)}
+ if(/^basestep\d+$/.test(b.id)){const k=+b.id.slice(8),t=x.n.toString(k);rows.push({label:'Base '+k,t,...rankRow(t,[[...t].map((_,i)=>i)])})}
  if(b.id==='digitalfossil'){const t=String(x.n*x.n),g=[];for(let i=0;i+x.L<t.length;i++)if(t.startsWith(x.s,i))g.push(Array.from({length:x.L},(_,j)=>i+j));addRow('Square',t,g,false)}
  if(b.id==='binaryrainbow')extra+=rainbowBits(x.n.toString(2));
  if(['triomino','tetromino','pentomino','hexomino','heptomino','octomino'].includes(b.id)){const t=x.n.toString(2).padStart(20,'0');extra+='<div class="pent-evidence"><div class="evline evdigits" tabindex="0" aria-label="Binary bits (scroll horizontally if needed)">'+[...t].map((v,i)=>'<button type="button" class="evdigit'+(v==='1'?' active':'')+'" style="--ev:var(--col);min-width:15px;padding:0" data-pent="'+(19-i)+'" aria-label="Bit '+(19-i)+': '+v+'" aria-pressed="false">'+v+'</button>').join('')+'</div><svg role="img" aria-label="Connected polyomino grid, numbered bit positions" viewBox="0 0 144 144" width="144" height="144">'+polyCells.map(([a,b],i)=>'<g data-pent-cell="'+i+'"><rect x="'+(a*24+1)+'" y="'+(b*24+1)+'" width="22" height="22" rx="2" fill="'+((x.n>>i)&1?'var(--col)':'currentColor')+'" opacity="'+((x.n>>i)&1?1:.12)+'"/><text x="'+(a*24+12)+'" y="'+(b*24+16)+'" text-anchor="middle" font-size="9" fill="var(--ink)">'+i+'</text></g>').join('')+'</svg></div>'}
@@ -1797,8 +1852,8 @@ function evidenceHTML(b,x,overrideGroups=null){
  if(['fibchain','ladder','ladderdown'].includes(b.id)){
  const t=groups.map(g=>+g.map(i=>x.s[i]).join('')),ds=t.slice(1).map((v,i)=>v-t[i]),w=360,step=w/t.length,px=i=>step*(i+.5),signed=v=>(v>0?'+':'')+v;
  if(t.length>=4){let svg='<svg class="juggle-timeline" role="img" aria-label="'+(b.id==='fibchain'?'Each term is the sum of the previous two':'First and second differences')+'" viewBox="0 0 360 100">';
- t.forEach((v,i)=>{svg+='<text x="'+px(i)+'" y="16" text-anchor="middle" font-size="13" fill="'+colors[i%6]+'">'+v+'</text>'});
- if(b.id==='fibchain'){for(let i=2;i<t.length;i++){const y=28+(i%2)*30;svg+='<path d="M'+px(i-2)+' '+y+' v8 H'+px(i)+' v-8 M'+px(i-1)+' '+y+' v8" fill="none" stroke="'+colors[i%6]+'"/><text x="'+px(i-1)+'" y="'+(y+20)+'" text-anchor="middle" font-size="10" fill="currentColor">'+t[i-2]+'+'+t[i-1]+'='+t[i]+'</text>'}}
+ t.forEach((v,i)=>{svg+='<text x="'+px(i)+'" y="16" text-anchor="middle" font-size="13" fill="'+termGradient.palette[i]+'">'+v+'</text>'});
+ if(b.id==='fibchain'){for(let i=2;i<t.length;i++){const y=28+(i%2)*30;svg+='<path d="M'+px(i-2)+' '+y+' v8 H'+px(i)+' v-8 M'+px(i-1)+' '+y+' v8" fill="none" stroke="'+termGradient.palette[i]+'"/><text x="'+px(i-1)+'" y="'+(y+20)+'" text-anchor="middle" font-size="10" fill="currentColor">'+t[i-2]+'+'+t[i-1]+'='+t[i]+'</text>'}}
  else {ds.forEach((v,i)=>{const a=px(i),c=px(i+1),m=(a+c)/2;svg+='<path d="M'+a+' 23 L'+m+' 37 L'+c+' 23" fill="none" stroke="'+colors[0]+'"/><text x="'+m+'" y="51" text-anchor="middle" font-size="12" fill="currentColor">'+signed(v)+'</text>';if(i){const p=m-step,q=(p+m)/2;svg+='<path d="M'+p+' 58 L'+q+' 73 L'+m+' 58" fill="none" stroke="'+colors[1]+'"/><text x="'+q+'" y="89" text-anchor="middle" font-size="12" fill="currentColor">'+signed(v-ds[i-1])+'</text>'}})}
  extra+=svg+'</svg>'}}
 
@@ -1806,21 +1861,24 @@ function evidenceHTML(b,x,overrideGroups=null){
  let main={label:'',t:x.s,g:groups,indices:decimalColors};
  if(b.id==='returnaddress')Object.assign(main,{g:[[x.L-1]],indices:[0]});
  if(b.id==='refx142857')Object.assign(main,{g:x.d.map((_,i)=>[i]),indices:x.d.map((_,i)=>i)});
- // Progress through the palindrome hue range by numerical term, even across a carry.
- if(/^con[34](?:c|scr)?$/.test(b.id)&&groups.length>1){
-  const values=groups.map(g=>Number(g.map(i=>x.s[i]).join(''))),first=Math.min(...values);
-  main.palette=values.map(v=>evidenceHue(colors[0],rarity(chance(b.id)),(v-first)/(values.length-1)));
-  main.indices=groups.map((_,i)=>i);
+ // Related numeric terms share the same rank/sequence palette across representations.
+ if(termGradient)Object.assign(main,termGradient,{indices:groups.map((_,i)=>i)});
+ if(['scramble','miniscr','seq3','seq4','straight','seq6','royal','sflush','neighbors','neighborchain','evensp','evenabs','turtle','dstair'].includes(b.id)&&groups.length){
+  Object.assign(main,rankRow(x.s,groups));
+  if(['scramble','miniscr'].includes(b.id)){
+   const t=main.g.map(g=>x.s[g[0]]).sort().join('');rows.push({label:'Sorted',t,...rankRow(t,[[...t].map((_,i)=>i)])});
+  }
  }
  if(/^con[34]scr$/.test(b.id)){
   const parts=groups.map((g,i)=>({i,t:g.map(j=>x.s[j]).join('')})).sort((a,b)=>a.t-b.t);
   let pos=0;
-  rows.push({label:'Sorted',t:parts.map(p=>p.t).join(''),g:parts.map(p=>[...p.t].map(()=>pos++)),indices:parts.map(p=>p.i),palette:main.palette});
+  rows.push({label:'Sorted',t:parts.map(p=>p.t).join(''),g:parts.map(p=>[...p.t].map(()=>pos++)),indices:parts.map(p=>p.i),palette:main.palette,fills:main.fills});
  }
  if(arithmeticIds.includes(b.id)||['juggler','perpetualmotion'].includes(b.id))Object.assign(main,{g:[...x.s].map((_,i)=>[i]),indices:[...x.s].map((_,i)=>i)});
- if(isMotion)Object.assign(main,{g:x.d.map((_,i)=>[i]),indices:motionAccents});
+ if(isMotion)Object.assign(main,motionGradient||{g:x.d.map((_,i)=>[i]),indices:motionAccents});
  if(colorBadgeIds.includes(b.id))Object.assign(main,{g:x.d.map((_,i)=>[i]),indices:x.d.map((_,i)=>Math.floor((i+6-x.L)/2)),palette:rgbPalette});
  if(/^polydiv[456]$/.test(b.id)){const k=+b.id.slice(-1);Object.assign(main,{g:Array.from({length:k},(_,i)=>[i]),indices:Array.from({length:k},(_,i)=>i)})}
+ if(positionalGradient)Object.assign(main,positionalGradient);
  if(b.id==='unearthedfossil')main.indices=groups.map(()=>0);
  if(b.id==='digitalfossil')Object.assign(main,{g:[[...x.s].map((_,i)=>i)],indices:[0]});
  if(fixedMain)Object.assign(main,{g:fixedMain,indices:fixedMain.map((_,i)=>i)});

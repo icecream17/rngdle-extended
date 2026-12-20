@@ -156,14 +156,14 @@ const hues=(id,n)=>Array.from(app.evidence(id,n).matchAll(/--ev:([^;]+)/g),m=>m[
 const ordered=hues('con3',101112);
 assert.equal(ordered.length,6);
 assert.equal(new Set(ordered).size,3);
-assert(ordered.every((h,i)=>h.startsWith('oklch(')&&h===ordered[i-i%2]));
+assert(ordered.every((h,i)=>h.startsWith('light-dark(')&&h===ordered[i-i%2]));
 const scrambled=hues('con3scr',121011);
 assert.equal(scrambled.length,12);
 assert.deepEqual(scrambled.slice(6),[...scrambled.slice(2,6),...scrambled.slice(0,2)]);
 assert.equal(hues('con3',91011).length,5);
 assert.equal(new Set(hues('con4',891011)).size,4);
 assert.deepEqual(hues('con3c',789001).length,3);
-assert(!hues('cthreepair',117733).some(h=>h.startsWith('oklch(')));
+assert(!hues('cthreepair',117733).some(h=>h.startsWith('light-dark(')));
 const mirrored=hues('pal',123321);
 assert.deepEqual(mirrored,[...mirrored].reverse());
 console.log('Connected terms, carries, independent pairs and symmetry passed');
@@ -217,7 +217,7 @@ for(const id of ['pal','heaviest','eon']){
 console.log('Collection direct and covered fallback examples passed');
 
 // Arithmetic witnesses have a stable matching accent in the digit row and expression.
-const terms=(id,n)=>Array.from(app.evidence(id,n).matchAll(/class="evterm" style="--term:([^"]+)">([^<]+)<\/span>/g),m=>({hue:m[1],text:m[2]}));
+const terms=(id,n)=>Array.from(app.evidence(id,n).matchAll(/class="evterm" style="--term:([^;"]+)(?:;--term-fill:[^"]+)?">([^<]+)<\/span>/g),m=>({hue:m[1],text:m[2]}));
 for(const [n,ts,op] of [[123,['1','2','3'],'+'],[312,['3','1','2'],'−'],[236,['2','3','6'],'×'],[632,['6','3','2'],'÷'],[81220,['8','12','20'],'+']]){
  const t=terms('equation',n),h=hues('equation',n);
  assert.deepEqual(t.map(v=>v.text),ts);
@@ -350,7 +350,7 @@ for(const [id,n] of [['mountain',1352],['valley',5314],['mesa',1552],['canyon',5
  const vertices=[...html.matchAll(/r="3" fill="var\(--card\)" stroke="([^"]+)" stroke-width="2"/g)].map(m=>m[1]);
  assert.deepEqual(edges,chip.slice(1),id+' edges');
  assert.deepEqual(vertices,chip,id+' points');
- if(chip.length>1)assert.equal(chip[0],chip[1]);
+ if(chip.length>1&&!['asc','dec','cascade','waterfall','steps','slopes'].includes(id))assert.equal(chip[0],chip[1]);
 }
 for(const [id,n] of [['juggler',531],['perpetualmotion',441]]){
  const html=app.evidence(id,n),chip=firstColors(html),demo=html.match(/data-juggle-colors="([^"]+)"/)[1].split(',');
@@ -379,3 +379,57 @@ for(const [id,n] of Object.entries(examples)){
  assert.doesNotMatch(html,/(?:--ev|--term|color|stroke|fill|background):(?:undefined|null|NaN)(?:[;" ]|$)|(?:stroke|fill)="(?:undefined|null|NaN)"/,'invalid color on '+id);
 }
 console.log('Direction, juggling, RGB, alternative witness colors and '+Object.keys(examples).length+' badge-example color markup checks passed');
+
+// Approved perceptual ramp: verify the exact light/dark preview, reordered
+// witnesses, inactive digits, repeated ranks, base representations, and diagrams.
+const {gradientStops,gradientRGB,gradientDistance,gradientBases,gradientCards,evidenceGradient}=new Function(src.slice(src.indexOf('const mirrorHueShift='),src.indexOf('function evidencePalette('))+';return {gradientStops,gradientRGB,gradientDistance,gradientBases,gradientCards,evidenceGradient}')();
+const approved=evidenceGradient(2,6);
+assert.deepEqual(approved.palette,[
+ 'light-dark(#1c7ed6,#4dabf7)','light-dark(#0182c0,#05b7ef)','light-dark(#0383a7,#0ac0da)',
+ 'light-dark(#05828e,#10c9c5)','light-dark(#088076,#14d0af)','light-dark(#097e5c,#2cd694)'
+]);
+assert.deepEqual(approved.fills,[
+ 'light-dark(#cbe1f6,#2a4258)','light-dark(#c1e1f0,#19475a)','light-dark(#bedfe8,#1a4d58)',
+ 'light-dark(#b9dcdf,#1b5356)','light-dark(#b3d8d5,#1c5952)','light-dark(#aed4c9,#245d4c)'
+]);
+const fillColors=h=>[...h.matchAll(/--ev-fill:([^;"]+)/g)].map(m=>m[1]);
+const scrambledRanks=[1,4,0,5,2,3],scrambleHTML=app.evidence('scramble',362745);
+assert.deepEqual(evidenceColors(scrambleHTML),[...scrambledRanks.map(i=>approved.palette[i]),...approved.palette]);
+assert.deepEqual(fillColors(scrambleHTML),[...scrambledRanks.map(i=>approved.fills[i]),...approved.fills]);
+const mini=app.evidence('miniscr',992435);
+assert.equal((firstRow(mini).match(/class="evdigit">9<\/span>/g)||[]).length,2);
+assert.equal(new Set(firstColors(mini)).size,4);
+assert.equal(new Set(fillColors(firstRow(mini))).size,4);
+assert.deepEqual(firstColors(app.evidence('dstair',123123)).slice(0,3),firstColors(app.evidence('dstair',123123)).slice(3));
+const book=firstColors(app.evidence('mirrorbook',129921));
+assert.deepEqual(book,[...book].reverse());
+assert.equal(new Set(book).size,2);
+assert.equal(new Set(evidenceColors(app.evidence('basestep4',228)).slice(-4)).size,4);
+for(const id of ['crescendo','metronome','ladder','ladderdown','fibchain','polydiv4','disarium']){
+ const h=app.evidence(id,id==='disarium'?135:examples[id]);
+ assert(fillColors(firstRow(h)).length>=3,id+' gradient');
+ if(['fibchain','ladder','ladderdown'].includes(id)){
+  const labels=[...h.matchAll(/font-size="13" fill="([^"]+)">\d+<\/text>/g)].map(m=>m[1]);
+  assert.deepEqual(labels,[...new Set(firstColors(h))],id+' diagram terms');
+ }
+}
+for(const id of ['cthreepair','primemosaic','equation','interleavedseq','mountain','juggler','namedcolor']){
+ assert(!fillColors(firstRow(app.evidence(id,examples[id]))).length,id+' categorical role preservation');
+}
+const luminance=rgb=>rgb.map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+const contrast=(a,b)=>{const x=luminance(gradientRGB(a)),y=luminance(gradientRGB(b));return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+let worst=0,minText=100,minBorder=100,gradientChecks=0;
+for(let tier=0;tier<6;tier++)for(let theme=0;theme<2;theme++)for(let count=1;count<=10;count++){
+ const stops=gradientStops(tier,theme,count);assert.equal(stops.length,count);
+ assert.equal(stops[0].border,gradientBases[theme][tier]);
+ if(count>1)assert.deepEqual(stops.at(-1),gradientStops(tier,theme,2).at(-1));
+ for(const s of stops){
+  assert.match(s.border,/^#[0-9a-f]{6}$/);assert.match(s.fill,/^#[0-9a-f]{6}$/);
+  minText=Math.min(minText,contrast(s.fill,theme?'#ecebe6':'#1c1b19'));minBorder=Math.min(minBorder,contrast(s.border,gradientCards[theme]));
+ }
+ const ds=stops.slice(1).map((s,i)=>gradientDistance(stops[i].feature,s.feature));
+ if(ds.length){const spread=(Math.max(...ds)-Math.min(...ds))/Math.min(...ds);worst=Math.max(worst,spread);assert(spread<.02,'equal step distance '+[tier,theme,count]);}
+ gradientChecks++;
+}
+assert(minText>=4.5);assert(minBorder>=3);
+console.log('Approved perceptual palette, rank/position/diagram consistency and '+gradientChecks+' gamut-safe ramps passed; worst unrounded step spread '+(100*worst).toFixed(2)+'%, minimum text contrast '+minText.toFixed(2)+', border/card contrast '+minBorder.toFixed(2));

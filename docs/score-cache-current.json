@@ -2,8 +2,8 @@
   "format": "score-manifest-v1",
   "repository": "icecream17/rngdle-extended",
   "version": 59,
-  "rankRef": "c39ff82a54ae6871910a3c03492493173d17dcf31c2eaa29b984a51a3ba3fa16",
-  "sourceHash": "9733c7acac3a569b9b0dc2d4b15820e486a38a80067612894b095b947d6f4f98",
+  "rankRef": "e402fb4ac490fcc22cca42baaef7b41be242ca6ec310d92416ad6f0e9d2e33b3",
+  "sourceHash": "d970ecc6fe84d47b0572f336750745a0db7c124c61bc6821f995f65c9e00c89d",
   "summaryHash": "50802846cc4c7b7c6c56a61e3f2e13511442976e1926d0a78fcb96780e8e355c",
   "N": 1000000,
   "shards": [
@@ -100,9 +100,9 @@
   "cycleChecks": 20,
   "proof": {
     "mode": "rank-delta",
-    "baseManifestRef": "cc8b28f3df1968b54f1cbfeec21b054a6a88b644a9dfee6b37f1276d3f216855",
-    "reviewHash": "50d4abd16807e2a870ff53e5770f22face38812720b4a0c27621aeb7a38bea03",
+    "baseManifestRef": "205d0221046af667e0b569a5c49e8d57eb9516b5a78b80118b84cb4cfd847602",
+    "reviewHash": "7dc89b5255446eb4a0ce594b38ab03efa150045db5a41fe7afe1e6bf1059fb72",
     "changedScores": 0
   },
-  "manifestRef": "205d0221046af667e0b569a5c49e8d57eb9516b5a78b80118b84cb4cfd847602"
+  "manifestRef": "27b0577b491f53f87e19bf953de97bd924a79bfbecba10e062ceb3e849bfb7fb"
 }

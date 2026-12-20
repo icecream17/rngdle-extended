@@ -350,3 +350,7 @@ All 28 Recommend, Consider and Secondary size consequence candidates were approv
 ### v59 color consistency repair — implemented
 
 Both Strobogrammatic variants now reuse the decimal mirror-row palette for both glyph copies. Juggler and Perpetual Motion use one color per throw position across chips/timeline/animation. Direction graphs use each digit's incoming direction (first digit inherits first outgoing move; singleton uses primary) across chips, edges and vertices. RGB-based badges use RGB channel colors on actual decimal digits and padded pairs. Alternate-fang factor evidence uses stable digit-value accents across the distinct witnesses. No change to scoring, badge counts, save or example identities. Automated evidence tests cover every qualifying strobogrammatic render, all 519 example renderings and focused cross-representation mapping. Exact score caches rebound without a scoring-version change. Real-browser color/contrast verification remains separate.
+
+### v59 perceptual ordered evidence gradient — implemented
+
+Author approved equal-perceptual-step fifth variant generally for ordered evidence. See [design and scope](docs/gameplay-depth-ideas.md#v59-perceptual-ordered-evidence-gradients--approved-and-implemented). Preserves categorical independent roles, mirrored equality, witness-only tinting and representation consistency; adds a sorted Scramble witness. Scoring unchanged; [source rebind report](docs/rank-release-v59-d970ecc6fe84.json).

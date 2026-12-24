@@ -1,5 +1,9 @@
 # RNGdle+ — gameplay depth and interest ideas
 
+## Main work checkpoint — 2026-12-24
+
+See [surprising badge design and actual non-sideline backlog](surprising-badge-design.md) for new design proposals, independently checked examples, the core authored-chapter/P1 priorities and experiment criteria. The user has not authorized building a new mode or adding these candidate badges; keep new badge exploration as secondary.
+
 ## Appreciation-led chapter design — 2026-12-18
 
 The author clarifies that the goal is appreciating mathematical properties, not deduction as an end in itself. See [level design for mathematical appreciation](level-design.md) for the proposed progression, first chapter (including the author's all-unknown Deep Void + Complement puzzle), initial badge-by-badge interaction worklist and evaluation ideas. Fixed levels introduce badges in a pedagogically useful order, with separate puzzle exposure rather than Classic discoveries. No levels/UI, progression gates or new currencies shipped by this design discussion. The [notebook](missing-digit-deductions.md#mirrors-and-complements--first-chapter-fixtures) and fixture test record exact solutions.

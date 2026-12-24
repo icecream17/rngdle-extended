@@ -1,0 +1,48 @@
+# Surprising badges and core development checkpoint — 2026-12-24
+
+Design exploration only. The author requested ideas and principles, not new badge predicates, currencies, unlocks, or mode changes. Closed digit-height graph points are the only runtime change in this pass.
+
+## What to optimize
+
+A surprise is a violated reasonable expectation followed by a satisfying explanation. Rarity and spectacle alone are not sufficient. A strong badge feels discoverable in hindsight: the rule has a natural concise statement, the number visibly does something unexpected, the evidence explains why, and the property is worth appreciating even without its EP. Prefer intersections with a mathematical relationship to arbitrary conjunctions of unrelated rare badges. Find the rule before checking its count, not a list of rare numbers and then a bespoke rule that picks them out. Avoid trivial identities or arbitrary exclusions used solely to tune frequency. Surprise can occur in ordinary badges and authored puzzles as well as secret discoveries; secrecy, badge type, scoring, and animation are separate design decisions.
+
+Candidate-generating mechanisms:
+- Self-reference or a number reassembling itself from its parts.
+- Two genuinely different valid readings of the same object (new witness, not a duplicate operand order).
+- One operation commuting with a transformation in an unexpectedly exact way.
+- A second representation making a hidden relation visible.
+- Surprising robustness under an entire family of transformations or a non-obvious inevitable consequence.
+- An apparent contradiction resolved by a proof or a counterexample, which may be better as an authored puzzle/evidence moment than a separate scoring badge.
+
+## Checked candidate rules — proposals, not implementation
+
+The counts below are independent explorations over ordinary integers 0..999999 in the current roll range, not production qualification integrations or score estimates. Split-based cases iterate all decimal split positions, prohibit leading-zero substrings and use positive terms. All candidate names provisional. Existing adjacent badges (Equation, Prime, Reverse Divisible, base families, digit-power sums and others) require a full duplicate/supersession review before any integration. No existing hidden triggers disclosed in the public guide.
+
+| Candidate | Exact exploratory rule | Verified example | Hits |
+|---|---|---|---:|
+| Square Portrait | Split the decimal number into positive integers a,b with canonical decimal strings and n=a²+b². | 1233 = 12² + 33²; 990100 = 990² + 100² | 5 |
+| Double Reading | Two distinct three-term contiguous canonical positive partitions are valid equations under different operators (+, −, ×, ÷); multiplication factors and division divisor/quotient >1. | 32266 → 3×22=66 and 32−26=6 | 32 |
+| Radix Reversal | At least two digits, no trailing zero, non-palindrome; some base 2..36 interprets the reversed decimal digit string as n, with valid digits. | 46 = 64 in base 7 | 33 |
+| Prime Under Erasure | Prime with at least three decimal digits; every single-position deletion yields a canonical prime, with at least two distinct resulting primes. | 317 → 17,37,31 | 46 |
+| Mirror Product | There exist integers a,b≥10 neither palindromic nor ending in zero; n=a×b nonpalindromic and not ending in zero, and reverse(n)=reverse(a)×reverse(b). | 288=12×24, 882=21×42 | 5,588 |
+
+Square Portrait is the strongest immediate candidate: an explainable self-reassembly instead of an arbitrary rare constant. Double Reading is directly connected to existing Equation witness exploration, and would need both distinct witnesses displayed. Radix Reversal is a simple cross-representation surprise, Prime Under Erasure is robustness (show all deletions), and Mirror Product shows that non-secret, comparatively common surprises are also valuable. The last may instead be a demonstration or a family badge; it is not intended to be made hidden merely to inflate excitement. Counts: enumerated all n and canonical splits, evaluated integer base representation by monotone base search, used an exact sieve for deletion primes, and enumerated unordered factor pairs a≤b with a×b<1,000,000 for reversal. Distinct qualifying rolls counted once.
+
+## Taste and delivery
+
+- Establish the expectation, then show the surprising witness (or the first ordinary witness before the second). Reveal only enough to let the player see the relation; offer expansion if the proof is longer.
+- Reward meaning, not mere scarcity, arbitrary references, or a flood of nearly identical badges. A badge's name, rule, mathematical witness, and reveal should reinforce the same idea. Avoid separate EP for obvious consequences if that duplicates the same witness.
+- Rare secrets are most effective as punctuation, not a compulsory collection quota, grind gate or required puzzle prerequisite. Distinguish permanent mathematical discoveries from ephemeral cosmetic jokes and player-achievement events. Do not change Classic odds, grant discovery for inspected partner numbers, fake a rarity reveal, or introduce unexplained EP.
+- Test with fresh players: would they guess the rule from the witness? Does the explanation make it feel obvious in retrospect? Would they still care if the EP were zero? Does it transfer to another example, provoke experimentation, or merely reward memorizing a number? Frequency is a constraint, not a surprise metric.
+- A surprise may belong in a level, an optional exhibit or a linked witness rather than another badge. E.g. the existing four-hole Deep Void + Complement fixture produces its "aha" through the player's own deduction.
+
+## Actual outstanding non-sideline work (P1)
+
+The highest priority remains mathematical appreciation through meaningful gameplay, not more collection/palette/scoring chores. The current Missing Digit and Max EP activities are implemented but do not yet establish a coherent reasoning progression; the authored first chapter in [level design](level-design.md#revised-opening-chapter--faster-development-2026-12-18) is verified as fixtures only.
+
+1. Decide/approve a small authored-level prototype using the revised opening progression, with one introduction then Deep Void + Complement (9900), the Zipper/divisibility construction (6363), a proof/inevitability level, and interleaving; provide inline rule references and optional meaningful hints. The chapter is not yet implemented or human-playtested.
+2. Evaluate the intended experience, not just difficulty: observe deductions rather than guesses, comprehension, transfer to a fresh puzzle, curiosity, willingness to continue, and friction. Use the decision record; revise or reject levels based on that.
+3. Review badge-by-badge for mathematical affordances (deduce, construct, transform, compare, visually inspect), then expand the strongest proven patterns into coherent chapters. Do not require full inventory review before the first playtest or invent a level for every badge.
+4. If the mechanic does not carry sufficient agency/replayability, compare with one focused Draft/Contracts or Forge experiment. Decide the overarching progression, objectives, connected encounters/chapters and possible adventure structure after finding what works. Keep assisted outcomes separate and Classic accessible.
+5. P0 correctness/save integrity and release verification remain cross-cutting. P2 layout/accessibility, P3 evidence, P4 supersessions/presentation, P5 Discord ideas and new badge proposals remain secondary. No new game mode, story, unlock gating, economy, or experimental badge is authorized just by this note.
+

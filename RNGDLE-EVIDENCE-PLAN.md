@@ -356,3 +356,7 @@ Both Strobogrammatic variants now reuse the decimal mirror-row palette for both 
 Author approved equal-perceptual-step fifth variant generally for ordered evidence. See [design and scope](docs/gameplay-depth-ideas.md#v59-perceptual-ordered-evidence-gradients--approved-and-implemented). Preserves categorical independent roles, mirrored equality, witness-only tinting and representation consistency; adds a sorted Scramble witness. Scoring unchanged; [source rebind report](docs/rank-release-v59-d970ecc6fe84.json).
 
 Follow-up: ordinary `con2` and contained `con2c` also use the same numeric-term palette (e.g. 1213 and the contained 45 on 362745), completing the consecutive-number family. Full records suite rerun passed, including two-consecutive-number witness checks; exact score delta remained zero and all original shards reused. [Final source rebind](docs/rank-release-v59-93b25986b873.json). At the first live-page check GitHub Pages still served the earlier uniform Scramble, so no live visual verification was possible yet.
+
+### Solid digit height graph points — implemented (2026-12-24)
+
+Vertices use the existing accents for both fill and stroke; the line and chip mapping is unchanged. No scoring changes; [exact source rebind](docs/rank-release-v59-4b9b018c05c7.json).

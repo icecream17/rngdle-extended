@@ -43,3 +43,7 @@ See [measured Right Angle badge and Automorphic→Trimorphic proposal](docs/next
 
 ## v43 follow-up
 See [v43 decisions and calibration](docs/discord-badge-decisions-v43.md). Collatz, keypad, composite factors, connected ominoes and Semiprime supersession implemented; free-polyomino counting sequence deferred. Prior v42 pending investigations superseded by this decision record. Browser integration remains untested.
+
+## 2026-12-24 surprising badges — proposal only
+
+See [checked candidate rules and design principles](docs/surprising-badge-design.md). Candidate mathematical properties are not approved implementations; prioritize core gameplay.

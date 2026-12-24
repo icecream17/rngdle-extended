@@ -350,7 +350,7 @@ console.log('All '+rotationChecks+' strobogrammatic renderings share mirrored ch
 for(const [id,n] of [['mountain',1352],['valley',5314],['mesa',1552],['canyon',5114],['hills',2828],['dunes',2883],['roller',282828],['asc',123],['dec',321],['cascade',123],['waterfall',321],['steps',112],['slopes',221],['asc',1]]){
  const html=app.evidence(id,n),chip=firstColors(html);
  const edges=[...html.matchAll(/<line x1="[^"]+" y1="[^"]+" x2="[^"]+" y2="[^"]+" stroke="([^"]+)" stroke-width="2"\/>/g)].map(m=>m[1]);
- const vertices=[...html.matchAll(/r="3" fill="var\(--card\)" stroke="([^"]+)" stroke-width="2"/g)].map(m=>m[1]);
+ const vertices=[...html.matchAll(/r="3" fill="([^"]+)" stroke="([^"]+)" stroke-width="2"/g)].map(m=>{assert.equal(m[1],m[2],id+" solid point");return m[1]});
  assert.deepEqual(edges,chip.slice(1),id+' edges');
  assert.deepEqual(vertices,chip,id+' points');
  if(chip.length>1&&!['asc','dec','cascade','waterfall','steps','slopes'].includes(id))assert.equal(chip[0],chip[1]);

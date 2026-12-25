@@ -33,3 +33,8 @@ The author reported all items in the [archived v29 checklist](browser-regression
 - Classic and Lab show the same exact rank for the same credited EP (minimum ties and high/low/median); details count lower/equal/higher. Check initial fetch, simultaneous preview/roll, slow/offline data, changing views and rolling again; no late response overwrites a newer result.
 - Deep link and back/forward; grouped pasted integers, failed validation leaving explicit old result, Clear, badge examples and personal record inspection. No Lab save mutation.
 - Settings navigation, reveal speed persistence and exact odds on existing result cards, reset confirmation/red style; preferences survive reset. Narrow nav and keyboard focus.
+
+## Authored chapter and mathematical evidence
+
+- On narrow and wide screens in both themes: navigate Levels → level → previous/next/all; try hints, reveal, retry, completed IDs and reset. Check choice/rule definitions and that Classic/random activity progress is untouched. Observe real players' comprehension and appreciation separately.
+- Compare actual colors and glyph alignment for mirrored strobogrammatics, graph points, Scramble and numeric-term gradients. Inspect Self-Expression in Lab for 127, 3864 and 24576: unary minus immediately precedes the operand, while binary subtraction has a space on each side. Check long evidence wrapping and keyboard/touch controls. Mock DOM regressions are not visual verification.

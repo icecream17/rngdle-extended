@@ -1,12 +1,20 @@
 # Exact-one-digit coverage audit (v61 predicates, 2026-12-24)
 
-**Status: proposals only.** The user asked to check possible supersessions, not authorize a graph change. See [coverage principles](../RNGDLE-SUPERSESSION-GUIDELINES.md). The ten targets are Ghost (0), Hydrogen through Fluorine (1–9); Ghost has 323,848 qualifying rolls (309 EP); each nonzero exact-one badge has 354,294 (282 EP). Nitrogen already covers Lucky Seven and this was the only strict outgoing implication from any of the ten targets to another ordinary badge.
+**Status: selected strict edges implemented in v62.** The audit below records the original v61 predicates, paths, payout and candidate policy; see the author decision and exact release verification first. Other proposals are not approved. See [coverage principles](../RNGDLE-SUPERSESSION-GUIDELINES.md). The ten targets are Ghost (0), Hydrogen through Fluorine (1–9); Ghost has 323,848 qualifying rolls (309 EP); each nonzero exact-one badge has 354,294 (282 EP). Nitrogen already covers Lucky Seven and this was the only strict outgoing implication from any of the ten targets to another ordinary badge.
 
 `node tools/audit-exact-one-digit.mjs --graph` compares every ordinary badge against the ten targets. Deterministic counterexample prefilter followed by every roll from 0–999999; surviving counts must equal PRECALC. The optional graph phase tests active forward and reverse paths and current payout on every strict source membership. No membership changed. Hidden sources excluded from this player-facing review. Baseline source before the spacing-only rebind: `ce719b83c02f756f930ae46af18c4f956403aea942137cf50b5b0c74fc61656a`.
 
 Result: 64 ordinary sources have 141 strict incoming implications; none already has an active path to its indicated target, none has a reverse path, and all indicated targets currently pay EP on those rolls. There are also 668 at-most-one (digit present on some qualifying rolls) and 175 at-least-one (not all exactly one) pairs; many are merely finite-list or incidental properties. At-most-one and at-least-one results are constraints, **not** automatic coverage proposals.
 
-## Recommend
+## Author decision and implemented v62 release (2026-12-24)
+
+- Approved: all 17 recommended strict edges in the first table, plus Prime Convention → 1,3; Prime Legion → 7,9 (inherits 1,3); Prime Supreme → 2,4 (inherits 1,3,7,9). The latter six direct edges give the full approved nested Prime family coverage without duplication; Prime Permutations and Prime Assembly gain no new direct edges.
+- Approved individually: Pi → 3 and Tau → 6. The author justifies the integer part of these infinitely long decimal constants, not incidental singleton digits in their finite prefixes. Pi → 4 and Tau → 2,3 are deliberately not added, nor the other constant-prefix proposals.
+- Not approved: any witness-conditioned edges (including Odd One Out/Firefly, Runway, Perfect Landing, Mountain/Valley), generic distinctness, suffix/reference/power-anagram policies, or other strict candidates. No qualification or family changes.
+
+**Exact result:** 25 new strict edges, 17,222 strict qualification checks; 6,444 roll score changes, all decreases, all 523 qualification counts unchanged. Every changed score plus periodic guards was checked against the reference scorer (14,878 old/new score evaluations). The cap falls by 564 EP because each 2–9 roll loses 282 EP, so twice the maximum decreases by 564. The actual capped score changes for 0 and 1 are −309 and −282 respectively. All 12 score shards patched/read back; no example identity changes. [Exact v62 release report](rank-release-v62-fdb52e871ac7.json), [current manifests](rank-cache-current.json) and [score manifest](score-cache-current.json). `node tools/test-exact-one-digit-coverage.mjs` verifies membership, direct-edge necessity, active nested-family paths, exact policy, and coverage explanations. Rank/cache/incremental, records, prior coverage and new-expression tests, OEIS, puzzle seeds, authored/deduction levels, examples, public info and percentiles passed. Real-browser visual verification remains separate.
+
+## Original audit — recommended strict edges (approved)
 
 | Source | Exact-one digits | Source rolls | Why |
 |---|---|---:|---|
@@ -18,7 +26,7 @@ Result: 64 ordinary sources have 141 strict incoming implications; none already 
 
 These are 17 strict edges. Favor structural implications plus the exact one-digit identities; evaluate the simultaneous graph, example policy, cap, and actual EP histogram before shipping. Another reasonable approach is to cover other singleton occurrences in the last two rows only when they belong to the same whole-number witness, but the strict cases are less arbitrary.
 
-## Recommend — precise witness-conditioned coverage
+## Original audit — witness-conditioned candidates (not approved)
 
 These are more compelling than blanket distinctness: the source's *defining witness* explicitly identifies the unique position(s). For each digit target, add a condition matching the digit value of the singleton or endpoint; don't suppress other exact-one digits. No unconditional cross-digit edge.
 
@@ -33,7 +41,7 @@ Firefly and Odd One Out share a family; Firefly is a strict subtype, so add the 
 
 Consider the same narrow idea for Mountain → its unique peak digit (16,992 rolls), Valley → its unique trough digit (23,817). The extreme's uniqueness is a consequence of the strict rise/fall rather than explicitly naming uniqueness, so classify as secondary rather than blanket coverage. All targets presently pay and no current/reverse paths were found. The full combined graph must be checked only if approved.
 
-## Consider (separate policy choices)
+## Original audit — consider (only selected subset approved)
 
 - **Prime Convention** (6,360) implies 1 and 3; **Prime Legion** (1,440) implies 1,3,7,9; **Prime Supreme** (720) implies 1,2,3,4,7,9. These constraints are a consequence of the highly prime-producing digit multiset within the game universe. They are interesting but more finite-range dependent than the above structural arguments. If approved, only add Convention→1,3, Legion→7,9 and Supreme→2,4 (shared nested family should propagate the rest; independently verify paths after the change). Loss of 564, 1,128 or 1,692 EP per tier, respectively, before considering other simultaneous rules.
 - Exact constant-prefix badges: Pi→3,4; Euler's Number→1,7; Tau→2,3,6; Golden Ratio→6,8; Fibonacci→2,3. These are directly readable from all allowed prefixes, but not generally true when extending the prefix length. They are analogous to exact references, not deeper identities.
@@ -48,4 +56,4 @@ Consider the same narrow idea for Mountain → its unique peak digit (16,992 rol
 
 ## Reproduction and next decision
 
-The full machine-readable result (including every strict and at-most/at-least candidate) is produced by the audit command above. The graph phase and the separate witness audit check current paths, not an unapproved combined graph. The recommendations are not changes to scoring; no new version needed until the author selects a policy.
+The full machine-readable result (including every strict and at-most/at-least candidate) is produced by the audit command above. The graph phase and the separate witness audit check current paths, not an unapproved combined graph. The audit's original statistics predate v62; rerunning on current source will detect the implemented paths. The combined graph was checked for the author's selected edges.

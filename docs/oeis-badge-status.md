@@ -15,18 +15,19 @@ The [third pass](rank-release-v53-7b6eb4715d8e.json) reviewed the remaining 253 
 
 | Status | Count |
 |---|---:|
-| exact | 173 |
+| exact | 174 |
 | missing boundary | 24 |
 | linked | 103 |
 | no suitable match | 215 |
-| not looked at | 4 |
-| Total | 519 |
+| not looked at | 7 |
+| Total | 523 |
 
 | Badge ID | Badge | Status | OEIS | Implemented | Evidence / remaining question |
 |---|---|---|---|---|---|
 | `abundant` | Abundant | exact | [A005101](https://oeis.org/A005101) | Yes | Initial distinct membership checked through 72 (15 badge terms). |
 | `almostecho` | Almost Echo | linked | [A020338](https://oeis.org/A020338) | No | The doublet entry requires equal halves. Here precisely one place differs. |
 | `almostpal` | Almost Palindrome | linked | [A002113](https://oeis.org/A002113) | No | Full palindrome only. The game requires one mismatch. |
+| `alterego` | Alter Ego | not looked at | — | No | Hidden game-specific stronger orderly expression property. Exact direct-expression audit; no linked sequence reviewed. |
 | `alternator` | Alternator | missing boundary | [A030141](https://oeis.org/A030141) | No | OEIS also includes 0–9. Next 55 terms agree. |
 | `amicable` | Amicable Number | exact | [A063990](https://oeis.org/A063990) | Yes | Initial distinct membership checked through 6368 (10 badge terms). |
 | `aper3` | Root Climber | linked | [A031286](https://oeis.org/A031286) | No | Candidate additive persistence values, not membership threshold. |
@@ -153,6 +154,7 @@ The [third pass](rank-release-v53-7b6eb4715d8e.json) reviewed the remaining 253 
 | `dodecahedral` | Dodecahedral Number | exact | [A006566](https://oeis.org/A006566) | Yes | 61 distinct values after restoring the missing initial terms to the previously checked sequence. Index starts at zero. |
 | `doublefactorial` | Double Factorial | exact | [A006882](https://oeis.org/A006882) | Yes | Full in-range set checked (14 terms, baked count agrees). Even and odd double factorials. |
 | `doubleidentity` | Self-Portrait | no suitable match | — | No | No equivalent entry established for this test. Contains both its digit sum and nonzero digit product as decimal substrings. Starts 1, 2, 3, 4, … |
+| `doublereading` | Double Reading | not looked at | — | No | Two distinct three-term partitions with distinct equation operators. Exact full-range count verified; no OEIS candidate checked. |
 | `dstair` | Double Staircase | linked | [A020338](https://oeis.org/A020338) | No | Repeated halves alone do not impose the strict ascent within each half. |
 | `duality` | Duality | exact | [A031955](https://oeis.org/A031955) | Yes | First 102 terms agree. |
 | `dunes` | Dunes | linked | [A152054](https://oeis.org/A152054) | No | Being bouncy only requires both directions. It does not require alternating steps. |
@@ -232,6 +234,7 @@ The [third pass](rank-release-v53-7b6eb4715d8e.json) reviewed the remaining 253 
 | `icosahedral` | Icosahedral Number | exact | [A006564](https://oeis.org/A006564) | Yes | 75 distinct values after restoring the missing initial terms to the previously checked sequence. Index starts at zero. |
 | `idempotent` | Bit | no suitable match | — | No | Small fixed set or endpoint defined by the game. Starts 0, 1. |
 | `interleavedseq` | Interleaved Sequence | no suitable match | — | No | No equivalent entry established for this test. Six digits whose odd and even positions each form a sequence of three digits stepping up or down by 1. Starts 102132, 112233, 122130, 122334, … |
+| `invertedecho` | Inverted Echo | not looked at | — | No | Corresponding pairs across halves have equal sums, length at least four; no candidate checked. |
 | `juggler` | Juggler | linked | [A071160](https://oeis.org/A071160) | No | Related subset; not equivalent. |
 | `kaprekarfixed` | Kaprekar Fixed Point | missing boundary | [A099009](https://oeis.org/A099009) | No | Initial distinct membership checked through 631764 (4 badge terms). OEIS-only: 0. Unpadded decimal digit sorting. |
 | `kaprekarnumber` | Kaprekar Number | missing boundary | [A006886](https://oeis.org/A006886) | No | Full in-range fixed-width set checked (49 terms, baked count agrees). OEIS-only: 1. A053816 is an alternate related convention; use A006886 fixed-width code. |
@@ -473,6 +476,7 @@ The [third pass](rank-release-v53-7b6eb4715d8e.json) reviewed the remaining 253 
 | `sandwich` | Sandwich | no suitable match | — | No | First and last positions determine the test. Adjacent-digit or sorted-digit variants differ. Starts 101, 121, 131, 141, … |
 | `scramble` | Scramble | missing boundary | [A215014](https://oeis.org/A215014) | No | OEIS also includes 0–9. Next 58 terms agree. |
 | `secondbite` | Second Bite | not looked at | — | No | Added in v54. Sequence review pending. |
+| `selfexpression` | Self-Expression | exact | [A080035](https://oeis.org/A080035) | Yes | Complete published orderly Friedman enumeration through six digits, all 648 witnesses independently verified; exact map in game. |
 | `semi` | Semiprime | exact | [A001358](https://oeis.org/A001358) | Yes | Initial distinct membership checked through 49 (17 badge terms). |
 | `semicent` | Semi-Century | no suitable match | — | No | Specific decimal suffix. Containing the string anywhere would be broader. Starts 50, 150, 250, 350, … |
 | `semiclean` | Semi-Clean | exact | [A017329](https://oeis.org/A017329) | Yes | First 54 terms agree. |

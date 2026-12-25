@@ -108,3 +108,60 @@ All appearance predicates in the numbered challenges are verified with the exist
 Games opens the authored Levels selection with five numbered levels and an optional bonus. The player can select any challenge and navigate to the previous, next or all levels; there are no unlock gates. The separate Random puzzles view preserves both previous activities. Four construction levels accept missing digits from left to right or a complete matching number, and validate all actual badge predicates. The two proof levels use choices (inevitable badge and possible/impossible). Every necessary ordinary rule appears inline, including definitions for badge choices; this avoids taking the player away from the puzzle. Hints are optional and revealed solutions do not grant completion; a retry is always possible. Solving displays an explanation and saves stable completed IDs under `rngdle+v3-levels` (schema version 1), independently of Classic and random puzzle stats. Reset clears this save too. No EP, achievements, random generation, new badge discovery, story, or gating is attached to the chapter.
 
 Automated test: `node tools/test-authored-levels.mjs` verifies all six legal solution sets using production predicates and simulated browser handlers for wrong and correct entries, navigation, hint, reveal, retry, reload/reset and Classic/random isolation. Mathematical and software verification is not a human playtest. Next non-sideline priority: observe appreciation, comprehension and transfer, make deliberate level revisions, then expand badge-by-badge through the strongest affordances.
+
+## Chapter 1 refinement and next experiment (2026-12-25)
+
+**Direction:** make each solved challenge a little laboratory for the property, not a worksheet. The opening chapter remains the same six challenges, order, stable IDs and legal solutions. The player's action is still explicit Check/choice (not an autoplay solver); typed digits appear progressively, checked clues report which rules hold, and subsequent edits clear stale judgments. Two optional hints move from noticing a relationship to narrowing the reasoning. Answer reveal still does not grant completion. Explanations now show production badge evidence for the actual solution. In the implication level, wrong choices receive a checked counterexample and the nine valid numbers can be explored with the same Complement, Balanced and Echo witnesses. This is a tiny comparison affordance, not a claim that selecting examples is a good new game mechanic by itself.
+
+### What each level is for, and what to watch in play
+
+| Level | Intended action and insight | Quality risk / next observation |
+|---|---|---|
+| Across the mirror | Use the opposite position to reconstruct a partner. The input preview makes the relationship concrete. | Teach the notation quickly; don't force a long tutorial if the player already understands. Can they explain the pair rather than guess digits? |
+| The hidden zeroes | Eliminate impossible positions for a run of two zeros; use a global rule to force both other digits. | The most interesting early challenge is the *position* deduction. Watch whether the two-stage hint leads to it without simply revealing 9900. |
+| A repeating constraint | Combine Zipper and Complement into an equal repeated block; apply divisibility to the smaller block. | This could feel like arithmetic homework if the player has no insight into 101. Compare whether the second hint helps them reduce the search, rather than just listing seven multiples. |
+| An inevitable badge | Shift from solving a specimen to reasoning about all possible specimens. Compare the grouping in three different witnesses, with any of nine numbers. | Guessing among three choices still counts as success; the choice alone is not evidence of understanding. Ask whether the player can explain why changing the example never changes the implication. |
+| Two interleaved tracks | Separate positions into two lanes and use the mirror to fix the second lane. | The difference between consecutive digits and consecutive positions may be confusing. Observe whether a visual track hint (rather than prose) would help; don't make the UI reveal the sequence automatically. |
+| Is it possible? | Transfer the previous digit-sum argument from four to six digits, finding a contradiction. | Check if the player can predict 27 versus an even total before seeing the proof. A bonus is optional, not a blocker. |
+
+### First systematic badge-review batch
+
+This is a review of the *actual* ordinary predicates relevant to this chapter and the most promising adjacent chapters, not a claim to have reviewed every badge. Examples are verified by `node tools/test-game-design-fixtures.mjs`; the counterexample in each row fails that badge only, not necessarily every other badge. Existing construction fixtures are separately verified by `tools/test-deduction-puzzles.mjs`. Candidate interactions remain proposals unless already present in Chapter 1.
+
+| Stable ID | Actual rule / witness | Positive / negative | Appreciable action and chapter | Status |
+|---|---|---|---|---|
+| `complement` | Even length; opposite digits sum to 9 | 1278 / 1221 | Complete, change a mirrored pair, show incompatible equality | Shipped, interactions checked |
+| `pal` | Identical forward and backward, including length 1 | 1221 / 1278 | Contrast equal and complementary mirrored digits; prove they cannot coincide at even length | Counterexample in L4; other proposals |
+| `sumpairs` | 4+ digits; every mirrored pair has the same sum | 1234 / 1235 | Change the common sum while preserving the mirror relationship; Complement is one special sum | Proposed |
+| `void2` | Contains 00, not necessarily at the end | 9900 / 9090 | Locate a substring under a global constraint; repair after changing a pair | Shipped L2 |
+| `zipper` | Two distinct digits strictly alternate | 6363 / 9900 | Repeat a motif; recover it from alternating movement | Shipped L3; motion follow-up |
+| `div7` | Roll divisible by 7 (includes zero) | 6363 / 1818 | Factor a repeated block to reduce a divisibility constraint; don't assign rote multiplication | Shipped L3; counterexample L4 |
+| `balanced` | Even length; equal half digit sums | 1818 / 1278 | Balance two groups, compare total sum parity | Shipped L4/bonus |
+| `echo` | Even length; identical halves | 1818 / 1278 | Compare witnesses or create an echo by preserving Complement | Shipped implication; transform proposed |
+| `interleavedseq` | Exactly six digits; odd/even lanes each step consistently by ±1 | 162738 / 162739 | Trace two lanes, then reconstruct using mirrored constraints | Shipped L5 |
+| `hills` | 3+ digits; successive differences alternate strictly in sign | 2828 / 2468 | Trace rises/falls; compare paths with equal absolute steps | Checked motion fixture |
+| `evenabs` | 3+ digits; each adjacent difference has the same magnitude (zero allowed) | 2828 / 2469 | Contrast signed and unsigned steps; combine with Hills to recover Zipper | Checked motion fixture |
+| `evensp` | 3+ digits; each adjacent signed difference equals the first (zero allowed) | 2468 / 2828 | Compare straight movement with equal-size alternating movement | Proposed motion comparison |
+| `neighborchain` | 2+ digits; adjacent digits differ by exactly 1 | 1212 / 2828 | Route with unit steps, contrast global sequence versus local neighbors | Proposed |
+| `alternator` | 2+ digits; adjacent parity differs | 1212 / 2424 | Use parity to distinguish valid repeated blocks; don't confuse parity with equal spacing | Checked motion fixture |
+| `div3` | Roll divisible by 3 (includes zero) | 1212 / 3232 | Use digit sums to narrow alternations; accept both answers | Checked motion fixture |
+| `balancedpairs` | Six digits; three adjacent pairs have the same sum | 174426 / 174425 | Combine pair balance and half balance to infer equal middle digits | Checked balance fixture |
+| `pitchshiftecho` | Four or six digits; corresponding half digits differ by one common nonzero signed shift | 2053 / 2054 | Transform a block by a uniform shift, then constrain the digit total | Checked balance fixture |
+| `tenner` | Digit sum exactly 10 | 2053 / 2054 | Use the total to determine a parameter, not an isolated find-the-sum exercise | Checked balance fixture |
+| `invertedecho` | Four or six digits; every corresponding half-pair has the same sum | 1298 / 1278 | Contrast mirrored positions versus same-offset half positions | Proposed, balance chapter |
+
+Recommended next review batches: (1) finish motion/sequence interactions (signed vs unsigned step, path and term witnesses); (2) sums and halfwise relationships; (3) representation/geometry. Treat badges with no interesting player action as optional exhibits/discoveries rather than forced levels. The 19 examples above are checked, not 19 new levels.
+
+### One alternative action worth comparing: mirrored-pair repair
+
+Keep the four-digit number visible. A move selects one opposite pair and changes both digits to a different pair whose sum is still 9. No leading zero. The untouched pair stays unchanged. Goal: keep Complement and create Echo (equivalently here, Balanced).
+
+- Starting from 1278, exactly two out of 17 legal one-move outcomes satisfy the goal: 1818 and 7272. Both should count. Trying to find both can make the choice of pair meaningful.
+- Starting from 9900, exactly one out of 17 legal moves works: 9090. The other pair would require a leading 0. Deep Void disappears while Complement is preserved and Echo appears: a meaningful consequence rather than a score change.
+- A single-digit substitution cannot preserve Complement because its partner is unchanged. This is why editing a *pair*, rather than arbitrary digits, is the natural action.
+
+The fixture runner exhaustively checks these legal moves and a single-digit substitution search on 1278, 9900 and 6363. This is a focused prototype rule, **not implemented** in the playable chapter. Compare it to "construct a complementary Echo from scratch": does preserving and trading properties give players more useful agency, or just add interaction overhead? If the player can predict the consequences before the move, and wants to explore other pair edits, it may justify a small next experiment. If not, keep the simpler construction/explanation loop. Do not add rewards, a generator, a badge tree or a larger adventure around it yet.
+
+### Quality evidence and remaining limits
+
+The exact v62 source rebind [report](rank-release-v62-b469d9848d76.json) selected 10 guard rolls, changed zero scores, retained all 12 score shards and the previous histogram/cutoffs/top identities. The UI changes are an authored-level presentation/interaction change only; Classic predicates, graph, score, RNG, random puzzle modes and save keys are unchanged. See [browser regression](browser-regression.md) for exact browser coverage. Automated validity/interaction checks cannot establish felt appreciation, genuine transfer or difficulty. The next step is a human session, especially levels 2–4 and the optional transfer bonus. Ask the player to narrate what they notice before using a hint, and after level 4 ask whether any other example could break the implication. Record specific friction, then decide between a focused chapter revision, the repair experiment or a second motion chapter.

@@ -5,7 +5,7 @@ Start here. This is the short **current** guide, not a changelog. Record new dec
 ## Current focus
 
 1. **P0:** correctness and save integrity as needed.
-2. **P1 — main work:** mathematical appreciation through gameplay. The first six authored challenges (five levels + bonus) are implemented. Human-playtest the opening chapter, revise the levels for reasoning/comprehension/transfer/curiosity, then systematically review each badge for interesting actions and chapter opportunities. Compare one focused alternative mechanic if useful; choose wider progression only after evidence.
+2. **P1 — main work:** mathematical appreciation through gameplay. The first six authored challenges (five levels + bonus) are implemented. The opening chapter has a feedback/evidence refinement and a checked first batch of 19 badge reviews (see [chapter refinement](level-design.md#chapter-1-refinement-and-next-experiment-2026-12-25)). Human-playtest the chapter for reasoning/comprehension/transfer/curiosity before expanding; continue reviewing each badge for interesting actions and chapter opportunities. Compare one focused alternative mechanic if useful; choose wider progression only after evidence.
 3. **P2:** [real browser checks](browser-regression.md) (narrow/wide, both themes, accessibility, actual play and save behavior).
 4. **P3–P5:** evidence and visual improvements, coverage proposals, remaining Discord ideas. These are side work, not the main P1 direction.
 

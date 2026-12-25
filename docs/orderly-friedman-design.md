@@ -57,3 +57,7 @@ Approved: Self-Expression, the 648-roll broad verified table. Direct Expression 
 The standalone flat table/audit stays as research and as proof of the secret criterion. The prior approved Double Reading and Inverted Echo are included in v61, with the family decisions above and the co-earned Homogeneous → Inverted Echo edge for the 18 relevant rolls. No automatic new chapter or random puzzle pool.
 
 Exact implementation and release: [v61 rank report](rank-release-v61-ce719b83c02f.json); new exhaustive runtime checks in `tools/test-new-expression-badges.mjs`.
+
+### Signed expression display (presentation-only)
+
+Unary minus now attaches to its following operand at the beginning or after an operator/open parenthesis; binary subtraction keeps space on both sides. The same formatter handles both the ordinary and hidden expression evidence. Simulated rendering checks cover 127, 3864, 24576 and 2737; the [source rebind report](rank-release-v61-79e856b28f77.json) verifies zero changed scores, version and percentile data unchanged, all twelve score shard descriptors reused. Real browser visuals remain unverified; see [browser checklist](browser-regression.md).

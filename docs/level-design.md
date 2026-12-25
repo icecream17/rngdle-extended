@@ -1,6 +1,10 @@
 # Level design for mathematical appreciation — 2026-12-18
 
-## Design checkpoint
+## Current chapter
+
+The first six authored challenges are implemented; see [the playable chapter checkpoint](#v60-first-playable-chapter-2026-12-24). The earlier design and proposals below are retained for rationale. [Current priorities](developer-handoff.md#current-focus) are maintained in the handoff, not duplicated here.
+
+## Original design checkpoint (2026-12-18)
 
 The author's refined goal is **appreciating mathematical properties**. Discovery, comprehension, beauty, surprise, construction and connections can all support that goal; deduction is one useful action, not the only one. Classic remains a uniform random discovery game, not a mandatory puzzle reward system. Fixed authored levels are the preferred initial vehicle for deliberate mathematical experiences. This conversation authorizes the Zipper supersession separately, not a shipped level mode, unlock system or new puzzle economy.
 

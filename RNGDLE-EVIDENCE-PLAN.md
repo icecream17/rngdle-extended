@@ -1,8 +1,8 @@
 # Pending evidence and scoring suggestions
 
-This is the live decision/backlog document. For current release numbers, cache validity and release procedure use [developer handoff](docs/developer-handoff.md) and its manifest links. For current gameplay priorities and experiments use [gameplay design](docs/gameplay-depth-ideas.md). Historical proposals below do not override the latest recorded author decisions.
+This is the evidence/scoring decision notebook, including historical snapshots and held proposals. For current priorities, release status, and the documentation map use [the handoff](docs/developer-handoff.md). For today's exact-one-digit proposals see [the audit](docs/exact-one-digit-coverage.md); no graph edits are authorized by that audit. Historical proposals below do not override later author decisions or shipped source. KeypadClosed → Sandwich was implemented; the old December 9 pending description is superseded. Light-mode hidden-digit treatment remains unselected. Nearby/Contains share a family (no extra edge). Browser checks are maintained only in the [browser checklist](docs/browser-regression.md).
 
-Open proposals retained from the December 9 review: keypadclosed → sandwich (not approved; recheck the actual current predicate before any scoring change); light-mode Transcendent digit treatment (no selection). Nearby and Contains already share a family; no additional strict implication is needed. Preserve uniform Classic draws and existing held/rejected design decisions. Browser regression scope is tracked in the handoff.
+The priority categories and release checkpoints below are dated historical material; see the handoff for current work.
 
 ## Current priority categories (2026-12-06)
 

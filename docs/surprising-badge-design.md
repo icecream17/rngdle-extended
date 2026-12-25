@@ -58,3 +58,8 @@ Author initially favored Double Reading as a direct extension of Equation; the f
 ## Approved badge and self-reconstruction follow-up (2026-12-24)
 
 The author approved Double Reading and Inverted Echo, asking for appropriate family/supersession, and asked to focus this prompt on anti-concatenation into a self-equal arithmetic expression. See [self-reconstructing expressions](orderly-friedman-design.md) for the exact approved badge audits and recommended family/coverage choices, and the independent strict flat proof. There are 648 orderly Friedman rolls, 91 of which qualify by literal binary operator insertion without parentheses or unary signs. The complete [roll list](orderly-friedman-numbers.json) and [verified witness table](orderly-friedman-witnesses.tsv) are saved for evaluation. The proposed Self-Expression badge and stricter Direct Expression alternative are not approved implementations. The other two are approved and queued for the next calibrated scoring release; no runtime scoring changes were made in this research pass.
+
+
+## Badge authorization follow-up
+
+Author approved broad Self-Expression only; Direct Expression is not a standalone badge. Exact direct-expression multiplicity analysis identified a unique genuinely distinct dominant-power pair; author permitted a hidden multiple-solution badge, and Alter Ego is the narrowly defined secret candidate selected for implementation. See [proof and design](orderly-friedman-design.md#final-badge-decisions-and-distinct-multiple-solutions). Double Reading and Inverted Echo are included in the same calibrated v61 release. See [exact rank report](rank-release-v61-ce719b83c02f.json). See the updated [badge introduction checklist](badge-introduction-checklist.md).

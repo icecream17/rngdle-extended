@@ -39,11 +39,7 @@ The [gameplay design checkpoint](gameplay-depth-ideas.md) records current design
 
 ## Badge changes checklist
 
-- Check exact predicates, stable ID, family, description, boundaries (0/1), positive/negative examples, and credits.
-- Review strict/conditional/witness edges, family precedence, active-cycle safety and discovery independence. Do not add mathematical implications without a design decision.
-- Review badgeEvidence, badgeDetail, evidenceHTML, coverageWhy, UI, and save compatibility.
-- Review source and adaptive-cache dependency signatures, calibrate and verify exact scores before release.
-- Refresh Collection examples after calibration when predicates, scoring, coverage or rarity cuts change. Use `node tools/generate-badge-examples.mjs --write`, then run without `--write` for the exhaustive check; follow [example selection and fallback rules](badge-examples.md). Refresh badge-first puzzle seed pools when affected predicates change; run `node tools/generate-puzzle-seeds.mjs --check`.
+Use [the full badge introduction/change checklist](badge-introduction-checklist.md) for every new or changed badge. It covers authorization, exact predicate and witness, boundary/duplicate/series/supersession review, credits and OEIS inventory, evidence colors and accessibility, Collection direct examples and hidden policy, gameplay/levels and puzzle verification, save/record/achievement compatibility, exact calibration, public percentiles, promotion and testing. It replaces the former short list; do not treat any new badge as a one-line declaration or manually bake browser counts.
 
 ## Classic records and hidden discoveries
 
@@ -128,3 +124,10 @@ Perfect Ten implies Feather strictly: sum 10 is less than 15. All 2,997 Perfect 
 ## Approved surprise badges and self-reconstruction research (2026-12-24)
 
 Author approved Double Reading and Inverted Echo and asked to focus this prompt on the self-reconstructing expression candidate. [Exact design and proof](orderly-friedman-design.md), [648 orderly numbers](orderly-friedman-numbers.json), [verified broad/flat witnesses](orderly-friedman-witnesses.tsv). The broad completeness is published; the flat 91-roll count was independently proven by exhaustive modular filtering of 4,266,450 gap fillings plus exact verification of all 177 survivors. Reproduce with the C++ audit and Python verifier linked in the note. No new Friedman badge approved. The two prior badge approvals are recorded, with Equation/Double Reading shared series and Halfwise Echo series recommendation, exact overlaps and conditional Homogeneous consideration. Next scoring release may implement Double Reading and Inverted Echo with full witness/registry/family/score verification; main remains v60 and no runtime code changed this pass. Core P1 gameplay work remains as stated above.
+
+
+## v61 badge authorization and checklist review (2026-12-24)
+
+Author approved Self-Expression (broad orderly Friedman rule) only; Direct Expression standalone is rejected. Research established 24 direct-expression rolls with multiple syntactic solutions, three with different decimal partitions, and one with different largest nontrivial power values. Author allowed a hidden badge for multiple solutions; choose the uniquely interesting latter criterion for Alter Ego rather than trivial algebraic rewrites, and cover Self-Expression. This narrowly defined secret is based on the independently verified direct-expression subset, not a claim to enumerate all inequivalent parenthesized solutions. The [full badge checklist](badge-introduction-checklist.md) is updated after comparing current source, evidence/registry/Collection, gameplay/activity and exact release workflows. The earlier approved Double Reading and Inverted Echo are included in the same calibrated release. The new badges do not expand the authored or random puzzle pools automatically. Read current manifests for release status.
+
+Release verification: [v61 rank report](rank-release-v61-ce719b83c02f.json), current rank and score manifests, 523 badges, exact counts 648/32/5280/1 for the four new predicates, 5,778 changed scores out of 22,887 candidates, unchanged cap, all 12 score shards patched. New expression tests exhaustively checked membership, graph and family overlaps, and simulated witness and secret-discovery behavior. The complete rank, cache, incremental, OEIS, records, surprise, public-info, percentile, deduction, authored-level, seed and example checks passed. Real-browser visual testing and human playtesting remain separate.

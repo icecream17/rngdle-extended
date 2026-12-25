@@ -1803,8 +1803,12 @@ function evidenceHTML(b,x,overrideGroups=null){
  if(b.id==='selfexpression'||b.id==='alterego'){
   const w=b.id==='selfexpression'?selfExpressionWitness(x.s):alterEgoWitness(x.s);
   if(w){const readings=w.rows||[w];
-   for(const [k,r] of readings.entries()){let i=0;const parts=r.expression.match(/\d+|[^\d]+/g);
-    extra+=termLine((k?'Alternative: ':'')+parts.map(t=>/^\d+$/.test(t)?term(t,i++):esc(t.replace(/\*/g,' × ').replace(/\//g,' ÷ ').replace(/\+/g,' + ').replace(/-/g,' − '))).join('')+' = '+x.n);
+   for(const [k,r] of readings.entries()){let i=0;const parts=r.expression.match(/\d+|[^\d\s]/g);
+    const formatted=parts.map((t,j)=>{if(/^\d+$/.test(t))return term(t,i++);
+     if(t==='-')return j>0&&/^(?:\d+|\))$/.test(parts[j-1])?' − ':'−';
+     return esc(({'+':' + ','*':' × ','/':' ÷ '})[t]??t);
+    }).join('');
+    extra+=termLine((k?'Alternative: ':'')+formatted+' = '+x.n);
     if(k)rows.push({label:'Alternative',t:x.s,g:r.groups,indices:r.groups.map((_,i)=>i)});
    }
   }

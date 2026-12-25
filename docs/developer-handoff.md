@@ -9,7 +9,7 @@ Start here. This is the short **current** guide, not a changelog. Record new dec
 3. **P2:** [real browser checks](browser-regression.md) (narrow/wide, both themes, accessibility, actual play and save behavior).
 4. **P3–P5:** evidence and visual improvements, coverage proposals, remaining Discord ideas. These are side work, not the main P1 direction.
 
-Approved badge work is implemented through Self-Expression, Double Reading, Inverted Echo and the associated hidden discovery. The stricter Direct Expression standalone badge is rejected; Square Portrait is held. The [exact-one-digit coverage audit](exact-one-digit-coverage.md) is **proposal only**. No automatic new puzzle pools or progression gates. Don't infer permission to implement a proposal from a proof or an exploration.
+Approved badge work is implemented through Self-Expression, Double Reading, Inverted Echo and the associated hidden discovery. The stricter Direct Expression standalone badge is rejected; Square Portrait is held. The author-selected strict [exact-one-digit coverage](exact-one-digit-coverage.md) is implemented; the other proposals are not approved. No automatic new puzzle pools or progression gates. Don't infer permission to implement a proposal from a proof or an exploration.
 
 Deferred: badge tree and badge-update changelog (approved backlog); actual historic replay, versioned export/import, cross-tab protection (hold), and wider progression/economy. See [QoL decisions](qol-v57-percentiles-settings.md) and the owning design documents for rationale. Stale Lab results are intentional. Use the current OEIS registry rather than old prose about unchecked row counts.
 

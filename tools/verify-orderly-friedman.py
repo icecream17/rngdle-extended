@@ -69,6 +69,21 @@ def verify(n,w,flat=False):
         raise AssertionError(t)
     assert ev(tree)==n,(n,w,ev(tree))
 
+def dominant_power(w):
+    """Largest actual nontrivial integer power for a verified flat expression."""
+    tree=ast.parse(w.replace('^','**'),mode='eval');values=[]
+    def tower(t):
+        if isinstance(t,ast.Constant):return t.value
+        assert isinstance(t,ast.BinOp) and isinstance(t.op,ast.Pow)
+        a,b=tower(t.left),tower(t.right)
+        z=power(Fraction(a),Fraction(b))
+        assert z.denominator==1
+        if a>1 and b>1:values.append(z.numerator)
+        return z.numerator
+    for t in ast.walk(tree):
+        if isinstance(t,ast.BinOp) and isinstance(t.op,ast.Pow):tower(t)
+    return max(values,default=0)
+
 def main():
     meta=json.loads((ROOT/'docs/orderly-friedman-numbers.json').read_text())
     nums=meta['numbers'];assert nums==sorted(set(nums)) and len(nums)==648
@@ -82,9 +97,17 @@ def main():
     assert len(flat)==91 and Counter(map(lambda n:len(str(n)),flat))=={3:1,4:2,5:33,6:55}
     print('All 648 orderly witnesses and 91 pure-insertion witnesses verified exactly.')
     if len(sys.argv)>1:
-        matches=set();count=0
+        matches=set();count=0;readings={}
         for line in Path(sys.argv[1]).read_text().splitlines():
-            n,w=line.split('\t');n=int(n);verify(n,w,True);matches.add(n);count+=1
+            n,w=line.split('\t');n=int(n);verify(n,w,True);matches.add(n);count+=1;readings.setdefault(n,[]).append((dominant_power(w),w))
         assert count==177 and matches==flat,(count,len(matches))
         print('All 177 modular survivor expressions verified; 91-roll upper/lower bounds agree.')
+        unique={n:ws for n,ws in readings.items() if len({p for p,_ in ws})>1}
+        assert len(unique)==1
+        html=(ROOT/'index.html').read_text()
+        table_match=re.search(r"const ALTER_EGO_EXPRESSION_WITNESSES=\{'(\d+)':\[(.*?)\]\};",html)
+        if table_match:
+            n=int(table_match.group(1));published=ast.literal_eval('['+table_match.group(2)+']')
+            assert set(unique)=={n} and {w for _,w in unique[n]}==set(published)
+        print('Exactly one flat roll has two different largest nontrivial integer power values.')
 if __name__=='__main__':main()

@@ -1,8 +1,8 @@
 # Calibration change recipes — read before editing RNGdle+
 
-> **Historical v50 checkpoint (2026-12-09).** 512 badges; Binary Soul covers Square Digits and Cubic Digits; four keypad shapes share one mutually exclusive family. Both rank and score manifests are current and verified. Cumulative v47→v50 recovery changed 1,984 scores, patched nine shards and reused three; all twelve immutable shard hashes decoded successfully and exact histogram matched v50. See [rank report](rank-release-v50-9533ed61d3d7.json), [rank pointer](rank-cache-current.json), [score pointer](score-cache-current.json). Browser regression remains pending. Historical release notes below are not current status.
+Historical release checkpoints are preserved in the [development log](developer-history.md) and immutable reports; current status comes only from the manifests.
 
-Current canonical entry point for **every future change** (2026-12-04). The current exact rank and score pointers are the live release authority. Other held proposals remain on hold; [next-agent calibration trial](next-agent-calibration-trial.md) is historical. This is tooling guidance, not permission to implement proposals. Read [handoff](developer-handoff.md), [current pinned cache](rank-cache-current.json), and [release procedure](rank-cache-release.md). Use the portable rank cache first; the adaptive membership/score-array CLI is an optional separate local path, not a prerequisite. Do not use historical v28/v35 chunk scripts.
+Canonical entry point for **every source change**. The current exact rank and score pointers are the live release authority. Other held proposals remain on hold; [next-agent calibration trial](next-agent-calibration-trial.md) is historical. This is tooling guidance, not permission to implement proposals. Read [handoff](developer-handoff.md), [current pinned cache](rank-cache-current.json), and [release procedure](rank-cache-release.md). Use the portable rank cache first; the adaptive membership/score-array CLI is an optional separate local path, not a prerequisite. Do not use historical v28/v35 chunk scripts.
 
 ## 1. Choose the route, not the tool by habit
 

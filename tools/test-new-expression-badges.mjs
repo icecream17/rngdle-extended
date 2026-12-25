@@ -37,6 +37,13 @@ assert.doesNotMatch(get('coll').innerHTML,/Alter Ego/);
 assert.match(win.badgeEvidenceHTML('doublereading',32266),/Alternative split/);
 assert.match(win.badgeEvidenceHTML('invertedecho',473859),/12/);
 assert.match(win.badgeEvidenceHTML('selfexpression',343),/evterm/);
+// Unary signs are adjacent to their operand; binary subtraction remains spaced.
+const detail=n=>win.badgeEvidenceHTML('selfexpression',n).match(/<div class="evdetail">(.*?)<\/div>/)[1].replace(/<[^>]+>/g,'');
+assert.equal(detail(127),'−1 + 2^7 = 127');
+assert.equal(detail(3864),'3 × (−8 + 6^4) = 3864');
+assert.equal(detail(24576),'(2 ÷ 4)^(−5 − 7) × 6 = 24576');
+assert.equal(detail(2737),'(2 × 7)^3 − 7 = 2737');
+
 assert.match(win.badgeEvidenceHTML('alterego',secretN),/Alternative:/);
 get('testNumber').value=String(secretN);get('testForm').onsubmit({preventDefault:noop});
 assert.doesNotMatch(get('coll').innerHTML,/Alter Ego/);assert.doesNotMatch(get('testResults').innerHTML,/secret-hit/);

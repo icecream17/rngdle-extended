@@ -1,8 +1,8 @@
 # RNGdle+ — gameplay depth and interest ideas
 
-## Main work checkpoint — 2026-12-24
+## Current route
 
-See [surprising badge design and actual non-sideline backlog](surprising-badge-design.md) for new design proposals, independently checked examples, the core authored-chapter/P1 priorities and experiment criteria. The user has not authorized building a new mode or adding these candidate badges; keep new badge exploration as secondary.
+For active work, read [current priorities in the handoff](developer-handoff.md#current-focus) and [the implemented first authored chapter](level-design.md#v60-first-playable-chapter-2026-12-24). This document is an idea/decision notebook; earlier proposals and implementation status below are dated, not an independent queue. See [surprising badges](surprising-badge-design.md) for the latest badge-specific decisions.
 
 ## Appreciation-led chapter design — 2026-12-18
 

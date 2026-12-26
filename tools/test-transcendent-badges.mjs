@@ -42,8 +42,8 @@ console.log('Complete independent enumeration, strict coverage and boundary chec
 const src=html.split('<script>').pop().split('</script>')[0],key='rngdle+v3',save=new Map(),noop=()=>{},storage={getItem:k=>save.get(k)??null,setItem:(k,v)=>save.set(k,v)};
 const el={},get=id=>el[id]??={value:'',style:{setProperty:noop},dataset:{},classList:{add:noop,remove:noop},replaceChildren:noop,focus:noop,querySelectorAll:()=>[]};
 const doc={getElementById:get,querySelectorAll:()=>[],documentElement:get('root')},win={addEventListener:noop,matchMedia:()=>({matches:true})},math=Object.create(Math);
-new Function('document','window','location','localStorage','Math','confirm','setTimeout','clearTimeout',src.replace('function evidenceHTML(', 'window.badgeEvidenceHTML=(id,n)=>evidenceHTML(BADGES.find(b=>b.id===id),ctx(n));function evidenceHTML('))(doc,win,{hash:''},storage,math,()=>true,noop,noop);
-for(const name of names)assert(!get('coll').innerHTML.includes(name));
+new Function('document','window','location','localStorage','Math','confirm','setTimeout','clearTimeout',src.replace('function showPage(', 'window.navigate=page=>showPage(page);function showPage(').replace('function evidenceHTML(', 'window.badgeEvidenceHTML=(id,n)=>evidenceHTML(BADGES.find(b=>b.id===id),ctx(n));function evidenceHTML('))(doc,win,{hash:''},storage,math,()=>true,noop,noop);
+win.navigate('collection');for(const name of names)assert(!get('coll').innerHTML.includes(name));
 const evidence=(id,n)=>win.badgeEvidenceHTML(id,n);
 for(const n of expected[0]){
  const v=BigInt(n),e=evidence(ids[0],n);
@@ -63,9 +63,9 @@ for(const n of expected[2]){
 for(const [i,id] of ids.entries()){
  const n=expected[i][0],name=names[i];
  get('testNumber').value=String(n);get('testForm').onsubmit({preventDefault:noop});
- assert(!get('coll').innerHTML.includes(name));assert(!get('testResults').innerHTML.includes('secret-hit'));
- math.random=()=>(n+.5)/1e6;get('go').onclick();
+ win.navigate('collection');assert(!get('coll').innerHTML.includes(name));assert(!get('testResults').innerHTML.includes('secret-hit'));
+ win.navigate('classic');math.random=()=>(n+.5)/1e6;get('go').onclick();
  assert(get('got').innerHTML.includes(name));assert(get('got').innerHTML.includes('secret-hit'));
- assert(get('coll').innerHTML.includes(name));assert.equal(JSON.parse(save.get(key)).found[id],1);
+ win.navigate('collection');assert(get('coll').innerHTML.includes(name));assert.equal(JSON.parse(save.get(key)).found[id],1);
 }
 console.log('All witnesses and Classic-only secret discovery passed simulated UI.');

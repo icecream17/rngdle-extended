@@ -13,7 +13,7 @@ for(let width=1;2*width<=(g.N-1).toString(2).length;width++){
 const src=html.slice(html.indexOf('function wordCurse('),html.indexOf('function roll(){'));
 const run=new Function('pending','ready','$','stopTimer','presentTier','render','flushAchievements','document','renderPercentiles',
  'let busy=true;'+src+';return {wordCurse,finishReveal}');
-const el={},noop=()=>{},get=id=>el[id]??={};
+const el={},noop=()=>{},get=id=>el[id]??={querySelectorAll:()=>[]};
 const {wordCurse}=run(null,true,get,noop,noop,noop,noop,{querySelectorAll:()=>[]},noop);
 const triggers=[];
 for(let n=0;n<g.N;n++){

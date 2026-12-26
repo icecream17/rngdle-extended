@@ -9,12 +9,13 @@ function load(timer=noop,hash=''){
  const doc={getElementById:get,querySelectorAll:()=>[],documentElement:get('root')};
  const win={addEventListener:noop,matchMedia:()=>({matches:timer===noop})};
  const math=Object.create(Math);
- new Function('document','window','location','localStorage','Math','confirm','setTimeout','clearTimeout',src.replace('function evidenceHTML(', 'window.evidence=(id,n)=>evidenceHTML(BADGES.find(b=>b.id===id),ctx(n));function evidenceHTML('))(doc,win,{hash},storage,math,()=>true,timer,noop);
- return {get,evidence:win.evidence,roll:n=>{math.random=()=>(n+.5)/1e6;get('go').onclick();return get('got').innerHTML}};
+ new Function('document','window','location','localStorage','Math','confirm','setTimeout','clearTimeout',src.replace('function showPage(', 'window.navigate=page=>showPage(page);function showPage(').replace('function evidenceHTML(', 'window.evidence=(id,n)=>evidenceHTML(BADGES.find(b=>b.id===id),ctx(n));function evidenceHTML('))(doc,win,{hash},storage,math,()=>true,timer,noop);
+ return {get,navigate:win.navigate,evidence:win.evidence,roll:n=>{win.navigate('classic');math.random=()=>(n+.5)/1e6;get('go').onclick();return get('got').innerHTML}};
 }
 const saved=()=>JSON.parse(data.get(key));
 data.set(key,JSON.stringify({rolls:29,ep:123,found:{reverseengineer:1}}));
 let app=load();
+app.navigate('collection');
 assert.match(app.get('coll').innerHTML,/Reverse Engineer/);
 assert.doesNotMatch(app.get('coll').innerHTML,/Second Bite|Closed Circuit|Return Address|Mutual Admiration/);
 assert.match(app.get('sFound').textContent,/^0 \/ /);
@@ -22,6 +23,7 @@ assert.match(app.get('records').innerHTML,/next Classic/);
 app.get('testNumber').value='125460';
 app.get('testForm').onsubmit({preventDefault:noop});
 assert.equal(saved().rolls,29);
+app.navigate('collection');
 assert.doesNotMatch(app.get('coll').innerHTML,/Second Bite/);
 assert.doesNotMatch(app.get('testResults').innerHTML,/secret-hit/);
 const first=app.roll(125460);
@@ -30,6 +32,7 @@ assert.match(first,/secret-hit/);
 assert.equal(saved().top[0].roll,30);
 assert.equal(saved().top[0].ep,saved().ep-123);
 assert.equal(saved().found.vampire,1);
+app.navigate('collection');
 assert.match(app.get('coll').innerHTML,/Second Bite/);
 assert.match(app.roll(121011),/10 → 11 → 12/);
 for(const [n,id] of [[102564,'returnaddress'],[169,'closedcircuit'],[2178,'mutual'],[142857,'refx142857'],[3435,'munchausen'],[1210,'digitquine'],[1089,'reverseengineer']]){
@@ -49,6 +52,7 @@ app.roll(4321);
 assert.deepEqual(saved().top,top);
 app.get('reset').onclick();
 assert.deepEqual(saved().top,[]);
+app.navigate('collection');
 assert.doesNotMatch(app.get('coll').innerHTML,/Second Bite|Reverse Engineer/);
 console.log('Classic migration, discovery, Lab, record order, reload and reset passed');
 assert.deepEqual(saved().bottom,[]);
@@ -186,6 +190,7 @@ assert.equal(app.get('testResults').innerHTML,preview);
 app.get('clearLab').onclick();assert.equal(app.get('testResults').innerHTML,'');
 app.get('oddsFormat').value='percent';app.get('oddsFormat').onchange();
 assert.equal(data.get(key+'-odds'),'percent');
+app.navigate('collection');
 assert.match(app.get('coll').innerHTML,/data-odds="even">50%/);
 assert.match(app.get('coll').innerHTML,/Standalone badges/);
 app.get('collectionSort').value='name';app.get('collectionSort').onchange();
@@ -209,6 +214,7 @@ console.log('Settings, exact rank placeholders, Lab routes, stale preview/clear,
 // still appear as covered badges, with the existing auto-expand behavior.
 const exampleMap=JSON.parse(src.match(/^const BADGE_EXAMPLES=(.*);$/m)[1]);
 for(const id of ['pal','heaviest','eon']){
+ app.navigate('collection');
  app.get('coll').onclick({target:{closest:()=>({dataset:{example:id}})}});
  assert.match(app.get('testStatus').textContent,new RegExp('Preview of '+exampleMap[id]+' · progress unchanged'));
  const card=app.get('testResults').innerHTML.match(new RegExp('<div class="b ([^"]*)" data-badge="'+id+'"'));

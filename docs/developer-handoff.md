@@ -13,6 +13,8 @@ Approved badge work is implemented through Self-Expression, Double Reading, Inve
 
 Deferred: badge tree and badge-update changelog (approved backlog); actual historic replay, versioned export/import, cross-tab protection (hold), and wider progression/economy. See [QoL decisions](qol-v57-percentiles-settings.md) and the owning design documents for rationale. Stale Lab results are intentional. Use the current OEIS registry rather than old prose about unchecked row counts.
 
+The author approved noteworthy [rapid-roll performance savings](rapid-roll-performance.md); preserve exact evidence and score/reveal integrity.
+
 ## Navigation — one owning source per question
 
 | Question | Canonical starting document |

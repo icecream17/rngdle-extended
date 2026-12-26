@@ -32,8 +32,8 @@ console.log('All four memberships, family overlaps, conditional and strict cover
 const src=html.split('<script>').pop().split('</script>')[0],key='rngdle+v3',save=new Map(),noop=()=>{},storage={getItem:k=>save.get(k)??null,setItem:(k,v)=>save.set(k,v)};
 const el={},get=id=>el[id]??={value:'',style:{setProperty:noop},dataset:{},classList:{add:noop,remove:noop},replaceChildren:noop,focus:noop,querySelectorAll:()=>[]};
 const doc={getElementById:get,querySelectorAll:()=>[],documentElement:get('root')},win={addEventListener:noop,matchMedia:()=>({matches:true})},math=Object.create(Math);
-new Function('document','window','location','localStorage','Math','confirm','setTimeout','clearTimeout',src.replace('function evidenceHTML(', 'window.badgeEvidenceHTML=(id,n)=>evidenceHTML(BADGES.find(b=>b.id===id),ctx(n));function evidenceHTML('))(doc,win,{hash:''},storage,math,()=>true,noop,noop);
-assert.doesNotMatch(get('coll').innerHTML,/Alter Ego/);
+new Function('document','window','location','localStorage','Math','confirm','setTimeout','clearTimeout',src.replace('function showPage(', 'window.navigate=page=>showPage(page);function showPage(').replace('function evidenceHTML(', 'window.badgeEvidenceHTML=(id,n)=>evidenceHTML(BADGES.find(b=>b.id===id),ctx(n));function evidenceHTML('))(doc,win,{hash:''},storage,math,()=>true,noop,noop);
+win.navigate('collection');assert.doesNotMatch(get('coll').innerHTML,/Alter Ego/);
 assert.match(win.badgeEvidenceHTML('doublereading',32266),/Alternative split/);
 assert.match(win.badgeEvidenceHTML('invertedecho',473859),/12/);
 assert.match(win.badgeEvidenceHTML('selfexpression',343),/evterm/);
@@ -46,10 +46,10 @@ assert.equal(detail(2737),'(2 × 7)^3 − 7 = 2737');
 
 assert.match(win.badgeEvidenceHTML('alterego',secretN),/Alternative:/);
 get('testNumber').value=String(secretN);get('testForm').onsubmit({preventDefault:noop});
-assert.doesNotMatch(get('coll').innerHTML,/Alter Ego/);assert.doesNotMatch(get('testResults').innerHTML,/secret-hit/);
-math.random=()=>(secretN+.5)/1e6;get('go').onclick();
+win.navigate('collection');assert.doesNotMatch(get('coll').innerHTML,/Alter Ego/);assert.doesNotMatch(get('testResults').innerHTML,/secret-hit/);
+win.navigate('classic');math.random=()=>(secretN+.5)/1e6;get('go').onclick();
 assert.match(get('got').innerHTML,/Alter Ego/);assert.match(get('got').innerHTML,/secret-hit/);
-assert.match(get('coll').innerHTML,/Alter Ego/);
+win.navigate('collection');assert.match(get('coll').innerHTML,/Alter Ego/);
 assert.equal(JSON.parse(save.get(key)).found.selfexpression,1);
 assert.equal(JSON.parse(save.get(key)).found.alterego,1);
 console.log('New witnesses and secret discovery, scoring and Lab/Collection separation passed simulated UI.');

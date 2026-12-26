@@ -1822,6 +1822,54 @@ function consecutiveNeighborWitness(x){
  const p=pair(g[0],g[1])||pair(g[1],g[1])||pair(g[0],g[0]);return p?{groups:g,pair:p}:null;
 }
 
+// Evidence-only arithmetic; no effect on badge predicates or score calibration.
+function repdigitWitness(n,limit){
+ if(!n)return null;
+ if(limit<=6){
+  const rem=Array(10).fill(0);
+  for(let k=1;k<=limit;k++)for(let d=1;d<=9;d++){
+   rem[d]=(10*rem[d]+d)%n;if(!rem[d])return {d,k};
+  }
+  return null;
+ }
+ // d repeated k times is d*(10^k−1)/9. With m=n/gcd(n,d),
+ // divisibility is exactly 10^k ≡ 1 (mod 9m). Find the multiplicative
+ // order by reducing Euler's totient by its prime divisors.
+ const gcd=(a,b)=>{while(b)[a,b]=[b,a%b];return a};
+ const factors=t=>{
+  const out=[];
+  for(let p=2;t>=N&&p*p<=t;p++)if(spf[p]===p&&t%p===0){out.push(p);while(t%p===0)t/=p}
+  while(t>1){const p=t<N?spf[t]:t;out.push(p);while(t%p===0)t/=p}
+  return out;
+ };
+ const orders=new Map();let best=null;
+ for(let d=1;d<=9;d++){
+  const mod=9*(n/gcd(n,d));if(mod%2===0||mod%5===0)continue;
+  let k=orders.get(mod);
+  if(k===undefined){
+   k=mod;for(const p of factors(mod))k=k/p*(p-1);
+   for(const p of factors(k))while(k%p===0&&pm(10,k/p,mod)===1)k/=p;
+   orders.set(mod,k);
+  }
+  if(k<=limit&&(!best||k<best.k)){best={d,k};if(k===1)break}
+ }
+ return best;
+}
+// The badge already proves that the period has length p−1. Only compute the
+// visible prefix on roll; generate the complete block when explicitly opened.
+function reptendDigits(p,count){
+ const digits=new Uint8Array(count);let rem=1;
+ for(let i=0;i<count;i++){rem*=10;digits[i]=48+Math.floor(rem/p);rem%=p}
+ return new TextDecoder().decode(digits);
+}
+function openReptend(event){
+ const detail=event.target;
+ if(!detail.isConnected||!detail.open||!detail.matches?.('details[data-reptend]'))return;
+ const p=Number(detail.dataset.reptend),target=detail.querySelector('[data-reptend-digits]');
+ if(!target||target.textContent||!Number.isInteger(p)||p<=61||p>=N)return;
+ target.textContent=reptendDigits(p,p-1);
+}
+document.addEventListener?.('toggle',openReptend,true);
 function evidenceHTML(b,x,overrideGroups=null){
  const groups=overrideGroups||badgeEvidence(b,x), colors=evidencePalette(b);
  // Repeated literal substring witnesses share an accent; distinct arithmetic operands do not.
@@ -1924,7 +1972,12 @@ function evidenceHTML(b,x,overrideGroups=null){
   else if(sides)extra+=figurateOutline(sides,k,x.n);
  }
  if(b.id==='basepal3'&&basePalindromes[x.n]<3&&baseRepdigits[x.n]===1)extra+='<div class="evdetail"><strong>Note:</strong> A multi-digit repdigit qualifies even with fewer than three palindromic bases.</div>';
- if(['repdigitfactor','repdigitunlimited'].includes(b.id)){if(x.n===0)extra+='<div class="evdetail">Note: Zero qualifies by definition.</div>';else{const n=x.n,rem=Array(10).fill(0);let found=false;for(let k=1;k<=(b.id==='repdigitfactor'?6:n+6)&&!found;k++){for(let d=1;d<=9;d++){rem[d]=(rem[d]*10+d)%n;if(!rem[d]){extra+='<div class="evdetail">'+(k<=60?String(d).repeat(k):d+' repeated '+k+' times')+' ≡ 0 (mod '+n+')</div>';found=true;break}}}}}
+ if(['repdigitfactor','repdigitunlimited'].includes(b.id)){
+  if(x.n===0)extra+='<div class="evdetail">Note: Zero qualifies by definition.</div>';
+  else {const w=repdigitWitness(x.n,b.id==='repdigitfactor'?6:x.n+6);
+   if(w)extra+='<div class="evdetail">'+(w.k<=60?String(w.d).repeat(w.k):w.d+' repeated '+w.k+' times')+' ≡ 0 (mod '+x.n+')</div>';
+  }
+ }
  if(b.id==='amicable')extra+='<div class="evdetail">Proper divisor sums: <strong style="color:'+colors[0]+'">'+x.n+'</strong> ↔ <strong style="color:'+colors[1]+'">'+amicablePartner(x.n)+'</strong></div>';
  if(b.id==='strobo'||b.id==='strobo7seg'){const t=String(x.n),draw=stroboGlyphs(t,mainMirror.palette);extra+='<div class="strobo-evidence"><div class="evlabel">Original '+esc(t)+'</div>'+draw+'<div aria-hidden="true">↻ 180°</div><div class="strobo-turn">'+draw+'</div><div class="evdetail strobo-status" aria-live="polite">Original orientation: '+esc(t)+'</div><button type="button" data-rotate="'+esc(t)+'" aria-pressed="false">Rotate 180°</button></div>'}
  if(b.id==='rightangle'||b.id==='pythtriple'){const w=splitTriangle(x.s,b.id==='pythtriple');if(w){
@@ -1936,7 +1989,11 @@ function evidenceHTML(b,x,overrideGroups=null){
  if(/^polydiv[456]$/.test(b.id)){for(let j=1;j<=+b.id.slice(-1);j++)extra+='<div class="evdetail">'+[...x.s.slice(0,j)].map((v,i)=>'<span style="color:'+positionalGradient.palette[i]+';font-weight:600">'+v+'</span>').join('')+' / <strong style="color:'+positionalGradient.palette[j-1]+'">'+j+'</strong> = '+(+x.s.slice(0,j)/j)+'</div>'}
  if(b.id==='pyth'||b.id==='primitivepyth'){const w=rightTriangleWitness(x.n,b.id==='primitivepyth');if(w){const a=Math.min(...w),c=Math.max(...w),scale=130/c,h=a*scale,k=c*scale,base=h+15;extra+='<svg role="img" aria-label="Right triangle with legs '+a+', '+c+' and hypotenuse '+x.n+'" viewBox="0 0 220 '+(h+40)+'" width="220"><path d="M45 '+base+' h'+k+' L45 '+(base-h)+' Z" fill="color-mix(in srgb,var(--col) 15%,transparent)" stroke="var(--col)" stroke-width="2"/><text x="'+(45+k/2)+'" y="'+(base+18)+'" text-anchor="middle" fill="currentColor" font-size="11">'+c+'</text><text x="40" y="'+(base-h/2)+'" text-anchor="end" fill="currentColor" font-size="11">'+a+'</text><text x="'+(52+k/2)+'" y="'+(base-8-h/2)+'" fill="currentColor" font-size="11">'+x.n+'</text></svg>'}}
  if(b.id==='smith'){let m=x.n,f=[];while(m>1){f.push(spf[m]);m/=spf[m]}const distinct=[...new Set(f)],paint=(v,t)=>'<span style="color:'+colors[distinct.indexOf(v)%6]+';font-weight:600">'+t+'</span>';extra+='<div class="evdetail">'+x.n+' = '+f.map(v=>paint(v,v)).join(' × ')+'</div><div class="evdetail">'+f.map(v=>paint(v,String(v).split('').join('+'))).map((t,i)=>f[i]>=10?'('+t+')':t).join(' + ')+' = '+x.sum+'</div>'}
- if(b.id==='reptend'){const p=x.n;let rem=1,block='';for(let i=0;i<p-1;i++){rem*=10;block+=Math.floor(rem/p);rem%=p}extra+='<div class="evdetail">1/'+p+' = 0.<span style="text-decoration:overline;color:var(--col)">'+block.slice(0,60)+'</span>'+(block.length>60?'…':'')+' · period '+block.length+'</div>'+(block.length>60?'<details><summary>Show full repeating block</summary><div class="evdetail" style="word-break:break-all">1/'+p+' = 0.<span style="text-decoration:overline;color:var(--col)">'+block+'</span></div></details>':'')}
+ if(b.id==='reptend'){
+  const p=x.n,len=p-1,prefix=reptendDigits(p,Math.min(60,len));
+  extra+='<div class="evdetail">1/'+p+' = 0.<span style="text-decoration:overline;color:var(--col)">'+prefix+'</span>'+(len>60?'…':'')+' · period '+len+'</div>';
+  if(len>60)extra+='<details data-reptend="'+p+'"><summary>Show full repeating block</summary><div class="evdetail" style="word-break:break-all">1/'+p+' = 0.<span data-reptend-digits style="text-decoration:overline;color:var(--col)"></span></div></details>';
+ }
  if(b.id==='unearthedfossil'){const t=String(Math.sqrt(x.n));addRow('Root',t,[[...t].map((_,i)=>i)])}
  const digitGroup=(t,digits)=>digits.map(d=>[...t].flatMap((v,i)=>v===d?[i]:[]));
  let fixedMain=null;
@@ -2137,20 +2194,25 @@ function row(b,extra,cls,x,why='',groups=null,example=false,classic=false){
   const side=example?`<div class="collection-side">${odds}<button class="mini example-link" data-example="${b.id}">Example</button></div>`:odds;
   return `<div class="b ${cls||''}" data-badge="${b.id}" style="--col:${tierCol(t)}"><div class="t"><strong><span class="badge-name">${esc(b.name)}</span>${extra||''}</strong><small>${esc(b.desc)}</small></div>${side}${why?'<div class="evdetail coverage-why"><strong>Why:</strong> '+esc(why)+'</div>':''}${x?evidenceHTML(b,x,groups):''}${badgeMetadata(b,x)}</div>`;
 }
-let filt='all',searchText='',collectionSort='series',lastLab=null,collectionFocus=null,collectionFromPuzzle=false;
+let filt='all',searchText='',collectionSort='series',lastLab=null,collectionFocus=null,collectionFromPuzzle=false,currentPage='classic';
 const pages=['classic','collection','lab','games','achievements','settings'];
 function showPage(page,write=true){
  if(!pages.includes(page))page='classic';
- if(write&&collectionFocus!==null){collectionFocus=null;collectionFromPuzzle=false;render()}
+ if(write&&collectionFocus!==null){collectionFocus=null;collectionFromPuzzle=false}
+ // A hidden collection has hundreds of cards. Do not keep them in the DOM
+ // or rebuild them for Classic rolls; reconstruct from the current save on entry.
+ if(currentPage==='collection'&&page!=='collection')$('coll').innerHTML='';
+ currentPage=page;
  for(const p of pages)$('page-'+p).hidden=p!==page;
  document.querySelectorAll('.page-nav button').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ if(page==='collection')renderCollection();
  const route=page==='lab'&&lastLab!==null?'lab/'+lastLab:page;
  if(write&&location.hash!=='#'+route)location.hash=route;
 }
 function showCollectionBadge(id,write=true,fromPuzzle=false){
  if(collectionFocus!==id)collectionFromPuzzle=false;
  collectionFocus=id;collectionFromPuzzle=collectionFromPuzzle||fromPuzzle;
- showPage('collection',false);render();
+ showPage('collection',false);
  if(write&&location.hash!=='#collection/'+id)location.hash='collection/'+id;
  if(write)$('page-collection').scrollIntoView?.({block:'start'});
 }
@@ -2158,7 +2220,7 @@ function routePage(){
  const hash=location.hash.replace(/^#/,'');
  const focus=hash.match(/^collection\/([a-z0-9_-]+)$/);
  if(focus){showCollectionBadge(focus[1],false);return}
- if(collectionFocus!==null){collectionFocus=null;collectionFromPuzzle=false;render()}
+ if(collectionFocus!==null){collectionFocus=null;collectionFromPuzzle=false}
  const match=hash.match(/^lab\/(\d{1,6})$/);
  if(match){showPage('lab',false);const n=Number(match[1]);if(lastLab!==n||$('testNumber').value!==String(n)){$('testNumber').value=String(n);analyzeNumber(false)}}
  else showPage(hash.startsWith('lab/')?'lab':hash,false);
@@ -2185,13 +2247,16 @@ function renderRollStats(){
 }
 function render(){
  renderRollStats();
+ if(!pending)renderRecords();
+ if(currentPage==='collection')renderCollection();
+}
+function renderCollection(){
  const found=pending?.shown.found||st.found;
  const got=collected(found);
  const focused=collectionFocus!==null;
  $('collectionFilters').hidden=focused;$('badgeSearch').hidden=focused;$('collectionSortLabel').hidden=focused;
  $('closeBadgeFocus').hidden=!focused;$('returnPuzzleFocus').hidden=!focused||!collectionFromPuzzle;
  const card=b=>row(b,found[b.id]?` <small>×${found[b.id]}</small>`:'',found[b.id]?'':'lock',null,'',null,true);
- if(!pending)renderRecords();
  if(focused){
   const b=BADGES.find(b=>b.id===collectionFocus&&(!secretIds.has(b.id)||found[b.id]));
   $('collectionCount').textContent='Badge reference';$('clearSearch').hidden=true;
@@ -2235,7 +2300,7 @@ function wordCurse(n){
 }
 function finishReveal(){
  stopTimer();if(!pending)return;
- $('num').textContent=pending.n;$('got').innerHTML=wordCurse(pending.n)+pending.result.html;presentTier($('num'),pending.result.total);pending=null;busy=false;render();flushAchievements();for(const el of document.querySelectorAll('[data-odds]'))el.textContent=oddsTxt(el.dataset.odds);renderPercentiles();
+ $('num').textContent=pending.n;$('got').innerHTML=wordCurse(pending.n)+pending.result.html;presentTier($('num'),pending.result.total);pending=null;busy=false;render();flushAchievements();for(const el of $('got').querySelectorAll('[data-odds]'))el.textContent=oddsTxt(el.dataset.odds);renderPercentiles();
  $('go').disabled=!ready;$('again').disabled=!ready;$('skipReveal').hidden=true;$('againWrap').hidden=false;
 }
 function roll(){

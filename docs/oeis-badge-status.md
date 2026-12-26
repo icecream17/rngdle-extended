@@ -15,12 +15,12 @@ The [third pass](rank-release-v53-7b6eb4715d8e.json) reviewed the remaining 253 
 
 | Status | Count |
 |---|---:|
-| exact | 174 |
+| exact | 176 |
 | missing boundary | 24 |
-| linked | 103 |
+| linked | 104 |
 | no suitable match | 215 |
 | not looked at | 7 |
-| Total | 523 |
+| Total | 526 |
 
 | Badge ID | Badge | Status | OEIS | Implemented | Evidence / remaining question |
 |---|---|---|---|---|---|
@@ -200,9 +200,11 @@ The [third pass](rank-release-v53-7b6eb4715d8e.json) reviewed the remaining 253 
 | `framedpair` | Framed Pair | no suitable match | — | No | The positions and outside digits matter in addition to the equalities. Starts 1001, 1002, 1003, 1004, … |
 | `fullcircle` | Full Circle | no suitable match | — | No | No standalone multiples sequence with this divisor and zero policy confirmed. Starts 0, 360, 720, 1080, … |
 | `fullhouse` | Full House | linked | [A291312](https://oeis.org/A291312) | No | Exact 3+2 frequencies exclude 4+2 or 3+3. The contiguous version also restricts order. |
+| `fullspectrum` | Full Spectrum | exact | [A363927](https://oeis.org/A363927) | Yes | Exact equal positive multiplicities across the square and cube. All 12 in-range terms match independently enumerated membership (including the first two terms 69, 6534). |
 | `funny2` | Funny Numbers | no suitable match | — | No | Curated cultural reference or token pool; no suitable mathematical OEIS membership identified. Generic substring sequences may exist, but would not explain the curated reference. |
 | `gapone` | Gap One | no suitable match | — | No | First and last positions determine the test. Adjacent-digit or sorted-digit variants differ. Starts 10, 12, 21, 23, … |
 | `ghost` | Ghost | exact | [A043489](https://oeis.org/A043489) | Yes | First 49 terms agree. |
+| `glassprime` | Glass Prime | exact | [A050249](https://oeis.org/A050249) | Yes | Weakly prime; composite for every changed digit, including leading zero. All five published in-range terms match independently enumerated membership. |
 | `grounded` | Takeoff | no suitable match | — | No | First and last positions determine the test. Adjacent-digit or sorted-digit variants differ. Starts 12, 13, 14, 15, … |
 | `groundedextreme` | Runway | no suitable match | — | No | First and last positions determine the test. Adjacent-digit or sorted-digit variants differ. Starts 12, 13, 14, 15, … |
 | `halfdiv` | Half Divisor | linked | [A247626](https://oeis.org/A247626) | No | The reference allows unequal split widths. The game fixes the midpoint. |
@@ -316,6 +318,7 @@ The [third pass](rank-release-v53-7b6eb4715d8e.json) reviewed the remaining 253 
 | `per5` | Tenacious | linked | [A003001](https://oeis.org/A003001) | No | Related: multiplicative persistence records, not membership threshold. |
 | `per7` | Relentless | linked | [A003001](https://oeis.org/A003001) | No | Related: multiplicative persistence records, not membership threshold. |
 | `perfect` | Perfect Number | exact | [A000396](https://oeis.org/A000396) | Yes | Full in-range set checked (4 terms, baked count agrees). |
+| `perfectportrait` | Perfect Portrait | linked | [A062237](https://oeis.org/A062237) | No | Related only: this entry allows zero product and only sum-first order. Game requires positive product and either order; all ten in-range witnesses verified. |
 | `perpetualmotion` | Perpetual Motion | linked | [A071160](https://oeis.org/A071160) | No | Related siteswap entry. No equivalence established for the no-rest and single-cycle tests. |
 | `phi` | Golden Ratio | linked | [A001622](https://oeis.org/A001622) | No | Decimal expansion reference. |
 | `phi4` | Golden Ratio Slice (4) | linked | [A001622](https://oeis.org/A001622) | No | Decimal expansion reference. |

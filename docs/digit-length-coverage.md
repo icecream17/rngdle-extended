@@ -1,5 +1,7 @@
 # Digit-length coverage inventory (v58 audit; v59 implementation)
 
+**Later decision (v65):** Contiguous Sixes → Six Digits remains guaranteed indirectly through Balanced Pairs; the old direct edge is removed. The original v58/v59 inventory below is historical. See [whole-library review](supersession-audit-v64.md).
+
 Audit of all 519 actual badge predicates over all 1,000,000 rolls. Exclude the six length badges themselves. Every badge has a validated example; a badge whose exact count exceeds the size of its example's length bucket cannot be length-exclusive. Check the remaining 297 candidates exhaustively for members outside that bucket, then recount each survivor and evaluate the actual earned conditional/witness/family graph and score on every match. 91 badge predicates imply precisely one digit length within this range, 86 ordinary and 5 hidden (hidden names and witnesses omitted). Counts and assessments in the table are the historical v58 audit; implementation status is recorded below.
 
 ## Recommendations and judgment

@@ -7,8 +7,8 @@ collatz500	sqfree	4	607926	4	0	3	0	164	Unlikely	all	default strict	Exact finite-
 collatz500	deficient	4	752451	4	0	1	0	133	Unlikely	all	default strict	Exact finite-range implication, but no sufficiently compelling shared achievement identified; inspect predicates rather than treating subset as proof of design.
 collatz500	pyth	4	721371	4	0	3	0	139	Unlikely	all	default strict	Exact finite-range implication, but no sufficiently compelling shared achievement identified; inspect predicates rather than treating subset as proof of design.
 collatz500	repdigitunlimited	4	830001	4	0	2	0	120	Unlikely	all	default strict	Exact finite-range implication, but no sufficiently compelling shared achievement identified; inspect predicates rather than treating subset as proof of design.
-keypadopen	hetero	928	168571	928	0	703	0	593	Accepted	all	curated	Open shape's defining traversal uses distinct vertices; same digits and no repeated start.
-keypadopeniconic	hetero	32	168571	32	0	32	0	593	Accepted	all	curated	Open iconic shape uses distinct vertices; same witness, distinct family member.
+keypadopen	hetero	928	168571	928	0	703	0	593	Accepted	all	author accepted 2026-12-26	Open shape's defining traversal uses distinct vertices; same digits and no repeated start.
+keypadopeniconic	hetero	32	168571	32	0	32	0	593	Accepted	all	author accepted 2026-12-26	Open iconic shape uses distinct vertices; same witness, distinct family member.
 keypadclosed	almostpal	928	42930	928	0	928	0	2329	Likely	all	curated	Closed small shape is 4 or 5 digits, matching endpoints, exactly one nonmatching mirror pair; distinct interior digits.
 centeredsquare	odd	707	500000	707	0	0	0	200	Unlikely	all	default strict	No currently paying target; attribution-only gap, no identified need for additional path.
 centeredsquare	deficient	707	752451	707	0	235	0	133	Possible	all	curated	Range-specific divisor bound from coprime consecutive legs; all 707 qualify, separate number theory.
@@ -19,9 +19,9 @@ lookandsay	feather	6	37500	6	0	4	0	2667	Unlikely	all	default strict	Exact finite
 lookandsay	sqfree	6	607926	6	0	3	0	164	Unlikely	all	default strict	Exact finite-range implication, but no sufficiently compelling shared achievement identified; inspect predicates rather than treating subset as proof of design.
 lookandsay	deficient	6	752451	6	0	1	0	133	Unlikely	all	default strict	Exact finite-range implication, but no sufficiently compelling shared achievement identified; inspect predicates rather than treating subset as proof of design.
 lookandsay	repdigitunlimited	6	830001	6	0	2	0	120	Unlikely	all	default strict	Exact finite-range implication, but no sufficiently compelling shared achievement identified; inspect predicates rather than treating subset as proof of design.
-threefactors	even	99	500000	99	0	1	0	200	Accepted	all	curated	Three consecutive integer factors include an even integer, just like accepted Pronic-to-Even.
-threefactors	div3	99	333334	99	0	11	0	300	Accepted	all	curated	Three consecutive integer factors include a multiple of three.
-len1	narc	10	21	10	0	10	0	4761905	Very likely	all	curated	Every single digit n equals n^1 (including zero); prior v57 deliberately left undecided, large base EP/cap effect.
+threefactors	even	99	500000	99	0	1	0	200	Accepted	all	author accepted 2026-12-26	Three consecutive integer factors include an even integer, just like accepted Pronic-to-Even.
+threefactors	div3	99	333334	99	0	11	0	300	Accepted	all	author accepted 2026-12-26	Three consecutive integer factors include a multiple of three.
+len1	narc	10	21	10	0	10	0	4761905	Accepted	all	author accepted 2026-12-26	Every single digit n equals n^1 (including zero); prior v57 deliberately left undecided; author now approved the cap-changing consequence.
 len1	darkmode	10	17152	10	0	10	0	5830	Rejected	all	curated	Explicit prior independent RGB encoding.
 len1	hexnums	10	100000	10	0	3	0	1000	Unlikely	all	curated	Trivial base representation; separate representation award, prior policy covered only selected boundary badges.
 dig0	tribonacci	1	24	1	0	1	0	4166667	Unlikely	all	default strict	Finite exact value: implication alone adds no shared construction.
@@ -757,8 +757,8 @@ maximum	baserep	1	1821	1	0	0	0	54915	Unlikely	all	default strict	Finite exact va
 maximum	basepal3	1	2814	1	0	0	0	35537	Unlikely	all	default strict	Finite exact value: implication alone adds no shared construction.
 maximum	repdigitunlimited	1	830001	1	0	0	0	120	Unlikely	all	default strict	Finite exact value: implication alone adds no shared construction.
 maximum	repdigitfactor	1	270	1	0	0	0	370370	Unlikely	all	default strict	Finite exact value: implication alone adds no shared construction.
-div60	clean	16667	100000	16667	0	10911	0	1000	Accepted	all	curated	Multiples of 60 are multiples of 10; consistent with approved Full Circle-to-Clean. Analyze redundant edges via Divisible by 60.
-div5280	clean	190	100000	190	0	98	0	1000	Accepted	all	curated	Multiples of 5280 are multiples of 60; omit direct edge if Divisible by 60-to-Clean adopted.
+div60	clean	16667	100000	16667	0	10911	0	1000	Accepted	all	author accepted 2026-12-26	Multiples of 60 are multiples of 10; Full Circle now inherits through Sexagesimal.
+div5280	clean	190	100000	190	0	98	0	1000	Accepted	all	accepted; inherited via div60	Multiples of 5280 are multiples of 60; inherited through Sexagesimal, no direct edge.
 binary	feather	64	37500	64	0	62	0	2667	Likely	all	curated	At most six 0/1 digits, sum <=6; meaningful bounded sum but already rare iconic source.
 binary	darkmode	64	17152	64	0	64	0	5830	Unlikely	all	curated	Prior v57 policy: independent RGB encoding; same rationale as Single Digit.
 repunit	odd	6	500000	6	0	5	0	200	Unlikely	all	default strict	Exact finite-range implication, but no sufficiently compelling shared achievement identified; inspect predicates rather than treating subset as proof of design.
@@ -848,7 +848,7 @@ spy	feather	99	37500	99	0	69	0	2667	Unlikely	all	default strict	Exact finite-ran
 echo	pair	999	831429	999	990	0	0	120	Unlikely	all	curated	Guaranteed repeated half, existing payout zero; path gap only.
 groundedextreme	void	10452	597870	10452	0	6472	0	167	Unlikely	all	default strict	Exact finite-range implication, but no sufficiently compelling shared achievement identified; inspect predicates rather than treating subset as proof of design.
 kind5	rhyme	504	53406	504	342	0	0	1872	Unlikely	all	curated	Existing payout zero; do not add blanket edge for attribution only.
-run6	balancedpairs	9	4665	9	0	9	0	21436	Very likely	all	curated	Six identical digits give the same sum for all three adjacent pairs; held previously, not automatically enacted.
+run6	balancedpairs	9	4665	9	0	9	0	21436	Accepted	all	author accepted 2026-12-26	Six identical digits give the same sum for all three adjacent pairs; author now approved the formerly held proposal.
 run6	div3	9	333334	9	0	0	0	300	Unlikely	all	default strict	No currently paying target; attribution-only gap, no identified need for additional path.
 run6	div7	9	142858	9	0	0	0	700	Unlikely	all	default strict	No currently paying target; attribution-only gap, no identified need for additional path.
 run6	div13	9	76924	9	0	0	0	1300	Unlikely	all	default strict	No currently paying target; attribution-only gap, no identified need for additional path.
@@ -875,7 +875,7 @@ royal	con2c	20	387897	20	0	0	0	258	Unlikely	all	default strict	No currently payi
 royal	con3c	20	29234	20	0	0	0	3421	Unlikely	all	default strict	No currently paying target; attribution-only gap, no identified need for additional path.
 royal	con4c	20	1900	20	0	20	0	52632	Rejected	co-earned	curated	Explicitly rejected recognizable number exception.
 royal	refc67	20	49401	20	0	20	0	2024	Unlikely	all	default strict	Fixed-reference or constant-prefix overlap; retain distinct semantic achievements absent specific witness argument.
-con3	div3	97	333334	97	0	42	0	300	Accepted	all	curated	Concatenated three consecutive integers have sum 3(a+1) modulo 3, since 10=1 mod 3.
+con3	div3	97	333334	97	0	42	0	300	Accepted	all	author accepted 2026-12-26	Concatenated three consecutive integers have sum 3(a+1) modulo 3, since 10=1 mod 3.
 void2	pair	35919	831429	35919	0	0	0	120	Unlikely	all	curated	Iconic zero-run policy; separate reward.
 void2	cpair	35919	402129	35919	0	6642	0	249	Unlikely	all	curated	Iconic zero-run policy; separate reward.
 century	pair	9999	831429	9999	0	0	0	120	Unlikely	all	default strict	No currently paying target; attribution-only gap, no identified need for additional path.
@@ -999,9 +999,9 @@ semieon	pocket	10	47088	10	0	0	0	2124	Unlikely	all	default strict	No currently p
 semieon	refslopc	10	222307	10	0	9	0	450	Unlikely	all	default strict	Fixed-reference or constant-prefix overlap; retain distinct semantic achievements absent specific witness argument.
 semieon	abundant	10	247544	10	0	7	0	404	Unlikely	all	default strict	Exact finite-range implication, but no sufficiently compelling shared achievement identified; inspect predicates rather than treating subset as proof of design.
 semieon	practical	10	97384	10	0	10	0	1027	Possible	all	curated	50000 practical; factor support within bound.
-quarter	notrepdigitfactor	10000	169999	10000	0	10000	0	588	Very likely	all	curated	Ends in 25, hence factor 25; any positive decimal repdigit is d*R with R coprime to 10 and v5(d)<=1.
+quarter	notrepdigitfactor	10000	169999	10000	0	10000	0	588	Accepted	all	author accepted 2026-12-26	Ends in 25, hence factor 25; any positive decimal repdigit is d*R with R coprime to 10 and v5(d)<=1.
 threeq	lucky7	10000	468559	10000	0	3439	0	213	Unlikely	all	default strict	Exact finite-range implication, but no sufficiently compelling shared achievement identified; inspect predicates rather than treating subset as proof of design.
-threeq	notrepdigitfactor	10000	169999	10000	0	10000	0	588	Very likely	all	curated	Ends in 75, hence factor 25; same obstruction to any repdigit multiple.
+threeq	notrepdigitfactor	10000	169999	10000	0	10000	0	588	Accepted	all	author accepted 2026-12-26	Ends in 75, hence factor 25; same obstruction to any repdigit multiple.
 nine2	odd	10000	500000	10000	0	10000	0	200	Unlikely	all	default strict	Exact finite-range implication, but no sufficiently compelling shared achievement identified; inspect predicates rather than treating subset as proof of design.
 nine2	pair	10000	831429	10000	0	0	0	120	Unlikely	all	curated	Iconic suffix policy; separate reward.
 nine2	cpair	10000	402129	10000	0	6552	0	249	Unlikely	all	curated	Iconic suffix policy; separate reward.
@@ -2149,13 +2149,13 @@ factorion	deficient	4	752451	4	0	1	0	133	Unlikely	all	default strict	Exact finit
 factorion	repdigitunlimited	4	830001	4	0	2	0	120	Unlikely	all	default strict	Exact finite-range implication, but no sufficiently compelling shared achievement identified; inspect predicates rather than treating subset as proof of design.
 auto	hetero	12	168571	12	0	6	0	593	Unlikely	all	default strict	Exact finite-range implication, but no sufficiently compelling shared achievement identified; inspect predicates rather than treating subset as proof of design.
 mersenne	odd	7	500000	7	0	7	0	200	Unlikely	all	default strict	Exact finite-range implication, but no sufficiently compelling shared achievement identified; inspect predicates rather than treating subset as proof of design.
-mersenne	binpal	7	2000	7	0	7	0	50000	Very likely	all	curated	All ones read identically from either end; same witness, but a separate palindrome reward.
-mersenne	baserep	7	1821	7	0	7	0	54915	Accepted	all	curated	Binary representation is a repdigit of p ones; exact construction and a generic representation reward.
+mersenne	binpal	7	2000	7	0	7	0	50000	Accepted	all	author accepted 2026-12-26	All ones read identically from either end; same witness, but a separate palindrome reward.
+mersenne	baserep	7	1821	7	0	7	0	54915	Accepted	all	author accepted 2026-12-26	Binary representation is a repdigit of p ones; exact construction and a generic representation reward.
 mersenne	basepal3	7	2814	7	0	0	0	35537	Unlikely	all	default strict	No currently paying target; attribution-only gap, no identified need for additional path.
-mersenne	binecho	7	1048	7	0	7	0	95420	Accepted	all	curated	A block of one bit repeated p times (p>=2); same defining binary witness.
+mersenne	binecho	7	1048	7	0	7	0	95420	Accepted	all	author accepted 2026-12-26	A block of one bit repeated p times (p>=2); same defining binary witness.
 fermat	odd	5	500000	5	0	1	0	200	Unlikely	all	default strict	Exact finite-range implication, but no sufficiently compelling shared achievement identified; inspect predicates rather than treating subset as proof of design.
 fermat	void	5	597870	5	0	2	0	167	Unlikely	all	default strict	Exact finite-range implication, but no sufficiently compelling shared achievement identified; inspect predicates rather than treating subset as proof of design.
-fermat	binpal	5	2000	5	0	5	0	50000	Very likely	all	curated	2^(2^k)+1 has two endpoint 1 bits with only zeros between.
+fermat	binpal	5	2000	5	0	5	0	50000	Accepted	all	author accepted 2026-12-26	2^(2^k)+1 has two endpoint 1 bits with only zeros between.
 fermat	hexnums	5	100000	5	0	1	0	1000	Unlikely	all	default strict	Exact finite-range implication, but no sufficiently compelling shared achievement identified; inspect predicates rather than treating subset as proof of design.
 fermat	palbase4	5	2000	5	0	4	0	50000	Unlikely	all	default strict	Exact finite-range implication, but no sufficiently compelling shared achievement identified; inspect predicates rather than treating subset as proof of design.
 fermat	hexpal	5	4161	5	0	2	0	24033	Unlikely	all	default strict	Exact finite-range implication, but no sufficiently compelling shared achievement identified; inspect predicates rather than treating subset as proof of design.
@@ -2194,7 +2194,7 @@ oddone	pair	1458	831429	1458	0	0	0	120	Unlikely	all	curated	Repetition guarantee
 heavymetal	even	20	500000	20	0	4	0	200	Unlikely	all	curated	Parity alone less interesting; if all-digit implication adopted, still no digitsdiv3-to-even path.
 heavymetal	div3	20	333334	20	0	0	0	300	Unlikely	all	default strict	No currently paying target; attribution-only gap, no identified need for additional path.
 heavymetal	div9	20	111112	20	0	16	0	900	Likely	all	curated	Exactly three 6s give digit sum 18, structural rather than parity.
-heavymetal	digitsdiv3	20	4096	20	0	20	0	24414	Accepted	all	curated	Only 0 and 6, immediate all-digit divisibility-by-3 witness.
+heavymetal	digitsdiv3	20	4096	20	0	20	0	24414	Accepted	all	author accepted 2026-12-26	Only 0 and 6, immediate all-digit divisibility-by-3 witness.
 heavymetal	flush	20	35145	20	0	20	0	2845	Unlikely	all	curated	Digits 0/6 all even, but separate parity composition award.
 heavymetal	pair	20	831429	20	0	0	0	120	Unlikely	all	default strict	No currently paying target; attribution-only gap, no identified need for additional path.
 heavymetal	kind3	20	149886	20	0	0	0	667	Unlikely	all	default strict	No currently paying target; attribution-only gap, no identified need for additional path.
@@ -2230,7 +2230,7 @@ meaningfulbytes	len5	400	90000	400	0	400	0	1111	Possible	all	curated	Two ASCII l
 lightmode	len6	7428	900000	7428	0	3159	0	111	Unlikely	all	default strict	Length-exclusive range fact; prior approved structural length edges retained, other size facts independent.
 lightmode	pair	7428	831429	7428	0	560	0	120	Unlikely	all	default strict	Exact finite-range implication, but no sufficiently compelling shared achievement identified; inspect predicates rather than treating subset as proof of design.
 primemosaic	odd	7980	500000	7980	0	6465	0	200	Unlikely	all	default strict	Exact finite-range implication, but no sufficiently compelling shared achievement identified; inspect predicates rather than treating subset as proof of design.
-primemosaic	void	7980	597870	7980	0	3018	0	167	Accepted	all	curated	Three two-digit primes: neither tens nor units digit is zero; same partition witness.
+primemosaic	void	7980	597870	7980	0	3018	0	167	Accepted	all	author accepted 2026-12-26	Three two-digit primes: neither tens nor units digit is zero; same partition witness.
 primemosaic	repdigitunlimited	7980	830001	7980	0	5152	0	120	Unlikely	all	default strict	Exact finite-range implication, but no sufficiently compelling shared achievement identified; inspect predicates rather than treating subset as proof of design.
 idempotent	tribonacci	2	24	2	0	2	0	4166667	Unlikely	all	default strict	Exact finite-range implication, but no sufficiently compelling shared achievement identified; inspect predicates rather than treating subset as proof of design.
 idempotent	strobo	2	199	2	0	2	0	502513	Unlikely	all	default strict	Exact finite-range implication, but no sufficiently compelling shared achievement identified; inspect predicates rather than treating subset as proof of design.
@@ -2247,12 +2247,12 @@ romanmirror	feather	18	37500	18	0	11	0	2667	Unlikely	all	default strict	Exact fi
 disarium	grounded	8	399996	8	0	6	0	250	Unlikely	all	default strict	Exact finite-range implication, but no sufficiently compelling shared achievement identified; inspect predicates rather than treating subset as proof of design.
 disarium	deficient	8	752451	8	0	5	0	133	Unlikely	all	default strict	Exact finite-range implication, but no sufficiently compelling shared achievement identified; inspect predicates rather than treating subset as proof of design.
 polydiv6	abundant	1200	247544	1200	0	1024	0	404	Unlikely	all	default strict	Exact finite-range implication, but no sufficiently compelling shared achievement identified; inspect predicates rather than treating subset as proof of design.
-perpetualmotion	void	2802	597870	2802	0	1288	0	167	Accepted	all	curated	Every throw is explicitly nonzero; same digit witness, analogous to Persistent and Zuckerman-to-Void.
+perpetualmotion	void	2802	597870	2802	0	1288	0	167	Accepted	all	author accepted 2026-12-26	Every throw is explicitly nonzero; same digit witness, analogous to Persistent and Zuckerman-to-Void.
 kaprekarfixed	void	4	597870	4	0	2	0	167	Unlikely	all	default strict	Exact finite-range implication, but no sufficiently compelling shared achievement identified; inspect predicates rather than treating subset as proof of design.
 kaprekarfixed	neighbors	4	896109	4	0	1	0	112	Unlikely	all	default strict	Exact finite-range implication, but no sufficiently compelling shared achievement identified; inspect predicates rather than treating subset as proof of design.
 kaprekarfixed	repdigitunlimited	4	830001	4	0	4	0	120	Unlikely	all	default strict	Exact finite-range implication, but no sufficiently compelling shared achievement identified; inspect predicates rather than treating subset as proof of design.
 ctwotriples	pyth	81	721371	81	0	60	0	139	Unlikely	all	default strict	Exact finite-range implication, but no sufficiently compelling shared achievement identified; inspect predicates rather than treating subset as proof of design.
-con3scr	div3	360	333334	360	0	160	0	300	Accepted	all	curated	Same congruence independent of permutation; no Contains edge because unrelated digits can change residue.
+con3scr	div3	360	333334	360	0	160	0	300	Accepted	all	author accepted 2026-12-26	Same congruence independent of permutation; no Contains edge because unrelated digits can change residue.
 con3scr	neighbors	360	896109	360	359	0	0	112	Unlikely	all	default strict	No currently paying target; attribution-only gap, no identified need for additional path.
 con4scr	neighbors	44	896109	44	40	0	0	112	Unlikely	all	default strict	No currently paying target; attribution-only gap, no identified need for additional path.
 equilibrium	pair	99999	831429	99999	0	0	0	120	Unlikely	all	curated	Identical endpoints imply a pair, but independent existing suppression always pays zero.

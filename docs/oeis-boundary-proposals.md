@@ -1,5 +1,7 @@
 # OEIS boundary decisions and remaining possibilities
 
+**Later decision (v65):** Single Digit → Narcissistic is approved for all ten single digits; it changes the single-digit cap. See [whole-library review](supersession-audit-v64.md).
+
 The active inventory is [oeis-badge-status.md](oeis-badge-status.md). Status and implemented columns are the authority for the live links. This note records the boundary reviews, not a substitute for the pinned rank/score manifests. The earlier all-boundaries thought experiment is preserved in the [previous revision](https://github.com/icecream17/rngdle-extended/blob/a00b0232c5eff4a502f512b499d9f1ef3296107460ee4dd415d8196a8690d4cd/docs/oeis-boundary-proposals.md).
 
 ## Approved and implemented in v52

@@ -1,45 +1,44 @@
 source	target	source_count	target_count	overlap	forward_path	target_paid	reverse_path	target_EP	tier	scope	status	reason
-con3	div3	97	333334	97	0	42	0	300	Accepted	all	curated	Concatenated three consecutive integers have sum 3(a+1) modulo 3, since 10=1 mod 3.
-con3scr	div3	360	333334	360	0	160	0	300	Accepted	all	curated	Same congruence independent of permutation; no Contains edge because unrelated digits can change residue.
-digitsdiv4	flush	729	35145	726	0	726	0	2845	Accepted	co-earned	curated	Every digit is even; length >=2 is only eligibility limit; same all-digit witness, not the rejected Flush-to-number-parity direction.
-div5280	clean	190	100000	190	0	98	0	1000	Accepted	all	curated	Multiples of 5280 are multiples of 60; omit direct edge if Divisible by 60-to-Clean adopted.
-div60	clean	16667	100000	16667	0	10911	0	1000	Accepted	all	curated	Multiples of 60 are multiples of 10; consistent with approved Full Circle-to-Clean. Analyze redundant edges via Divisible by 60.
-heavymetal	digitsdiv3	20	4096	20	0	20	0	24414	Accepted	all	curated	Only 0 and 6, immediate all-digit divisibility-by-3 witness.
-keypadopen	hetero	928	168571	928	0	703	0	593	Accepted	all	curated	Open shape's defining traversal uses distinct vertices; same digits and no repeated start.
-keypadopeniconic	hetero	32	168571	32	0	32	0	593	Accepted	all	curated	Open iconic shape uses distinct vertices; same witness, distinct family member.
-mersenne	baserep	7	1821	7	0	7	0	54915	Accepted	all	curated	Binary representation is a repdigit of p ones; exact construction and a generic representation reward.
-mersenne	binecho	7	1048	7	0	7	0	95420	Accepted	all	curated	A block of one bit repeated p times (p>=2); same defining binary witness.
-perpetualmotion	void	2802	597870	2802	0	1288	0	167	Accepted	all	curated	Every throw is explicitly nonzero; same digit witness, analogous to Persistent and Zuckerman-to-Void.
-primemosaic	void	7980	597870	7980	0	3018	0	167	Accepted	all	curated	Three two-digit primes: neither tens nor units digit is zero; same partition witness.
-threefactors	div3	99	333334	99	0	11	0	300	Accepted	all	curated	Three consecutive integer factors include a multiple of three.
-threefactors	even	99	500000	99	0	1	0	200	Accepted	all	curated	Three consecutive integer factors include an even integer, just like accepted Pronic-to-Even.
-turtle	neighbors	2773	896109	2728	0	64	0	112	Accepted	co-earned	curated	A nonconstant path with every adjacent difference <=1 must have a change of exactly 1, the same witness; constant rolls lack neighbors.
+con3	div3	97	333334	97	0	42	0	300	Accepted	all	author accepted 2026-12-26	Concatenated three consecutive integers have sum 3(a+1) modulo 3, since 10=1 mod 3.
+con3scr	div3	360	333334	360	0	160	0	300	Accepted	all	author accepted 2026-12-26	Same congruence independent of permutation; no Contains edge because unrelated digits can change residue.
+digitsdiv4	flush	729	35145	726	0	726	0	2845	Accepted	co-earned	author accepted 2026-12-26	Every digit is even; length >=2 is only eligibility limit; same all-digit witness, not the rejected Flush-to-number-parity direction.
+div5280	clean	190	100000	190	0	98	0	1000	Accepted	all	accepted; inherited via div60	Multiples of 5280 are multiples of 60; inherited through Sexagesimal, no direct edge.
+div60	clean	16667	100000	16667	0	10911	0	1000	Accepted	all	author accepted 2026-12-26	Multiples of 60 are multiples of 10; Full Circle now inherits through Sexagesimal.
+echo	div13	999	76924	900	0	668	0	1300	Accepted	len6	author accepted 2026-12-26	n=1001*A, and 1001=7*11*13, the repeated half supplies divisibility.
+echo	div7	999	142858	900	0	891	0	700	Accepted	len6	author accepted 2026-12-26	n=1001*A, and 1001=7*11*13, the repeated half supplies divisibility.
+fermat	binpal	5	2000	5	0	5	0	50000	Accepted	all	author accepted 2026-12-26	2^(2^k)+1 has two endpoint 1 bits with only zeros between.
+heavymetal	digitsdiv3	20	4096	20	0	20	0	24414	Accepted	all	author accepted 2026-12-26	Only 0 and 6, immediate all-digit divisibility-by-3 witness.
+invertedecho	div3	5280	333334	4665	0	1772	0	300	Accepted	len6	author accepted 2026-12-26	Three equal halfwise pair sums make total digit sum three times common sum.
+keypadopen	hetero	928	168571	928	0	703	0	593	Accepted	all	author accepted 2026-12-26	Open shape's defining traversal uses distinct vertices; same digits and no repeated start.
+keypadopeniconic	hetero	32	168571	32	0	32	0	593	Accepted	all	author accepted 2026-12-26	Open iconic shape uses distinct vertices; same witness, distinct family member.
+len1	narc	10	21	10	0	10	0	4761905	Accepted	all	author accepted 2026-12-26	Every single digit n equals n^1 (including zero); prior v57 deliberately left undecided; author now approved the cap-changing consequence.
+mersenne	baserep	7	1821	7	0	7	0	54915	Accepted	all	author accepted 2026-12-26	Binary representation is a repdigit of p ones; exact construction and a generic representation reward.
+mersenne	binecho	7	1048	7	0	7	0	95420	Accepted	all	author accepted 2026-12-26	A block of one bit repeated p times (p>=2); same defining binary witness.
+mersenne	binpal	7	2000	7	0	7	0	50000	Accepted	all	author accepted 2026-12-26	All ones read identically from either end; same witness, but a separate palindrome reward.
+perpetualmotion	void	2802	597870	2802	0	1288	0	167	Accepted	all	author accepted 2026-12-26	Every throw is explicitly nonzero; same digit witness, analogous to Persistent and Zuckerman-to-Void.
+primemosaic	void	7980	597870	7980	0	3018	0	167	Accepted	all	author accepted 2026-12-26	Three two-digit primes: neither tens nor units digit is zero; same partition witness.
+quarter	notrepdigitfactor	10000	169999	10000	0	10000	0	588	Accepted	all	author accepted 2026-12-26	Ends in 25, hence factor 25; any positive decimal repdigit is d*R with R coprime to 10 and v5(d)<=1.
+run6	balancedpairs	9	4665	9	0	9	0	21436	Accepted	all	author accepted 2026-12-26	Six identical digits give the same sum for all three adjacent pairs; author now approved the formerly held proposal.
+sumpairs	div3	5585	333334	4665	0	1547	0	300	Accepted	len6	author accepted 2026-12-26	Three equal mirror-pair sums make total digit sum three times common sum.
+threefactors	div3	99	333334	99	0	11	0	300	Accepted	all	author accepted 2026-12-26	Three consecutive integer factors include a multiple of three.
+threefactors	even	99	500000	99	0	1	0	200	Accepted	all	author accepted 2026-12-26	Three consecutive integer factors include an even integer, just like accepted Pronic-to-Even.
+threeq	notrepdigitfactor	10000	169999	10000	0	10000	0	588	Accepted	all	author accepted 2026-12-26	Ends in 75, hence factor 25; same obstruction to any repdigit multiple.
+zipper	balancedpairs	405	4665	81	0	81	0	21436	Accepted	len6	author accepted 2026-12-26	AB/AB/AB give three identical sums.
+zipper	roller	405	114381	81	0	81	0	874	Accepted	len6	author accepted 2026-12-26	Five alternating nonzero signed moves; same position witness and length limit.
+zipper	twotriples	405	810	81	0	81	0	123457	Accepted	len6	author accepted 2026-12-26	ABABAB has exactly three As and three Bs.
 cshift	pal	1863	1999	81	0	81	0	50025	Very likely	len4	curated	Nontrivial rotation of two-digit AB gives BA, so ABBA palindrome.
 div13	pyth	76924	721371	76923	0	47199	0	139	Very likely	co-earned	curated	Each positive multiple 13k is the hypotenuse with legs 5k,12k; zero excluded by triangle definition. Same precedent as Clean-to-Pythagorean.
 div52	pyth	19231	721371	19230	0	11605	0	139	Very likely	co-earned	curated	Inherits Divisible by 13 route if adopted, no direct edge.
-echo	div13	999	76924	900	0	668	0	1300	Very likely	len6	curated	n=1001*A, and 1001=7*11*13, the repeated half supplies divisibility.
-echo	div7	999	142858	900	0	891	0	700	Very likely	len6	curated	n=1001*A, and 1001=7*11*13, the repeated half supplies divisibility.
 evensp	pitchshiftecho	116	4290	30	0	21	0	23310	Very likely	co-earned	curated	Nonzero common step and even length: half difference is h*d. Generalizes current Sequence (6) edge.
 evensp	sumpairs	116	5585	71	0	59	0	17905	Very likely	co-earned	curated	Mirror terms of an arithmetic progression have equal sum; target needs at least four positions.
-fermat	binpal	5	2000	5	0	5	0	50000	Very likely	all	curated	2^(2^k)+1 has two endpoint 1 bits with only zeros between.
 firefly	almostecho	1215	25920	810	0	810	0	3858	Very likely	co-earned	curated	Inherits Odd One Out when selected; don't add direct edge.
 firefly	almostpal	1215	42930	1134	0	1134	0	2329	Very likely	co-earned	curated	Inherits Odd One Out when selected; don't add direct edge.
-invertedecho	div3	5280	333334	4665	0	1772	0	300	Very likely	len6	curated	Three equal halfwise pair sums make total digit sum three times common sum.
-len1	narc	10	21	10	0	10	0	4761905	Very likely	all	curated	Every single digit n equals n^1 (including zero); prior v57 deliberately left undecided, large base EP/cap effect.
-mersenne	binpal	7	2000	7	0	7	0	50000	Very likely	all	curated	All ones read identically from either end; same witness, but a separate palindrome reward.
 oddone	almostecho	1458	25920	810	0	810	0	3858	Very likely	co-earned	curated	At even length one singleton against identical remaining digits creates exactly one unequal corresponding half pair.
 oddone	almostpal	1458	42930	1296	0	1296	0	2329	Very likely	co-earned	curated	One singleton against identical remaining digits creates exactly one mismatched mirror pair unless the singleton occupies odd center.
 pitchshiftecho	sumpairs	4290	5585	525	0	444	0	17905	Very likely	len4	curated	AB(A+d)(B+d) gives equal mirrored sums A+B+d, same half-shift witness.
-quarter	notrepdigitfactor	10000	169999	10000	0	10000	0	588	Very likely	all	curated	Ends in 25, hence factor 25; any positive decimal repdigit is d*R with R coprime to 10 and v5(d)<=1.
-run6	balancedpairs	9	4665	9	0	9	0	21436	Very likely	all	curated	Six identical digits give the same sum for all three adjacent pairs; held previously, not automatically enacted.
 sflush	evensp	69	116	3	0	3	0	862069	Very likely	len5	curated	Exact five-digit Straight Flush is signed arithmetic progression with step +/-2; six-digit extra digit can be independent.
 sflush	flush	69	35145	3	0	3	0	2845	Very likely	len5	curated	All five fixed digits have same parity; six-digit extra digit can be independent.
-sumpairs	div3	5585	333334	4665	0	1547	0	300	Very likely	len6	curated	Three equal mirror-pair sums make total digit sum three times common sum.
-threeq	notrepdigitfactor	10000	169999	10000	0	10000	0	588	Very likely	all	curated	Ends in 75, hence factor 25; same obstruction to any repdigit multiple.
-zipper	balancedpairs	405	4665	81	0	81	0	21436	Very likely	len6	curated	AB/AB/AB give three identical sums.
 zipper	pal	405	1999	162	0	139	0	50025	Very likely	co-earned	curated	Odd-length alternating string is its own reversal; even lengths have different endpoints.
-zipper	roller	405	114381	81	0	81	0	874	Very likely	len6	curated	Five alternating nonzero signed moves; same position witness and length limit.
-zipper	twotriples	405	810	81	0	81	0	123457	Very likely	len6	curated	ABABAB has exactly three As and three Bs.
 base10	clean	6	100000	5	0	1	0	1000	Likely	co-earned	curated	For exponent >=1 decimal power is exactly one followed by zeroes; preserve independent Binary Soul.
 binary	feather	64	37500	64	0	62	0	2667	Likely	all	curated	At most six 0/1 digits, sum <=6; meaningful bounded sum but already rare iconic source.
 cshift	duality	1863	4617	81	0	81	0	21659	Likely	len4	curated	ABBA contains exactly two distinct digits; same witness.
@@ -396,6 +395,7 @@ super	hcn	31	38	31	0	31	0	2631579	Rejected	co-earned	curated	Explicitly rejected
 super	practical	31	97384	31	0	28	0	1027	Rejected	co-earned	curated	Explicitly rejected independent divisor statistics/representability.
 threepair	ctwopair	9720	25272	1296	0	0	0	3957	Rejected	co-earned	curated	Explicit overlap rejection.
 trinity	hetero	79056	168571	648	0	413	0	593	Rejected	co-earned	curated	Explicitly rejected conditional equivalence.
+turtle	neighbors	2773	896109	2728	0	64	0	112	Rejected	co-earned	author rejected 2026-12-26	Homogeneous is the genuine exception; nonconstant qualification adds information. Author prefers separate Turtle and Neighbors rewards.
 void3	run3	2700	35919	2700	0	729	0	2784	Rejected	co-earned	curated	Explicit iconic 000 exception.
 void4	run4	180	2700	180	0	90	0	37037	Rejected	co-earned	curated	Explicit iconic 0000 exception.
 zipper	alternator	405	35145	225	0	140	0	2845	Rejected	co-earned	curated	Explicitly rejected; alternating parity independently informative.

@@ -11,7 +11,7 @@ Pinned source hash `5f17a1b81b4d3b8d084b2731cd1bb1538063f89496d59b47e42deaa24486
 - **Unlikely:** retain independent EP by default, including incidental finite-range implications, most unreviewed co-earnings, and attribution-only proposals.
 - **Rejected:** explicit prior rejections or impossible/invalid blanket directions. Distinguish author decisions from audit judgments.
 
-No game code, scoring, rarity, predicates, save key, or examples changed in this documentation pass. Prior author approvals/rejections/holds in [guidelines](../RNGDLE-SUPERSESSION-GUIDELINES.md), [decision history](../RNGDLE-EVIDENCE-PLAN.md), [repeated patterns](repeated-pattern-coverage.md), [exact-one digits](exact-one-digit-coverage.md), [length](digit-length-coverage.md), and [boundaries](oeis-boundary-proposals.md) take precedence. This preserves all earlier holds pending a decision about actual scoring.
+The original v64 audit changed no game code. The author-selected follow-up is described below; all figures in these tables are **historical v64 before-state** rather than v65 payout counts. Prior author approvals/rejections/holds in [guidelines](../RNGDLE-SUPERSESSION-GUIDELINES.md), [decision history](../RNGDLE-EVIDENCE-PLAN.md), [repeated patterns](repeated-pattern-coverage.md), [exact-one digits](exact-one-digit-coverage.md), [length](digit-length-coverage.md), and [boundaries](oeis-boundary-proposals.md) take precedence. This preserves all earlier holds pending a decision about actual scoring.
 
 ## Files and reading order
 
@@ -21,52 +21,65 @@ No game code, scoring, rarity, predicates, save key, or examples changed in this
 
 **Scope:** all = unconditional implication; co-earned = both source and target qualify (the reason must explain every such case before using a co-earned rule); lenN = only that decimal length; even-length = lengths 2/4/6; witness = exact positional test, whose metrics must be audited separately (see earlier witness audits). Some older held cases have narrower witness conditions than the co-earned figures: never implement them as blanket overlaps. Payout counts are the number of rolls where the target currently pays EP in the indicated scope, *not* net score loss after the global 0/1 cap or after simultaneous rules. Existing path counts distinguish suppression by this source from independent suppression. Reverse paths must be zero on any new edge's active witnesses. Prefer an intermediate source if it guarantees the path; do not add redundant direct edges.
 
-## Highest confidence new recommendations
+## Author decision — 2026-12-26
 
-### Accepted
+The author rejected Turtle → Neighbors: 45 of the 2,773 Turtle rolls are homogeneous, so Neighbors does not follow unconditionally. Although the co-earned rule is mathematically valid on 2,728 rolls, a nonconstant path introduces independently meaningful information. Keep both badges separately rewarding; the earlier proposal would only newly suppress 64 targets.
+
+The other original Accepted rows and all Very Likely rows scoped all or len6 are approved. All other Very Likely / Likely / Possible rows remain held. The private inventory has one additional accepted all-scope implication, deliberately not named here.
+
+### Redundancy decisions
+
+* Mile → Clean is inherited through Sexagesimal → Clean. Full Circle → Clean is likewise inherited through Sexagesimal; remove the direct shortcut.
+* Contiguous Sixes → Six Digits is now inherited through Balanced Pairs → Six Digits; remove the direct shortcut.
+* Sequence (6) → Divisible by Three now reaches it through Sum Pairs at six digits; remove the direct shortcut.
+* Zipper → Duality and Zipper → Hills have new paths on six-digit rolls but not shorter rolls. Keep the existing edges; do not confuse partial coverage or zero payout change with full redundancy.
+* All three removed direct edges are simultaneously absent from the final graph; check an active path from the original source on every qualifying roll, not just independent target suppression. The other higher-confidence proposals are not widened beyond their author-approved scope.
+
+## Tiered recommendations (v64 metrics; updated author tiers)
+
+### Accepted (author-approved)
 
 | Source → target | Scope | Hits | Already path | Target pays | Reason |
 |---|---|---:|---:|---:|---|
 | Mersenne Prime → Base-N Repdigit | all | 7 | 0 | 7 | Binary representation is a repdigit of p ones; exact construction and a generic representation reward. |
 | Mersenne Prime → Binary Echo | all | 7 | 0 | 7 | A block of one bit repeated p times (p>=2); same defining binary witness. |
-| Turtle → Neighbors | co-earned | 2,728 | 0 | 64 | A nonconstant path with every adjacent difference <=1 must have a change of exactly 1, the same witness; constant rolls lack neighbors. |
 | Every Digit Divisible by 4 → Flush | co-earned | 726 | 0 | 726 | Every digit is even; length >=2 is only eligibility limit; same all-digit witness, not the rejected Flush-to-number-parity direction. |
 | Open Keypad Shape → Heterogeneous | all | 928 | 0 | 703 | Open shape's defining traversal uses distinct vertices; same digits and no repeated start. |
 | Open Iconic Keypad Shape → Heterogeneous | all | 32 | 0 | 32 | Open iconic shape uses distinct vertices; same witness, distinct family member. |
 | Consecutive Integer Product → Divisible by Three | all | 99 | 0 | 11 | Three consecutive integer factors include a multiple of three. |
 | Consecutive Integer Product → Even | all | 99 | 0 | 1 | Three consecutive integer factors include an even integer, just like accepted Pronic-to-Even. |
-| Sexagesimal → Clean | all | 16,667 | 0 | 10,911 | Multiples of 60 are multiples of 10; consistent with approved Full Circle-to-Clean. Analyze redundant edges via Divisible by 60. |
-| Mile → Clean | all | 190 | 0 | 98 | Multiples of 5280 are multiples of 60; omit direct edge if Divisible by 60-to-Clean adopted. |
+| Sexagesimal → Clean | all | 16,667 | 0 | 10,911 | Multiples of 60 are multiples of 10; Full Circle now inherits through Sexagesimal. |
+| Mile → Clean | all | 190 | 0 | 98 | Multiples of 5280 are multiples of 60; inherited through Sexagesimal, no direct edge. |
 | Heavy Metal → Every Digit Divisible by 3 | all | 20 | 0 | 20 | Only 0 and 6, immediate all-digit divisibility-by-3 witness. |
 | 3 Consecutive Numbers → Divisible by Three | all | 97 | 0 | 42 | Concatenated three consecutive integers have sum 3(a+1) modulo 3, since 10=1 mod 3. |
 | 3 Consecutive Numbers (Scrambled) → Divisible by Three | all | 360 | 0 | 160 | Same congruence independent of permutation; no Contains edge because unrelated digits can change residue. |
 | Perpetual Motion → Void | all | 2,802 | 0 | 1,288 | Every throw is explicitly nonzero; same digit witness, analogous to Persistent and Zuckerman-to-Void. |
 | Prime Mosaic → Void | all | 7,980 | 0 | 3,018 | Three two-digit primes: neither tens nor units digit is zero; same partition witness. |
-
-### Very likely
-
-| Source → target | Scope | Hits | Already path | Target pays | Reason |
-|---|---|---:|---:|---:|---|
 | Mersenne Prime → Binary Palindrome | all | 7 | 0 | 7 | All ones read identically from either end; same witness, but a separate palindrome reward. |
 | Fermat Prime → Binary Palindrome | all | 5 | 0 | 5 | 2^(2^k)+1 has two endpoint 1 bits with only zeros between. |
 | Echo → Lucky Seven (Divisible) | len6 | 900 | 0 | 891 | n=1001*A, and 1001=7*11*13, the repeated half supplies divisibility. |
 | Echo → Baker’s Dozen | len6 | 900 | 0 | 668 | n=1001*A, and 1001=7*11*13, the repeated half supplies divisibility. |
 | Sum Pairs → Divisible by Three | len6 | 4,665 | 0 | 1,547 | Three equal mirror-pair sums make total digit sum three times common sum. |
 | Inverted Echo → Divisible by Three | len6 | 4,665 | 0 | 1,772 | Three equal halfwise pair sums make total digit sum three times common sum. |
-| Contiguous Sixes → Balanced Pairs | all | 9 | 0 | 9 | Six identical digits give the same sum for all three adjacent pairs; held previously, not automatically enacted. |
+| Contiguous Sixes → Balanced Pairs | all | 9 | 0 | 9 | Six identical digits give the same sum for all three adjacent pairs; author now approved the formerly held proposal. |
+| Quarter-Century → Non-Repdigit Factor | all | 10,000 | 0 | 10,000 | Ends in 25, hence factor 25; any positive decimal repdigit is d*R with R coprime to 10 and v5(d)<=1. |
+| Three-Quarter Century → Non-Repdigit Factor | all | 10,000 | 0 | 10,000 | Ends in 75, hence factor 25; same obstruction to any repdigit multiple. |
+| Single Digit → Narcissistic | all | 10 | 0 | 10 | Every single digit n equals n^1 (including zero); prior v57 deliberately left undecided; author now approved the cap-changing consequence. |
+| Zipper → Rollercoaster | len6 | 81 | 0 | 81 | Five alternating nonzero signed moves; same position witness and length limit. |
+| Zipper → Balanced Pairs | len6 | 81 | 0 | 81 | AB/AB/AB give three identical sums. |
+| Zipper → Two Triples | len6 | 81 | 0 | 81 | ABABAB has exactly three As and three Bs. |
+
+### Very likely
+
+| Source → target | Scope | Hits | Already path | Target pays | Reason |
+|---|---|---:|---:|---:|---|
 | Even Spacing → Sum Pairs | co-earned | 71 | 0 | 59 | Mirror terms of an arithmetic progression have equal sum; target needs at least four positions. |
 | Even Spacing → Pitch-shifted Echo | co-earned | 30 | 0 | 21 | Nonzero common step and even length: half difference is h*d. Generalizes current Sequence (6) edge. |
 | Straight Flush → Even Spacing | len5 | 3 | 0 | 3 | Exact five-digit Straight Flush is signed arithmetic progression with step +/-2; six-digit extra digit can be independent. |
 | Straight Flush → Flush | len5 | 3 | 0 | 3 | All five fixed digits have same parity; six-digit extra digit can be independent. |
-| Quarter-Century → Non-Repdigit Factor | all | 10,000 | 0 | 10,000 | Ends in 25, hence factor 25; any positive decimal repdigit is d*R with R coprime to 10 and v5(d)<=1. |
-| Three-Quarter Century → Non-Repdigit Factor | all | 10,000 | 0 | 10,000 | Ends in 75, hence factor 25; same obstruction to any repdigit multiple. |
-| Single Digit → Narcissistic | all | 10 | 0 | 10 | Every single digit n equals n^1 (including zero); prior v57 deliberately left undecided, large base EP/cap effect. |
 | Baker’s Dozen → Pythagorean | co-earned | 76,923 | 0 | 47,199 | Each positive multiple 13k is the hypotenuse with legs 5k,12k; zero excluded by triangle definition. Same precedent as Clean-to-Pythagorean. |
 | Full Deck → Pythagorean | co-earned | 19,230 | 0 | 11,605 | Inherits Divisible by 13 route if adopted, no direct edge. |
 | Zipper → Palindrome | co-earned | 162 | 0 | 139 | Odd-length alternating string is its own reversal; even lengths have different endpoints. |
-| Zipper → Rollercoaster | len6 | 81 | 0 | 81 | Five alternating nonzero signed moves; same position witness and length limit. |
-| Zipper → Balanced Pairs | len6 | 81 | 0 | 81 | AB/AB/AB give three identical sums. |
-| Zipper → Two Triples | len6 | 81 | 0 | 81 | ABABAB has exactly three As and three Bs. |
 | Pitch-shifted Echo → Sum Pairs | len4 | 525 | 0 | 444 | AB(A+d)(B+d) gives equal mirrored sums A+B+d, same half-shift witness. |
 | Cyclic Shift → Palindrome | len4 | 81 | 0 | 81 | Nontrivial rotation of two-digit AB gives BA, so ABBA palindrome. |
 | Odd One Out → Almost Palindrome | co-earned | 1,296 | 0 | 1,296 | One singleton against identical remaining digits creates exactly one mismatched mirror pair unless the singleton occupies odd center. |
@@ -218,13 +231,19 @@ See the full curated table for every named case and the strict-gap inventory for
 - **Prime/factor/statistical badges:** prime parity and semiprime square-free remain rejected. Deficiency of primitive hypotenuses in this finite range follows because their prime factors are 1 mod 4; the five smallest such primes already have product above the range, and the upper bound product p/(p−1) for the four smallest is <2. That's meaningful but still a distinct number-theoretic reward. Carmichael/deficient, practical/record statistics, and high prime-permutation singleton restrictions should not be accepted on correlation alone.
 - **Length and singleton boundaries:** explicit structural six-digit sources already implemented; byte encodings have transparent numeric bounds but different achievements. Single Digit → Narcissistic is especially natural, yet may change 0/1 cap and merits separate review. Existing Bit and power-family decisions remain intact.
 - **High powers, sums and anagrams:** all approved exponent-divisor paths remain. Remaining high-power, anagram, and exact-reference implications often come from only 0/1 and one or two other values or a shared finite digit multiset. Do not replace the v53 carefully chosen Power of Two family with wholesale rarity-order grouping.
-- **Potential combined redundancy:** adopt Divisible by 60 → Clean, not Mile → Clean separately; Full Circle already has a direct Clean edge which may become redundant. Divisible by 52 → Pythagorean would inherit Divisible by 13. Even Spacing → Pitch-shifted Echo and Sum Pairs would allow removing the two direct Sequence (6) shortcuts if active paths hold for all hits. Nine4/Nine5 inherit Nine3's Four Squares if approved; do not duplicate. Existing family/reference priority and payout-independent discovery are preserved. Recheck the actual combined graph and coverage attribution before any source edit.
+- **Remaining possible redundancy if held rules are later selected:** Sexagesimal, Mile and Full Circle are resolved above. Divisible by 52 → Pythagorean would inherit Divisible by 13. Even Spacing → Pitch-shifted Echo and Sum Pairs would allow removing the two direct Sequence (6) shortcuts if active paths hold for all hits. Nine4/Nine5 inherit Nine3's Four Squares if approved; do not duplicate. Existing family/reference priority and payout-independent discovery are preserved. Recheck the actual combined graph and coverage attribution before any source edit.
 - **Unlikely/rejected defaults:** disjoint pairs rejected; uncovered strict implications default Unlikely unless a curated rationale supports a different tier. Partial overlap without a proposed shared witness is Unlikely, not a claim that every conceivable narrower predicate is invalid. There are infinitely many ad hoc witness conditions (e.g. selecting one particular roll); enumerating all pair overlaps and length slices exhausts the finite pair inventory but cannot exhaust all possible meaningful mathematical conditions. The machine-readable ledger intentionally separates policy defaults from curated decisions.
 
-## Accepted-only joint proposal check
+## Historical original Accepted-only proposal check (superseded)
 
-The 15 public Accepted rows above reduce to **14 proposed edges** (12 strict, two co-earned; Mile inherits Sexagesimal → Clean). Run `node tools/check-supersession-proposal-v64.mjs` to simulate them without changing the game source. All 1,000,000 rolls were checked for source eligibility; 32,203 distinct affected candidates including 0–9 guards were evaluated with the actual old and hypothetical new scorer. Every proposed strict rule passed, no combined active cycle occurred on any affected roll, and the inherited Mile path was verified. 16,919 scores decrease, aggregate reduction 15,741,316 EP across the universe, largest individual reduction 150,335 EP, cap unchanged at 502,126,948. These are hypothetical score deltas, not a calibrated release. No scoring change is made; existing Full Circle → Clean may be redundant after the proposal, but removal was not included in this simulation.
+The original 15 public Accepted rows (before the author rejected Turtle and promoted more rows) reduced to **14 proposed edges** (12 strict, two co-earned; Mile inherits Sexagesimal → Clean). Run `node tools/check-supersession-proposal-v64.mjs /path/to/v64-index.html` to simulate them without changing the game source. All 1,000,000 rolls were checked for source eligibility; 32,203 distinct affected candidates including 0–9 guards were evaluated with the actual old and hypothetical new scorer. Every proposed strict rule passed, no combined active cycle occurred on any affected roll, and the inherited Mile path was verified. 16,919 scores decrease, aggregate reduction 15,741,316 EP across the universe, largest individual reduction 150,335 EP, cap unchanged at 502,126,948. These are hypothetical score deltas, not a calibrated release. No scoring change is made; existing Full Circle → Clean may be redundant after the proposal, but removal was not included in this simulation.
+
+## v65 verification and release
+
+The approved public relationships number 27 (Mile → Clean is inherited); the one private all-scope approval is included without a public spoiler. Final graph adds 19 strict, 1 co-earned and 7 six-digit witness-conditioned edges, and removes the three proven shortcuts. No predicate, EP weight, family, discovery, save or qualification change. Reproduce the joint removal proof with the pinned v64 source and current source using the new redundancy checker, and run the v65 supersession tests. In the final graph the removed Full Circle path holds on all 2,778 source rolls; Contiguous Sixes and Sequence (6) each hold on all 9 source rolls. Mile's inherited path holds on 190 rolls. The two old Zipper paths are not globally redundant.
+
+Exact graph delta checked 49,132 strict implications and 61,080 affected payout intersections, with 83,360 old/new scorer comparisons and an acyclic-potential proof for every added edge; all 40,714 changed capped roll totals decrease. The 526 counts are unchanged; the 0/1 cap goes from 502,126,948 to 492,603,138; top 100 count and top cutoff remain unchanged. All twelve exact score shards are patched and read back; two Collection example changes were separately source-rebound with zero score changes. The [release report](rank-release-v65-a39891bc03f2.json) and pinned manifests are the release authority, not this historical matrix. The public rarity guide and percentile asset were regenerated without hidden identities.
 
 ## Next action
 
-Review Accepted and Very Likely first. Select an actual minimal edge set, independently prove any witness conditions, test paths and cycles on the full joint affected universe, verify cap, patch the exact score shards/rank manifest and regenerate public percentiles. No uncalibrated change on main. This pass does not reopen any held game mechanics.
+The author-selected v65 configuration is implemented and calibrated; do not adopt other tiers or broaden witness scopes. Re-run the full matrix only when a new review needs new metrics; the before-state files remain useful as an audit snapshot. No uncalibrated change on main.

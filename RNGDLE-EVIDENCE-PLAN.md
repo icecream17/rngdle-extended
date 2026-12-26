@@ -2,6 +2,8 @@
 
 This is the evidence/scoring decision notebook, including historical snapshots and held proposals. For current priorities, release status, and the documentation map use [the handoff](docs/developer-handoff.md). For exact-one-digit coverage, see [the audit and author-selected implementation](docs/exact-one-digit-coverage.md); all other candidates remain unapproved. Historical proposals below do not override later author decisions or shipped source. KeypadClosed → Sandwich was implemented; the old December 9 pending description is superseded. Light-mode hidden-digit treatment remains unselected. Nearby/Contains share a family (no extra edge). Browser checks are maintained only in the [browser checklist](docs/browser-regression.md).
 
+The [whole-library supersession decisions](docs/supersession-audit-v64.md) supersede older held/redundancy notes where explicitly selected: v65 accepts the author-approved all/six-digit subset plus original top-tier candidates except Turtle→Neighbors, and removes only jointly proven redundant paths.
+
 The priority categories and release checkpoints below are dated historical material; see the handoff for current work.
 
 ## Current priority categories (2026-12-06)

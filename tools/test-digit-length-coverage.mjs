@@ -5,6 +5,7 @@ import {gameFromSource} from './rank-bootstrap.mjs';
 const html=fs.readFileSync(process.argv[2]||new URL('../index.html',import.meta.url),'utf8'),g=gameFromSource(html);
 const direct='primemosaic balancedpairs interleavedseq polydiv6 seq6 run6 threepair cthreepair twotriples framed4 frameddouble digitsymphony roller eon heavier colossal refc07734 binaryrainbow multilingual primepermutations'.split(' ');
 const indirect='ctwotriples void5 heaviest maximum primeassembly primeconvention primelegion primesupreme'.split(' ');
+if(Number(html.match(/const CALC_VERSION=(\d+);/)[1])>=65){direct.splice(direct.indexOf('run6'),1);indirect.push('run6')}
 const all=[...direct,...indirect],badges=new Map(g.BADGES.map(b=>[b.id,b])),ep=Object.fromEntries(g.BADGES.map(b=>[b.id,g.epOf(g.PRECALC,b.id)]));
 const graph=new Map(g.BADGES.map(b=>[b.id,[]]));
 const add=(a,b,test=null)=>graph.get(a).push({b,test});

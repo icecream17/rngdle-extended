@@ -2,7 +2,8 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {gameFromSource} from './rank-bootstrap.mjs';
-const g=gameFromSource(fs.readFileSync(new URL('../index.html',import.meta.url),'utf8'));
+const g=gameFromSource(fs.readFileSync(process.argv[2]??new URL('../index.html',import.meta.url),'utf8'));
+assert.equal(g.sourceHash,'5f17a1b81b4d3b8d084b2731cd1bb1538063f89496d59b47e42deaa244866baf','Use the pinned historical v64 source; this is not the current release verifier.');
 const strict=[['mersenne','baserep'],['mersenne','binecho'],['keypadopen','hetero'],['keypadopeniconic','hetero'],['threefactors','div3'],['threefactors','even'],['div60','clean'],['heavymetal','digitsdiv3'],['con3','div3'],['con3scr','div3'],['perpetualmotion','void'],['primemosaic','void']];
 const conditional=[['turtle','neighbors'],['digitsdiv4','flush']];
 const b=new Map(g.BADGES.map(x=>[x.id,x])),ep=Object.fromEntries(g.BADGES.map(x=>[x.id,g.epOf(g.PRECALC,x.id)]));

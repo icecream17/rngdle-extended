@@ -1,0 +1,402 @@
+source	target	source_count	target_count	overlap	forward_path	target_paid	reverse_path	target_EP	tier	scope	status	reason
+con3	div3	97	333334	97	0	42	0	300	Accepted	all	curated	Concatenated three consecutive integers have sum 3(a+1) modulo 3, since 10=1 mod 3.
+con3scr	div3	360	333334	360	0	160	0	300	Accepted	all	curated	Same congruence independent of permutation; no Contains edge because unrelated digits can change residue.
+digitsdiv4	flush	729	35145	726	0	726	0	2845	Accepted	co-earned	curated	Every digit is even; length >=2 is only eligibility limit; same all-digit witness, not the rejected Flush-to-number-parity direction.
+div5280	clean	190	100000	190	0	98	0	1000	Accepted	all	curated	Multiples of 5280 are multiples of 60; omit direct edge if Divisible by 60-to-Clean adopted.
+div60	clean	16667	100000	16667	0	10911	0	1000	Accepted	all	curated	Multiples of 60 are multiples of 10; consistent with approved Full Circle-to-Clean. Analyze redundant edges via Divisible by 60.
+heavymetal	digitsdiv3	20	4096	20	0	20	0	24414	Accepted	all	curated	Only 0 and 6, immediate all-digit divisibility-by-3 witness.
+keypadopen	hetero	928	168571	928	0	703	0	593	Accepted	all	curated	Open shape's defining traversal uses distinct vertices; same digits and no repeated start.
+keypadopeniconic	hetero	32	168571	32	0	32	0	593	Accepted	all	curated	Open iconic shape uses distinct vertices; same witness, distinct family member.
+mersenne	baserep	7	1821	7	0	7	0	54915	Accepted	all	curated	Binary representation is a repdigit of p ones; exact construction and a generic representation reward.
+mersenne	binecho	7	1048	7	0	7	0	95420	Accepted	all	curated	A block of one bit repeated p times (p>=2); same defining binary witness.
+perpetualmotion	void	2802	597870	2802	0	1288	0	167	Accepted	all	curated	Every throw is explicitly nonzero; same digit witness, analogous to Persistent and Zuckerman-to-Void.
+primemosaic	void	7980	597870	7980	0	3018	0	167	Accepted	all	curated	Three two-digit primes: neither tens nor units digit is zero; same partition witness.
+threefactors	div3	99	333334	99	0	11	0	300	Accepted	all	curated	Three consecutive integer factors include a multiple of three.
+threefactors	even	99	500000	99	0	1	0	200	Accepted	all	curated	Three consecutive integer factors include an even integer, just like accepted Pronic-to-Even.
+turtle	neighbors	2773	896109	2728	0	64	0	112	Accepted	co-earned	curated	A nonconstant path with every adjacent difference <=1 must have a change of exactly 1, the same witness; constant rolls lack neighbors.
+cshift	pal	1863	1999	81	0	81	0	50025	Very likely	len4	curated	Nontrivial rotation of two-digit AB gives BA, so ABBA palindrome.
+div13	pyth	76924	721371	76923	0	47199	0	139	Very likely	co-earned	curated	Each positive multiple 13k is the hypotenuse with legs 5k,12k; zero excluded by triangle definition. Same precedent as Clean-to-Pythagorean.
+div52	pyth	19231	721371	19230	0	11605	0	139	Very likely	co-earned	curated	Inherits Divisible by 13 route if adopted, no direct edge.
+echo	div13	999	76924	900	0	668	0	1300	Very likely	len6	curated	n=1001*A, and 1001=7*11*13, the repeated half supplies divisibility.
+echo	div7	999	142858	900	0	891	0	700	Very likely	len6	curated	n=1001*A, and 1001=7*11*13, the repeated half supplies divisibility.
+evensp	pitchshiftecho	116	4290	30	0	21	0	23310	Very likely	co-earned	curated	Nonzero common step and even length: half difference is h*d. Generalizes current Sequence (6) edge.
+evensp	sumpairs	116	5585	71	0	59	0	17905	Very likely	co-earned	curated	Mirror terms of an arithmetic progression have equal sum; target needs at least four positions.
+fermat	binpal	5	2000	5	0	5	0	50000	Very likely	all	curated	2^(2^k)+1 has two endpoint 1 bits with only zeros between.
+firefly	almostecho	1215	25920	810	0	810	0	3858	Very likely	co-earned	curated	Inherits Odd One Out when selected; don't add direct edge.
+firefly	almostpal	1215	42930	1134	0	1134	0	2329	Very likely	co-earned	curated	Inherits Odd One Out when selected; don't add direct edge.
+invertedecho	div3	5280	333334	4665	0	1772	0	300	Very likely	len6	curated	Three equal halfwise pair sums make total digit sum three times common sum.
+len1	narc	10	21	10	0	10	0	4761905	Very likely	all	curated	Every single digit n equals n^1 (including zero); prior v57 deliberately left undecided, large base EP/cap effect.
+mersenne	binpal	7	2000	7	0	7	0	50000	Very likely	all	curated	All ones read identically from either end; same witness, but a separate palindrome reward.
+oddone	almostecho	1458	25920	810	0	810	0	3858	Very likely	co-earned	curated	At even length one singleton against identical remaining digits creates exactly one unequal corresponding half pair.
+oddone	almostpal	1458	42930	1296	0	1296	0	2329	Very likely	co-earned	curated	One singleton against identical remaining digits creates exactly one mismatched mirror pair unless the singleton occupies odd center.
+pitchshiftecho	sumpairs	4290	5585	525	0	444	0	17905	Very likely	len4	curated	AB(A+d)(B+d) gives equal mirrored sums A+B+d, same half-shift witness.
+quarter	notrepdigitfactor	10000	169999	10000	0	10000	0	588	Very likely	all	curated	Ends in 25, hence factor 25; any positive decimal repdigit is d*R with R coprime to 10 and v5(d)<=1.
+run6	balancedpairs	9	4665	9	0	9	0	21436	Very likely	all	curated	Six identical digits give the same sum for all three adjacent pairs; held previously, not automatically enacted.
+sflush	evensp	69	116	3	0	3	0	862069	Very likely	len5	curated	Exact five-digit Straight Flush is signed arithmetic progression with step +/-2; six-digit extra digit can be independent.
+sflush	flush	69	35145	3	0	3	0	2845	Very likely	len5	curated	All five fixed digits have same parity; six-digit extra digit can be independent.
+sumpairs	div3	5585	333334	4665	0	1547	0	300	Very likely	len6	curated	Three equal mirror-pair sums make total digit sum three times common sum.
+threeq	notrepdigitfactor	10000	169999	10000	0	10000	0	588	Very likely	all	curated	Ends in 75, hence factor 25; same obstruction to any repdigit multiple.
+zipper	balancedpairs	405	4665	81	0	81	0	21436	Very likely	len6	curated	AB/AB/AB give three identical sums.
+zipper	pal	405	1999	162	0	139	0	50025	Very likely	co-earned	curated	Odd-length alternating string is its own reversal; even lengths have different endpoints.
+zipper	roller	405	114381	81	0	81	0	874	Very likely	len6	curated	Five alternating nonzero signed moves; same position witness and length limit.
+zipper	twotriples	405	810	81	0	81	0	123457	Very likely	len6	curated	ABABAB has exactly three As and three Bs.
+base10	clean	6	100000	5	0	1	0	1000	Likely	co-earned	curated	For exponent >=1 decimal power is exactly one followed by zeroes; preserve independent Binary Soul.
+binary	feather	64	37500	64	0	62	0	2667	Likely	all	curated	At most six 0/1 digits, sum <=6; meaningful bounded sum but already rare iconic source.
+cshift	duality	1863	4617	81	0	81	0	21659	Likely	len4	curated	ABBA contains exactly two distinct digits; same witness.
+cshift	framedpair	1863	227448	81	0	81	0	440	Likely	len4	curated	ABBA, A!=B, exact framed middle run.
+cshift	invertedecho	1863	5280	81	0	81	0	18939	Likely	len4	curated	ABBA halfwise sums A+B; inherit the Palindrome-to-Inverted Echo if chosen.
+cshift	sandwich	1863	66420	81	0	81	0	1506	Likely	len4	curated	ABBA, A!=B, guarantees matching unique endpoints with distinct middle.
+cthreepair	pairedbook	729	8991	648	0	648	0	11122	Likely	co-earned	curated	AABBCC, A!=C supplies outer paired runs; A=C is a meaningful exception.
+ctwopair	duality	25272	4617	81	0	81	0	21659	Likely	len4	curated	AABB contains exactly two distinct digits.
+ctwopair	pitchshiftecho	25272	4290	81	0	81	0	23310	Likely	len4	curated	AABB gives constant nonzero difference; prefer one direction of paired-bookend relation only.
+div12	abundant	83334	247544	83333	0	64278	0	404	Likely	co-earned	curated	12 is abundant and abundance ratio sigma(n)/n cannot decrease on multiples; zero exception.
+div144	abundant	6945	247544	6944	0	3438	0	404	Likely	co-earned	curated	Inherits Divisible by 12 if adopted.
+div144	notrepdigitfactor	6945	169999	6944	0	5556	0	588	Likely	co-earned	curated	Factor 2^4 cannot divide d*repunit for d<=9; zero excluded.
+div5280	abundant	190	247544	189	0	0	0	404	Likely	co-earned	curated	Inherits Divisible by 12 if adopted.
+div5280	notrepdigitfactor	190	169999	189	0	0	0	588	Likely	co-earned	curated	Factor 2^5 cannot divide d*repunit for d<=9; consider inherited Div60/Clean cover before adding.
+div5280	veryabundant	190	20176	189	0	189	0	4956	Likely	co-earned	curated	sigma(5280)=18144>=15840; positive multiples inherit ratio. Separate mathematical observation.
+div60	abundant	16667	247544	16666	0	3740	0	404	Likely	co-earned	curated	Inherits Divisible by 12 if adopted.
+div64	notrepdigitfactor	15625	169999	15624	0	12500	0	588	Likely	co-earned	curated	Factor 2^6 cannot divide d*repunit for d<=9; zero excluded. Same proof as Quarter.
+duality	pair	4617	831429	4536	0	0	0	120	Likely	co-earned	curated	More than two positions with exactly two distinct digits guarantees repeat; same counting witness.
+echo	sumpairs	999	5585	90	0	81	0	17905	Likely	len4	curated	ABAB has mirrored sums A+B; on six digits unrelated extra condition.
+fermat	fibbin	5	17711	4	0	0	0	5646	Likely	co-earned	curated	For k>=1 the two 1s have at least one separating 0; 3 is the genuine short-boundary exception.
+firefly	kind4	1215	11853	891	0	243	0	8437	Likely	co-earned	curated	Five or six positions with one singleton explicitly give four or five of other digit.
+firefly	kind5	1215	504	486	0	324	0	198413	Likely	co-earned	curated	Six positions give five equal digits; same witness, with family propagation to Four of a Kind.
+fullcircle	veryabundant	2778	20176	2777	0	2777	0	4956	Likely	co-earned	curated	sigma(360)=1170>=1080 and sigma(n)/n nondecreases on multiples, so all positive multiples highly abundant; caps/independent divisor property matter.
+heavier	highroller	210	19530	210	0	210	0	5120	Likely	all	curated	Six-digit sum >=50 forces every digit >=5 since remaining five sum at most 45.
+heavymetal	digdiv	20	29950	20	0	20	0	3339	Likely	all	curated	Last digit 0/6 and digit sum 18 ensure divisibility by 6; zero ignored by Digit Divisor.
+heavymetal	div9	20	111112	20	0	16	0	900	Likely	all	curated	Exactly three 6s give digit sum 18, structural rather than parity.
+heavymetal	harshad	20	95427	20	0	20	0	1048	Likely	all	curated	Digit sum exactly 18; divisibility by 18 follows evenness and digit sum.
+hetero	neighbors	168571	896109	136080	0	48472	0	112	Likely	len6	curated	Pigeonhole: at most five nonadjacent choices from ten decimal digits, so six distinct digits guarantee neighbors; size-bound not a positional path.
+keypadclosed	almostpal	928	42930	928	0	928	0	2329	Likely	all	curated	Closed small shape is 4 or 5 digits, matching endpoints, exactly one nonmatching mirror pair; distinct interior digits.
+mersenne	binaryblaze	7	23787	3	0	0	0	4204	Likely	co-earned	curated	Long all-one representation supplies the entire run; length threshold only.
+mersenne	binaryinferno	7	1000	3	0	3	0	100000	Likely	co-earned	curated	Longer all-one representation supplies the entire run; prefer existing family paths.
+pairedbook	duality	8991	4617	81	0	81	0	21659	Likely	len4	curated	AABB contains exactly two distinct digits; equivalence issue with Contiguous Two Pair.
+pairedbook	pitchshiftecho	8991	4290	81	0	81	0	23310	Likely	len4	curated	AABB same two constant halves, distinct outer digits; don't suppress six-digit unrelated middles.
+pal	invertedecho	1999	5280	90	0	81	0	18939	Likely	len4	curated	ABBA gives halfwise sums A+B; six-digit overlap adds extra constraints.
+purehue	cpair	594	402129	594	0	144	0	249	Likely	all	curated	At least one 99 RGB channel supplies an actual repeated nine pair, regardless of leading zero padding; iconic suffix policy still relevant.
+quartet	pair	344736	831429	340200	0	8120	0	120	Likely	co-earned	curated	More than four positions with exactly four distinct digits guarantees repeat; same counting witness.
+refc67	con2c	49401	387897	49401	0	37789	0	258	Likely	all	curated	Contains the adjacent consecutive numbers 6,7 exactly; same literal substrings but curated reference independence.
+sflush	asc	69	466	1	0	1	0	214592	Likely	len5	curated	Increasing exact five-digit witness only; co-earned target selects orientation.
+sflush	dec	69	847	2	0	2	0	118064	Likely	len5	curated	Decreasing exact five-digit witness only; co-earned target selects orientation.
+sflush	evenabs	69	1099	3	0	0	0	90992	Likely	len5	curated	Via Even Spacing if selected; don't add redundant direct rule.
+terminating	notrepdigitfactor	99	169999	94	0	23	0	588	Likely	co-earned	curated	Positive 2^a*5^b divides a repdigit iff it divides its one-digit multiplier d<=9; exactly terminating denominators >9 fail.
+trinity	pair	79056	831429	78408	0	0	0	120	Likely	co-earned	curated	More than three positions with exactly three distinct digits guarantees repeat; same counting witness.
+zipper	echo	405	999	81	0	45	0	100100	Likely	len4	curated	ABAB is two identical halves. Six-digit alternating halves differ; condition must be length four.
+zipper	fullhouse	405	41715	162	0	81	0	2397	Likely	co-earned	curated	Length five or six gives counts 3+2 or 3+3; same repeat counts, prefer Two Triples intermediate for six when adopted.
+zipper	invertedecho	405	5280	81	0	81	0	18939	Likely	len6	curated	ABABAB has halves ABA/BAB with pairwise sums A+B.
+zipper	pocket	405	47088	81	0	81	0	2124	Likely	len6	curated	Five-digit alternating substring ABABA is a palindrome; on length five Zipper-to-Palindrome could inherit Pocket Mirror.
+zipper	sandwich	405	66420	81	0	81	0	1506	Likely	len3	curated	ABA is exactly distinct-inner sandwich.
+zipper	sumpairs	405	5585	162	0	144	0	17905	Likely	even-length	curated	On even length, mirrored positions have opposite digit; Sum Pairs needs four digits.
+base10	century	6	9999	4	0	1	0	10001	Possible	co-earned	curated	Exponent >=2 implies suffix 00; independent higher power-of-ten milestone.
+base10	feather	6	37500	6	0	5	0	2667	Possible	all	curated	Digit sum 1; compare Binary Soul-to-Feather and propagation despite iconic independence.
+base10	happy	6	143070	6	0	6	0	699	Possible	all	curated	Single 1 with zeros always has digit-square sum 1; separate digit dynamics.
+base10	slopes	6	8002	6	0	4	0	12497	Possible	all	curated	For exponent>=1, nonincreasing digits, except one digit vacuity; prior accepted monotonicity boundary.
+base10	void2	6	35919	4	0	0	0	2784	Possible	co-earned	curated	Exponent >=2 implies suffix 00; zero-run/ending achievements intentionally independently rewarding.
+base2	notrepdigitfactor	20	169999	16	0	16	0	588	Possible	co-earned	curated	Power of two >=16, inherits Terminating if adopted.
+base5	notrepdigitfactor	9	169999	7	0	7	0	588	Possible	co-earned	curated	Power of five >=25, inherits Terminating if adopted.
+centeredsquare	deficient	707	752451	707	0	235	0	133	Possible	all	curated	Range-specific divisor bound from coprime consecutive legs; all 707 qualify, separate number theory.
+century	abundant	9999	247544	9999	0	7233	0	404	Possible	all	curated	100 is abundant; proper divisor sum ratio nondecreases on multiples, but iconic decimal endings independent.
+cshift	dunes	1863	285090	81	0	81	0	351	Possible	len4	curated	ABBA rises/falls with flat center; separate shape description.
+cshift	sqprod	1863	57240	1512	0	1512	0	1747	Possible	co-earned	curated	Rotation preserves half product; nonzero makes full product a square.
+cshift	threepair	1863	9720	1296	0	1296	0	10288	Possible	len6	curated	Three distinct digits in the first half; extra distinctness constraint but same position witness.
+cshift	twopair	1863	265518	1863	0	0	0	377	Possible	all	curated	At least two distinct repeated values; current payout zero, improve attribution only if desired.
+ctwopair	sumpairs	25272	5585	81	0	72	0	17905	Possible	len4	curated	AABB mirrored sums A+B; same arithmetic witness.
+div365	pyth	2740	721371	2739	0	0	0	139	Possible	co-earned	curated	Positive multiples of 365 are multiples of 5, hence hypotenuses of 3k,4k,5k; already suppressed by Clean/Semi-Clean.
+dstair	sqprod	120	57240	120	0	120	0	1747	Possible	all	curated	Identical positive halves yield squared product, prefer Echo rule if accepted.
+echo	sqprod	999	57240	819	0	819	0	1747	Possible	co-earned	curated	Product of duplicate halves is squared when all digits nonzero.
+echo	threepair	999	9720	648	0	648	0	10288	Possible	len6	curated	Three distinct digits in the repeated half; extra distinctness constraint but same position witness.
+epoch	practical	99	97384	99	0	99	0	1027	Possible	all	curated	10000 practical; factor support for multiplier <100; alternate suffix/representability independence.
+fermat	base01_16	5	32	3	0	3	0	3125000	Possible	co-earned	curated	For k>=2 exponent divisible by 4; base conversion is a distinct observation.
+fermat	base01_4	5	1024	4	0	1	0	97656	Possible	co-earned	curated	For k>=1, exponent 2^k is divisible by 2; the same two powers of 4 make digits 0/1.
+fibslice	fibchain	3	119	3	0	3	0	840336	Possible	all	curated	Exact Fibonacci prefix splits into successive terms; shared math witness, but rare fixed reference independently notable.
+firefly	el1	1215	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the sole differing digit (would inherit Odd One Out); not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+firefly	el2	1215	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the sole differing digit (would inherit Odd One Out); not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+firefly	el3	1215	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the sole differing digit (would inherit Odd One Out); not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+firefly	el4	1215	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the sole differing digit (would inherit Odd One Out); not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+firefly	el5	1215	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the sole differing digit (would inherit Odd One Out); not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+firefly	el6	1215	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the sole differing digit (would inherit Odd One Out); not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+firefly	el7	1215	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the sole differing digit (would inherit Odd One Out); not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+firefly	el8	1215	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the sole differing digit (would inherit Odd One Out); not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+firefly	el9	1215	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the sole differing digit (would inherit Odd One Out); not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+firefly	ghost	1215	323848					309	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the sole differing digit (would inherit Odd One Out); not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+funny2	refc42	60	49401	60	0	58	0	2024	Possible	all	curated	420 substring contains 42; prefer refc420 path if policy approved.
+groundedextreme	el1	10452	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique endpoint minimum or maximum; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+groundedextreme	el2	10452	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique endpoint minimum or maximum; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+groundedextreme	el3	10452	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique endpoint minimum or maximum; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+groundedextreme	el4	10452	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique endpoint minimum or maximum; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+groundedextreme	el5	10452	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique endpoint minimum or maximum; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+groundedextreme	el6	10452	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique endpoint minimum or maximum; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+groundedextreme	el7	10452	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique endpoint minimum or maximum; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+groundedextreme	el8	10452	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique endpoint minimum or maximum; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+groundedextreme	el9	10452	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique endpoint minimum or maximum; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+homog	bookends	55	9990	27	0	27	0	10010	Possible	co-earned	curated	All digits equal, length >=4; held in v63 review.
+homog	echo	55	999	27	0	27	0	100100	Possible	co-earned	curated	Same digits guarantee repeat at even length; retained earlier conditional proposal, whole roll reward tradeoff.
+homog	sumpairs	55	5585	27	0	27	0	17905	Possible	co-earned	curated	Any mirrored pair has same sum, length >=4; held in v63 review.
+keypadclosed	quartet	928	344736	340	0	340	0	290	Possible	len5	curated	Four distinct vertices plus closing repeated first key.
+keypadclosed	trinity	928	79056	588	0	588	0	1265	Possible	len4	curated	Three distinct vertices plus closing repeated first key.
+keypadiconic	almostpal	32	42930	22	0	22	0	2329	Possible	co-earned	curated	Closed iconic shapes may be longer; extra interior mirrored-pair condition must match actual shape, not arbitrary co-earn.
+keypadopen	quartet	928	344736	340	0	340	0	290	Possible	len4	curated	Exactly four distinct vertices; previous Heterogeneous-to-Quartet rejection prevents broad rule.
+keypadopen	trinity	928	79056	588	0	588	0	1265	Possible	len3	curated	Exactly three distinct vertices, but length and variety are separate observations.
+liftoffextreme	el1	20769	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique endpoint minimum or maximum; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+liftoffextreme	el2	20769	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique endpoint minimum or maximum; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+liftoffextreme	el3	20769	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique endpoint minimum or maximum; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+liftoffextreme	el4	20769	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique endpoint minimum or maximum; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+liftoffextreme	el5	20769	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique endpoint minimum or maximum; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+liftoffextreme	el6	20769	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique endpoint minimum or maximum; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+liftoffextreme	el7	20769	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique endpoint minimum or maximum; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+liftoffextreme	el8	20769	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique endpoint minimum or maximum; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+liftoffextreme	el9	20769	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique endpoint minimum or maximum; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+liftoffextreme	ghost	20769	323848					309	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique endpoint minimum or maximum; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+meaningfulbytes	len5	400	90000	400	0	400	0	1111	Possible	all	curated	Two ASCII letters 0x41..0x7A fit exactly five decimal digits; alternate representation size.
+millennium	practical	999	97384	999	0	999	0	1027	Possible	all	curated	1000 practical; factor support sufficient for each multiplier below 1000; range-derived representability, user previously rejected independent records.
+mountain	el1	16992	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique peak; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+mountain	el2	16992	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique peak; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+mountain	el3	16992	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique peak; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+mountain	el4	16992	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique peak; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+mountain	el5	16992	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique peak; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+mountain	el6	16992	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique peak; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+mountain	el7	16992	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique peak; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+mountain	el8	16992	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique peak; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+mountain	el9	16992	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique peak; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+mountain	ghost	16992	323848					309	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique peak; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+nine3	foursq	1000	166664	1000	0	1000	0	600	Possible	all	curated	n ends in 999, hence n=7 mod8 by 1000 divisible by 8; Legendre obstruction. Remarkable but distinct arithmetic trophy.
+nine4	foursq	100	166664	100	0	100	0	600	Possible	all	curated	Inherits Nine3 for same suffix if approved.
+nine5	foursq	10	166664	10	0	10	0	600	Possible	all	curated	Inherits Nine3 for same suffix if approved.
+oddone	el1	1458	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the sole differing digit; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+oddone	el2	1458	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the sole differing digit; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+oddone	el3	1458	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the sole differing digit; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+oddone	el4	1458	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the sole differing digit; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+oddone	el5	1458	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the sole differing digit; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+oddone	el6	1458	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the sole differing digit; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+oddone	el7	1458	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the sole differing digit; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+oddone	el8	1458	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the sole differing digit; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+oddone	el9	1458	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the sole differing digit; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+oddone	ghost	1458	323848					309	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the sole differing digit; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+pairedbook	sumpairs	8991	5585	81	0	72	0	17905	Possible	len4	curated	AABB reflected sum A+B; six-digit middles might add information.
+pal	sqprod	1999	57240	819	0	819	0	1747	Possible	even-length	curated	Each mirrored digit occurs twice; nonzero condition essential, odd center imposes additional square condition.
+pal	threepair	1999	9720	648	0	648	0	10288	Possible	len6	curated	Three distinct mirror-pair values; extra distinctness constraint but same position witness.
+perfect	hexa	4	708	4	0	4	0	141243	Possible	all	curated	Every even perfect number has form 2^(p-1)(2^p-1), a hexagonal number; no proof all perfect numbers even (prior rejection).
+perfect	practical	4	97384	4	0	4	0	1027	Possible	all	curated	All four known roll-range perfect numbers are practical; separate representability and number theoretic structure.
+primeconvention	hetero	6360	168571	6360	0	6343	0	593	Possible	all	curated	Exhaustively necessary six distinct digits; prior reviewed finite-multiset restrictions, general bound needed for strong tier.
+primelegion	hetero	1440	168571	1440	0	1436	0	593	Possible	all	curated	Inherits convention if accepted.
+primesupreme	hetero	720	168571	720	0	718	0	593	Possible	all	curated	Inherits convention if accepted.
+primitivepyth	deficient	87881	752451	87881	0	14174	0	133	Possible	all	curated	Prime factors of primitive hypotenuse all 1 mod4; at this range reciprocal factors bound divisor sum ratio, distinct achievement.
+refc420	refc42	3999	49401	3999	0	3995	0	2024	Possible	all	curated	Same literal prefix of longer reference; both distinct cultural meanings. Do not apply blanket contains reference edge.
+refc727	lucky7	3979	468559	3979	0	3979	0	213	Possible	all	curated	Literal 727 contains 7 twice; semantic reference independent from digit occurrence.
+refc777	lucky7	3700	468559	3700	0	3700	0	213	Possible	all	curated	Literal 777 contains 7 three times; iconic number independent.
+revdiv	div11	6	90910	6	0	6	0	1100	Possible	all	curated	All 6 reversal multiples satisfy; digit reversal construction, finite proof needed.
+revdiv	div9	6	111112	6	0	6	0	900	Possible	all	curated	All 6 reversal multiples satisfy; congruence confines multiplier cases, finite proof needed.
+root24	miniecho	299	27000	299	0	294	0	3704	Possible	all	curated	Required 1414 repeats block 14; fixed constant prefix is partly arbitrary.
+root25	miniecho	20	27000	20	0	20	0	3704	Possible	all	curated	Inherits Root Two 4-digit prefix if adopted.
+rotdiv	div11	8	90910	8	0	8	0	1100	Possible	all	curated	Exactly 8 current turns imply 11; need proof over allowed lengths, not just observed identities.
+rotdiv	div9	8	111112	8	0	6	0	900	Possible	all	curated	Exactly 8 current turns imply 9; n and its rotation are congruent mod 9 but multiplier matters; avoid overgeneralizing.
+royal	asc	20	466	1	0	0	0	214592	Possible	len5	curated	Exact 56789 is strictly increasing; retain iconic Royal Flush distinction/other prior held overlaps.
+royal	scramble	20	4401	1	0	0	0	22722	Possible	len5	curated	Exact 56789 is sorted consecutive digits; six digits can add independent information.
+run6	bookends	9	9990	9	0	9	0	10010	Possible	all	curated	Prefer generalized Homogeneous conditional if supported.
+run6	echo	9	999	9	0	9	0	100100	Possible	all	curated	Prefer generalized Homogeneous conditional if supported.
+run6	sqprod	9	57240	9	0	9	0	1747	Possible	all	curated	Six equal digits yield d^6; distinct arithmetic observation.
+run6	sumpairs	9	5585	9	0	9	0	17905	Possible	all	curated	Prefer generalized Homogeneous conditional if supported.
+semieon	practical	10	97384	10	0	10	0	1027	Possible	all	curated	50000 practical; factor support within bound.
+semiepoch	practical	100	97384	100	0	100	0	1027	Possible	all	curated	5000 practical; factor support within bound.
+semimill	abundant	1000	247544	1000	0	803	0	404	Possible	all	curated	500 abundant; prefer more general Century relation through active paths if selected.
+sqfree	repdigitunlimited	607926	830001	574154	0	453314	0	120	Possible	co-earned	curated	Square-free n not divisible by 10 divides some d*repunit with d taking any factor 2 or 5; shared factorization but target independent.
+threepair	sqprod	9720	57240	7560	0	7560	0	1747	Possible	co-earned	curated	Three exact digit pairs give a square whenever no zero.
+unicodesoul	len5	1821	90000	1821	0	1821	0	1111	Possible	all	curated	Two UTF-8 bytes 0xC2..0xDF / 0x80..0xBF imply exactly five decimal digits.
+valley	el1	23817	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique trough; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+valley	el2	23817	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique trough; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+valley	el3	23817	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique trough; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+valley	el4	23817	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique trough; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+valley	el5	23817	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique trough; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+valley	el6	23817	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique trough; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+valley	el7	23817	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique trough; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+valley	el8	23817	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique trough; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+valley	el9	23817	354294					282	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique trough; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+valley	ghost	23817	323848					309	Possible	witness	curated	Prior held exact-one-digit policy: only when target digit is the unique trough; not all singleton digits. See exact-one-digit-coverage.md for exact witness counts.
+zipper	bookends	405	9990	162	0	162	0	10010	Possible	even-length	curated	Two-digit ends match on length four/six, same repeated witness but preserve prior Bookends judgment.
+zipper	colorless	405	100	81	0	81	0	1000000	Possible	len6	curated	Three repeated AB channels yield equal RGB; independent color representation.
+zipper	oddone	405	1458	81	0	81	0	68587	Possible	len3	curated	ABA has exactly one distinct digit B; independent one-different interpretation.
+almostecho	hop2	25920	335700	1620	0	1296	0	298	Unlikely	len4	curated	Prior held A11; one matching half position supplies hop but author held it.
+almostpal	equilibrium	42930	99999	25110	0	4698	0	1000	Unlikely	co-earned	curated	Held A13; matching outer pair additional information.
+almostpal	hop2	42930	335700	16686	0	10530	0	298	Unlikely	co-earned	curated	Held A12; specific matching inner pair of five-digit witness only.
+base10	digdiv	6	29950	6	0	5	0	3339	Unlikely	all	curated	Nonzero digit 1 only, automatic but separate achievement.
+base10	harshad	6	95427	6	0	6	0	1048	Unlikely	all	curated	Digit sum 1 is trivial divisibility; iconic power and digit number separate.
+binary	darkmode	64	17152	64	0	64	0	5830	Unlikely	all	curated	Prior v57 policy: independent RGB encoding; same rationale as Single Digit.
+bookends	echo	9990	999	90	0	54	0	100100	Unlikely	len4	curated	Conditional equivalence exactly ABAB; earlier Echo-to-Bookends held, no arbitrary reverse direction.
+cthreepair	bookends	729	9990	81	0	81	0	10010	Unlikely	co-earned	curated	AABBAA requires independent outer equality.
+cthreepair	duality	729	4617	81	0	81	0	21659	Unlikely	co-earned	curated	AABBAA requires independent outer equality.
+cthreepair	fullhouse	729	41715	81	0	81	0	2397	Unlikely	co-earned	curated	AABBAA requires independent outer equality.
+cthreepair	kind4	729	11853	81	0	81	0	8437	Unlikely	co-earned	curated	AABBAA requires independent outer equality.
+cthreepair	pal	729	1999	81	0	81	0	50025	Unlikely	co-earned	curated	AABBAA requires independent outer equality.
+ctwopair	pairedbook	25272	8991	81	0	81	0	11122	Unlikely	len4	curated	AABB exact equivalence with Paired Bookends, no intrinsic direction; don't create cycle with reverse proposal.
+echo	bookends	999	9990	90	0	90	0	10010	Unlikely	len4	curated	Held by author; exact half repeat also equals two-digit bookends, independent recognition.
+echo	pair	999	831429	999	990	0	0	120	Unlikely	all	curated	Guaranteed repeated half, existing payout zero; path gap only.
+eon	cpair	9	402129	9	0	0	0	249	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+eon	hop2	9	335700	9	0	0	0	298	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+eon	hop3	9	18810	9	0	0	0	5316	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+eon	kind3	9	149886	9	0	0	0	667	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+eon	kind4	9	11853	9	0	0	0	8437	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+eon	kind5	9	504	9	0	0	0	198413	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+eon	miniecho	9	27000	9	0	0	0	3704	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+eon	pair	9	831429	9	0	0	0	120	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+eon	pocket	9	47088	9	0	0	0	2124	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+eon	rhyme	9	53406	9	0	0	0	1872	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+eon	run3	9	35919	9	0	0	0	2784	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+eon	run4	9	2700	9	0	0	0	37037	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+eon	run5	9	180	9	0	9	0	555556	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+equilibrium	pair	99999	831429	99999	0	0	0	120	Unlikely	all	curated	Identical endpoints imply a pair, but independent existing suppression always pays zero.
+heavymetal	even	20	500000	20	0	4	0	200	Unlikely	all	curated	Parity alone less interesting; if all-digit implication adopted, still no digitsdiv3-to-even path.
+heavymetal	flush	20	35145	20	0	20	0	2845	Unlikely	all	curated	Digits 0/6 all even, but separate parity composition award.
+keypadopen	almostpal	928	42930	588	0	588	0	2329	Unlikely	len3	curated	Any nonmatching endpoints in three digits trigger permissive Almost Palindrome; no realistic mirror similarity.
+kind5	rhyme	504	53406	504	342	0	0	1872	Unlikely	all	curated	Existing payout zero; do not add blanket edge for attribution only.
+len1	hexnums	10	100000	10	0	3	0	1000	Unlikely	all	curated	Trivial base representation; separate representation award, prior policy covered only selected boundary badges.
+nine2	cpair	10000	402129	10000	0	6552	0	249	Unlikely	all	curated	Iconic suffix policy; separate reward.
+nine2	hop2	10000	335700	3349	0	1944	0	298	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine2	hop3	10000	18810	199	0	162	0	5316	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine2	kind3	10000	149886	3711	0	1536	0	667	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine2	kind4	10000	11853	531	0	405	0	8437	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine2	kind5	10000	504	37	0	27	0	198413	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine2	miniecho	10000	27000	269	0	161	0	3704	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine2	pair	10000	831429	10000	0	0	0	120	Unlikely	all	curated	Iconic suffix policy; separate reward.
+nine2	pocket	10000	47088	460	0	316	0	2124	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine2	repdigitunlimited	10000	830001	10000	0	6983	0	120	Unlikely	all	curated	Coprime to 10 implies divides a repunit, but suffix adds irrelevant iconic information.
+nine2	rhyme	10000	53406	521	0	136	0	1872	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine2	run3	10000	35919	1162	0	713	0	2784	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine2	run4	10000	2700	108	0	89	0	37037	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine2	run5	10000	180	10	0	9	0	555556	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine3	cpair	1000	402129	1000	0	0	0	249	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine3	hop2	1000	335700	1000	0	0	0	298	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine3	hop3	1000	18810	109	0	81	0	5316	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine3	kind3	1000	149886	1000	0	0	0	667	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine3	kind4	1000	11853	271	0	162	0	8437	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine3	kind5	1000	504	28	0	18	0	198413	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine3	miniecho	1000	27000	108	0	8	0	3704	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine3	pair	1000	831429	1000	0	0	0	120	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine3	pocket	1000	47088	118	0	9	0	2124	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine3	rhyme	1000	53406	117	0	0	0	1872	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine3	run4	1000	2700	100	0	81	0	37037	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine3	run5	1000	180	10	0	9	0	555556	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine4	cpair	100	402129	100	0	0	0	249	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine4	hop2	100	335700	100	0	0	0	298	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine4	hop3	100	18810	19	0	0	0	5316	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine4	kind3	100	149886	100	0	0	0	667	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine4	kind4	100	11853	100	0	0	0	8437	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine4	kind5	100	504	19	0	9	0	198413	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine4	miniecho	100	27000	100	0	0	0	3704	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine4	pair	100	831429	100	0	0	0	120	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine4	pocket	100	47088	100	0	0	0	2124	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine4	rhyme	100	53406	100	0	0	0	1872	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine4	run3	100	35919	100	0	0	0	2784	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine4	run5	100	180	10	0	9	0	555556	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine5	cpair	10	402129	10	0	0	0	249	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine5	hop2	10	335700	10	0	0	0	298	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine5	hop3	10	18810	10	0	0	0	5316	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine5	kind3	10	149886	10	0	0	0	667	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine5	kind4	10	11853	10	0	0	0	8437	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine5	kind5	10	504	10	0	0	0	198413	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine5	miniecho	10	27000	10	0	0	0	3704	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine5	pair	10	831429	10	0	0	0	120	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine5	pocket	10	47088	10	0	0	0	2124	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine5	rhyme	10	53406	10	0	0	0	1872	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine5	run3	10	35919	10	0	0	0	2784	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine5	run4	10	2700	10	0	0	0	37037	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+nine5	run5	10	180	10	0	9	0	555556	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+oddone	pair	1458	831429	1458	0	0	0	120	Unlikely	all	curated	Repetition guaranteed, but independent existing suppression always pays zero; attribution-only.
+pairedbook	ctwopair	8991	25272	81	0	81	0	3957	Unlikely	len4	curated	Same witness on four digits but no intrinsic priority; prior Contiguous Two Pair overlap policy.
+pocket	hop2	47088	335700	25947	0	18063	0	298	Unlikely	co-earned	curated	Held A10; only five-digit mirror witness supplies inner hop, not generic co-earned condition.
+pocket	pair	47088	831429	47088	42849	0	0	120	Unlikely	all	curated	Existing payout zero; path gap only.
+pow4	notrepdigitfactor	32	169999	18	0	15	0	588	Unlikely	co-earned	curated	A power need not share 2 or 5; target adds independent factorization information.
+primeconvention	neighbors	6360	896109	6360	0	2464	0	112	Unlikely	all	curated	Finite highly prime-producing multisets; not directly guaranteed by permutation construction.
+purehue	pair	594	831429	594	0	0	0	120	Unlikely	all	curated	Redundant if Contiguous Pair edge adopted; already paid zero, don't add pair independently.
+rhyme	pair	53406	831429	53406	48438	0	0	120	Unlikely	all	curated	Existing payout zero; path gap only.
+run6	flush	9	35145	9	0	9	0	2845	Unlikely	all	curated	All digits have same parity, but parity composition is distinct and repeated-roll excitement matters.
+seq6	neighborchain	9	448	9	0	0	0	223214	Unlikely	all	curated	All adjacent differences one, but target already suppressed on all; attribution-only.
+sphenic	deficient	206964	752451	191740	0	191740	0	133	Unlikely	co-earned	curated	Distinct three prime factors can yield abundant rolls, deficit independently informative.
+trinity	almostpal	79056	42930	648	0	648	0	2329	Unlikely	len3	curated	All distinct three digits trivially have mismatched endpoints; independent/degenerate.
+void2	cpair	35919	402129	35919	0	6642	0	249	Unlikely	all	curated	Iconic zero-run policy; separate reward.
+void2	hop2	35919	335700	8856	0	5508	0	298	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void2	hop3	35919	18810	171	0	162	0	5316	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void2	kind3	35919	149886	8532	0	3168	0	667	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void2	kind4	35919	11853	459	0	270	0	8437	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void2	kind5	35919	504	9	0	0	0	198413	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void2	miniecho	35919	27000	522	0	333	0	3704	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void2	pair	35919	831429	35919	0	0	0	120	Unlikely	all	curated	Iconic zero-run policy; separate reward.
+void2	pocket	35919	47088	3366	0	3078	0	2124	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void2	rhyme	35919	53406	1089	0	378	0	1872	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void2	run3	35919	35919	3024	0	801	0	2784	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void2	run4	35919	2700	189	0	99	0	37037	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void2	run5	35919	180	9	0	9	0	555556	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void3	cpair	2700	402129	2700	0	0	0	249	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void3	hop2	2700	335700	2700	0	0	0	298	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void3	hop3	2700	18810	171	0	162	0	5316	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void3	kind3	2700	149886	2700	0	0	0	667	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void3	kind4	2700	11853	342	0	162	0	8437	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void3	kind5	2700	504	9	0	0	0	198413	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void3	miniecho	2700	27000	189	0	9	0	3704	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void3	pair	2700	831429	2700	0	0	0	120	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void3	pocket	2700	47088	360	0	171	0	2124	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void3	rhyme	2700	53406	198	0	0	0	1872	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void3	run4	2700	2700	180	0	90	0	37037	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void3	run5	2700	180	9	0	9	0	555556	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void4	cpair	180	402129	180	0	0	0	249	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void4	hop2	180	335700	180	0	0	0	298	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void4	hop3	180	18810	9	0	0	0	5316	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void4	kind3	180	149886	180	0	0	0	667	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void4	kind4	180	11853	180	0	0	0	8437	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void4	kind5	180	504	9	0	0	0	198413	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void4	miniecho	180	27000	180	0	0	0	3704	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void4	pair	180	831429	180	0	0	0	120	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void4	pocket	180	47088	180	0	0	0	2124	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void4	rhyme	180	53406	180	0	0	0	1872	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void4	run3	180	35919	180	0	0	0	2784	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void4	run5	180	180	9	0	9	0	555556	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void5	cpair	9	402129	9	0	0	0	249	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void5	hop2	9	335700	9	0	0	0	298	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void5	hop3	9	18810	9	0	0	0	5316	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void5	kind3	9	149886	9	0	0	0	667	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void5	kind4	9	11853	9	0	0	0	8437	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void5	kind5	9	504	9	0	0	0	198413	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void5	miniecho	9	27000	9	0	0	0	3704	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void5	pair	9	831429	9	0	0	0	120	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void5	pocket	9	47088	9	0	0	0	2124	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void5	rhyme	9	53406	9	0	0	0	1872	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void5	run3	9	35919	9	0	0	0	2784	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void5	run4	9	2700	9	0	0	0	37037	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+void5	run5	9	180	9	0	9	0	555556	Unlikely	co-earned	curated	Previously deferred iconic zero/nine patterns; preserve independent rewards. Not an individual author rejection.
+base10	binary	6	64	6	0	5	0	1562500	Rejected	co-earned	curated	Explicit author decision: two iconic independent achievements.
+binecho	baserep	1048	1821	114	0	83	0	54915	Rejected	co-earned	curated	B3 rejection: partial equivalence, no sound blanket direction.
+carmichael	odd	43	500000	43	0	25	0	200	Rejected	co-earned	curated	Explicitly removed.
+clean	liftoff	100000	499995	99999	99999	0	0	200	Rejected	co-earned	already covered in scope	Explicitly removed.
+con2two	con2	26452	998	89	0	89	89	100200	Rejected	len4	curated	Same four-digit split, but reverse earned family priority; upward edge would cycle.
+ctwopair	framedpair	25272	227448	23328	0	16038	0	440	Rejected	co-earned	curated	Explicit overlap rejection.
+ctwopair	threepair	25272	9720	1296	0	648	0	10288	Rejected	co-earned	curated	Explicit overlap rejection.
+euler2	odd	114	500000	114	0	55	0	200	Rejected	co-earned	curated	Explicitly removed.
+factorial	even	9	500000	8	0	0	0	200	Rejected	co-earned	curated	Explicit incidental parity rejection.
+fermat	base01_8	5	128	0	0	0	0	781250	Rejected	co-earned	disjoint in scope	2^k is never a multiple of 3; overlap needs separate representation.
+flush	even	35145	500000	15620	0	8646	0	200	Rejected	co-earned	curated	Explicit parity rejection; actual parity independently informative.
+flush	odd	35145	500000	19525	0	12948	0	200	Rejected	co-earned	curated	Explicit parity rejection.
+framedpair	ctwopair	227448	25272	23328	0	14580	0	3957	Rejected	co-earned	curated	Explicit overlap rejection.
+hcn	practical	38	97384	38	0	35	0	1027	Rejected	co-earned	curated	Explicitly rejected independent divisor statistics/representability.
+hetero	quartet	168571	344736	4536	0	4536	0	290	Rejected	co-earned	curated	Explicitly rejected conditional equivalence.
+hexrep	binecho	59	1048	31	0	31	0	95420	Rejected	co-earned	curated	B2 rejection: partial equivalence across representations.
+len1	darkmode	10	17152	10	0	10	0	5830	Rejected	all	curated	Explicit prior independent RGB encoding.
+mirrorbook	pal	9990	1999	1890	0	1770	1890	50025	Rejected	co-earned	curated	On four/five digits, equivalence; existing Palindrome-to-Mirror Bookends path means reverse could cycle.
+neighborchain	gapone	448	188887	17	0	17	0	529	Rejected	len2	curated	Explicit conditional-equivalence rejection.
+nine3	run3	1000	35919	1000	0	649	0	2784	Rejected	co-earned	curated	Explicit iconic 999 exception.
+nine4	run4	100	2700	100	0	81	0	37037	Rejected	co-earned	curated	Explicit iconic 9999 exception.
+oddone	firefly	1458	1215	1215	0	1215	1215	82305	Rejected	co-earned	curated	Existing Firefly-to-Odd One Out family priority, no reverse rule.
+perfect	even	4	500000	4	0	0	0	200	Rejected	all	curated	Explicitly removed; finite observed perfect numbers do not prove all perfect numbers even.
+prime	odd	78498	500000	78497	0	39322	0	200	Rejected	co-earned	curated	Explicit incidental parity rejection.
+repunit	strobo	6	199	6	0	6	0	502513	Rejected	co-earned	curated	Explicitly rejected, attractive independent interpretation.
+repunit	strobo7seg	6	587	6	0	0	0	170358	Rejected	co-earned	curated	Same rejected strobogrammatic policy; separate extension.
+rough	odd	120759	500000	120759	0	71475	0	200	Rejected	co-earned	curated	Explicitly removed.
+royal	con4c	20	1900	20	0	20	0	52632	Rejected	co-earned	curated	Explicitly rejected recognizable number exception.
+semi	sqfree	210035	607926	209867	0	209866	0	164	Rejected	co-earned	curated	Explicit distinct-prime subtype rejection.
+super	hcn	31	38	31	0	31	0	2631579	Rejected	co-earned	curated	Explicitly rejected separate record statistics.
+super	practical	31	97384	31	0	28	0	1027	Rejected	co-earned	curated	Explicitly rejected independent divisor statistics/representability.
+threepair	ctwopair	9720	25272	1296	0	0	0	3957	Rejected	co-earned	curated	Explicit overlap rejection.
+trinity	hetero	79056	168571	648	0	413	0	593	Rejected	co-earned	curated	Explicitly rejected conditional equivalence.
+void3	run3	2700	35919	2700	0	729	0	2784	Rejected	co-earned	curated	Explicit iconic 000 exception.
+void4	run4	180	2700	180	0	90	0	37037	Rejected	co-earned	curated	Explicit iconic 0000 exception.
+zipper	alternator	405	35145	225	0	140	0	2845	Rejected	co-earned	curated	Explicitly rejected; alternating parity independently informative.
+zipper	div11	405	90910	16	0	16	0	1100	Rejected	co-earned	curated	Alternating digits do not inherently imply divisibility by 11; the actual overlaps depend on an extra digit constraint.

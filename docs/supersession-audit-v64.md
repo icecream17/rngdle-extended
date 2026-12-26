@@ -188,7 +188,6 @@ The other original Accepted rows and all Very Likely rows scoped all or len6 are
 | Reverse Divisible → Eleven | all | 6 | 0 | 6 | All 6 reversal multiples satisfy; digit reversal construction, finite proof needed. |
 | WYSI → Lucky Seven | all | 3,979 | 0 | 3,979 | Literal 727 contains 7 twice; semantic reference independent from digit occurrence. |
 | Jackpot → Lucky Seven | all | 3,700 | 0 | 3,700 | Literal 777 contains 7 three times; iconic number independent. |
-| Botanist → Meaning | all | 3,999 | 0 | 3,995 | Same literal prefix of longer reference; both distinct cultural meanings. Do not apply blanket contains reference edge. |
 | Funny Numbers → Meaning | all | 60 | 0 | 58 | 420 substring contains 42; prefer refc420 path if policy approved. |
 | Fibonacci → Fibonacci Chain | all | 3 | 0 | 3 | Exact Fibonacci prefix splits into successive terms; shared math witness, but rare fixed reference independently notable. |
 | Root Two Slice (4) → Mini Echo | all | 299 | 0 | 294 | Required 1414 repeats block 14; fixed constant prefix is partly arbitrary. |
@@ -243,6 +242,39 @@ The original 15 public Accepted rows (before the author rejected Turtle and prom
 The approved public relationships number 27 (Mile → Clean is inherited); the one private all-scope approval is included without a public spoiler. Final graph adds 19 strict, 1 co-earned and 7 six-digit witness-conditioned edges, and removes the three proven shortcuts. No predicate, EP weight, family, discovery, save or qualification change. Reproduce the joint removal proof with the pinned v64 source and current source using the new redundancy checker, and run the v65 supersession tests. In the final graph the removed Full Circle path holds on all 2,778 source rolls; Contiguous Sixes and Sequence (6) each hold on all 9 source rolls. Mile's inherited path holds on 190 rolls. The two old Zipper paths are not globally redundant.
 
 Exact graph delta checked 49,132 strict implications and 61,080 affected payout intersections, with 83,360 old/new scorer comparisons and an acyclic-potential proof for every added edge; all 40,714 changed capped roll totals decrease. The 526 counts are unchanged; the 0/1 cap goes from 502,126,948 to 492,603,138; top 100 count and top cutoff remain unchanged. All twelve exact score shards are patched and read back; two Collection example changes were separately source-rebound with zero score changes. The [release report](rank-release-v65-a39891bc03f2.json) and pinned manifests are the release authority, not this historical matrix. The public rarity guide and percentile asset were regenerated without hidden identities.
+
+## Historical rejection reconciliation and current consistency review (v65, 2026-12-26)
+
+**No scoring changes in this review.** Historical author decisions are not identical to the audit's policy defaults. The most instructive cases:
+
+- **Power of Ten → Binary Soul**, **Royal Flush → 4 Consecutive Numbers (Contains)**, **Deep Void (3/4) or Triple/Quad Nine → Contiguous Trips/Quads**: recognizable/iconic patterns deserve their own reward alongside generic mathematical achievements. Longer zero/nine analogues are deferred, not individually rejected. In v65 Binary Soul still pays on five of six powers of ten, and all 20 Royal Flush rolls independently pay the Contains target.
+- **Semiprime → Square-Free:** 209,867 of 210,035 semiprimes are square-free; 168 prime squares are exceptions. Distinctness of the two primes is extra information, not a missing witness length. Keep it. Sphenic already requires three distinct primes, so its Square-Free edge is different. Deficient for semiprimes remains approved except the perfect case 6.
+- **Zipper → Alternator** (225 co-earned vs 180 same-parity cases), **Turtle → Neighbors** (2,728 vs 45 homogeneous cases): opposite parity or a nonconstant step adds information. By contrast the approved Zipper → Hopscotch/Hills/Absolute Spacing rules merely require enough positions to express the same alternating witness.
+- **Prime/Factorial/Carmichael/Euler Pseudoprime/Rough → number parity**, **Flush → Even/Odd**: parity is incidental or additional information. Perfect → Even was also removed: four observed perfect numbers do not prove all perfect numbers even. Do not confuse zero marginal payout with a directed edge: Factorial and Perfect currently do not pay Even on co-earned rolls, because of other sources, but have no path from those sources themselves.
+- **Neighbor Chain → Gap One** at two digits, **Heterogeneous → Quartet** / **Trinity → Heterogeneous** at the matching length: conditional equivalence with no intrinsic priority; reject arbitrary direction. **Contiguous Two Pair ↔ Framed Pair or Three Pair**: overlapping positional/count witnesses can each add information.
+- **Highly Composite → Practical**, **Superabundant → Practical / Highly Composite**: all these overlaps are strict in the present range, but divisor count, divisor-sum ratio and representability are separate achievements. All 31 superabundant rolls still independently pay Highly Composite.
+- **Repunit → Strobogrammatic**: explicitly rejected; the natural design interpretation is independently viewing the numeral through a rotation. All six Repunit rolls still pay Strobogrammatic. **Hex Repdigit → Binary Echo** (31 of 59 co-earned) and **Binary Echo → Base-N Repdigit** (114 of 1,048 co-earned) were rejected as partial cross-representation equivalences.
+- Prior **Heaviest → Maximum** direction was reversed (Maximum → Heaviest), rather than choosing a tied direction arbitrarily.
+
+### Actual records versus obsolete rejections
+
+Rechecked all 38 rejected rows in the v65 public decision TSV as it stood before this reconciliation, with actual strict, co-earned, witness and EP/declaration family paths. Only Clean → Touchdown had an active forward path (all 99,999 co-earned rolls): the v27 rejection was explicitly reversed by the v45 request (see the evidence history), so the edge is correct and the old TSV status was stale. Botanist → Meaning was rejected before the reference migration; modern Contains Botanist → Contains Meaning has **no path on all 3,999 co-earned rolls** (3,995 pay Meaning). Exact Botanist at 420 nevertheless suppresses Contains Meaning under the later explicitly adopted exact-before-Contains priority. That is a separate policy choice; if the intended exception protects Meaning even on exactly 420, review it explicitly. The Contains-to-Contains row is rejected, not merely Possible.
+
+The archived v64 exhaustive predicate matrix is valid for v65 because the entire qualification/helper/declaration source is byte-identical and all 526 counts agree. Every current strict edge was checked against it: **319 edges, 5,614,283 source memberships, zero counterexamples**. Independently rechecked the potentially ambiguous conditional consecutive-number rules: all 28,848 / 1,880 co-earned overlaps for Contains 3 / Contains 4 and Sequence 3 / 4 have an actual ascending one-digit shared witness; all 80 Even Spacing / Metronome matches have nonzero common step. The v65 approval and length-guard tests remain valid. No logically false strict edge or unauthorized reintroduced author rejection found.
+
+### Genuine design inconsistency worth deciding next: independent cross-base witnesses
+
+The existing Homogeneous → Base-N Repdigit guard explicitly protects other-base repdigit witnesses. Apply that same principle consistently if the author wants it to be a general *cross-base* rule:
+
+| Currently active edge | Additional witness | Co-earned source rolls with additional witness | Target would newly pay if narrowed |
+|---|---|---:|---:|
+| Mersenne Prime → Base-N Repdigit | Repdigit in a base other than 2 | 2 of 7 | 2 |
+| Hex Repdigit → Base-N Repdigit | Repdigit in a base other than 16 | 20 of 59 | 20 |
+| Base-N Repdigit → Base-N Palindrome (3) | At least three distinct multi-digit palindromic bases, rather than qualification only via the repdigit exception | 355 of 1,821 | 234 |
+
+Examples: 31 is 11111 in base 2, 111 in base 5 and 11 in base 30; 85 is 55 in hex and 1111 in base 4; 17 is 11 in hex, 10001 in binary and 101 in base 4. The last case earns the three-base palindrome target independently of its sole repdigit representation. The 121 other independently qualifying Base-N Palindrome rolls already have another incoming cover (normally a higher tier). Joint narrowing would restore 256 raw target payments on 250 distinct rolls before any single-digit cap recalibration. This is a proposed **witness-scope correction, not an invalid mathematical implication**; all three strict relationships were approved historically and should not be changed without a decision. Prefer preserving these alternate base witnesses if consistent with the Homogeneous precedent, not deleting the edges wholesale. In contrast, Mersenne → Binary Echo / Binary Palindrome and Fermat → Binary Palindrome are consequences in the defining binary representation; the earlier partial-equivalence rejection does not disprove them. The author's repunit rotation exception is chiefly a design/taste analogy, not a logical contradiction.
+
+No unapproved scoring edit: this review records candidates for decision. The source and both calibrated v65 pointers remain byte-identical.
 
 ## Next action
 

@@ -2049,7 +2049,7 @@ refc67	neighbors	49401	896109	49401	0	0	0	112	Unlikely	all	default strict	No cur
 refc67	con2c	49401	387897	49401	0	37789	0	258	Likely	all	curated	Contains the adjacent consecutive numbers 6,7 exactly; same literal substrings but curated reference independence.
 refc404	pair	3979	831429	3979	0	0	0	120	Unlikely	all	default strict	No currently paying target; attribution-only gap, no identified need for additional path.
 refc404	hop2	3979	335700	3979	0	3148	0	298	Unlikely	all	default strict	Fixed-reference or constant-prefix overlap; retain distinct semantic achievements absent specific witness argument.
-refc420	refc42	3999	49401	3999	0	3995	0	2024	Possible	all	curated	Same literal prefix of longer reference; both distinct cultural meanings. Do not apply blanket contains reference edge.
+refc420	refc42	3999	49401	3999	0	3995	0	2024	Rejected	all	historical author rejection; modern Contains IDs	Botanist-to-Meaning removed in v27; both current standalone Contains badges retain independent recognition. At the exact roll 420, later exact-over-Contains reference priority is a distinct policy.
 refc666	pair	3700	831429	3700	0	0	0	120	Unlikely	all	default strict	No currently paying target; attribution-only gap, no identified need for additional path.
 refc666	cpair	3700	402129	3700	0	0	0	249	Unlikely	all	default strict	No currently paying target; attribution-only gap, no identified need for additional path.
 refc666	kind3	3700	149886	3700	0	0	0	667	Unlikely	all	default strict	No currently paying target; attribution-only gap, no identified need for additional path.

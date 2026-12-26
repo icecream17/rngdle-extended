@@ -1,4 +1,5 @@
 source	target	source_count	target_count	overlap	forward_path	target_paid	reverse_path	target_EP	tier	scope	status	reason
+clean	liftoff	100000	499995	99999	99999	0	0	200	Accepted	co-earned	existing; v45 author reversal of v27 rejection	Originally removed in v27; author explicitly requested Clean cover Touchdown in v45, conditional because zero is Clean but not Touchdown. Existing approval, not a new v65 proposal.
 con3	div3	97	333334	97	0	42	0	300	Accepted	all	author accepted 2026-12-26	Concatenated three consecutive integers have sum 3(a+1) modulo 3, since 10=1 mod 3.
 con3scr	div3	360	333334	360	0	160	0	300	Accepted	all	author accepted 2026-12-26	Same congruence independent of permutation; no Contains edge because unrelated digits can change residue.
 digitsdiv4	flush	729	35145	726	0	726	0	2845	Accepted	co-earned	author accepted 2026-12-26	Every digit is even; length >=2 is only eligibility limit; same all-digit witness, not the rejected Flush-to-number-parity direction.
@@ -181,7 +182,6 @@ primeconvention	hetero	6360	168571	6360	0	6343	0	593	Possible	all	curated	Exhaus
 primelegion	hetero	1440	168571	1440	0	1436	0	593	Possible	all	curated	Inherits convention if accepted.
 primesupreme	hetero	720	168571	720	0	718	0	593	Possible	all	curated	Inherits convention if accepted.
 primitivepyth	deficient	87881	752451	87881	0	14174	0	133	Possible	all	curated	Prime factors of primitive hypotenuse all 1 mod4; at this range reciprocal factors bound divisor sum ratio, distinct achievement.
-refc420	refc42	3999	49401	3999	0	3995	0	2024	Possible	all	curated	Same literal prefix of longer reference; both distinct cultural meanings. Do not apply blanket contains reference edge.
 refc727	lucky7	3979	468559	3979	0	3979	0	213	Possible	all	curated	Literal 727 contains 7 twice; semantic reference independent from digit occurrence.
 refc777	lucky7	3700	468559	3700	0	3700	0	213	Possible	all	curated	Literal 777 contains 7 three times; iconic number independent.
 revdiv	div11	6	90910	6	0	6	0	1100	Possible	all	curated	All 6 reversal multiples satisfy; digit reversal construction, finite proof needed.
@@ -365,7 +365,6 @@ void5	run5	9	180	9	0	9	0	555556	Unlikely	co-earned	curated	Previously deferred i
 base10	binary	6	64	6	0	5	0	1562500	Rejected	co-earned	curated	Explicit author decision: two iconic independent achievements.
 binecho	baserep	1048	1821	114	0	83	0	54915	Rejected	co-earned	curated	B3 rejection: partial equivalence, no sound blanket direction.
 carmichael	odd	43	500000	43	0	25	0	200	Rejected	co-earned	curated	Explicitly removed.
-clean	liftoff	100000	499995	99999	99999	0	0	200	Rejected	co-earned	already covered in scope	Explicitly removed.
 con2two	con2	26452	998	89	0	89	89	100200	Rejected	len4	curated	Same four-digit split, but reverse earned family priority; upward edge would cycle.
 ctwopair	framedpair	25272	227448	23328	0	16038	0	440	Rejected	co-earned	curated	Explicit overlap rejection.
 ctwopair	threepair	25272	9720	1296	0	648	0	10288	Rejected	co-earned	curated	Explicit overlap rejection.
@@ -386,6 +385,7 @@ nine4	run4	100	2700	100	0	81	0	37037	Rejected	co-earned	curated	Explicit iconic 
 oddone	firefly	1458	1215	1215	0	1215	1215	82305	Rejected	co-earned	curated	Existing Firefly-to-Odd One Out family priority, no reverse rule.
 perfect	even	4	500000	4	0	0	0	200	Rejected	all	curated	Explicitly removed; finite observed perfect numbers do not prove all perfect numbers even.
 prime	odd	78498	500000	78497	0	39322	0	200	Rejected	co-earned	curated	Explicit incidental parity rejection.
+refc420	refc42	3999	49401	3999	0	3995	0	2024	Rejected	all	historical author rejection; modern Contains IDs	Botanist-to-Meaning removed in v27; both current standalone Contains badges retain independent recognition. At the exact roll 420, later exact-over-Contains reference priority is a distinct policy.
 repunit	strobo	6	199	6	0	6	0	502513	Rejected	co-earned	curated	Explicitly rejected, attractive independent interpretation.
 repunit	strobo7seg	6	587	6	0	0	0	170358	Rejected	co-earned	curated	Same rejected strobogrammatic policy; separate extension.
 rough	odd	120759	500000	120759	0	71475	0	200	Rejected	co-earned	curated	Explicitly removed.

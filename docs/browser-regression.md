@@ -55,3 +55,48 @@ cards in Chromium 158 at 360px dark and 1024px light: each term keeps its
 color, sorted scrambled evidence agrees, no horizontal document overflow
 or page errors. Screenshots of the orange ascending cards were visually
 inspected. User feedback on the revised colors is still welcome.
+
+### Follow-up: exact gradient construction and dark-mode limitation
+
+The original per-rarity hue directions were introduced for mirror evidence
+in [the hue-gradient change](https://github.com/icecream17/rngdle-extended/commit/a8ddb9b9589c8475236de9a6e8ea08934a4363a77e1c74bd609754663f690aa1)
+as `[55,65,-85,-65,-45,-55]` degrees; the historical record does not show a
+numerical optimization of those endpoint angles. The
+[December 19 experiment](https://github.com/icecream17/rngdle-extended/commit/7605bb0626a29ae4572d409211a6416069c09f2cb2258bac4974284c73e0afe9)
+and [approved v59 design](gameplay-depth-ideas.md#v59-perceptual-ordered-evidence-gradients--approved-and-implemented)
+document the subsequent fifth-preview choice: retain the rarity anchor and
+hue direction; move OKLCH lightness by −0.06 in light / +0.06 in dark;
+increase requested chroma by 15% (tier 0 uses +0.08 instead); limit chroma
+via 24 iterations of bisection at fixed lightness/hue in the sRGB gamut,
+with a 2% endpoint margin; mix the accent into the actual card in sRGB at
+23%→33%. To equalize stops, sample the six-dimensional joint border/fill
+OKLab path at 257 positions. Use bisection to find equal adjacent **chord**
+lengths with fixed endpoints (22 outer / 20 inner iterations), using
+sqrt((border distance² + fill distance²)/2). Final colors are rounded
+to 8-bit sRGB. This is a model of color distance, not a calibrated
+psychophysical measurement. On December 26 the orange hue sweep alone
+was widened from −45° to −80° in both themes.
+
+Author feedback: the new light-mode orange path basically succeeds but
+dark mode still feels unequal. The actual rounded sRGB three-stop colors
+and component OKLab distances (approximately) are:
+
+| Theme | Border colors | Fill colors | Border steps | Fill steps | Joint RMS steps |
+|---|---|---|---|---|---|
+| light | #e8590c, #df3a7d, #b43dc7 | #fad9c7, #f6c8da, #e6bfed | .1424, .1465 | .0584, .0475 | .1088, .1089 |
+| dark | #ff922b, #fe9a98, #fea1e4 | #533c29, #5d4347, #694c66 | .1048, .1025 | .0509, .0566 | .0824, .0828 |
+
+The dark border's chroma dips 0.169→0.120→0.137 (light: 0.192→0.206→0.221).
+The fixed increasing lightness path drives warm/red intermediate colors
+against the gamut boundary, so its middle looks relatively pale; equal
+joint distances do not guarantee equal apparent hue/chroma shifts or equal
+fill differences. Test a dark-specific path before replacing anything.
+For example, retaining the same first anchor but reducing dark orange
+lightness by 0.04 toward the endpoint and sweeping hue −100° yields
+#ff922b → #fe799c → #d678f3, chroma 0.169→0.165→0.194, equal unrounded
+joint steps ≈0.11257, minimum border/card contrast 5.94:1 and text/fill
+7.47:1 for one through ten stops. This is a numerical **candidate only**,
+not visually approved, and reverses the original lightness direction.
+A less disruptive constant-lightness/−90° candidate also merits
+comparison. Keep light mode and purple unchanged unless separately
+reviewed; no runtime or score changes in this audit.

@@ -561,3 +561,31 @@ Interpreted user's repeated chunk numbering as acceptance of memes/internet cult
 
 ## v32 reference migration — implemented
 Author authorized fresh save if needed; key rngdle+v3 isolates old progress (not deleted). REFERENCE_DATA in index.html is the implemented inventory. Exact High 38 (2,631,579 EP), Low 70 (1,428,571 EP), Slop 143 (699,301 EP); Selective Contains 166,997 (599 EP), Slop Contains 62,119 (1,610 EP). Note Contains Slop is rarer than Selective, so raw EP hierarchy is inverted; explicit priority still favors Selective. Exact overrides all curated Contains on the roll; within mode standalone > selective > slop, including independent witnesses, as interpreted from author decision. All earned discoveries remain visible; a selective repeat embedded in a standalone pattern cannot score separately. Standalone slice families retain original predicates and family scoring; selective slice prefixes merged into Low Exact and Selective Contains, no progressive rewards there. Existing Lucky Seven retained, removed duplicate Slop 7; removed redundant 5555/55555 within Slop Contains, 1414 greeting exact duplicates Root Two, 112358 exact duplicates Fibonacci family. Boob variants merged into standalone Contains; compound Funny Numbers retained standalone. High/Low assignment editorial, not separately reviewed. No new arbitrary slice prefixes introduced. Existing unrelated mathematical badges preserved; 360 reference now separate from Full Circle family (independent reference scoring). Six-digit 727727 stays Contains by explicit decision. Full calibration all 1m rolls, 477 counts matched, 10,319 sampled reference scoring checks, 4,722,062 strict checks; 100 Transcendant. CUTS=[3399,11907,22749,47012,83013,347701,25600767], cap477465312. See docs/calibration-v32.json. Browser and Node filesystem adaptive cache integration not run. Browser cache signature includes reference entries/mode/rank; adaptive source invalidation expected. Remaining review: inverted Contains EP, global priority vs independent witnesses, original date/credit accuracy and legacy slice row discrepancies. Historical review tables above are not authoritative runtime inventory.
+
+### 2026-12-26: 413 / Homestuck
+
+Author asked where to add 413. It already qualified as Exact Slop (SBURB),
+a B-grade new reference that inherited the default Slop starting placement.
+The original listed SBURB suggestion was by gremlin; a separate Reverse Pi
+suggestion for 413 by Milo The Protogen remains held, not implemented or
+credited as the SBURB suggestion. April 13 is the comic's opening date and
+John's birthday ([official Homestuck recap](https://homestuck.com/003574)).
+Promote **413 to Low Selective Exact**, not High, standalone or Contains:
+recognizable to a substantial specific fandom, not an immediate general
+recognition number. Keep the runtime token caption SBURB and explain its
+Homestuck/April 13 connection on the evidence line, preserving exact
+credit-label matching. Do not move 612/SGRUB or add Reverse Pi or Contains.
+Low inclusive pool 108→109, High 38 and Exact Slop inclusive union 251
+unchanged. Only 413's qualification changes; the recalibration also
+reprices existing Low-only matches. No badge IDs, family or graph
+changes.
+
+Calibrated v66: 119 affected-union/cap-guard rolls scored independently
+(old 108 plus new 413 plus ten digit guards), 238 reference comparisons;
+71 credited totals changed. The 38 High matches pay the same, the 70
+previous Low-only matches each lose 8,495 EP (Low reward
+925,926→917,431); 413 gains 519,025 EP (805,192→1,324,217).
+All other qualifications, seven cutoffs, cap and top 100 identities
+unchanged. Eleven score shards patched and the final 950000 shard reused,
+versioned histogram and opt-in tie groups regenerated from verified
+score data. See [exact release report](rank-release-v66-8b438193b2bd.json).

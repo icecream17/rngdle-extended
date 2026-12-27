@@ -1,88 +1,88 @@
 {
   "format": "score-manifest-v1",
   "repository": "icecream17/rngdle-extended",
-  "version": 65,
-  "rankRef": "adf55dac5d9ac54d768db727e806c5fe47924ceb676fe768e4f075f2b797baee",
-  "sourceHash": "472996049c51ef14e2cbdbd9790f8d6ea87c82b6375fec34558a6c080877142b",
-  "summaryHash": "f779e6ae68fb614756bde9dac92f17cbb8571528455e312358fccbea9e3b2fa0",
+  "version": 66,
+  "rankRef": "f4fed04652f498d7f4f6397df82f5ab48c8c091af6ac748e53870f28d0a060e8",
+  "sourceHash": "8b438193b2bd0fd37300dcf6f349b4aec1ad4dbd9122ea0f253de5bef052665e",
+  "summaryHash": "dafa8ee9058502a6e487281a2f28253a0882d57a5aa4a48795d59832789b68f8",
   "N": 1000000,
   "shards": [
     {
       "from": 0,
       "to": 25000,
-      "hash": "261bb760bc1b780f503f70454e915ba70e246a29f96f51ccdffc34a07cccdb71",
+      "hash": "3caf1be4e7ba5930fd01b9b6eee3bd659aa5bc580bdd37df571b881130089100",
       "path": "scores/000000.json",
-      "ref": "04a61d2da5005f4974a5cde983f0b78df44231ea7c0faeeb41b2e4e5284b3e16"
+      "ref": "f4fed04652f498d7f4f6397df82f5ab48c8c091af6ac748e53870f28d0a060e8"
     },
     {
       "from": 25000,
       "to": 100000,
-      "hash": "aa24cb4a797c843bb6f69dd76ce00b565feb5290f14aeb68571c59a3153198ec",
+      "hash": "c78ed26e611368326d3d2343fcf524371aca2cad056190952231cca060d2f162",
       "path": "scores/025000.json",
-      "ref": "04a61d2da5005f4974a5cde983f0b78df44231ea7c0faeeb41b2e4e5284b3e16"
+      "ref": "f4fed04652f498d7f4f6397df82f5ab48c8c091af6ac748e53870f28d0a060e8"
     },
     {
       "from": 100000,
       "to": 175000,
-      "hash": "0cf99c65a1f07de0398c2ae2eaf9381863bbd895218bb8bda6649490f6135780",
+      "hash": "1cfdb5b38c6c05fc6e9c2e3b58a4321e3bc6ae37558342a312fafd8dec82f66f",
       "path": "scores/100000.json",
-      "ref": "04a61d2da5005f4974a5cde983f0b78df44231ea7c0faeeb41b2e4e5284b3e16"
+      "ref": "f4fed04652f498d7f4f6397df82f5ab48c8c091af6ac748e53870f28d0a060e8"
     },
     {
       "from": 175000,
       "to": 250000,
-      "hash": "42d997494407f881e97bf940ac669d1529bcc05a21c2a708bba69aa55d3eee12",
+      "hash": "778a0af3caaab99bce95f5203bb32ab817346ec35b8b87e7a5a3a0e9677d07c7",
       "path": "scores/175000.json",
-      "ref": "04a61d2da5005f4974a5cde983f0b78df44231ea7c0faeeb41b2e4e5284b3e16"
+      "ref": "f4fed04652f498d7f4f6397df82f5ab48c8c091af6ac748e53870f28d0a060e8"
     },
     {
       "from": 250000,
       "to": 350000,
-      "hash": "d2eaf6110bca618f424bc9771461e1bc35520c63655f0035a58671b070d82cf1",
+      "hash": "daa47caa70e085373aea0894530f4987c3b270fa31b3d81bbe3088f32c0ba023",
       "path": "scores/250000.json",
-      "ref": "04a61d2da5005f4974a5cde983f0b78df44231ea7c0faeeb41b2e4e5284b3e16"
+      "ref": "f4fed04652f498d7f4f6397df82f5ab48c8c091af6ac748e53870f28d0a060e8"
     },
     {
       "from": 350000,
       "to": 450000,
-      "hash": "3c4c88aea84a054bc109ceb3d185085d71e5ee123cab9597d78831554944d321",
+      "hash": "5d1b3a7cf9ab8836949b1dc8980e448aeb609b6e1e8ed9f36c895add0d8687e3",
       "path": "scores/350000.json",
-      "ref": "04a61d2da5005f4974a5cde983f0b78df44231ea7c0faeeb41b2e4e5284b3e16"
+      "ref": "f4fed04652f498d7f4f6397df82f5ab48c8c091af6ac748e53870f28d0a060e8"
     },
     {
       "from": 450000,
       "to": 550000,
-      "hash": "4a03b511b9e7b81d5f4fe7fe7d01ab3598c7918d78b8bc953b4a6ff95f2d4fb4",
+      "hash": "c6a498eaa76f9e51562ccde746a61992c95035e33f4169ae3cb5f0686cfbeb32",
       "path": "scores/450000.json",
-      "ref": "04a61d2da5005f4974a5cde983f0b78df44231ea7c0faeeb41b2e4e5284b3e16"
+      "ref": "f4fed04652f498d7f4f6397df82f5ab48c8c091af6ac748e53870f28d0a060e8"
     },
     {
       "from": 550000,
       "to": 650000,
-      "hash": "aad4c6d9acaee9c621ca01f8ab1d1b440d0173805517e49b263882f21c10c511",
+      "hash": "a6beade867eeeec8e4ab467a9f17bbe826a6b0e746428b547de6b53fad2a9726",
       "path": "scores/550000.json",
-      "ref": "04a61d2da5005f4974a5cde983f0b78df44231ea7c0faeeb41b2e4e5284b3e16"
+      "ref": "f4fed04652f498d7f4f6397df82f5ab48c8c091af6ac748e53870f28d0a060e8"
     },
     {
       "from": 650000,
       "to": 750000,
-      "hash": "03b41a972d744111ebedc6c3f88ed22d4ebdacefa813112e0723dde200b23156",
+      "hash": "c480bbb5e1a56ed6d4fa26a5cc7257ed6af4af22b593db09e15319a087a125ee",
       "path": "scores/650000.json",
-      "ref": "04a61d2da5005f4974a5cde983f0b78df44231ea7c0faeeb41b2e4e5284b3e16"
+      "ref": "f4fed04652f498d7f4f6397df82f5ab48c8c091af6ac748e53870f28d0a060e8"
     },
     {
       "from": 750000,
       "to": 850000,
-      "hash": "3c8b94bd48426f38e0c2e56db035f823aa4671f34141ee5bf0ffcff321be393a",
+      "hash": "5e10547209bdbb4cfdc4101607053bd78e52d4071dc8c17a0889a00fef8f5f89",
       "path": "scores/750000.json",
-      "ref": "04a61d2da5005f4974a5cde983f0b78df44231ea7c0faeeb41b2e4e5284b3e16"
+      "ref": "f4fed04652f498d7f4f6397df82f5ab48c8c091af6ac748e53870f28d0a060e8"
     },
     {
       "from": 850000,
       "to": 950000,
-      "hash": "ab35cd0a285a06e3df5342064a56b7f4ffbbad0d79471c1d5e1dd26a00d43320",
+      "hash": "4eb272ade6b324bae1374b8bdedb9b6706ba4a53b3568f579bc13ad77d525b37",
       "path": "scores/850000.json",
-      "ref": "04a61d2da5005f4974a5cde983f0b78df44231ea7c0faeeb41b2e4e5284b3e16"
+      "ref": "f4fed04652f498d7f4f6397df82f5ab48c8c091af6ac748e53870f28d0a060e8"
     },
     {
       "from": 950000,
@@ -92,17 +92,17 @@
       "ref": "04a61d2da5005f4974a5cde983f0b78df44231ea7c0faeeb41b2e4e5284b3e16"
     }
   ],
-  "bytes": 3183424,
+  "bytes": 3183425,
   "max": 355362277,
-  "checks": 20,
-  "strictChecks": 766,
+  "checks": 238,
+  "strictChecks": 2740,
   "strictSubsetChecks": 638,
-  "cycleChecks": 20,
+  "cycleChecks": 238,
   "proof": {
     "mode": "rank-delta",
-    "baseManifestRef": "f74d270ca9de2d7a65320551b5672eb1cc6bc2cdae3d1fe7127503b96c773bcc",
-    "reviewHash": "aca566f3a0d3b727e49b38ae2a0b90421dad05603bea5f84d52d65109013f691",
-    "changedScores": 0
+    "baseManifestRef": "852ea965f9cec826d57cac84dd04ac3313eeafaa2eb4509f6854dbc613252919",
+    "reviewHash": "44aa5e20af2956a9d197aebc940a8eac0bc63bc2d8d06dc95ef0f8c286754877",
+    "changedScores": 71
   },
-  "manifestRef": "852ea965f9cec826d57cac84dd04ac3313eeafaa2eb4509f6854dbc613252919"
+  "manifestRef": "e07af3aaf1c0fe0325a94bf96850802ee4c322a4dde27b52833e858ecd87e0c7"
 }

@@ -100,3 +100,35 @@ not visually approved, and reverses the original lightness direction.
 A less disruptive constant-lightness/−90° candidate also merits
 comparison. Keep light mode and purple unchanged unless separately
 reviewed; no runtime or score changes in this audit.
+
+### Approved dark-orange refinement (2026-12-26)
+
+Compared dark-mode 3-, 4- and 6-stop evidence chips in Chromium at their
+actual size: old +0.06/−80°, constant-lightness/−90°, and −0.02, −0.04,
+−0.05 and −0.06/−100° variants alongside the unchanged purple reference.
+The constant-lightness candidate was better but still lost appreciable
+middle chroma. The selected **−0.05 lightness / −100° hue** path gives
+a distinct rose midpoint and violet endpoint without the pale middle,
+and is a one-tier, one-theme exception. It keeps the original first
+anchor, tint progression, gamut-safe chroma limit and equal-chord
+solver. Despite the slightly darker border, the card-mixed fills brighten
+monotonically for the three-stop example.
+
+| Dark orange, 3 stops | Border colors | Fill colors | Border chroma | Joint RMS steps (rounded) |
+|---|---|---|---|---|
+| Previous | #ff922b, #fe9a98, #fea1e4 | #533c29, #5d4347, #694c66 | .1686, .1203, .1373 | .0824, .0828 |
+| Selected | #ff922b, #fe769a, #d274ef | #533c29, #5f3a48, #5b3d6a | .1686, .1685, .1943 | .11430, .11398 |
+
+Actual rounded fill-only steps ≈.0582/.0566. Across the 1–10 stop dark
+orange ramps the worst unrounded step spread is 0.0062%, minimum
+text/fill contrast 7.58:1 and border/card 5.67:1. The 110 other
+tier/theme/count combinations are exactly unchanged from the prior
+source, including purple and light orange; all scoring source sections
+are byte-identical. These distances and contrast checks are numerical
+models, not substitutes for the author's visual judgment.
+
+The records suite pins the three-stop palettes, chroma retention, fill
+lightness, rounded steps and all 120 existing gamut/contrast checks.
+The real-browser consecutive evidence test additionally checks the
+computed display colors for the 101112 card in dark and light themes,
+stable order-to-color mapping and mobile layout.

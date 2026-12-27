@@ -27,6 +27,11 @@ try{
   const asc=await lab(101112,'con3'),a=(await styles(asc))[0];
   assert.equal(a.length,6);for(let i=0;i<6;i+=2)assert.deepEqual(a[i].slice(1),a[i+1].slice(1));
   const palette=[a[0],a[2],a[4]].map(x=>x.slice(1).join('/'));assert.equal(new Set(palette).size,3);
+  assert.deepEqual(palette,theme==='dark'?[
+   'rgb(255, 146, 43)/rgb(83, 60, 41)','rgb(254, 118, 154)/rgb(95, 58, 72)','rgb(210, 116, 239)/rgb(91, 61, 106)'
+  ]:[
+   'rgb(232, 89, 12)/rgb(250, 217, 199)','rgb(223, 58, 125)/rgb(246, 200, 218)','rgb(180, 61, 199)/rgb(230, 191, 237)'
+  ]);
   if(process.env.SCREENSHOT_DIR)await asc.screenshot({path:process.env.SCREENSHOT_DIR+'/ascending-'+theme+'.png'});
   // Compare descending or scrambled witness correspondence to numeric order.
   const scr=await lab(121011,'con3scr'),s=await styles(scr);

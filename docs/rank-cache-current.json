@@ -1,17 +1,17 @@
 {
   "format": "full-rank-v1",
-  "version": 65,
+  "version": 66,
   "repository": "icecream17/rngdle-extended",
-  "ref": "adf55dac5d9ac54d768db727e806c5fe47924ceb676fe768e4f075f2b797baee",
-  "branch": "calibration/cache-v65-presentation-20261226",
+  "ref": "f4fed04652f498d7f4f6397df82f5ab48c8c091af6ac748e53870f28d0a060e8",
+  "branch": "calibration/cache-v66-homestuck",
   "sourcePath": "index.html",
-  "baselinePath": "calibration-cache/baseline-v65.json",
-  "sourceBlob": "41756869a35bbc6369359b64578f96156933f30c27fe70e8343c4c1c53d9e4e2",
-  "baselineBlob": "33299161c59400d66ad9c7e1c23b5c919eb9dd16c35323ff02ea2892ea340b32",
-  "sourceHash": "472996049c51ef14e2cbdbd9790f8d6ea87c82b6375fec34558a6c080877142b",
-  "summaryHash": "f779e6ae68fb614756bde9dac92f17cbb8571528455e312358fccbea9e3b2fa0",
-  "fileHash": "85183339baa1baa926ccd57ccddf9872d170091d22bd0040e4b462ebfb1db9fd",
-  "bytes": 687496,
+  "baselinePath": "calibration-cache/baseline-v66.json",
+  "sourceBlob": "78f6eb039b713c91e18eafce7cdd5f7e9cb7d19bbd27eb5b4d02b1411438d720",
+  "baselineBlob": "7e249d5e80e525d07c7ff1f3b590c10f960a061d329e1f241a73c1e856ebbb47",
+  "sourceHash": "8b438193b2bd0fd37300dcf6f349b4aec1ad4dbd9122ea0f253de5bef052665e",
+  "summaryHash": "dafa8ee9058502a6e487281a2f28253a0882d57a5aa4a48795d59832789b68f8",
+  "fileHash": "c73427d86dbbec40f9582d184fcc8971c6825a3cbb290a42954598c142f0bc75",
+  "bytes": 687503,
   "N": 1000000,
   "badgeCount": 526,
   "cuts": [
@@ -27,7 +27,7 @@
   "topCount": 100,
   "tailFloor": 348692,
   "tailCount": 11365,
-  "checks": 20,
-  "strictChecks": 766,
-  "cycleChecks": 20
+  "checks": 238,
+  "strictChecks": 2740,
+  "cycleChecks": 238
 }

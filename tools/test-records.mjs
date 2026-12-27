@@ -391,7 +391,7 @@ console.log('Direction, juggling, RGB, alternative witness colors and '+Object.k
 
 // Approved perceptual ramp: verify the exact light/dark preview, reordered
 // witnesses, inactive digits, repeated ranks, base representations, and diagrams.
-const {gradientStops,gradientRGB,gradientDistance,gradientBases,gradientCards,evidenceGradient}=new Function(src.slice(src.indexOf('const mirrorHueShift='),src.indexOf('function evidencePalette('))+';return {gradientStops,gradientRGB,gradientDistance,gradientBases,gradientCards,evidenceGradient}')();
+const {gradientStops,gradientRGB,gradientLab,gradientDistance,gradientBases,gradientCards,evidenceGradient}=new Function(src.slice(src.indexOf('const mirrorHueShift='),src.indexOf('function evidencePalette('))+';return {gradientStops,gradientRGB,gradientLab,gradientDistance,gradientBases,gradientCards,evidenceGradient}')();
 const approved=evidenceGradient(2,6);
 assert.deepEqual(approved.palette,[
  'light-dark(#1c7ed6,#4dabf7)','light-dark(#0182c0,#05b7ef)','light-dark(#0383a7,#0ac0da)',
@@ -406,6 +406,20 @@ for(const theme of [0,1])for(const count of [3,4]){
  const minStep=tier=>{const g=gradientStops(tier,theme,count);return Math.min(...g.slice(1).map((v,i)=>gradientDistance(v.feature,g[i].feature)))};
  assert(minStep(4)>=minStep(3),'orange term separation at least purple '+theme+' / '+count);
 }
+// Dark orange uses a different gamut-safe path: retain the first anchor,
+// avoid the pale middle, and keep the actual rounded colors evenly spaced.
+// Pin the user's liked light orange and purple examples as well.
+const colorsOf=(tier,theme,count)=>gradientStops(tier,theme,count).map(s=>[s.border,s.fill]);
+assert.deepEqual(colorsOf(4,0,3),[['#e8590c','#fad9c7'],['#df3a7d','#f6c8da'],['#b43dc7','#e6bfed']]);
+assert.deepEqual(colorsOf(3,0,3),[['#9c36b5','#e8d1ee'],['#5f3fd8','#d2c9f4'],['#055bac','#adc9e3']]);
+assert.deepEqual(colorsOf(3,1,3),[['#da77f2','#4b3656'],['#b19cfe','#474362'],['#88bcfe','#42556f']]);
+assert.deepEqual(colorsOf(4,1,3),[['#ff922b','#533c29'],['#fe769a','#5f3a48'],['#d274ef','#5b3d6a']]);
+const roundedColors=gradientStops(4,1,3).map(s=>({border:gradientLab(gradientRGB(s.border)),fill:gradientLab(gradientRGB(s.fill))}));
+const chroma=lab=>Math.hypot(...lab.slice(1)),roundedSteps=roundedColors.slice(1).map((s,i)=>gradientDistance([...s.border,...s.fill],[...roundedColors[i].border,...roundedColors[i].fill]));
+assert(chroma(roundedColors[1].border)>=.97*chroma(roundedColors[0].border),'dark orange middle retains chroma');
+assert(chroma(roundedColors[2].border)>chroma(roundedColors[0].border),'dark orange endpoint has stronger chroma');
+assert(roundedColors.every((s,i)=>!i||s.fill[0]>roundedColors[i-1].fill[0]),'dark orange fill lightness rises');
+assert(Math.min(...roundedSteps)>.11 && Math.max(...roundedSteps)/Math.min(...roundedSteps)<1.01,'dark orange final sRGB steps uniform and separated');
 const fillColors=h=>[...h.matchAll(/--ev-fill:([^;"]+)/g)].map(m=>m[1]);
 const scrambledRanks=[1,4,0,5,2,3],scrambleHTML=app.evidence('scramble',362745);
 assert.deepEqual(evidenceColors(scrambleHTML),[...scrambledRanks.map(i=>approved.palette[i]),...approved.palette]);
@@ -447,3 +461,14 @@ for(let tier=0;tier<6;tier++)for(let theme=0;theme<2;theme++)for(let count=1;cou
 }
 assert(minText>=4.5);assert(minBorder>=3);
 console.log('Approved perceptual palette, rank/position/diagram consistency and '+gradientChecks+' gamut-safe ramps passed; worst unrounded step spread '+(100*worst).toFixed(2)+'%, minimum text contrast '+minText.toFixed(2)+', border/card contrast '+minBorder.toFixed(2));
+
+// Reference promotion is exact-only; preserve the SBURB proposal credit and Lab isolation.
+const before413=JSON.stringify(saved());
+app.navigate('lab');
+app.get('testNumber').value='413';app.get('testForm').onsubmit({preventDefault:noop});
+const homestuck=app.get('testResults').innerHTML;
+assert.match(homestuck,/413 — SBURB — Homestuck \(April 13\)/);
+assert.match(homestuck,/Suggested by gremlin on RNGdle Discord — SBURB/);
+assert.doesNotMatch(homestuck,/Suggested by Milo The Protogen[^<]*Reverse Pi slice/);
+assert.equal(JSON.stringify(saved()),before413);
+console.log('413 Homestuck evidence and original SBURB credit verified in Lab');

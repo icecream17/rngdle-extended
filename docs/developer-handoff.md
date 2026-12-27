@@ -5,7 +5,7 @@ Start here. This is the short **current** guide, not a changelog. Record new dec
 ## Current focus
 
 1. **P0:** correctness and save integrity as needed.
-2. **P1 — main work:** mathematical appreciation through gameplay. The first six authored challenges (five levels + bonus) are implemented. Human-playtest the opening chapter, revise the levels for reasoning/comprehension/transfer/curiosity, then systematically review each badge for interesting actions and chapter opportunities. Compare one focused alternative mechanic if useful; choose wider progression only after evidence.
+2. **P1 — main work:** mathematical appreciation through gameplay. Two authored chapters are implemented (ten levels + bonus). Author feedback: the first felt dull, confounded by already knowing the answers. Chapter 2 tests adjacent-swap routes and protected constraints as a different action, with no gating. Compare the chapters with expert/new players for voluntary experimentation, comprehension, transfer and curiosity; then revise and systematically review badges for strong player actions. Choose wider progression only after evidence.
 3. **P2:** [real browser checks](browser-regression.md) (narrow/wide, both themes, accessibility, actual play and save behavior).
 4. **P3–P5:** evidence and visual improvements, coverage proposals, remaining Discord ideas. These are side work, not the main P1 direction.
 
@@ -13,7 +13,7 @@ Approved badge work is implemented through Self-Expression, Double Reading, Inve
 
 Deferred: badge tree and badge-update changelog (approved backlog); actual historic replay, versioned export/import, cross-tab protection (hold), and wider progression/economy. See [QoL decisions](qol-v57-percentiles-settings.md) and the owning design documents for rationale. Stale Lab results are intentional. Use the current OEIS registry rather than old prose about unchecked row counts.
 
-The author approved noteworthy [rapid-roll performance savings](rapid-roll-performance.md); preserve exact evidence and score/reveal integrity.
+The author approved noteworthy [rapid-roll performance savings](rapid-roll-performance.md); preserve exact evidence and score/reveal integrity. The later rare-stall follow-up precomputes active display edges and avoids unnecessary DOM/reflow work. The opt-in [EP tie lookup and comparison bars](qol-v57-percentiles-settings.md#2026-12-26-score-comparison-follow-up) use an exact versioned tie asset; preserve the lazy spoiler warning and regenerate only from verified scores after a scoring change.
 
 ## Navigation — one owning source per question
 

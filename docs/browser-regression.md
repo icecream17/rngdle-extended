@@ -38,3 +38,20 @@ The author reported all items in the [archived v29 checklist](browser-regression
 
 - On narrow and wide screens in both themes: navigate Levels → level → previous/next/all; try hints, reveal, retry, completed IDs and reset. Check choice/rule definitions and that Classic/random activity progress is untouched. Observe real players' comprehension and appreciation separately.
 - Compare actual colors and glyph alignment for mirrored strobogrammatics, graph points, Scramble and numeric-term gradients. Inspect Self-Expression in Lab for 127, 3864 and 24576: unary minus immediately precedes the operand, while binary subtraction has a space on each side. Check long evidence wrapping and keyboard/touch controls. Mock DOM regressions are not visual verification.
+
+## Orange ordered-term evidence follow-up (2026-12-26)
+
+The author liked the purple Even Spacing ramp but found orange Three
+Consecutive Numbers too subtle. The three-stop orange RMS OKLab border/fill
+step was 0.071 light / 0.058 dark, versus purple 0.096 / 0.075. Broadening only
+the orange hue path from −45° to −80° keeps its rarity-colored first stop,
+but gives orange → rose → pink-violet as the sequence advances. New separation
+is 0.109 / 0.083 (54% / 43% greater); even four-stop orange exceeds the
+corresponding purple ramp. No scoring, witness or purple palette changes.
+`tools/test-records.mjs` checks relative separation, 120 ramps, minimum text
+and border contrast, and rank/diagram consistency.
+`tools/test-consecutive-color-browser.mjs` tested actual 101112 and 121011 Lab
+cards in Chromium 158 at 360px dark and 1024px light: each term keeps its
+color, sorted scrambled evidence agrees, no horizontal document overflow
+or page errors. Screenshots of the orange ascending cards were visually
+inspected. User feedback on the revised colors is still welcome.

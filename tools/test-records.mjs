@@ -401,6 +401,11 @@ assert.deepEqual(approved.fills,[
  'light-dark(#cbe1f6,#2a4258)','light-dark(#c1e1f0,#19475a)','light-dark(#bedfe8,#1a4d58)',
  'light-dark(#b9dcdf,#1b5356)','light-dark(#b3d8d5,#1c5952)','light-dark(#aed4c9,#245d4c)'
 ]);
+// The orange transition was perceptually compressed compared with purple.
+for(const theme of [0,1])for(const count of [3,4]){
+ const minStep=tier=>{const g=gradientStops(tier,theme,count);return Math.min(...g.slice(1).map((v,i)=>gradientDistance(v.feature,g[i].feature)))};
+ assert(minStep(4)>=minStep(3),'orange term separation at least purple '+theme+' / '+count);
+}
 const fillColors=h=>[...h.matchAll(/--ev-fill:([^;"]+)/g)].map(m=>m[1]);
 const scrambledRanks=[1,4,0,5,2,3],scrambleHTML=app.evidence('scramble',362745);
 assert.deepEqual(evidenceColors(scrambleHTML),[...scrambledRanks.map(i=>approved.palette[i]),...approved.palette]);

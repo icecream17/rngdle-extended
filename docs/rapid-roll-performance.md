@@ -79,3 +79,75 @@ discovery maps) passed. An earlier separate run measured uniform mean
 vary by machine; slow outliers can still occur. The presentation rebind
 selected only the ten cap guards, changed zero scores, reused all twelve
 score shards, and retained the version-64 histogram, cutoffs and top rolls.
+
+## Held-Enter tail latency follow-up — 2026-12-26
+
+After the earlier optimization, the author still noticed occasional slow
+rolls while holding Enter. A Chromium profile of the v65 source found that
+the hot path was no longer hidden Collection or large reptend strings.
+The display-only supersession grouping performed a reverse breadth-first
+search for each covered badge. For every potential predecessor it repeatedly
+scanned the full conditional and witness edge lists; numbers earning many
+badges experienced a particularly expensive tail (notably 0, 1 and 999999).
+
+- **Active incoming adjacency:** construct the earned strict, conditional and
+  witness-edge sets once per preview; build each incoming list in the exact
+  existing sorted hit order, incorporating the same family precedence rule.
+  Reverse searches enumerate just these neighbors in the same order as before.
+  The chosen root, shortest path, tie-breaking, coverage explanation, card
+  order and complete evidence stay identical. This is only presentation
+  grouping: the score function, qualification functions, and graph definitions
+  are untouched. No throttling or skipped rolls.
+- **Record and achievement DOM:** cache a snapshot of the data used by
+  the two ten-slot record lists and the achievement list. Only regenerate
+  the markup when that data changes, not on every roll. The save, new
+  record placement notices, reveal-time visibility and achievement toast
+  queue are unchanged.
+- **Animation restart:** a numeric panel forced synchronization of style and
+  layout on every reveal. Only Trash, Mythic and Transcendent have a panel
+  animation; force reflow only for those tiers and only with motion enabled,
+  before inserting the result HTML. A newly inserted Lab panel does not
+  need a restart. All final tier styles and animation names are unchanged.
+
+Real Chromium (local headless, synthetic instant mode, forced resulting
+layout) paired baseline and optimized runs of the existing regression:
+
+| 140 uniform / 16 prime stress rolls | v65 | Optimized |
+|---|---:|---:|
+| Uniform mean | 10.62 ms | 6.98 ms |
+| Uniform p95 | 15.1 ms | 10.4 ms |
+| Uniform maximum | 45.5 ms | 12.7 ms |
+| Prime stress mean | 13.79 ms | 8.53 ms |
+| Prime stress maximum | 24.1 ms | 12.1 ms |
+
+Exact save parity after 176 rolls (including all record and discovery
+maps) held; actual held-Enter, pending standard reveal/skip, lazy evidence,
+Collection, Lab, odds settings and reload/reset passed at 360 px dark and
+1024 px light. The measured candidate was the isolated optimization before
+other simultaneous presentation changes.
+
+An instrumented run of 1,000 deterministic uniform rolls after a warm-up
+with deliberately difficult rolls lowered click + forced-layout mean
+9.84→6.80 ms, p95 15.2→9.8 ms, p99 24.8→13.0 ms and maximum
+72.7→41.4 ms. On the warm-up stress cases, 0's complete handler/layout
+went 234.8→50.2 ms (preview alone 191.6→11.4 ms), and 999999
+78.4→38.1 ms. These individual samples include cold rendering, gradients,
+JIT and GC and are not stable per-number latency guarantees. Additional
+sporadic browser scheduling, GC, cold palette creation, and layout outliers
+remain possible. Adaptive reveal still intentionally animates new or high
+rolls; it is not a bug and is unchanged.
+
+Regression commands:
+
+- `node tools/test-roll-grouping.mjs`: a reference version reconstructs
+  the pre-optimization pair-scanning algorithm, with all other UI current.
+  Exact complete serialized previews for 3,193 Lab rolls (all 0–999,
+  ordinary examples, random and stress rolls) and 249 Classic rolls including
+  save/record parity, new markers, coverage paths and evidence; record DOM
+  rewrites 250→58 and achievement DOM rewrites 251→12 in that test.
+- `PLAYWRIGHT_MODULE=playwright CHROMIUM_EXECUTABLE=/path/to/chromium
+  node tools/test-tier-animation.mjs`: real Chromium verifies consecutive
+  same-number rolls restart the intended Trash/Mythic/Transcendent panel
+  animations; all other tiers and reduced motion have no panel animation.
+- Existing `test-roll-performance-browser.mjs` (paired with pinned v65 source)
+  tests the real held-key and stress flow noted above.

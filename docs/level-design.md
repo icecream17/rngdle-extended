@@ -2,7 +2,7 @@
 
 ## Current chapter
 
-The first six authored challenges are implemented; see [the playable chapter checkpoint](#v60-first-playable-chapter-2026-12-24). The earlier design and proposals below are retained for rationale. [Current priorities](developer-handoff.md#current-focus) are maintained in the handoff, not duplicated here.
+Two chapters are implemented: the first six authored challenges ([Relationships](#v60-first-playable-chapter-2026-12-24)) and five new [Rearrangements](#chapter-2-rearrangements-and-a-stronger-engagement-test--2026-12-26) challenges. The earlier design and proposals below are retained for rationale. [Current priorities](developer-handoff.md#current-focus) are maintained in the handoff, not duplicated here.
 
 ## Original design checkpoint (2026-12-18)
 
@@ -108,3 +108,29 @@ All appearance predicates in the numbered challenges are verified with the exist
 Games opens the authored Levels selection with five numbered levels and an optional bonus. The player can select any challenge and navigate to the previous, next or all levels; there are no unlock gates. The separate Random puzzles view preserves both previous activities. Four construction levels accept missing digits from left to right or a complete matching number, and validate all actual badge predicates. The two proof levels use choices (inevitable badge and possible/impossible). Every necessary ordinary rule appears inline, including definitions for badge choices; this avoids taking the player away from the puzzle. Hints are optional and revealed solutions do not grant completion; a retry is always possible. Solving displays an explanation and saves stable completed IDs under `rngdle+v3-levels` (schema version 1), independently of Classic and random puzzle stats. Reset clears this save too. No EP, achievements, random generation, new badge discovery, story, or gating is attached to the chapter.
 
 Automated test: `node tools/test-authored-levels.mjs` verifies all six legal solution sets using production predicates and simulated browser handlers for wrong and correct entries, navigation, hint, reveal, retry, reload/reset and Classic/random isolation. Mathematical and software verification is not a human playtest. Next non-sideline priority: observe appreciation, comprehension and transfer, make deliberate level revisions, then expand badge-by-badge through the strongest affordances.
+
+## Chapter 2: Rearrangements and a stronger engagement test — 2026-12-26
+
+The author played the opening chapter and found it pretty dull, with an important confound: he already knows the solutions. This is real evidence of a weak experience for an expert/author, not evidence that a newcomer finds it equally dull. A second chapter is authorized to test the difference; improving another game or building one more focused mechanic is also authorized. Do not simply make five harder missing-digit exercises or infer that a new meta-economy would help.
+
+The second chapter changes the **action**: hold the digit multiset fixed and exchange adjacent positions. The live number and rule states respond to each legal move; short move budgets create a route problem even if the final target is already familiar. Wrong routes cost only an undo or restart, not an irreversible loss. A protected rule creates an actual movement restriction rather than another end-state check. There is one impossibility question that links two arithmetic invariants. No levels are gated, no scoring/EP or unlock changes, no automatic pools. Stable completed IDs remain in the same independent schema; the chapter map shows both chapters and their separate progress.
+
+| Level | Start → objective | Intended insight | Minimum / accepted route outcomes |
+|---|---|---|---|
+| 1. A single crossing | 1324 → Sequence (4) | Order is the obstacle, not finding digits | 1 swap, 1234 |
+| 2. Same sum, new shape | 1245 → Balanced + Divisible by Three | Digit sum is invariant while positional balance is not; multiple shortest endpoints | 2 swaps, 1524 or 2415 |
+| 3. A surprisingly fragile rule | 1232, can one different adjacent swap preserve Eleven? | Alternating digit sum changes by twice a nonzero difference; no such change is a multiple of 11 | Impossible, also true generally for any different adjacent decimal digits |
+| 4. Protect the pairs | 812763 → Interleaved Sequence + Even, maintain Balanced Pairs | An invariant constrains moves; swaps inside a pair preserve its sum and can commute | 2 swaps, 182736, two orders |
+| 5. Two roads to symmetry | 724653 → Interleaved Sequence + Complement | A valid endpoint is not automatically the best route. Choose the tracks and use adjacent crossing distance. | 5 swaps to 746352 or 6 to 473625, both accepted; other targets need 9 or 10 |
+
+All legal move endpoints within the move budgets, including alternatives and exact minimum distances, are checked by BFS over the actual production badge predicates in `tools/test-authored-levels.mjs`; all unequal adjacent swaps of all four-digit multiples of 11 are checked. The final level independently checks all 720 permutations, deriving exact minimum adjacent crossings by counting inversions relative to each qualifying endpoint. It treats the five-move solution as an optional challenge, not a mandatory optimality gate. After either endpoint, inspect both numbers' witnesses. Undo restores the previous state and move count; revealing a route does not count as completion. The two chapters are complementary tests, not claims of an empirically resolved design problem.
+
+### What to measure next
+
+- **Separate "I know the answer" from "there is nothing to do."** Ask an expert and a first-time player to try both chapters without reciting the definitions ahead of time; compare level 2 and finale on voluntary retries, whether either chooses a different route, and whether they understand which rule survives permutations. The designer should try the unfamiliar rearrangement chapter before seeing its fixtures. If knowing the destination still leaves interesting route decisions, the mechanic is less vulnerable to author bias.
+- **Interest before difficulty.** Adding restrictions, calculation, larger inputs or time pressure does not make a level meaningful by itself. A good challenge asks a useful mathematical question and lets the player act on it; a brief prediction can be as valuable as a construction. Use at most one or two low-friction introductory exercises before richer decisions.
+- **Replay should create something to explore.** Compare alternate valid endpoints and routes, not merely replay the exact same answer for a star. A possible follow-up is a free rearrangement experiment with chosen digits and a live comparison of structural properties; don't build an automatic generator or broader progression before seeing whether the action actually creates curiosity.
+- **Respect expertise without punishing novices.** Inline badge rules and progressive hints stay optional; expert players can jump directly to a later level. A proof/explanation is a mathematical payoff, not a lecture or barrier.
+- **Existing game improvement:** Target badge Missing Digit now shows evidence for every valid completion after solve/reveal (not only a list of digits), identifying the player's choice. This makes a potentially routine guess lead to comparison and a mathematical witness without exposing the answers before play or changing achievement logic. Max EP is an independent experimental activity; its scoring is unchanged.
+
+Retain the author feedback as the only human playtest signal so far; the route enumeration and browser tests are verification, not a substitute for further human feedback.

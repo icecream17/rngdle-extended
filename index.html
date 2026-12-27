@@ -88,6 +88,25 @@ a{color:var(--acc)}
 .record-row{display:grid;grid-template-columns:2em 1fr auto;align-items:center;gap:6px;padding:10px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
 .record-row small{display:block;color:var(--mut);font-size:12px}
 .record-row>span:last-child{text-align:right}
+.score-bar{--bar-color:var(--acc);background:linear-gradient(to right,var(--bar-color) 0 var(--bar-width,0%),var(--line) var(--bar-width,0%) 100%) left bottom/100% 4px no-repeat}
+#lowRecords .score-bar{--bar-color:var(--trash-edge)}
+.comparison-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0;padding:9px 0 12px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.comparison-row .mini{flex:none}.comparison-row span{margin-left:auto;max-width:100%;text-align:right}
+.score-scale{font-size:12px;color:var(--mut);margin:4px 0 8px}
+.percentile{min-height:65px}
+.percentile .ep-distribution{display:flex;height:6px;background:var(--line);border-radius:4px;overflow:hidden;width:100%;max-width:360px;margin:8px auto 10px}
+.ep-distribution span:nth-child(1){background:var(--trash-edge)}
+.ep-distribution span:nth-child(2){background:var(--acc)}
+.ep-distribution span:nth-child(3){background:var(--c3)}
+.tie-lookup{max-width:360px;margin:10px auto 2px}.tie-lookup .mini{min-height:32px}.tie-lookup p{font-size:12px;margin:5px 0}
+.tie-list{margin:8px 0 0}.tie-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(76px,100%),1fr));gap:4px;max-height:12em;overflow:auto}
+.tie-grid a{padding:4px 2px;border:1px solid var(--line);border-radius:5px;font:13px/1.4 monospace;font-variant-numeric:tabular-nums;text-decoration:none;text-align:center}
+.tie-grid a:hover,.tie-grid a:focus-visible{border-color:var(--acc);text-decoration:underline}
+.tie-page{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;margin-top:6px;font-variant-numeric:tabular-nums}
+.tie-list[data-many="true"]{min-height:calc(12em + 42px)}.tie-list[data-many="true"] .tie-grid{height:12em}
+.tie-loading{min-height:3em;display:grid;place-items:center;margin:0}
+.tie-list[data-many="true"] .tie-loading{height:12em}
+
 .b.secret-hit{--col:var(--madoka-pink)!important;border-color:var(--col);box-shadow:inset 0 0 22px #ffb6bb30,0 0 10px #ffcc0033}
 .secret-hit .badge-name,.secret-title{color:var(--trans-ink);text-shadow:var(--trans-shadow)}
 .secret-hit .ep small{color:var(--trans-ink)}
@@ -102,7 +121,7 @@ a{color:var(--acc)}
 .collection-section{font-size:16px;margin:12px 0 0}.percentile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:center;font-size:14px}.percentile strong{display:block;font-size:16px}.percentile details{margin-top:6px;color:var(--mut);font-size:12px}.percentile summary{cursor:pointer}.percentile table{width:100%;max-width:360px;margin:8px auto 0;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}.percentile th,.percentile td{padding:3px 4px;text-align:center}.percentile th{font-weight:400}.percentile td{font-size:14px;font-weight:700;color:var(--ink)}
 #testForm{flex-wrap:wrap}#testNumber{flex:1 1 140px;max-width:230px}.record-row .record-lab{grid-column:2 / -1;justify-self:end}.record-row small{overflow-wrap:anywhere}
 .game-switch{display:flex;gap:8px;margin:0 0 16px}.game-switch [aria-pressed=true]{border-color:var(--ink);font-weight:bold}
-.level-list{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.level-card{background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-align:left;padding:12px;cursor:pointer;display:flex;gap:10px;align-items:center}.level-card:hover,.level-card:focus-visible{border-color:var(--ink)}.level-no{display:grid;place-items:center;flex:0 0 36px;height:36px;border:1px solid var(--line);border-radius:8px;font:700 17px monospace}.level-card b,.level-card small{display:block}.level-card small{color:var(--mut);margin-top:3px}.level-complete{margin-left:auto;color:var(--c1);font-weight:bold}.level-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.level-nav #levelPosition{flex:1;text-align:center;font-size:.9rem}.level-rules{display:grid;gap:6px;margin-bottom:14px}.level-rule{background:var(--card);border:1px solid var(--line);padding:10px 12px;border-radius:8px}.level-rule b{display:block;margin-bottom:2px}.level-rule small{display:block}.level-entry{display:flex;align-items:center;gap:8px;margin-top:6px}.level-entry input{flex:1;min-width:0;font:600 20px monospace;letter-spacing:.12em;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px}.level-actions,.level-choices{display:flex;gap:8px;flex-wrap:wrap}.level-choices button{flex:1 1 125px;min-height:44px}.level-choices button small{display:block;color:var(--mut);font-weight:normal;margin-top:4px}.level-choices button[aria-pressed=true]{border-color:var(--ink);font-weight:bold}.level-explanation{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;line-height:1.55}.level-explanation b{display:block;margin-bottom:4px}.puzzle-digits .filled-hole{color:var(--c1)}.puzzle-digits .empty-hole{opacity:.55}
+.level-chapters{display:grid;gap:20px}.level-chapter{border-top:1px solid var(--line);padding-top:12px}.level-chapter h3{margin:0 0 4px}.level-chapter .sub{margin:0 0 10px}.level-list{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.level-card{background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-align:left;padding:12px;cursor:pointer;display:flex;gap:10px;align-items:center}.level-card:hover,.level-card:focus-visible{border-color:var(--ink)}.level-no{display:grid;place-items:center;flex:0 0 36px;height:36px;border:1px solid var(--line);border-radius:8px;font:700 17px monospace}.level-card b,.level-card small{display:block}.level-card small{color:var(--mut);margin-top:3px}.level-complete{margin-left:auto;color:var(--c1);font-weight:bold}.level-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.level-nav #levelPosition{flex:1;text-align:center;font-size:.9rem}.level-rules{display:grid;gap:6px;margin-bottom:14px}.level-rule{background:var(--card);border:1px solid var(--line);padding:10px 12px;border-radius:8px}.level-rule b{display:block;margin-bottom:2px}.level-rule small{display:block}.level-entry{display:flex;align-items:center;gap:8px;margin-top:6px}.level-entry input{flex:1;min-width:0;font:600 20px monospace;letter-spacing:.12em;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px}.swap-buttons{display:grid;gap:6px;grid-template-columns:repeat(var(--swap-count,5),minmax(0,1fr));max-width:480px;margin:8px auto 12px}.swap-buttons button{min-width:0;min-height:44px;padding:6px 2px;line-height:1.15}.swap-buttons button small{display:block;font-size:.72rem;color:var(--mut);margin-top:3px}#levelSwapPath{overflow-wrap:anywhere;line-height:1.45}.level-actions,.level-choices{display:flex;gap:8px;flex-wrap:wrap}.level-choices button{flex:1 1 125px;min-height:44px}.level-choices button small{display:block;color:var(--mut);font-weight:normal;margin-top:4px}.level-choices button[aria-pressed=true]{border-color:var(--ink);font-weight:bold}.level-explanation{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;line-height:1.55}.level-explanation b{display:block;margin-bottom:4px}.puzzle-digits .filled-hole{color:var(--c1)}.puzzle-digits .empty-hole{opacity:.55}
 #levelDigits{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin:16px 0}#levelDigits span{font:bold clamp(24px,7vw,32px) monospace;display:grid;place-items:center;width:clamp(32px,10vw,44px);height:48px;border:1px solid var(--line);border-radius:8px;background:var(--card)}#levelDigits .empty-hole{border-style:dashed;opacity:1;color:var(--mut)}#levelDigits .filled-hole{border-style:dashed;color:var(--ink)}#levelDigits .given-digit{color:var(--mut)}
 .level-nav button,.level-actions button,.level-entry button,.game-switch button{min-height:44px;min-width:44px}.level-actions{margin-top:12px}.level-rule[data-state]{border-left-width:4px}.level-rule[data-state="met"]{border-left-color:var(--c1)}.level-rule[data-state="missing"]{border-left-color:var(--mut)}.level-rule .rule-result{margin-top:5px;font-weight:600}.level-rule .rule-result:empty{display:none}.level-result{margin-top:14px}.level-result summary{cursor:pointer;font-weight:600;padding:8px 0}.level-witness{margin-top:8px;border:1px solid var(--line);padding:10px;border-radius:8px;overflow-wrap:anywhere}.level-witness b{font-size:.9rem}.level-specimen{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}.level-specimen select{font:inherit;min-height:44px;padding:6px 10px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px}.level-hint-text{padding:10px 12px;border-left:3px solid var(--line);margin:8px 0}.level-explanation:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 </style>
@@ -121,11 +140,11 @@ a{color:var(--acc)}
 <div class="roll-again" id="againWrap" hidden><button class="go" id="again">Roll again</button></div></section><section id="page-collection" aria-label="Collection" hidden><h2>Collection <span class="tabs" id="collectionFilters"><button data-f="all" class="on" aria-pressed="true">All</button><button data-f="got" aria-pressed="false">Found</button><button data-f="miss" aria-pressed="false">Missing</button></span></h2>
 <div class="collection-tools"><span id="collectionCount"></span><input id="badgeSearch" type="search" placeholder="Search badges" aria-label="Search badges"><button class="mini" id="clearSearch" hidden>Clear search</button><button class="mini" id="closeBadgeFocus" hidden>Back to Collection</button><button class="mini" id="returnPuzzleFocus" hidden>Back to puzzle</button><label id="collectionSortLabel">Sort <select id="collectionSort"><option value="series">Series / standalone</option><option value="ep-desc">EP (high to low)</option><option value="ep-asc">EP (low to high)</option><option value="name">Name (A–Z)</option><option value="found">Times found</option></select></label></div><div class="got" id="coll"></div></section>
 <section id="page-games" aria-label="Games" hidden><div class="game-switch" aria-label="Game type"><button class="mini" id="gamesLevels" aria-pressed="true">Levels</button><button class="mini" id="gamesRandom" aria-pressed="false">Random puzzles</button></div>
-<div id="levelPanel"><div id="levelSelect"><h2>Chapter 1 · Relationships</h2><p class="sub">Construct numbers, compare patterns and discover why rules fit together. Play in any order. These challenges do not change Classic progress.</p><p id="levelProgress"></p><div id="levelList" class="level-list"></div></div>
-<div id="levelPlay" hidden><div class="level-nav"><button class="mini" id="levelBack">All levels</button><button class="mini" id="levelPrev" aria-label="Previous level">←</button><span id="levelPosition" aria-live="polite"></span><button class="mini" id="levelNext" aria-label="Next level">Next →</button></div><h2 id="levelTitle" tabindex="-1"></h2><p id="levelPrompt"></p><div id="levelDigits" class="puzzle-digits" role="img" aria-label="Number pattern"></div><div id="levelRules" class="level-rules"></div>
+<div id="levelPanel"><div id="levelSelect"><h2>Mathematical chapters</h2><p class="sub">Construct, rearrange and reason about numbers. Play either chapter in any order. Classic progress is unchanged.</p><p id="levelProgress"></p><div id="levelList" class="level-chapters"></div></div>
+<div id="levelPlay" hidden><div class="level-nav"><button class="mini" id="levelBack">Chapters</button><button class="mini" id="levelPrev" aria-label="Previous level">←</button><span id="levelPosition" aria-live="polite"></span><button class="mini" id="levelNext" aria-label="Next level">Next →</button></div><h2 id="levelTitle" tabindex="-1"></h2><p id="levelPrompt"></p><div id="levelDigits" class="puzzle-digits" role="img" aria-label="Number pattern"></div><div id="levelSwapPanel" hidden><p id="levelMoveCount" role="status"></p><div id="levelSwapButtons" class="swap-buttons" aria-label="Swap adjacent digits"></div><div class="level-actions"><button type="button" class="mini" id="levelUndo">Undo</button><button type="button" class="mini" id="levelRestart">Restart</button></div><p class="sub" id="levelSwapPath"></p></div><div id="levelRules" class="level-rules"></div>
 <form id="levelForm"><label for="levelInput">Missing digits, left to right (or the full number)</label><div class="level-entry"><input id="levelInput" type="text" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="Enter digits"><button type="submit" class="mini" id="levelCheck">Check</button></div></form>
-<div id="levelChoices" class="level-choices" hidden></div><p id="levelFeedback" role="status"></p><div class="level-actions"><button class="mini" id="levelHint">Hint (1/2)</button><button class="mini" id="levelReveal">Show solution</button><button class="mini" id="levelRetry" hidden>Try again</button></div><p id="levelHintText" class="sub level-hint-text" role="status" hidden></p><div id="levelExplanation" class="level-explanation" tabindex="-1" hidden></div><div id="levelResult" class="level-result" hidden><h3>See the relationships</h3><label id="levelSpecimenLabel" class="level-specimen" hidden>Explore one of the 9 valid numbers <select id="levelSpecimen"></select></label><div id="levelWitnesses"></div></div><div id="levelContinueRow" class="level-actions" hidden><button class="mini" id="levelContinue">Next level →</button></div></div></div>
-<div id="randomPanel" hidden><h2>Missing Digit</h2><label>Variant <select id="puzzleMode"><option value="badge">Target badge</option><option value="max">Max EP (experimental)</option></select></label><p class="sub">Complete the number to satisfy the objective. Classic progress is unchanged.</p><p id="puzzleStats"></p><h3 id="puzzleTarget"></h3><p id="puzzleBadgeReference" hidden><a id="puzzleBadgeLink" href="#collection">View badge in Collection</a></p><div class="puzzle-digits" id="puzzleDigits"></div><div class="puzzle-keys" id="puzzleKeys"></div><p id="puzzleFeedback" role="status"></p><div id="puzzleOptions" hidden></div><button class="mini" id="puzzleNext">New puzzle</button> <button class="mini" id="puzzleReveal">Show answer</button></div></section><section id="page-achievements" hidden><h2>Achievements</h2><details class="records"><summary>Personal records · Classic</summary><p class="sub">Original EP and tier when rolled. Earlier rolls win ties. Inspect in Lab uses current scoring.</p><h3>Highest EP · Top 10</h3><div id="records"></div><h3>Lowest EP · Bottom 10</h3><div id="lowRecords"></div></details><div id="achievementList"></div></section><div id="achievementToast" class="achievement-toast" role="status" hidden></div><section id="page-lab" aria-label="Lab" hidden><h2>Lab · Test a number</h2><p class="sub">Preview badges and EP without changing progress.</p><form id="testForm"><input id="testNumber" type="text" inputmode="numeric" maxlength="64" aria-label="Number from 0 to 999999" placeholder="0–999999"><button class="mini" type="submit">Test</button><button class="mini" type="button" id="clearLab">Clear</button></form><p id="testStatus" role="status" class="sub"></p><div class="got" id="testResults"></div></section>
+<div id="levelChoices" class="level-choices" hidden></div><p id="levelFeedback" role="status"></p><div class="level-actions"><button class="mini" id="levelHint">Hint (1/2)</button><button class="mini" id="levelReveal">Show solution</button><button class="mini" id="levelRetry" hidden>Try again</button></div><p id="levelHintText" class="sub level-hint-text" role="status" hidden></p><div id="levelExplanation" class="level-explanation" tabindex="-1" hidden></div><div id="levelResult" class="level-result" hidden><h3>See the relationships</h3><label id="levelSpecimenLabel" class="level-specimen" hidden><span id="levelSpecimenText">Explore a valid number</span> <select id="levelSpecimen"></select></label><div id="levelWitnesses"></div></div><div id="levelContinueRow" class="level-actions" hidden><button class="mini" id="levelContinue">Next level →</button></div></div></div>
+<div id="randomPanel" hidden><h2>Missing Digit</h2><label>Variant <select id="puzzleMode"><option value="badge">Target badge</option><option value="max">Max EP (experimental)</option></select></label><p class="sub">Complete the number to satisfy the objective. Classic progress is unchanged.</p><p id="puzzleStats"></p><h3 id="puzzleTarget"></h3><p id="puzzleBadgeReference" hidden><a id="puzzleBadgeLink" href="#collection">View badge in Collection</a></p><div class="puzzle-digits" id="puzzleDigits"></div><div class="puzzle-keys" id="puzzleKeys"></div><p id="puzzleFeedback" role="status"></p><div id="puzzleOptions" hidden></div><button class="mini" id="puzzleNext">New puzzle</button> <button class="mini" id="puzzleReveal">Show answer</button></div></section><section id="page-achievements" hidden><h2>Achievements</h2><details class="records"><summary>Personal records · Classic</summary><p class="sub">Original EP and tier when rolled. Earlier rolls win ties. Bars show EP relative to the largest score in each list. Inspect in Lab uses current scoring.</p><h3>Highest EP · Top 10</h3><div id="records"></div><h3>Lowest EP · Bottom 10</h3><div id="lowRecords"></div></details><div id="achievementList"></div></section><div id="achievementToast" class="achievement-toast" role="status" hidden></div><section id="page-lab" aria-label="Lab" hidden><h2>Lab · Test a number</h2><p class="sub">Preview badges and EP without changing progress.</p><form id="testForm"><input id="testNumber" type="text" inputmode="numeric" maxlength="64" aria-label="Number from 0 to 999999" placeholder="0–999999"><button class="mini" type="submit">Test</button><button class="mini" type="button" id="clearLab">Clear</button></form><p id="testStatus" role="status" class="sub"></p><div class="got" id="testResults"></div></section>
 <section id="page-settings" aria-label="Settings" hidden><h2>Settings</h2><div class="settings-panel"><h3>Display</h3><label>Reveal <select id="revealSpeed"><option value="standard">Standard</option><option value="instant">Instant</option><option value="adaptive" selected>Adaptive</option></select></label><label>Badge odds <select id="oddsFormat"><option value="ratio">1 in …</option><option value="percent">Exact percentage</option></select></label></div><div class="settings-panel"><h3>Reset progress</h3><p>Reset Classic discoveries, rolls, EP, achievements and puzzle progress. Chapter completion is also reset. Display settings are retained.</p><button class="mini danger" id="reset">Reset progress</button></div></section>
 <div class="foot">
 <p id="status"></p><div id="pre"></div>
@@ -1458,8 +1477,10 @@ function rankedRolls(list,rolls,low=false){
   .map(({n,ep,roll,version,tier})=>({n,ep,roll,version,tier}))
   .sort((a,b)=>(low?a.ep-b.ep:b.ep-a.ep)||a.roll-b.roll).slice(0,10);
 }
+// A zero-based scale; equal totals are always drawn at equal widths.
+const scoreBarWidth=(value,max)=>max>0?(100*value/max)+'%':'0%';
 function renderRecords(){
- const rows=list=>list.map((r,i)=>'<div class="record-row"><b>#'+(i+1)+'</b><span><b>'+r.n+'</b><small>Roll '+fmt(r.roll)+'</small></span><span><b>'+fmt(r.ep)+' EP</b><small>'+RN[r.tier]+' · v'+r.version+'</small></span><button class="mini record-lab" data-record-number="'+r.n+'">Inspect in Lab</button></div>').join('')||'<p class="sub">Your next Classic roll will start this list.</p>';
+ const rows=list=>{const max=Math.max(0,...list.map(r=>r.ep));return list.map((r,i)=>'<div class="record-row score-bar" style="--bar-width:'+scoreBarWidth(r.ep,max)+'"><b>#'+(i+1)+'</b><span><b>'+r.n+'</b><small>Roll '+fmt(r.roll)+'</small></span><span><b>'+fmt(r.ep)+' EP</b><small>'+RN[r.tier]+' · v'+r.version+'</small></span><button class="mini record-lab" data-record-number="'+r.n+'">Inspect in Lab</button></div>').join('')||'<p class="sub">Your next Classic roll will start this list.</p>'};
  $('records').innerHTML=rows(st.top);
  $('lowRecords').innerHTML='<p class="sub">Tracking from roll #'+fmt(st.lowStart+1)+'.</p>'+rows(st.bottom);
 }
@@ -1709,7 +1730,7 @@ function badgeDetail(b,x){
  return out;
 }
 
-const mirrorHueShift=[55,65,-85,-65,-45,-55];
+const mirrorHueShift=[55,65,-85,-65,-80,-55]; // Orange takes a longer path into pink-violet for visibly distinct adjacent terms.
 // Ordered evidence: equalize the RMS OKLab distance of the final border and
 // the card-mixed fill along a gamut-safe hue/lightness/chroma/tint path.
 // Explicit theme colors make the result independent of browser gamut mapping.
@@ -2262,9 +2283,15 @@ function renderRollStats(){
   $('sEp').textContent=fmt(shown.ep);$('sRolls').textContent=fmt(shown.rolls);
   $('sFound').textContent=collected(shown.found)+' / '+ordinary.length;
 }
+let recordRenderSnapshot=null;
 function render(){
  renderRollStats();
- if(!pending)renderRecords();
+ // The ten-slot record lists rarely change after the first few hundred rolls.
+ // Keep their DOM and focus intact until the displayed records actually change.
+ if(!pending){
+  const snapshot=JSON.stringify([st.top,st.bottom,st.lowStart]);
+  if(snapshot!==recordRenderSnapshot){renderRecords();recordRenderSnapshot=snapshot}
+ }
  if(currentPage==='collection')renderCollection();
 }
 function renderCollection(){
@@ -2306,7 +2333,14 @@ try{const v=localStorage.getItem(speedKey);if(['standard','instant','adaptive'].
 const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function stopTimer(){if(rollTimer!==null)clearTimeout(rollTimer);rollTimer=null}
 function later(fn,ms){rollTimer=setTimeout(()=>{rollTimer=null;fn()},ms)}
-function presentTier(el,total){let tier=0;while(cuts&&tier<cuts.length&&total>cuts[tier])tier++;el.classList.remove('roll-tier');el.style.background='';el.style.color='';el.style.setProperty('--roll-color',tier===0?'var(--trash-ink)':tier===7?'#ffb6bb':tierCol(RC[tier]));el.dataset.tier=String(tier);void el.offsetWidth;el.classList.add('roll-tier')}
+function presentTier(el,total,restart=true){
+ let tier=0;while(cuts&&tier<cuts.length&&total>cuts[tier])tier++;
+ el.classList.remove('roll-tier');el.style.background='';el.style.color='';el.style.setProperty('--roll-color',tier===0?'var(--trash-ink)':tier===7?'#ffb6bb':tierCol(RC[tier]));el.dataset.tier=String(tier);
+ // Only Trash, Mythic and Transcendent animate the number panel. Normal
+ // panels, reduced motion, and newly inserted Lab panels need no reflow.
+ if(restart&&!reduced()&&(tier===0||tier>=6))void el.offsetWidth;
+ el.classList.add('roll-tier');
+}
 function clearTier(el){el.classList.remove('roll-tier');delete el.dataset.tier;el.style.background='';el.style.color=''}
 // Classic reveal only. Keep these outside the badge, achievement and preview pipelines.
 function wordCurse(n){
@@ -2317,7 +2351,7 @@ function wordCurse(n){
 }
 function finishReveal(){
  stopTimer();if(!pending)return;
- $('num').textContent=pending.n;$('got').innerHTML=wordCurse(pending.n)+pending.result.html;presentTier($('num'),pending.result.total);pending=null;busy=false;render();flushAchievements();for(const el of $('got').querySelectorAll('[data-odds]'))el.textContent=oddsTxt(el.dataset.odds);renderPercentiles();
+ $('num').textContent=pending.n;presentTier($('num'),pending.result.total);$('got').innerHTML=wordCurse(pending.n)+pending.result.html;pending=null;busy=false;render();flushAchievements();for(const el of $('got').querySelectorAll('[data-odds]'))el.textContent=oddsTxt(el.dataset.odds);renderPercentiles();
  $('go').disabled=!ready;$('again').disabled=!ready;$('skipReveal').hidden=true;$('againWrap').hidden=false;
 }
 function roll(){
@@ -2362,7 +2396,7 @@ function decodePercentiles(data){
  }
  if(mass!==N)throw Error('Incomplete percentile data');
  for(let i=0;i<CUTS.length;i++){const rank=Math.floor([.01,.5,.75,.9,.95,.99,.9999][i]*(N-1));const at=ends.findIndex(v=>v>rank);if(scores[at]!==CUTS[i])throw Error('Invalid percentile cutoffs')}
- return {scores,ends};
+ return {scores,ends,hist:data.hist};
 }
 function percentileCounts(table,total){
  let lo=0,hi=table.scores.length;
@@ -2371,18 +2405,74 @@ function percentileCounts(table,total){
  const below=lo?table.ends[lo-1]:0,equal=table.ends[lo]-below,above=N-table.ends[lo];
  return {below,equal,above};
 }
-function percentileHTML({below,equal,above}){
+function percentileHTML({below,equal,above},n=null){
  const low=below+equal,high=above+equal,lower=low<=high,count=lower?low:high;
  const rank=(lower?'Bottom ':'Top ')+exactPercent(count)+' by EP';
  const name=below===0?(equal===1?'Lowest possible EP':'Tied for lowest possible EP')+' ('+rank+')':above===0?(equal===1?'Highest possible EP':'Tied for highest possible EP')+' ('+rank+')':rank;
- return '<strong>'+name+'</strong><details><summary>Exact score comparison</summary><table><thead><tr><th scope="col">Lower</th><th scope="col">Same</th><th scope="col">Higher</th></tr></thead><tbody><tr><td>'+fmt(below)+'</td><td>'+fmt(equal)+'</td><td>'+fmt(above)+'</td></tr></tbody></table></details>';
+ return '<strong>'+name+'</strong><details><summary>Exact score comparison</summary><table><thead><tr><th scope="col">Lower</th><th scope="col">Same</th><th scope="col">Higher</th></tr></thead><tbody><tr><td>'+fmt(below)+'</td><td>'+fmt(equal)+'</td><td>'+fmt(above)+'</td></tr></tbody></table><div class="ep-distribution" aria-hidden="true">'+[below,equal,above].map(v=>'<span style="flex:0 0 '+(100*v/N)+'%"></span>').join('')+'</div>'+
+  (equal>1&&natural(n)&&n<N?'<div class="tie-lookup" data-tie-bucket="'+Math.floor(below/100000)+'" data-tie-count="'+equal+'"><button type="button" class="mini" data-load-ties aria-expanded="false">Show '+fmt(equal-1)+' other tied '+(equal===2?'number':'numbers')+'</button><p>May reveal numbers with undiscovered badges.</p><div class="tie-list" data-many="'+(equal>25)+'" hidden></div></div>':'')+'</details>';
 }
 let percentileRequest=null;
+const tieRequests=new Map(),tiePageSize=24;
+let tieHashRequest=null;
+function tieHistogramHash(){
+ if(!tieHashRequest)tieHashRequest=percentileRequest.then(async table=>{if(!table)throw Error("Percentiles unavailable");const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(table.hist));return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,"0")).join("")}).catch(e=>{tieHashRequest=null;throw e});
+ return tieHashRequest;
+}
+// Ties use the exact credited (capped) EP and ascending roll identities. Only explicit
+// requests fetch a bucket; no identity table is loaded during ordinary rolls.
+function decodeTieNumbers(data,bucket,total,count,n,histHash){
+ if(data?.format!=='ep-ties-v1'||data.version!==CALC_VERSION||data.N!==N||data.bucket!==bucket||typeof histHash!=='string'||data.histHash!==histHash||!Array.isArray(data.cuts)||JSON.stringify(data.cuts)!==JSON.stringify(CUTS)||!record(data.groups)||!natural(count)||count<2||count>N)throw Error('Incompatible tie data');
+ const packed=data.groups[total.toString(36)];if(typeof packed!=='string'||packed.length>count*4)throw Error('Invalid tie group');
+ const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+ const numbers=[];let last=-1,value=0,mul=1,found=false;
+ for(const c of packed){
+  const d=alphabet.indexOf(c);if(d<0)throw Error('Invalid tie digit');
+  value+=(d%32)*mul;if(value>N)throw Error('Invalid tie delta');
+  if(d>=32){mul*=32;if(mul>N*32)throw Error('Invalid tie delta');continue}
+  if(value===0||mul>1&&d===0)throw Error('Invalid tie order');
+  last+=value;if(last>=N)throw Error('Invalid tie number');
+  if(last===n)found=true;else numbers.push(last);
+  value=0;mul=1;
+ }
+ if(mul!==1||!found||numbers.length!==count-1)throw Error('Incomplete tie group');
+ return numbers;
+}
+function tiePageHTML(numbers,page){
+ const lastPage=Math.ceil(numbers.length/tiePageSize)-1;page=Math.min(lastPage,Math.max(0,page));
+ const start=page*tiePageSize,end=Math.min(start+tiePageSize,numbers.length);
+ return '<div class="tie-grid">'+numbers.slice(start,end).map(n=>'<a href="#lab/'+n+'" aria-label="Inspect '+n+' in Lab">'+n+'</a>').join('')+'</div>'+(lastPage>0?'<div class="tie-page"><button type="button" class="mini" data-tie-page="'+(page-1)+'"'+(page===0?' disabled':'')+'>Previous</button><span>'+fmt(start+1)+'–'+fmt(end)+' of '+fmt(numbers.length)+'</span><button type="button" class="mini" data-tie-page="'+(page+1)+'"'+(page===lastPage?' disabled':'')+'>Next</button></div>':'');
+}
+function renderTiePage(box,numbers,page,focusDirection=null){
+ box._ties=numbers;box.innerHTML=tiePageHTML(numbers,page);
+ if(focusDirection!==null){const buttons=box.querySelectorAll('[data-tie-page]');(buttons[focusDirection]?.disabled?buttons[1-focusDirection]:buttons[focusDirection])?.focus()}
+}
+function handleTieClick(e){
+ const page=e.target.closest('[data-tie-page]');
+ if(page&&!page.disabled){const box=page.closest('.tie-list');if(box?._ties)renderTiePage(box,box._ties,Number(page.dataset.tiePage),page.textContent==='Next'?1:0);return true}
+ const btn=e.target.closest('[data-load-ties]');if(!btn)return false;
+ const lookup=btn.closest('.tie-lookup'),card=lookup.closest('[data-percentile]'),box=lookup.querySelector('.tie-list'),bucket=Number(lookup.dataset.tieBucket),count=Number(lookup.dataset.tieCount),n=Number(card.dataset.percentileNumber),total=Number(card.dataset.percentile);
+ if(btn.disabled)return true;
+ if(box._ties){box.hidden=!box.hidden;btn.textContent=(box.hidden?'Show ':'Hide ')+fmt(count-1)+' other tied '+(count===2?'number':'numbers');btn.setAttribute('aria-expanded',String(!box.hidden));return true}
+ btn.disabled=true;btn.setAttribute('aria-expanded','true');box.hidden=false;box.setAttribute('aria-busy','true');box.innerHTML='<p role="status" class="tie-loading">Loading tied numbers…</p>';
+ if(!tieRequests.has(bucket)){
+  const request=fetch('ep-ties-v'+CALC_VERSION+'/'+bucket+'.json').then(r=>{if(!r.ok)throw Error('Tie data unavailable');return r.json()}).catch(e=>{tieRequests.delete(bucket);throw e});
+  if(tieRequests.size>=3)tieRequests.delete(tieRequests.keys().next().value);
+  tieRequests.set(bucket,request);
+ }
+ Promise.all([tieRequests.get(bucket),tieHistogramHash()]).then(([data,histHash])=>{
+  const numbers=decodeTieNumbers(data,bucket,total,count,n,histHash);
+  if(!lookup.isConnected)return;
+  renderTiePage(box,numbers,0);btn.textContent='Hide '+fmt(count-1)+' other tied '+(count===2?'number':'numbers');
+ }).catch(()=>{tieRequests.delete(bucket);if(lookup.isConnected){box.innerHTML='<p role="status">Tied numbers unavailable. Try again.</p>';btn.setAttribute('aria-expanded','false')}}).finally(()=>{if(lookup.isConnected){btn.disabled=false;box.removeAttribute('aria-busy')}});
+ return true;
+}
+
 function renderPercentiles(){
- const elements=[...document.querySelectorAll('[data-percentile]')];
+ const elements=[...document.querySelectorAll('[data-percentile]:not([data-percentile-ready])')];
  if(!elements.length||!bakedComplete||DEFER_ROLL_CALIBRATION)return;
  if(!percentileRequest)percentileRequest=fetch('percentiles-v'+CALC_VERSION+'.json').then(r=>{if(!r.ok)throw Error('Percentiles unavailable');return r.json()}).then(decodePercentiles).catch(()=>{percentileRequest=null;return null});
- percentileRequest.then(table=>{for(const el of elements){if(!el.isConnected)continue;const rank=table&&percentileCounts(table,Number(el.dataset.percentile));el.innerHTML=rank?percentileHTML(rank):'Exact EP comparison unavailable.'}});
+ percentileRequest.then(table=>{for(const el of elements){if(!el.isConnected)continue;const rank=table&&percentileCounts(table,Number(el.dataset.percentile));if(rank){el.innerHTML=percentileHTML(rank,Number(el.dataset.percentileNumber));el.setAttribute('data-percentile-ready','')}else el.innerHTML='Exact EP comparison unavailable.'}});
 }
 function rollPreview(n,record=false){
   const x=ctx(n);
@@ -2391,7 +2481,15 @@ function rollPreview(n,record=false){
   hits.sort((a,b)=>(record&&Number(secretIds.has(b.id))-Number(secretIds.has(a.id)))||ep[b.id]-ep[a.id]);
   const cards=new Map(),roots=hits.filter(b=>winners[b.fam]===b.id),children=new Map(roots.map(b=>[b.id,[]]));
 
-  const covers=(a,b)=>familyPrecedes(a,b,ep)||(SUPERSEDES[a.id]||[]).includes(b.id)||CONDITIONAL_SUPERSEDES.some(([u,v])=>a.id===u&&b.id===v)||WITNESS_SUPERSEDES.some(([u,v,test])=>a.id===u&&b.id===v&&test(x));
+  // Build the active incoming edges once, instead of repeatedly scanning every
+  // edge for every predecessor in every reverse breadth-first search. Preserve
+  // hit order exactly: it breaks ties between equal-length witness paths.
+  const explicit=new Map(hits.map(b=>[b.id,new Set()]));
+  const addEdge=(a,b)=>{if(explicit.has(a)&&explicit.has(b))explicit.get(b).add(a)};
+  for(const a of hits)for(const b of SUPERSEDES[a.id]||[])addEdge(a.id,b);
+  for(const [a,b] of CONDITIONAL_SUPERSEDES)addEdge(a,b);
+  for(const [a,b,test] of WITNESS_SUPERSEDES)if(explicit.has(a)&&explicit.has(b)&&test(x))addEdge(a,b);
+  const incomingById=new Map(hits.map(b=>[b.id,hits.filter(a=>familyPrecedes(a,b,ep)||explicit.get(b.id).has(a.id))]));
   // Keep the shortest earned path to the same winning root used for grouping.
   const orphan=[],via=new Map();
   for(const b of hits){
@@ -2400,7 +2498,7 @@ function rollPreview(n,record=false){
     let frontier=[b],owner;
     while(frontier.length&&!owner){
       const next=[];
-      for(const c of frontier)for(const a of hits)if(!toward.has(a)&&covers(a,c)){
+      for(const c of frontier)for(const a of incomingById.get(c.id))if(!toward.has(a)){
         toward.set(a,c);
         next.push(a);
       }
@@ -2413,12 +2511,12 @@ function rollPreview(n,record=false){
     for(let step=toward.get(owner);step!==b;step=toward.get(step))path.push(step.name);
     if(path.length)via.set(b.id,path.join(' → '));
   }
-  for(const b of hits){const fresh=record&&!st.found[b.id];if(record)st.found[b.id]=(st.found[b.id]||0)+1;const incoming=suppressed.has(b.id)?hits.filter(a=>covers(a,b)):[],w=b.id==='neighbors'&&incoming.some(a=>a.id==='con2c')?consecutiveNeighborWitness(x):null;cards.set(b.id,row(b,fresh?'<span class="new">NEW</span>':'',winners[b.fam]===b.id?'':'sup',x,coverageWhy(b,incoming,x),w?[w.pair]:null,false,record))}
+  for(const b of hits){const fresh=record&&!st.found[b.id];if(record)st.found[b.id]=(st.found[b.id]||0)+1;const incoming=suppressed.has(b.id)?incomingById.get(b.id):[],w=b.id==='neighbors'&&incoming.some(a=>a.id==='con2c')?consecutiveNeighborWitness(x):null;cards.set(b.id,row(b,fresh?'<span class="new">NEW</span>':'',winners[b.fam]===b.id?'':'sup',x,coverageWhy(b,incoming,x),w?[w.pair]:null,false,record))}
   const fold=bs=>bs.map(b=>'<details class="covered"><summary>Covers '+esc(b.name)+(via.has(b.id)?' via '+esc(via.get(b.id)):'')+'</summary>'+cards.get(b.id)+'</details>').join('');
   const html=roots.map(b=>'<div class="badge-group">'+cards.get(b.id)+fold(children.get(b.id))+'</div>').join('')+fold(orphan);
   let rar=DEFER_ROLL_CALIBRATION?' · rarity pending':'';if(cuts){let i=0;while(i<cuts.length&&total>cuts[i])i++;rar=` · <span style="${i===7?'color:var(--trans-label-ink);text-shadow:var(--trans-label-shadow);':i===0?'color:var(--trash-ink)':'color:'+tierCol(RC[i])}">${RN[i]}</span> roll`}
   const capNotice=total<uncapped?`<p class="sub" style="text-align:center">EP cap for ${n}: −${fmt(uncapped-total)} EP. All badges still count toward your collection.</p>`:'';
-  return {total,fresh:record&&[...cards.values()].some(h=>h.includes('class="new"')),html:`<p class="sub" style="text-align:center">Roll total: <b>${fmt(total)} EP</b>${rar}</p>`+(bakedComplete&&!DEFER_ROLL_CALIBRATION?'<div class="percentile" data-percentile="'+total+'">Calculating exact EP comparison…</div>':'')+capNotice+(html||'<p class="sub" style="text-align:center">No badges.</p>')+
+  return {total,fresh:record&&[...cards.values()].some(h=>h.includes('class="new"')),html:`<p class="sub" style="text-align:center">Roll total: <b>${fmt(total)} EP</b>${rar}</p>`+(bakedComplete&&!DEFER_ROLL_CALIBRATION?'<div class="percentile" data-percentile="'+total+'" data-percentile-number="'+n+'"><strong>Calculating exact EP comparison…</strong></div>':'')+capNotice+(html||'<p class="sub" style="text-align:center">No badges.</p>')+
     (hits.some(b=>winners[b.fam]!==b.id)?'<p class="sub" style="text-align:center">Dimmed badges are covered through series and supersession chains; covered badges still count as discoveries.</p>':'')};
 }
 function reveal(n,mode){
@@ -2444,7 +2542,7 @@ function reveal(n,mode){
  next();
 }
 $('go').onclick=roll;
-$('got').onclick=toggleJuggling;$('testResults').onclick=toggleJuggling;
+$('got').onclick=$('testResults').onclick=e=>{if(!handleTieClick(e))toggleJuggling(e)};
 function analyzeExample(id){
  const b=BADGES.find(b=>b.id===id),n=BADGE_EXAMPLES[id];
  if(!ready||!b||!Number.isInteger(n)||!b.fn(ctx(n)))return;
@@ -2465,7 +2563,7 @@ function analyzeNumber(write=true){
  if(n===null){$('testStatus').textContent='Enter an integer from 0 to 999999.';return}
  lastLab=n;$('testNumber').value=String(n);
  $('testStatus').textContent='Preview of '+n+' · progress unchanged';
- const result=rollPreview(n);$('testResults').innerHTML='<div id="labNumber" class="num">'+n+'</div>'+result.html;presentTier($('labNumber'),result.total);renderPercentiles();
+ const result=rollPreview(n);$('testResults').innerHTML='<div id="labNumber" class="num">'+n+'</div>'+result.html;presentTier($('labNumber'),result.total,false);renderPercentiles();
  if(write&&location.hash!=='#lab/'+n)location.hash='lab/'+n;
 }
 function openLab(n){showPage('lab',false);$('testNumber').value=String(n);analyzeNumber()}
@@ -2483,7 +2581,12 @@ try{const v=JSON.parse(localStorage.getItem(extraKey)||'null');if(v&&typeof v===
 const achievements=[['first','First Roll','Roll once',()=>st.rolls>=1],['fifty','First Fifty','Discover 50 badges',()=>collected(st.found)>=50],['hundred','Centurion','Discover 100 badges',()=>collected(st.found)>=100],['twohundred','Bicenturion','Discover 200 badges',()=>collected(st.found)>=200],['half','Halfway There','Discover half the badges',()=>collected(st.found)>=Math.ceil(ordinary.length/2)],['threehundred','Tricenturion','Discover 300 badges',()=>collected(st.found)>=300],...RN.map((n,i)=>['tier'+i,n+' Roll','Roll a '+n+' number',()=>false,i===7]),['solution','First Solution','Solve a Missing Digit puzzle',()=>activity.solved>=1],['pattern','Pattern Recognition','Solve 10 puzzles',()=>activity.solved>=10],['flawless','Flawless','Solve 5 puzzles on the first try',()=>activity.perfect>=5],['explorer','Explorer','Roll and solve a puzzle',()=>st.rolls>0&&activity.solved>0]];
 const queue=[];let toastBusy=false,toastTimer=null;
 function saveActivity(){try{localStorage.setItem(extraKey,JSON.stringify(activity))}catch(e){}}
-function renderAchievements(){$('achievementList').innerHTML=achievements.filter(a=>!a[4]||activity.earned[a[0]]).map(a=>'<div class="achievement-row">'+(activity.earned[a[0]]?'🏆 ':'○ ')+esc(a[1])+'<small>'+esc(a[2])+'</small></div>').join('')}
+let achievementRenderSnapshot=null;
+function renderAchievements(){
+ const snapshot=JSON.stringify(activity.earned);
+ if(snapshot===achievementRenderSnapshot)return;
+ achievementRenderSnapshot=snapshot;
+ $('achievementList').innerHTML=achievements.filter(a=>!a[4]||activity.earned[a[0]]).map(a=>'<div class="achievement-row">'+(activity.earned[a[0]]?'🏆 ':'○ ')+esc(a[1])+'<small>'+esc(a[2])+'</small></div>').join('')}
 function checkAchievements(tier=-1,defer=false,silent=false){for(const a of achievements)if(!activity.earned[a[0]]&&(a[3]()||a[0]==='tier'+tier)){activity.earned[a[0]]=true;if(!silent)queue.push(a[1])}saveActivity();if(!defer){renderAchievements();if(!busy)flushAchievements()}}
 function flushAchievements(){renderAchievements();if(toastBusy||!queue.length||busy)return;toastBusy=true;$('achievementToast').hidden=false;$('achievementToast').textContent='🏆 Achievement unlocked · '+queue.shift();toastTimer=setTimeout(()=>{$('achievementToast').hidden=true;toastBusy=false;toastTimer=null;flushAchievements()},3000)}
 let puzzle=null,lastPuzzleTarget=null;
@@ -2493,7 +2596,8 @@ const puzzleSeeds={"pal":[908809,855558,937739,623326,881188,51415,14341,477774,
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 function puzzleStats(){$('puzzleStats').textContent=$('puzzleMode').value==='max'?'Experimental · no Classic or puzzle achievement progress':'Solved: '+activity.solved+' · First try: '+activity.perfect}
 function puzzleCompletions(str,pos){return Array.from({length:10},(_,d)=>d).filter(d=>pos!==0||d!==0).map(d=>({d,n:Number(str.slice(0,pos)+d+str.slice(pos+1))}))}
-function showMaxOptions(chosen=null){const box=$('puzzleOptions');box.hidden=false;box.replaceChildren();const heading=document.createElement('h3');heading.textContent='Compare completions in Lab';box.append(heading);for(const v of [...puzzle.values].sort((a,b)=>b.ep-a.ep||a.d-b.d)){const row=document.createElement('p'),btn=document.createElement('button');btn.className='mini';btn.textContent='Inspect '+v.n;btn.onclick=()=>{openLab(v.n)};row.append(btn,document.createTextNode(' · '+fmt(v.ep)+' EP'+(v.ep===puzzle.best?' · Best':'')+(v.d===chosen?' · Your choice':'')));box.append(row)}}
+function showMaxOptions(chosen=null){const box=$('puzzleOptions');box.hidden=false;box.replaceChildren();const heading=document.createElement('h3');heading.textContent='Compare completions in Lab';box.append(heading);const scale=document.createElement('p');scale.className='score-scale';scale.textContent='Bars show EP relative to the best completion.';box.append(scale);for(const v of [...puzzle.values].sort((a,b)=>b.ep-a.ep||a.d-b.d)){const row=document.createElement('p'),btn=document.createElement('button'),label=document.createElement('span');row.className='comparison-row score-bar';row.style.setProperty('--bar-width',scoreBarWidth(v.ep,puzzle.best));btn.className='mini';btn.textContent='Inspect '+v.n;btn.onclick=()=>{openLab(v.n)};label.textContent=fmt(v.ep)+' EP'+(v.ep===puzzle.best?' · Best':'')+(v.d===chosen?' · Your choice':'');row.append(btn,label);box.append(row)}}
+function showBadgeOptions(chosen=null){const box=$('puzzleOptions');box.hidden=false;box.replaceChildren();const heading=document.createElement('h3');heading.textContent='Why these completions work';box.append(heading);for(const d of puzzle.answers){const n=Number(puzzle.str.slice(0,puzzle.pos)+d+puzzle.str.slice(puzzle.pos+1));const row=document.createElement('div');row.className='level-witness';row.style.setProperty('--col',tierCol(rarity(chance(puzzle.b.id))));row.innerHTML='<b>'+n+(d===chosen?' · Your choice':'')+'</b>'+evidenceHTML(puzzle.b,ctx(n));box.append(row)}}
 function puzzleScore(n){const x=ctx(n);return cappedTotal(n,score(BADGES.filter(b=>b.fn(x)),ep,x).total,digitCap)}
 function newPuzzle(){
  let p=null;
@@ -2509,29 +2613,40 @@ function newPuzzle(){
  }
  puzzle=p;$('puzzleBadgeReference').hidden=!!p.max;$('puzzleBadgeLink').href=p.max?'#collection':'#collection/'+p.b.id;$('puzzleOptions').hidden=true;$('puzzleOptions').replaceChildren();$('puzzleTarget').textContent=p.max?'Find the digit that maximizes total EP':p.b.name+' — '+p.b.desc;$('puzzleDigits').textContent=p.str.slice(0,p.pos)+'?'+p.str.slice(p.pos+1);$('puzzleFeedback').textContent='';$('puzzleKeys').innerHTML=Array.from({length:10},(_,d)=>'<button class="mini" data-digit="'+d+'"'+(p.pos===0&&d===0?' disabled':'')+'>'+d+'</button>').join('');puzzleStats()
 }
-$('puzzleKeys').onclick=e=>{const key=e.target.closest('[data-digit]');if(!key||!puzzle||puzzle.done||key.disabled)return;const d=Number(key.dataset.digit);puzzle.tries++;if(puzzle.max){puzzle.done=true;const v=puzzle.values.find(v=>v.d===d);$('puzzleDigits').textContent=String(v.n);$('puzzleFeedback').textContent='Your EP: '+fmt(v.ep)+' · Best: '+fmt(puzzle.best)+' · Best digits: '+puzzle.answers.join(', ');showMaxOptions(d);return}if(!puzzle.answers.includes(d)){$('puzzleFeedback').textContent='Not quite. Try another digit.';return}puzzle.done=true;activity.solved++;activity.attempted++;if(puzzle.tries===1)activity.perfect++;$('puzzleDigits').textContent=puzzle.str.slice(0,puzzle.pos)+d+puzzle.str.slice(puzzle.pos+1);$('puzzleFeedback').textContent='Correct! Valid digits: '+puzzle.answers.join(', ');puzzleStats();checkAchievements()};
+$('puzzleKeys').onclick=e=>{const key=e.target.closest('[data-digit]');if(!key||!puzzle||puzzle.done||key.disabled)return;const d=Number(key.dataset.digit);puzzle.tries++;if(puzzle.max){puzzle.done=true;const v=puzzle.values.find(v=>v.d===d);$('puzzleDigits').textContent=String(v.n);$('puzzleFeedback').textContent='Your EP: '+fmt(v.ep)+' · Best: '+fmt(puzzle.best)+' · Best digits: '+puzzle.answers.join(', ');showMaxOptions(d);return}if(!puzzle.answers.includes(d)){$('puzzleFeedback').textContent='Not quite. Try another digit.';return}puzzle.done=true;activity.solved++;activity.attempted++;if(puzzle.tries===1)activity.perfect++;$('puzzleDigits').textContent=puzzle.str.slice(0,puzzle.pos)+d+puzzle.str.slice(puzzle.pos+1);$('puzzleFeedback').textContent='Correct! Valid digits: '+puzzle.answers.join(', ');showBadgeOptions(d);puzzleStats();checkAchievements()};
 $('puzzleMode').onchange=newPuzzle;
-$('puzzleNext').onclick=newPuzzle;$('puzzleReveal').onclick=()=>{if(!puzzle||puzzle.done)return;puzzle.done=true;if(!puzzle.max){activity.attempted++;saveActivity()}$('puzzleFeedback').textContent=(puzzle.max?'Best EP: '+fmt(puzzle.best)+' · Best digits: ':'Valid digits: ')+puzzle.answers.join(', ');if(puzzle.max)showMaxOptions();puzzleStats()};
+$('puzzleNext').onclick=newPuzzle;$('puzzleReveal').onclick=()=>{if(!puzzle||puzzle.done)return;puzzle.done=true;if(!puzzle.max){activity.attempted++;saveActivity()}$('puzzleFeedback').textContent=(puzzle.max?'Best EP: '+fmt(puzzle.best)+' · Best digits: ':'Valid digits: ')+puzzle.answers.join(', ');if(puzzle.max)showMaxOptions();else showBadgeOptions();puzzleStats()};
 //=== AUTHORED_LEVELS_START ==========================================
 // Stable IDs belong to the separate chapter save, never to Classic or random puzzles.
+const levelChapters=[{title:'Relationships',description:'Build numbers and discover why rules fit together.'},{title:'Rearrangements',description:'Move digits instead of typing answers. Find short routes, keep a property intact and compare different endpoints.'}];
 const authoredLevels=[
  {id:'mirror-intro',title:'Across the mirror',mask:'12??',clues:['complement'],answer:'1278',prompt:'Fill the two missing digits to earn Complement.',hints:['Which two positions are opposite each other?','The first digit and last must add to 9; so must the two middle digits.'],explanation:'1 + 8 = 9 and 2 + 7 = 9. Each unknown is fixed by the digit opposite it.'},
  {id:'zero-run',title:'The hidden zeroes',mask:'????',clues:['void2','complement'],answer:'9900',prompt:'Construct a four-digit number satisfying both rules. The first digit cannot be zero.',hints:['Where could a run of two zeroes occur in a four-digit number?','The first position cannot be zero. If the middle two are zero, they are paired with each other. What happens to the mirrored sum?'],explanation:'00 cannot start the number. If it occupies the middle, those two zeros would have to sum to 9. Only the final two positions work, forcing 99 at the start.'},
  {id:'repeating-seven',title:'A repeating constraint',mask:'????',clues:['complement','zipper','div7'],answer:'6363',prompt:'Find the four-digit number satisfying all three rules.',hints:['Combine Zipper and Complement first. What do the two distinct digits add up to?','The number abab is 101 × ab. Since 7 does not divide 101, look for a two-digit multiple of 7 whose digits add to 9.'],explanation:'Zipper strictly alternates between two distinct digits, giving abab. Complement then forces a + b = 9. The number must be divisible by 7; since 101 is not, ab must be divisible by 7. Of the two-digit numbers with digit sum 9, only 63 is divisible by 7.'},
  {id:'forced-echo',title:'An inevitable badge',mask:'????',clues:['complement','balanced'],choices:[{id:'pal',label:'Palindrome'},{id:'echo',label:'Echo'},{id:'div7',label:'Divisible by Seven'}],answer:'echo',specimens:['1818','2727','3636','4545','5454','6363','7272','8181','9090'],witnessClues:['complement','balanced','echo'],wrong:{pal:'1818 satisfies both rules, but does not read the same backward.',div7:'1818 satisfies both rules, but 7 × 259 = 1813 and 7 × 260 = 1820.'},prompt:'Every four-digit number satisfying these rules must also earn one of the following badges. Which one?',hints:['What is the total digit sum of any four-digit Complement? What does that tell you about the two halves?','Write the digits as a, b, 9−b, 9−a. Each half must sum to 9, so b = 9−a. Compare the halves.'],explanation:'Write the digits as a, b, 9−b, 9−a (Complement). The total is 18, so Balanced makes each half sum to 9. Thus a + b = 9, which means 9−b = a and 9−a = b. The halves are identical: every solution is an Echo. There are nine different numbers, from 1818 to 9090.'},
  {id:'two-tracks',title:'Two interleaved tracks',mask:'1??7??',clues:['interleavedseq','complement'],answer:'162738',prompt:'Complete the six-digit number using the two overlapping patterns.',hints:['Read positions 1, 3, 5 as one track and 2, 4, 6 as another. Which directions can each track go?','The first track starts at 1 and must have three consecutive digits. The other track has 7 in the middle. Use the mirrored sum to decide which way it runs.'],explanation:'The odd track must be 1,2,3 (the descending option goes below 0). Complement pairs those digits with 8,7,6 in opposite positions, so the even track reads 6,7,8. Interleaving gives 162738.'},
- {id:'odd-total',title:'Is it possible?',mask:'??????',clues:['complement','balanced'],choices:[{id:'yes',label:'Possible'},{id:'no',label:'Impossible'}],answer:'no',bonus:true,wrong:{yes:'Compare the total of the mirrored pair sums with the total of two equal halves.'},prompt:'Can a six-digit number satisfy both rules at once?',hints:['Add all three mirrored pair sums. Is the total even or odd?','Equal integer half-sums give an even total. Compare this with three groups of 9.'],explanation:'There are three mirrored pairs, each summing to 9, so the total is 27. Balanced requires two equal integer half-sums, an even total. The two constraints cannot coexist.'}
+ {id:'odd-total',title:'Is it possible?',mask:'??????',clues:['complement','balanced'],choices:[{id:'yes',label:'Possible'},{id:'no',label:'Impossible'}],answer:'no',bonus:true,wrong:{yes:'Compare the total of the mirrored pair sums with the total of two equal halves.'},prompt:'Can a six-digit number satisfy both rules at once?',hints:['Add all three mirrored pair sums. Is the total even or odd?','Equal integer half-sums give an even total. Compare this with three groups of 9.'],explanation:'There are three mirrored pairs, each summing to 9, so the total is 27. Balanced requires two equal integer half-sums, an even total. The two constraints cannot coexist.'},
+ {id:'swap-sequence',chapter:1,title:'A single crossing',mask:'1324',clues:['seq4'],swap:{budget:1,route:[1]},answer:'1234',prompt:'Swap exactly one adjacent pair to make a four-digit Sequence. A swap exchanges two neighboring digits.',hints:['The first and last digits are already where you need them.','Exchange 3 and 2.'],explanation:'One neighboring exchange fixes the middle pair. Notice that the set of digits was already right; order, not digit choice, was the whole obstacle.'},
+ {id:'swap-balance',chapter:1,title:'Same sum, new shape',mask:'1245',clues:['balanced','div3'],swap:{budget:2,route:[2,1]},specimens:['1524','2415'],answer:'1524',prompt:'Reach equal half-sums in at most two swaps while still divisible by 3. There is more than one shortest solution.',hints:['Every arrangement of these digits has total 12. Divisibility by 3 is already guaranteed.','Each half needs sum 6: pair 1 with 5, and 2 with 4. Bring either pair together.'],explanation:'Every permutation has digit sum 12, so all are divisible by 3. Balance needs the two pairs 1+5 and 2+4. In two exchanges you can reach either 1524 or 2415. Some badges survive every rearrangement; others depend on positions.'},
+ {id:'swap-eleven',chapter:1,title:'A surprisingly fragile rule',mask:'1232',clues:['div11'],choices:[{id:'yes',label:'Possible'},{id:'no',label:'Impossible'}],answer:'no',specimens:['1232'],wrong:{yes:'A different adjacent pair changes the alternating digit sum by twice a nonzero digit difference.'},prompt:'1232 is divisible by 11. Can you swap two neighboring, different digits and keep it divisible by 11?',hints:['For divisibility by 11, the alternating digit sum a−b+c−d must be a multiple of 11. It starts at zero here.','Swapping adjacent digits a and b changes that alternating sum by ±2(a−b). A nonzero digit difference has magnitude at most 9.'],explanation:'The alternating sum is 1−2+3−2=0. A swap of different neighboring digits changes it by an even nonzero number between −18 and 18. No such number is a multiple of 11. Unlike divisibility by 3, divisibility by 11 cannot survive even one different adjacent swap.'},
+ {id:'swap-protected-pairs',chapter:1,title:'Protect the pairs',mask:'812763',clues:['interleavedseq','even'],swap:{budget:2,keep:['balancedpairs'],route:[0,4]},answer:'182736',prompt:'Make an even Interleaved Sequence in at most two neighboring swaps. Balanced Pairs must remain true at every step; disallowed moves are locked.',hints:['Each adjacent pair already adds to 9. Swapping inside a pair keeps its sum unchanged. Swapping across a pair boundary with unequal digits breaks it.','To end in an even digit, put 3 before 6 in the final pair. To make the two interleaved tracks consecutive, inspect the first pair next.'],explanation:'Within-pair swaps keep pair sums equal. With final pair 36, the even-position track must end in 6, so the first pair must be 18 to make the tracks 1,2,3 and 8,7,6. Both of those swaps stay inside a pair; their order can be reversed.'},
+ {id:'swap-two-routes',chapter:1,title:'Two roads to symmetry',mask:'724653',clues:['interleavedseq','complement'],swap:{budget:6,route:[1,2,4,3,4]},specimens:['746352','473625'],answer:'746352',prompt:'Finish with both Complement and Interleaved Sequence in at most six neighboring swaps. Can you find a route using only five?',hints:['The odd and even tracks must be three consecutive digits each. One track can use 2,3,4 and the other 5,6,7.','Mirrored sums force the two tracks to run in the same direction. Aim for one of those arrangements before moving; count how many pairs of digits must cross. Starting with 7 avoids moving it.'],explanation:'The tracks must be 234 and 567, both ascending or both descending, in either order. Each adjacent swap reverses exactly one pair of digits. Compared with the starting arrangement, the four targets 746352, 473625, 526374 and 253647 require 5, 6, 9 and 10 pair crossings respectively. So the first two are reachable within six moves, and five is optimal. For 746352, 2 must cross four digits, and 5 must cross 3. Which endpoint you aim for matters!'}
 ];
 const levelKey=KEY+'-levels';
-let levelCompleted=new Set(),levelIndex=-1,levelDone=false,levelHintIndex=0,gameVariant='levels';
+let levelCompleted=new Set(),levelIndex=-1,levelDone=false,levelHintIndex=0,gameVariant='levels',levelSwapHistory=[];
 try{const v=JSON.parse(localStorage.getItem(levelKey)||'null');if(v?.version===1&&Array.isArray(v.completed))levelCompleted=new Set(v.completed.filter(id=>authoredLevels.some(l=>l.id===id)))}catch(e){}
 function saveLevels(){try{localStorage.setItem(levelKey,JSON.stringify({version:1,completed:[...levelCompleted]}))}catch(e){}}
 function setGameVariant(v){gameVariant=v;$('levelPanel').hidden=v!=='levels';$('randomPanel').hidden=v!=='random';$('gamesLevels').setAttribute?.('aria-pressed',String(v==='levels'));$('gamesRandom').setAttribute?.('aria-pressed',String(v==='random'))}
+function levelChapter(l){return l.chapter||0}
+function chapterLevels(c){return authoredLevels.map((l,i)=>({l,i})).filter(({l})=>levelChapter(l)===c)}
 function renderLevelList(){
  const normal=authoredLevels.filter(l=>!l.bonus),solved=normal.filter(l=>levelCompleted.has(l.id)).length;
  $('levelProgress').textContent=solved+' / '+normal.length+' levels solved'+(levelCompleted.has('odd-total')?' · Bonus solved':'');
- $('levelList').innerHTML=authoredLevels.map((l,i)=>'<button type="button" class="level-card" data-level="'+i+'"><span class="level-no">'+(l.bonus?'★':i+1)+'</span><span><b>'+esc(l.title)+'</b><small>'+(l.bonus?'Bonus · ': 'Level '+(i+1)+' · ')+(l.choices?'Deduction':'Construction')+'</small></span>'+(levelCompleted.has(l.id)?'<span class="level-complete" aria-label="Solved">✓</span>':'')+'</button>').join('');
+ $('levelList').innerHTML=levelChapters.map((c,j)=>{const group=chapterLevels(j),regular=group.filter(({l})=>!l.bonus);
+ return '<section class="level-chapter"><h3>Chapter '+(j+1)+' · '+esc(c.title)+' · '+regular.filter(({l})=>levelCompleted.has(l.id)).length+'/'+regular.length+'</h3><p class="sub">'+esc(c.description)+'</p><div class="level-list">'+group.map(({l,i},k)=>'<button type="button" class="level-card" data-level="'+i+'"><span class="level-no">'+(l.bonus?'★':k+1)+'</span><span><b>'+esc(l.title)+'</b><small>'+(l.bonus?'Bonus · ': 'Level '+(k+1)+' · ')+(l.swap?'Rearrangement':l.choices?'Deduction':'Construction')+'</small></span>'+(levelCompleted.has(l.id)?'<span class="level-complete" aria-label="Solved">✓</span>':'')+'</button>').join('')+'</div></section>'}).join('');
 }
+function nextLevelIndex(i,delta=1){const j=i+delta;return authoredLevels[j]&&authoredLevels[i]&&levelChapter(authoredLevels[j])===levelChapter(authoredLevels[i])?j:-1}
+
 function showLevelList(focus=false){const previous=levelIndex;levelIndex=-1;$('levelSelect').hidden=false;$('levelPlay').hidden=true;renderLevelList();if(focus&&previous>=0)$('levelList').querySelector?.('[data-level="'+previous+'"]')?.focus()}
 function resetLevels(){levelCompleted.clear();saveLevels();showLevelList()}
 function levelRule(id){const b=ordinary.find(b=>b.id===id);return b?'<div class="level-rule" data-rule="'+esc(id)+'"><b>'+esc(b.name)+'</b><small>'+esc(b.desc)+'</small><small class="rule-result"></small></div>':''}
@@ -2564,46 +2679,73 @@ function openLevel(i,focus=true){
  if(!Number.isInteger(i)||!authoredLevels[i])return;
  levelIndex=i;levelDone=false;levelHintIndex=0;const l=authoredLevels[i];
  $('levelSelect').hidden=true;$('levelPlay').hidden=false;
- $('levelTitle').textContent=l.title;$('levelPrompt').textContent=l.prompt;$('levelPosition').textContent=l.bonus?'Bonus':(i+1)+' / '+authoredLevels.filter(x=>!x.bonus).length;
- $('levelPrev').disabled=i===0;$('levelNext').disabled=i===authoredLevels.length-1;
- $('levelRules').innerHTML=l.clues.map(levelRule).join('');levelDigits(l);
- $('levelForm').hidden=!!l.choices;$('levelChoices').hidden=!l.choices;$('levelChoices').innerHTML=(l.choices||[]).map(c=>'<button class="mini" data-choice="'+c.id+'">'+esc(c.label)+(ordinary.some(b=>b.id===c.id)?'<small>'+esc(ordinary.find(b=>b.id===c.id).desc)+'</small>':'')+'</button>').join('');
+ const chapter=levelChapter(l),group=chapterLevels(chapter);$('levelTitle').textContent=l.title;$('levelPrompt').textContent=l.prompt;$('levelPosition').textContent='Chapter '+(chapter+1)+' · '+(l.bonus?'Bonus':(group.findIndex(({i:j})=>j===i)+1)+' / '+group.filter(({l})=>!l.bonus).length);
+ $('levelPrev').disabled=nextLevelIndex(i,-1)<0;$('levelNext').disabled=nextLevelIndex(i)<0;
+ $('levelRules').innerHTML=l.clues.map(levelRule).join('')+(l.swap?.keep||[]).map(id=>levelRule(id).replace('<b>','<b>Keep: ')).join('');levelDigits(l);
+ $('levelForm').hidden=!!l.choices||!!l.swap;$('levelSwapPanel').hidden=!l.swap;$('levelChoices').hidden=!l.choices;$('levelChoices').innerHTML=(l.choices||[]).map(c=>'<button class="mini" data-choice="'+c.id+'">'+esc(c.label)+(ordinary.some(b=>b.id===c.id)?'<small>'+esc(ordinary.find(b=>b.id===c.id).desc)+'</small>':'')+'</button>').join('');
  $('levelInput').value='';$('levelInput').disabled=false;$('levelCheck').disabled=false;$('levelInput').placeholder='?'.repeat([...l.mask].filter(c=>c==='?').length);
  $('levelFeedback').textContent=levelCompleted.has(l.id)?'Previously solved. Try it again!':'';$('levelHintText').hidden=true;$('levelHint').disabled=false;$('levelHint').hidden=false;$('levelReveal').hidden=false;$('levelHint').textContent='Hint (1/'+l.hints.length+')';$('levelReveal').disabled=false;$('levelRetry').hidden=true;$('levelExplanation').hidden=true;$('levelResult').hidden=true;$('levelContinueRow').hidden=true;$('levelWitnesses').innerHTML='';$('levelSpecimenLabel').hidden=true;
+ levelSwapHistory=l.swap?[l.mask]:[];if(l.swap)renderLevelSwap();
  if(focus)$('levelTitle').focus();
 }
 function levelSpecimens(l){return l.specimens||[]}
+function levelSwapNumber(s,i){if(!Number.isInteger(i)||i<0||i>=s.length-1||s[i]===s[i+1])return null;const t=s.slice(0,i)+s[i+1]+s[i]+s.slice(i+2);return t[0]==='0'?null:t}
+function levelMet(l,s){const x=ctx(Number(s));return [...l.clues,...(l.swap?.keep||[])].filter(id=>ordinary.find(b=>b.id===id).fn(x))}
+function levelSwapAllowed(l,s,i){const t=levelSwapNumber(s,i);return t&&(l.swap.keep||[]).every(id=>ordinary.find(b=>b.id===id).fn(ctx(Number(t))))?t:null}
+function renderLevelSwap(){
+ const l=authoredLevels[levelIndex],s=levelSwapHistory.at(-1),moves=levelSwapHistory.length-1,remaining=l.swap.budget-moves;
+ $('levelDigits').innerHTML=[...s].map(c=>'<span>'+esc(c)+'</span>').join('');$('levelDigits').setAttribute('aria-label','Number: '+[...s].join(', '));
+ $('levelMoveCount').textContent=moves+' / '+l.swap.budget+' swaps used · '+remaining+' remaining';
+ $('levelSwapButtons').style.setProperty('--swap-count',s.length-1);
+ $('levelSwapButtons').innerHTML=Array.from({length:s.length-1},(_,i)=>{const legal=levelSwapAllowed(l,s,i);return '<button type="button" class="mini" data-swap="'+i+'" aria-label="Swap positions '+(i+1)+' and '+(i+2)+': '+s[i]+' and '+s[i+1]+'"'+(!legal||remaining<=0||levelDone?' disabled':'')+'><b>'+s[i]+'↔'+s[i+1]+'</b><small>'+(!legal?'Locked':(i+1)+'–'+(i+2))+'</small></button>'}).join('');
+ $('levelUndo').disabled=levelDone||moves===0;$('levelRestart').disabled=levelDone||moves===0;
+ $('levelSwapPath').textContent=levelSwapHistory.join(' → ');levelRuleFeedback(levelMet(l,s));
+}
+function playLevelSwap(i){
+ if(levelIndex<0||levelDone)return;const l=authoredLevels[levelIndex];if(!l.swap||levelSwapHistory.length-1>=l.swap.budget)return;
+ const t=levelSwapAllowed(l,levelSwapHistory.at(-1),i);if(!t)return;
+ levelSwapHistory.push(t);renderLevelSwap();
+ const met=levelMet(l,t);if(l.clues.every(id=>met.includes(id)))finishLevel(true,t);
+ else {
+  $('levelFeedback').textContent=levelSwapHistory.length-1===l.swap.budget?'Out of swaps. Undo or restart to try a new route.':'Keep going. Check which rules are satisfied.';
+  const button=$('levelSwapButtons').querySelector?.('[data-swap="'+i+'"]:not(:disabled)');(button||$('levelUndo')).focus();
+ }
+}
+$('levelSwapButtons').onclick=e=>{const b=e.target.closest('[data-swap]');if(b&&!b.disabled)playLevelSwap(Number(b.dataset.swap))};
+$('levelUndo').onclick=()=>{if(levelDone||!authoredLevels[levelIndex]?.swap||levelSwapHistory.length<2)return;levelSwapHistory.pop();renderLevelSwap();$('levelFeedback').textContent='Move undone.'};
+$('levelRestart').onclick=()=>{if(levelDone||!authoredLevels[levelIndex]?.swap)return;levelSwapHistory=[authoredLevels[levelIndex].mask];renderLevelSwap();$('levelFeedback').textContent='Route restarted.'};
 function renderLevelWitnesses(l,s){
- const x=ctx(Number(s)),ids=l.witnessClues||l.clues;
+ const x=ctx(Number(s)),ids=l.witnessClues||[...l.clues,...(l.swap?.keep||[])];
  $('levelWitnesses').innerHTML=ids.map(id=>ordinary.find(b=>b.id===id)).filter(b=>b&&b.fn(x)).map(b=>'<div class="level-witness" style="--col:'+tierCol(rarity(chance(b.id)))+'"><b>'+esc(b.name)+'</b>'+evidenceHTML(b,x)+'</div>').join('');
 }
 function showLevelResult(l,answer){
  const specimens=levelSpecimens(l);
  $('levelResult').hidden=!!l.choices&&!specimens.length;
  $('levelSpecimenLabel').hidden=!specimens.length;
- if(specimens.length){$('levelSpecimen').innerHTML=specimens.map(s=>'<option value="'+s+'">'+s+'</option>').join('');$('levelSpecimen').value=specimens[0];renderLevelWitnesses(l,specimens[0])}
+ if(specimens.length){$('levelSpecimenText').textContent=specimens.length===1?'Explore the example':'Explore one of '+specimens.length+' valid numbers';$('levelSpecimen').innerHTML=specimens.map(s=>'<option value="'+s+'">'+s+'</option>').join('');const selected=specimens.includes(answer)?answer:specimens[0];$('levelSpecimen').value=selected;renderLevelWitnesses(l,selected)}
  else if(!l.choices)renderLevelWitnesses(l,answer);
 }
 function finishLevel(success,answer=null){
  if(levelDone||levelIndex<0)return;const l=authoredLevels[levelIndex];levelDone=true;
  if(success){levelCompleted.add(l.id);saveLevels()}
  $('levelFeedback').textContent=success?'Correct! Level solved.':levelCompleted.has(l.id)?'Solution revealed · previous completion kept.':'Solution revealed · not marked solved.';
- if(!l.choices){const s=answer||l.answer;levelDigits(l,s);$('levelInput').value=s;levelRuleFeedback(l.clues)}
+ if(l.swap){if(!success){levelSwapHistory=[l.mask];for(const i of l.swap.route)levelSwapHistory.push(levelSwapAllowed(l,levelSwapHistory.at(-1),i))}renderLevelSwap()}
+ else if(!l.choices){const s=answer||l.answer;levelDigits(l,s);$('levelInput').value=s;levelRuleFeedback(l.clues)}
  const solution=l.choices?l.choices.find(c=>c.id===l.answer).label:(answer||l.answer);
  $('levelExplanation').innerHTML='<b>'+esc(solution)+'</b>'+esc(l.explanation);
- $('levelExplanation').hidden=false;showLevelResult(l,answer||l.answer);$('levelContinueRow').hidden=false;$('levelContinue').textContent=levelIndex===authoredLevels.length-1?'All levels':authoredLevels[levelIndex+1].bonus?'Try the bonus →':'Next level →';$('levelReveal').disabled=true;$('levelReveal').hidden=true;$('levelHint').disabled=true;$('levelHint').hidden=true;$('levelHintText').hidden=true;$('levelInput').disabled=true;$('levelCheck').disabled=true;$('levelRetry').hidden=false;
+ $('levelExplanation').hidden=false;showLevelResult(l,answer||l.answer);$('levelContinueRow').hidden=false;const next=nextLevelIndex(levelIndex);$('levelContinue').textContent=next<0?'All chapters':authoredLevels[next].bonus?'Try the bonus →':'Next level →';$('levelReveal').disabled=true;$('levelReveal').hidden=true;$('levelHint').disabled=true;$('levelHint').hidden=true;$('levelHintText').hidden=true;$('levelInput').disabled=true;$('levelCheck').disabled=true;$('levelRetry').hidden=false;
  for(const b of $('levelChoices').querySelectorAll('button')){b.disabled=true;if(b.dataset.choice===l.answer)b.setAttribute('aria-pressed','true')}
  $('levelExplanation').focus();
 }
 $('gamesLevels').onclick=()=>setGameVariant('levels');$('gamesRandom').onclick=()=>setGameVariant('random');
 $('levelList').onclick=e=>{const b=e.target.closest('[data-level]');if(b)openLevel(Number(b.dataset.level))};
-$('levelBack').onclick=()=>showLevelList(true);$('levelContinue').onclick=()=>levelIndex===authoredLevels.length-1?showLevelList(true):openLevel(levelIndex+1);$('levelPrev').onclick=()=>openLevel(levelIndex-1);$('levelNext').onclick=()=>openLevel(levelIndex+1);$('levelRetry').onclick=()=>openLevel(levelIndex);
+$('levelBack').onclick=()=>showLevelList(true);$('levelContinue').onclick=()=>nextLevelIndex(levelIndex)<0?showLevelList(true):openLevel(nextLevelIndex(levelIndex));$('levelPrev').onclick=()=>openLevel(nextLevelIndex(levelIndex,-1));$('levelNext').onclick=()=>openLevel(nextLevelIndex(levelIndex));$('levelRetry').onclick=()=>openLevel(levelIndex);
 $('levelHint').onclick=()=>{if(levelIndex<0||levelDone)return;const l=authoredLevels[levelIndex];if(levelHintIndex>=l.hints.length)return;
  levelHintIndex++;$('levelHintText').textContent=l.hints.slice(0,levelHintIndex).join(' ');$('levelHintText').hidden=false;
  $('levelHint').disabled=levelHintIndex===l.hints.length;$('levelHint').textContent=$('levelHint').disabled?'All hints shown':'Next hint ('+(levelHintIndex+1)+'/'+l.hints.length+')';
 };
 $('levelReveal').onclick=()=>finishLevel(false);
-$('levelForm').onsubmit=e=>{e.preventDefault();if(levelIndex<0||levelDone)return;const l=authoredLevels[levelIndex],s=levelNumber(l,$('levelInput').value);if(!s){$('levelFeedback').textContent='Enter the missing digits or a full number matching the pattern (no leading zero).';return}const x=ctx(Number(s)),met=l.clues.filter(id=>ordinary.find(b=>b.id===id).fn(x)),missing=l.clues.filter(id=>!met.includes(id));levelRuleFeedback(met);if(missing.length){$('levelFeedback').textContent='Not quite. Still missing: '+missing.map(id=>ordinary.find(b=>b.id===id).name).join(', ')+'.';return}finishLevel(true,s)};
+$('levelForm').onsubmit=e=>{e.preventDefault();if(levelIndex<0||levelDone)return;const l=authoredLevels[levelIndex];if(l.swap||l.choices)return;const s=levelNumber(l,$('levelInput').value);if(!s){$('levelFeedback').textContent='Enter the missing digits or a full number matching the pattern (no leading zero).';return}const x=ctx(Number(s)),met=l.clues.filter(id=>ordinary.find(b=>b.id===id).fn(x)),missing=l.clues.filter(id=>!met.includes(id));levelRuleFeedback(met);if(missing.length){$('levelFeedback').textContent='Not quite. Still missing: '+missing.map(id=>ordinary.find(b=>b.id===id).name).join(', ')+'.';return}finishLevel(true,s)};
 $('levelInput').oninput=()=>{if(levelIndex<0||levelDone)return;const l=authoredLevels[levelIndex];levelDigits(l,levelPreview(l,$('levelInput').value));levelRuleFeedback();$('levelFeedback').textContent=''};
 $('levelChoices').onclick=e=>{const b=e.target.closest('[data-choice]');if(!b||levelDone||levelIndex<0)return;if(b.dataset.choice===authoredLevels[levelIndex].answer)finishLevel(true);else $('levelFeedback').textContent='Not quite. '+(authoredLevels[levelIndex].wrong?.[b.dataset.choice]||'Look again at the rules.')};
 $('levelSpecimen').onchange=()=>{if(levelIndex<0||!levelDone)return;const l=authoredLevels[levelIndex],s=$('levelSpecimen').value;if(levelSpecimens(l).includes(s))renderLevelWitnesses(l,s)};

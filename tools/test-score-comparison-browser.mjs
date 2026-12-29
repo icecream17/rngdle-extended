@@ -5,9 +5,12 @@ import http from 'node:http';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {unpackHist} from './rank-cache.mjs';
+import {gameFromSource} from './rank-bootstrap.mjs';
 const require=createRequire(import.meta.url),{chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const root=new URL('../',import.meta.url),html=fs.readFileSync(new URL('index.html',root),'utf8');
 const version=Number(html.match(/const CALC_VERSION=(\d+);/)[1]);
+const game=gameFromSource(html),weights=Object.fromEntries(game.BADGES.map(b=>[b.id,game.epOf(game.PRECALC,b.id)])),cap=game.singleDigitCap(game.BADGES,weights);
+const currentScore=n=>{const x=game.ctx(n);return game.cappedTotal(n,game.score(game.BADGES.filter(b=>b.fn(x)),weights,x).total,cap)};
 const histogram=JSON.parse(fs.readFileSync(new URL('percentiles-v'+version+'.json',root),'utf8'));
 const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 let below=0,example;
@@ -27,6 +30,27 @@ let browser;
 const saved=page=>page.evaluate(k=>localStorage.getItem(k),key);
 const nav=(page,id)=>page.locator('[data-page="'+id+'"]').click();
 const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
+async function historicalFlow(width,colorScheme){
+ const page=await browser.newPage({viewport:{width,height:800},colorScheme,reducedMotion:'reduce'}),errors=[];
+ const top=[{n:123456,ep:100000,roll:1,tier:3,version:version-1},{n:143,ep:30000,roll:2,tier:1,version:version-1}],bottom=[{n:103,ep:4000,roll:3,tier:0,version:version-1},{n:143,ep:30000,roll:2,tier:1,version:version-1}];
+ const raw=JSON.stringify({rolls:3,ep:134000,top,bottom,found:{},topStart:0,lowStart:0});
+ await page.addInitScript(({key,raw})=>localStorage.setItem(key,raw),{key,raw});
+ page.on('pageerror',e=>errors.push(e.message));await page.goto(url);await page.waitForFunction(()=>!document.querySelector('#go').disabled);
+ await nav(page,'achievements');await page.locator('.records summary').click();
+ for(const [id,list] of [['records',top],['lowRecords',bottom]]){
+  const rows=page.locator('#'+id+' .record-row'),max=Math.max(...list.flatMap(r=>[r.ep,currentScore(r.n)]));
+  const values=await rows.evaluateAll(els=>els.map(e=>[e.style.getPropertyValue('--bar-width'),e.style.getPropertyValue('--bar-current-width'),e.querySelector('.record-score-bars').childElementCount,e.querySelector('.record-lab').dataset.recordNumber]));
+  assert.deepEqual(values,list.map(r=>[100*r.ep/max+'%',100*currentScore(r.n)/max+'%',2,String(r.n)]));
+ }
+ assert(await fits(page));assert.equal(await saved(page),raw);
+ if(process.env.SCREENSHOT_PREFIX)await page.screenshot({path:process.env.SCREENSHOT_PREFIX+'-history-'+width+'-'+colorScheme+'.png',fullPage:true});
+ await nav(page,'lab');
+ for(const [n,id,detail] of [[143,'convergence','Distance from last digit 3: 2 > 1 > 0'],[103,'divergence','Distance from first digit 1: 0 < 1 < 2']]){
+  await page.locator('#testNumber').fill(String(n));await page.locator('#testForm [type=submit]').click();
+  const badge=page.locator('#testResults [data-badge="'+id+'"]');assert(await badge.count()>0);assert((await badge.textContent()).includes(detail));assert(await fits(page));
+ }
+ assert.equal(await saved(page),raw);assert.deepEqual(errors,[]);await page.close();console.log(width,colorScheme,'historical/current shared scales, endpoint evidence and no save mutation');
+}
 async function flow(width,colorScheme){
  const page=await browser.newPage({viewport:{width,height:800},colorScheme,reducedMotion:'reduce'}),errors=[],tieRequests=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(r.url().includes('/ep-ties-v'))tieRequests.push(r.url())});
@@ -75,6 +99,6 @@ async function flow(width,colorScheme){
 try{
  for(const [width,theme] of [[320,'dark'],[1000,'light']]){
   browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--no-sandbox','--disable-dev-shm-usage','--no-zygote','--single-process']});
-  await flow(width,theme);await browser.close();browser=null;
+  await historicalFlow(width,theme);await browser.close();browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--no-sandbox','--disable-dev-shm-usage','--no-zygote','--single-process']});await flow(width,theme);await browser.close();browser=null;
  }
 }finally{await browser?.close();server.close()}

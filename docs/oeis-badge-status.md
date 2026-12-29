@@ -19,8 +19,8 @@ The [third pass](rank-release-v53-7b6eb4715d8e.json) reviewed the remaining 253 
 | missing boundary | 24 |
 | linked | 104 |
 | no suitable match | 215 |
-| not looked at | 7 |
-| Total | 526 |
+| not looked at | 9 |
+| Total | 528 |
 
 | Badge ID | Badge | Status | OEIS | Implemented | Evidence / remaining question |
 |---|---|---|---|---|---|
@@ -102,6 +102,7 @@ The [third pass](rank-release-v53-7b6eb4715d8e.json) reviewed the remaining 253 
 | `con4` | 4 Consecutive Numbers | exact | [A279204](https://oeis.org/A279204) | Yes | All 8 in-range terms agree. |
 | `con4c` | 4 Consecutive Numbers (Contains) | linked | [A279204](https://oeis.org/A279204) | No | Whole concatenation only. The game also accepts an embedded block. |
 | `con4scr` | 4 Consecutive Numbers (Scrambled) | linked | [A279204](https://oeis.org/A279204) | No | Ascending order in the reference is excluded here. |
+| `convergence` | Convergence | not looked at | — | No | User-defined strict endpoint-distance order, at least three canonical decimal digits. 1,924 qualifying rolls verified; no sequence link established. |
 | `cousin` | Cousin Prime | linked | [A023200](https://oeis.org/A023200) | No | Smaller member only; game accepts both members. Search for union sequence. |
 | `cpair` | Contiguous Pair | exact | [A171901](https://oeis.org/A171901) | Yes | First 54 terms agree. |
 | `crescendo` | Crescendo | no suitable match | — | No | The decimal split and its admissible components matter. Listing the underlying mathematical objects is insufficient. Starts 124, 139, 248, 1248, … |
@@ -151,6 +152,7 @@ The [third pass](rank-release-v53-7b6eb4715d8e.json) reviewed the remaining 253 
 | `div7` | Lucky Seven (Divisible) | exact | [A008589](https://oeis.org/A008589) | Yes | Checked initial membership through 203 (30 terms). OEIS multiples of 7 including zero; predicate exactly n % 7 = 0. |
 | `div86400` | Daily | no suitable match | — | No | No standalone multiples sequence with this divisor and zero policy confirmed. Starts 0, 86400, 172800, 259200, … |
 | `div9` | Divisible by Nine | exact | [A008591](https://oeis.org/A008591) | Yes | Checked initial membership through 261 (30 terms). OEIS multiples of 9 including zero; predicate exactly n % 9 = 0. |
+| `divergence` | Divergence | not looked at | — | No | Reversal counterpart (leading zeros are not padded): strict increase in distance from the first digit, at least three digits. 2,188 qualifying rolls verified; no sequence link established. |
 | `dodecahedral` | Dodecahedral Number | exact | [A006566](https://oeis.org/A006566) | Yes | 61 distinct values after restoring the missing initial terms to the previously checked sequence. Index starts at zero. |
 | `doublefactorial` | Double Factorial | exact | [A006882](https://oeis.org/A006882) | Yes | Full in-range set checked (14 terms, baked count agrees). Even and odd double factorials. |
 | `doubleidentity` | Self-Portrait | no suitable match | — | No | No equivalent entry established for this test. Contains both its digit sum and nonzero digit product as decimal substrings. Starts 1, 2, 3, 4, … |

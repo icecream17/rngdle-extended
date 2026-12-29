@@ -2,8 +2,8 @@
   "format": "score-manifest-v1",
   "repository": "icecream17/rngdle-extended",
   "version": 67,
-  "rankRef": "952160adeb07360e86edbb216a71f8dda4835998a67cdd6dd44c245a4ef670c8",
-  "sourceHash": "473fb74ce710b37ba1f69a8a3dd4015353957ac6de68ea5c5eeab9da6d32ac30",
+  "rankRef": "b9f50bea954c212b98d18c02f75a03bf8c44f14a10005c0f4ffbcd80437a53c9",
+  "sourceHash": "4fb8aafa0bc4c54940be48cf5fb05f1a6443a7a5d0409a22a9463322e48653d4",
   "summaryHash": "c5512910949839198002546d9514eb434415cbdbd5ea8ab568f843adf1b3edef",
   "N": 1000000,
   "shards": [
@@ -104,5 +104,5 @@
     "reviewHash": "7193d6afa97d468c7484cd309b5bdd917c295cc0daeb8fd050d8a55dc33a2f32",
     "changedScores": 1688
   },
-  "manifestRef": "9383e24640589ed31d27ef86214e4aab32213dc0d2a18f62bc041bddd7c1a65f"
+  "manifestRef": "e42b4ca5763ac8577664d2a0887d10077e1fcd0a576d621ed1ad82e345ab8b3a"
 }

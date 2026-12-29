@@ -32,24 +32,35 @@ const nav=(page,id)=>page.locator('[data-page="'+id+'"]').click();
 const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
 async function historicalFlow(width,colorScheme){
  const page=await browser.newPage({viewport:{width,height:800},colorScheme,reducedMotion:'reduce'}),errors=[];
- const top=[{n:123456,ep:100000,roll:1,tier:3,version:version-1},{n:143,ep:30000,roll:2,tier:1,version:version-1}],bottom=[{n:103,ep:4000,roll:3,tier:0,version:version-1},{n:143,ep:30000,roll:2,tier:1,version:version-1}];
- const raw=JSON.stringify({rolls:3,ep:134000,top,bottom,found:{},topStart:0,lowStart:0});
+ const n=4321,ep=currentScore(n),records=Array.from({length:10},(_,i)=>({n:i+1,ep:ep-7+i,roll:i+1,tier:0,version:version-1}));
+ const top=records.map((r,i)=>({...r,ep:ep+100-i})),bottom=records;
+ const raw=JSON.stringify({rolls:150,ep:1234567,top,bottom,found:{},topStart:0,lowStart:0});
  await page.addInitScript(({key,raw})=>localStorage.setItem(key,raw),{key,raw});
  page.on('pageerror',e=>errors.push(e.message));await page.goto(url);await page.waitForFunction(()=>!document.querySelector('#go').disabled);
  await nav(page,'achievements');await page.locator('.records summary').click();
  for(const [id,list] of [['records',top],['lowRecords',bottom]]){
-  const rows=page.locator('#'+id+' .record-row'),max=Math.max(...list.flatMap(r=>[r.ep,currentScore(r.n)]));
-  const values=await rows.evaluateAll(els=>els.map(e=>[e.style.getPropertyValue('--bar-width'),e.style.getPropertyValue('--bar-current-width'),e.querySelector('.record-score-bars').childElementCount,e.querySelector('.record-lab').dataset.recordNumber]));
-  assert.deepEqual(values,list.map(r=>[100*r.ep/max+'%',100*currentScore(r.n)/max+'%',2,String(r.n)]));
+  const rows=page.locator('#'+id+' .record-row'),max=Math.max(...list.map(r=>r.ep));
+  const values=await rows.evaluateAll(els=>els.map(e=>[e.style.getPropertyValue('--bar-width'),e.querySelector('.record-lab').dataset.recordNumber]));
+  assert.deepEqual(values,list.map(r=>[100*r.ep/max+'%',String(r.n)]));
  }
  assert(await fits(page));assert.equal(await saved(page),raw);
- if(process.env.SCREENSHOT_PREFIX)await page.screenshot({path:process.env.SCREENSHOT_PREFIX+'-history-'+width+'-'+colorScheme+'.png',fullPage:true});
  await nav(page,'lab');
  for(const [n,id,detail] of [[143,'convergence','Distance from last digit 3: 2 > 1 > 0'],[103,'divergence','Distance from first digit 1: 0 < 1 < 2']]){
   await page.locator('#testNumber').fill(String(n));await page.locator('#testForm [type=submit]').click();
-  const badge=page.locator('#testResults [data-badge="'+id+'"]');assert(await badge.count()>0);assert((await badge.textContent()).includes(detail));assert(await fits(page));
+  const badge=page.locator('#testResults [data-badge="'+id+'"]');assert(await badge.count()>0);assert((await badge.textContent()).includes(detail));assert(!((await badge.textContent()).includes('icecream17')));assert(await fits(page));
  }
- assert.equal(await saved(page),raw);assert.deepEqual(errors,[]);await page.close();console.log(width,colorScheme,'historical/current shared scales, endpoint evidence and no save mutation');
+ assert.equal(await saved(page),raw);
+ await nav(page,'classic');
+ await page.evaluate(n=>{Math.random=()=>(n+.5)/1e6;document.querySelector('#revealSpeed').value='instant'},n);
+ await page.locator('#go').click();
+ const placement=page.locator('#got .placement.low');assert.equal(await placement.count(),1);
+ assert.match(await placement.textContent(),/9th lowest EP.*−1 EP vs previous #9/);
+ const bars=placement.locator('.placement-bars');
+ assert.deepEqual(await bars.locator('.track').evaluateAll(els=>els.map(e=>[e.style.getPropertyValue('--bar-width'),getComputedStyle(e).height,e.getBoundingClientRect().width])),[['100%','3px',await bars.locator('.track').first().evaluate(e=>e.getBoundingClientRect().width)],[100*ep/(ep+1)+'%','3px',await bars.locator('.track').first().evaluate(e=>e.getBoundingClientRect().width)]]);
+ assert.deepEqual(await bars.locator('.value').allTextContents(),[ep+1,ep].map(v=>v.toLocaleString('en-US')+' EP'));
+ assert(await fits(page));
+ if(process.env.SCREENSHOT_PREFIX)await placement.screenshot({path:process.env.SCREENSHOT_PREFIX+'-placement-'+width+'-'+colorScheme+'.png'});
+ assert.deepEqual(errors,[]);await page.close();console.log(width,colorScheme,'original lists, placement comparison, endpoint evidence and no Lab save mutation');
 }
 async function flow(width,colorScheme){
  const page=await browser.newPage({viewport:{width,height:800},colorScheme,reducedMotion:'reduce'}),errors=[],tieRequests=[];

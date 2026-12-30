@@ -132,3 +132,29 @@ lightness, rounded steps and all 120 existing gamut/contrast checks.
 The real-browser consecutive evidence test additionally checks the
 computed display colors for the 101112 card in dark and light themes,
 stable order-to-color mapping and mobile layout.
+
+## Mobile Classic totals (2026-12-30)
+
+The fixed three-card row at phone widths left too little room for accumulated
+EP, rolls and the `discovered / total` badge count. In real Chromium 158 at
+320px, a seeded valid save displayed 99,999,999 EP, 999 rolls and 199 / 515
+badges; the old card widths were 126/75/75px (rounded), breaking the badge
+count and label across lines. At widths ≤520px, EP now has a compact full-width
+row, with Rolls and Badges found sharing the second row. The layout tracks
+are determined by the viewport, not the values. The regular 3-column desktop
+header is unchanged. Long safe integers may wrap inside a card rather than
+clip or overflow it; no values are abbreviated.
+
+`tools/test-mobile-stats-browser.mjs` exercised 320/360/390px dark and light,
+plus 1000px light. Reported-size and larger valid counts (up to 98,765,432,109
+EP and 1,234,567 rolls) stay on single lines, with no card/viewport overflow.
+A controlled real roll (123456) verifies the exact EP/discovery update and
+999 → 1,000 rolls without shifting the cards or top of the roll panel. The
+largest safe integer also remains fully visible, wrapping only when needed.
+Initial save bytes are untouched; reloads retain full values and the actual
+roll persists the correct save. At 320px the new cards measure 292/143/143px;
+the stats height is 120.39px versus the old wrapped 118.78px. At 390px the
+height is 120.39px versus 90.78px, a deliberate fixed second row rather than
+value-dependent wrapping. At 1000px the cards retain equal 225px widths and
+68.39px height. Screenshots of mobile and desktop headers were inspected.
+This is presentation-only; no scoring, records, save schema or badge changes.

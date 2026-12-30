@@ -15,7 +15,10 @@ h1{margin:0;font-size:28px;letter-spacing:-.5px}h1 span{color:var(--acc)}
 .sub{color:var(--mut);margin:2px 0 16px}
 .stats{display:flex;gap:8px;margin-bottom:14px}
 .stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
-.stat b{display:block;font-size:20px;font-variant-numeric:tabular-nums}.stat small{color:var(--mut)}
+.stat{min-width:0}.stat b{display:block;font-size:20px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.stat small{color:var(--mut)}
+/* At phone widths give accumulated EP its own compact row. Fixed tracks
+   keep the cards and roll button still as the displayed counts grow. */
+@media(max-width:520px){.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.stat{padding:8px 10px}.stat:first-child{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:8px}.stat:first-child b{grid-column:2;grid-row:1;text-align:right}.stat:first-child small{grid-column:1;grid-row:1}}
 .roll{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 14px;text-align:center}
 .num{font:700 clamp(38px,12vw,68px)/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;font-variant-numeric:tabular-nums}
 button{font:inherit;cursor:pointer}

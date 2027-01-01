@@ -158,3 +158,16 @@ height is 120.39px versus 90.78px, a deliberate fixed second row rather than
 value-dependent wrapping. At 1000px the cards retain equal 225px widths and
 68.39px height. Screenshots of mobile and desktop headers were inspected.
 This is presentation-only; no scoring, records, save schema or badge changes.
+
+## Census and Sum of First Cubes (2026-12-31)
+
+`tools/test-census-browser.mjs` passed real Chromium at 320px dark and
+1000px light against the staged v68 game. It tested both Census witnesses
+for 43, the sum-of-two-nonnegative-squares distinction at 216341, the cube
+sum identity and its covered Square explanation at 36, the empty sum at
+0, and the absence of the rejected 8192 Census candidate. Collection
+deep links and the paying example work. Lab and Collection leave the
+save untouched; controlled Classic rolls of 750604 and 36 award exact
+EP and discoveries (including covered Square), persist after reload,
+and cause no page overflow or browser errors. This is automated
+integration validation, not human playtesting.

@@ -36,3 +36,5 @@ The author approved noteworthy [rapid-roll performance savings](rapid-roll-perfo
 ## Handoff discipline
 
 Keep the next conversation able to resume: when something changes, record the decision/hold/rejection in the owning document, last verified branch/commit if staged, exact evidence/proof, tests, unresolved limitations and concrete next action. Checkpoint before long operations/context pressure; keep main calibrated. Don't rely on chat history or scratch files.
+
+Approved Census and Sum of First Cubes: see [the decision and exact-count test](census-and-first-cubes.md). Both are standalone ordinary badges; further Faulhaber badges and rejected Census candidates remain unapproved.

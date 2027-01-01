@@ -15,12 +15,12 @@ The [third pass](rank-release-v53-7b6eb4715d8e.json) reviewed the remaining 253 
 
 | Status | Count |
 |---|---:|
-| exact | 176 |
+| exact | 177 |
 | missing boundary | 24 |
 | linked | 104 |
-| no suitable match | 215 |
+| no suitable match | 216 |
 | not looked at | 9 |
-| Total | 528 |
+| Total | 530 |
 
 | Badge ID | Badge | Status | OEIS | Implemented | Evidence / remaining question |
 |---|---|---|---|---|---|
@@ -75,6 +75,7 @@ The [third pass](rank-release-v53-7b6eb4715d8e.json) reviewed the remaining 253 
 | `carmichael` | Carmichael Number | exact | [A002997](https://oeis.org/A002997) | Yes | Initial distinct membership checked through 15841 (9 badge terms). |
 | `cascade` | Cascade | missing boundary | [A138141](https://oeis.org/A138141) | No | OEIS also includes 1–9. All 30 remaining in-range terms agree. |
 | `catalan` | Catalan Number | exact | [A000108](https://oeis.org/A000108) | Yes | Full in-range set checked (13 terms, baked count agrees). Published OEIS values, including 742900. |
+| `census` | Census | no suitable match | — | No | Fixed game-specific list of population counts for 0–999999, not a sequence independent of the game. |
 | `centeredsquare` | Centered Square Number | exact | [A001844](https://oeis.org/A001844) | Yes | Full in-range set checked (707 terms, baked count agrees). Closed-form sequence. |
 | `century` | Century | no suitable match | — | No | Literal zero suffix requires a positive prefix. A multiples entry including zero would differ. Starts 100, 200, 300, 400, … |
 | `cfullhouse` | Contiguous Full House | linked | [A291312](https://oeis.org/A291312) | No | Exact 3+2 frequencies exclude 4+2 or 3+3. The contiguous version also restricts order. |
@@ -194,6 +195,7 @@ The [third pass](rank-release-v53-7b6eb4715d8e.json) reviewed the remaining 253 
 | `fibslice4` | Fibonacci Slice (4) | linked | [A000045](https://oeis.org/A000045) | No | Concatenation reference, not membership. |
 | `fibslice5` | Fibonacci Slice (5) | linked | [A000045](https://oeis.org/A000045) | No | Concatenation reference, not membership. |
 | `firefly` | Firefly | linked | [A210666](https://oeis.org/A210666) | No | The one-outlier entry includes three-digit numbers. Firefly requires at least four. |
+| `firstcubes` | Sum of First Cubes | exact | [A000537](https://oeis.org/A000537) | Yes | Closed form (k(k+1)/2)^2, including k=0. All 45 in-range terms checked by successive cube sums. |
 | `flush` | Flush | linked | [A014261](https://oeis.org/A014261) | No | Related: all odd digits; game also all even digits and length >=2. |
 | `foursq` | Four Squares | exact | [A004215](https://oeis.org/A004215) | Yes | Initial distinct membership checked through 95 (15 badge terms). |
 | `framed3` | Framed Triple | no suitable match | — | No | The positions and outside digits matter in addition to the equalities. Starts 10001, 10002, 10003, 10004, … |

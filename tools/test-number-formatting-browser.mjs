@@ -10,7 +10,9 @@ const require=createRequire(import.meta.url),{chromium}=require(process.env.PLAY
 const html=fs.readFileSync(new URL('index.html',root),'utf8'),g=gameFromSource(html);
 const ep=Object.fromEntries(g.BADGES.map(b=>[b.id,g.epOf(g.PRECALC,b.id)])),cap=g.singleDigitCap(g.BADGES,ep);
 const score=n=>{const x=g.ctx(n);return g.cappedTotal(n,g.score(g.BADGES.filter(b=>b.fn(x)),ep,x).total,cap)};
-const hist=unpackHist(JSON.parse(fs.readFileSync(new URL('percentiles-v68.json',root))).hist,0,Number.MAX_SAFE_INTEGER);
+const version=Number(html.match(/const CALC_VERSION=(\d+);/)[1]);
+const hist=unpackHist(JSON.parse(fs.readFileSync(new URL('percentiles-v'+version+'.json',root))).hist,0,Number.MAX_SAFE_INTEGER);
+const commonRoll=fs.readFileSync(new URL('info.html',root),'utf8').match(/<td class="rarity common">[^<]+<\/td><td data-quantity>\d+<\/td><td>(\d+)<\/td>/)[1];
 function frequencies(n){
  const total=score(n);let below=0,equal=0,above=0;
  for(const [value,count] of hist){if(value<total)below+=count;else if(value===total)equal+=count;else above+=count}
@@ -66,7 +68,7 @@ try{
   assert.deepEqual(await page.locator('.stats .stat b').allTextContents(),[num.format(save.ep),num.format(save.rolls),num.format(ordinary.filter(b=>save.found[b.id]).length)+' / '+num.format(ordinary.length)]);
   const larger={...save,ep:98765432109,rolls:1234567};await page.evaluate(({key,larger})=>localStorage.setItem(key,JSON.stringify(larger)),{key,larger});await page.reload();await page.waitForFunction(()=>!document.querySelector('#go').disabled);
   const big=await geometry(page);assert(big.fits&&big.single,locale+' larger stats overflow');assert.deepEqual(big.stats,before.stats);assert.deepEqual(await page.locator('.stats .stat b').allTextContents().then(a=>a.slice(0,2)),[num.format(larger.ep),num.format(larger.rolls)]);
-  await page.goto(url+'info.html');assert.equal(await page.locator('tbody tr').nth(1).locator('td').nth(1).textContent(),num.format(g.CUTS[0]+1));assert.equal(await page.locator('tbody tr').nth(1).locator('td').nth(2).textContent(),'100157');
+  await page.goto(url+'info.html');assert.equal(await page.locator('tbody tr').nth(1).locator('td').nth(1).textContent(),num.format(g.CUTS[0]+1));assert.equal(await page.locator('tbody tr').nth(1).locator('td').nth(2).textContent(),commonRoll);
   assert.deepEqual(errors,[]);console.log(locale,width,colorScheme,'localized exact stats and odds, ASCII rolls, strict Lab, Census, percentile and Info, no layout shift/save drift');
   await browser.close();browser=null;
  }

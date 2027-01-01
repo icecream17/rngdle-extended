@@ -38,3 +38,5 @@ The author approved noteworthy [rapid-roll performance savings](rapid-roll-perfo
 Keep the next conversation able to resume: when something changes, record the decision/hold/rejection in the owning document, last verified branch/commit if staged, exact evidence/proof, tests, unresolved limitations and concrete next action. Checkpoint before long operations/context pressure; keep main calibrated. Don't rely on chat history or scratch files.
 
 Approved Census and Sum of First Cubes: see [the decision and exact-count test](census-and-first-cubes.md). Both are standalone ordinary badges; further Faulhaber badges and rejected Census candidates remain unapproved.
+
+Numeric presentation follows the browser locale for aggregate quantities and probabilities, while roll identities, digit/math evidence and machine formats remain ungrouped. See [the numeric presentation and parsing contract and browser checks](browser-regression.md#locale-sensitive-numeric-presentation-2026-12-31); keep scoring independent of locale.

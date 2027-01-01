@@ -144,7 +144,7 @@ for(const [n,expected] of [[837799,[80,80,80,80,80,80]],[12345,[80,92,80,80,80,8
 }
 console.log('Leading-zero suspense and skip passed');
 // Compare against the displaced slot, including an equal-score run.
-const placement=new Function('st','rankedRolls','fmt',src.match(/^const scoreBarWidth=.*;$/m)[0]+src.slice(src.indexOf('function recordPlacement('),src.indexOf('let st={rolls:'))+';return recordPlacement');
+const placement=new Function('st','rankedRolls','formatQuantity',src.match(/^const scoreBarWidth=.*;$/m)[0]+src.slice(src.indexOf('function recordPlacement('),src.indexOf('let st={rolls:'))+';return recordPlacement');
 for(const low of [false,true]){
  const list=Array.from({length:10},(_,i)=>event(i+1,low?100+i*10:200-i*10));
  const state={topStart:0,lowStart:0,top:low?[]:list,bottom:low?list:[]};

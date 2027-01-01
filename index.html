@@ -623,7 +623,7 @@ B('','compositetriple','Consecutive Composite Factors','Three adjacent entries i
 ...F('Collatz relative rank',[
  ['collatzrecord','Collatz Record','Sets a new high for steps to reach 1 among positive starts so far. The first record is 1.',x=>x.n>=1&&collatzPrefixRank[x.n]===1],
  ['collatzrank100','Collatz Top 1%','At least 100; its Collatz step count ranks in the top 1% among positive integers up to the roll, counting all ties.',x=>collatzRelative(x.n,100)],
- ['collatzrank7000','Collatz Top 1 in 7,000','At least 7,000. Among positive starts up to this roll, at most 1 in 7,000 take as many Collatz steps or more, including ties.',x=>collatzRelative(x.n,7000)],
+ ['collatzrank7000','Collatz Top 1 in 7000','At least 7000. Among positive starts up to this roll, at most 1 in 7000 take as many Collatz steps or more, including ties.',x=>collatzRelative(x.n,7000)],
 ]),
 B('Keypad shapes','keypadopen','Open Keypad Shape','The digits trace a triangle, trapezoid or small square on a phone keypad without repeating the first key.',x=>['Triangle','Trapezoid','Small Square'].includes(keypadShape(x.d,false))),
 B('Keypad shapes','keypadopeniconic','Open Iconic Keypad Shape','The digits trace a diamond, star or square on a phone keypad without repeating the first key.',x=>['Diamond','Star','Square'].includes(keypadShape(x.d,false))),
@@ -637,7 +637,7 @@ B('','lookandsay','Look and Say','A term of the look-and-say sequence starting a
 B('','tribonacci','Tribonacci Number','In the sequence starting 0, 1, 1, with each subsequent term the sum of the previous three.',x=>tribonacciIndex.has(x.n)),
 B('','squarepyramidal','Square Pyramidal Number','The sum of the first k positive squares, including the empty sum for k = 0.',x=>squarePyramidalIndex.has(x.n)),
 B('','firstcubes','Sum of First Cubes','The sum of the first k positive cubes, including the empty sum for k = 0.',x=>firstCubesIndex.has(x.n)),
-B('','census','Census','Exactly the number of integers from 0 through 999,999 with one of a curated set of mathematical properties.',x=>censusPopulations.has(x.n)),
+B('','census','Census','Exactly the number of integers from 0 through 999999 with one of a curated set of mathematical properties.',x=>censusPopulations.has(x.n)),
 B('','doublefactorial','Double Factorial','Of the form k!! for a nonnegative integer k.',x=>doubleFactorialIndex.has(x.n)),
 B('','brilliant2','2-Brilliant','A product of two primes of equal decimal digit length (possibly equal).',x=>!!brilliantPair(x.n)),
 B('','threefactors','Consecutive Integer Product','The product of three consecutive positive integers.',x=>threeFactorIndex.has(x.n)),
@@ -650,7 +650,7 @@ B('Halfwise Echo','invertedecho','Inverted Echo','Four or six digits; every corr
 // ---- length & single digits
 ...[1,2,3,4,5,6].map(k=>B('length','len'+k,k===1?'Single Digit':['','','Two','Three','Four','Five','Six'][k]+' Digits',`Exactly ${k} digit${k>1?'s':''}.`,x=>x.L===k)),
 ...wordy.map((w,i)=>B('digit','dig'+i,w,`Exactly ${i}.`,x=>x.n===i)),
-B('','colossal','Colossal','Greater than 999,000.',x=>x.n>999000),B('','maximum','Maximum','Exactly 999,999, the highest roll.',x=>x.n===999999),
+B('','colossal','Colossal','Greater than 999000.',x=>x.n>999000),B('','maximum','Maximum','Exactly 999999, the highest roll.',x=>x.n===999999),
 // ---- parity, divisibility, digit presence
 D('',"even","Even","Divisible by two.",2,true),B('','odd','Odd','Not divisible by two.',x=>x.n%2===1),
 D('',"div3","Divisible by Three","Divisible by 3.",3,true),
@@ -860,7 +860,7 @@ B('','purehue','Pure Hue','Its base-100 RGB color has exactly 100% HSL saturatio
 B('binaryblaze','binaryblaze','Binary Blaze','Its binary representation contains at least eight consecutive ones.',x=>x.n.toString(2).includes('11111111')),B('binaryblaze','binaryinferno','Binary Inferno','Contains at least twelve consecutive binary ones.',x=>x.n.toString(2).includes('111111111111')),
 B('','darkmode','Dark Mode','Its base-100 RGB color has HSL lightness of at most 16%.',x=>{const rgb=x.rgb??=badgeRGB(x.n);return 100*(Math.max(...rgb)+Math.min(...rgb))<=16*510}),
 B('','unicodesoul','Unicode Soul','Its big-endian bytes decode to one printable non-ASCII UTF-8 character (letter, mark, number, punctuation, symbol or space).',x=>{const n=x.n,a=n>>>8,b=n&255;if(a<194||a>223||b<128||b>191)return false;return /[\p{L}\p{M}\p{N}\p{P}\p{S}\p{Zs}]/u.test(String.fromCharCode(((a&31)<<6)|(b&63)))}),
-B('','romanmirror','Roman Mirror','Its standard Roman numeral (1–3,999) is a palindrome.',x=>{let n=x.n;if(n<1||n>3999)return false;let s='';for(const [v,r] of [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']])while(n>=v){s+=r;n-=v}return s===[...s].reverse().join('')}),
+B('','romanmirror','Roman Mirror','Its standard Roman numeral (1–3999) is a palindrome.',x=>{let n=x.n;if(n<1||n>3999)return false;let s='';for(const [v,r] of [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']])while(n>=v){s+=r;n-=v}return s===[...s].reverse().join('')}),
 B('','digitquine','Digit Quine','Each decimal digit gives the number of occurrences of its zero-based position in the entire number.',x=>x.d.every((v,i)=>v===x.cnt[i])),
 B('','digitalfossil','Digital Fossil','Its decimal digits occur in its square before the end (at least two digits).',x=>x.L>=2&&String(x.n*x.n).slice(0,-1).includes(x.s)),
 B('','disarium','Disarium','Equals the sum of its digits raised to their one-based positions (at least two digits).',x=>x.L>=2&&x.d.reduce((a,v,i)=>a+v**(i+1),0)===x.n),
@@ -933,7 +933,7 @@ B('','binecho','Binary Echo','Its entire binary representation consists of at le
  ['notrepdigitfactor','Non-Repdigit Factor','A positive roll that divides no positive decimal repdigit, regardless of length.',x=>!dividesRepdigit(x.n)],
 ]),
 // ---- names and rearrangements
-B('missing vowel','missingvowel','Missing I','Greater than 1,000; its US English name contains no I.',x=>x.n>1000&&!englishLetters(x).includes('i')),
+B('missing vowel','missingvowel','Missing I','Greater than 1000; its US English name contains no I.',x=>x.n>1000&&!englishLetters(x).includes('i')),
 B('','unearthedfossil','Unearthed Fossil','A perfect square containing its square root before the end, with a root of at least two digits.',x=>{const q=Math.sqrt(x.n);return q>=10&&Number.isInteger(q)&&x.s.slice(0,-1).includes(String(q))}),
 B('','powersum4','Sum of 4th Powers','A sum of two positive 4th powers, with at least one base greater than 1.',x=>POWER_SUMS.get(4).has(x.n)),
 B('','powersum5','Sum of 5th Powers','A sum of two positive 5th powers, with at least one base greater than 1.',x=>POWER_SUMS.get(5).has(x.n)),
@@ -957,8 +957,8 @@ B('','basestep7','Base 7 Staircase','In base 7, at least four digits, all increa
 B('','basestep8','Base 8 Staircase','In base 8, at least four digits, all increasing or all decreasing by exactly one.',x=>baseStep(x.n,8)),
 B('','basestep9','Base 9 Staircase','In base 9, at least four digits, all increasing or all decreasing by exactly one.',x=>baseStep(x.n,9)),
 B('','basestep16','Base 16 Staircase','In base 16, at least four digits, all increasing or all decreasing by exactly one.',x=>baseStep(x.n,16)),
-B('missing vowel','missinge','Missing E','Greater than 1,000; its US English name contains no E.',x=>x.n>1000&&!englishLetters(x).includes('e')),
-B('missing vowel','missingboth','Missing Both','Greater than 1,000; its US English name contains neither I nor E.',x=>x.n>1000&&!englishLetters(x).includes('i')&&!englishLetters(x).includes('e')),
+B('missing vowel','missinge','Missing E','Greater than 1000; its US English name contains no E.',x=>x.n>1000&&!englishLetters(x).includes('e')),
+B('missing vowel','missingboth','Missing Both','Greater than 1000; its US English name contains neither I nor E.',x=>x.n>1000&&!englishLetters(x).includes('i')&&!englishLetters(x).includes('e')),
 B('','norepeats','No Repeats','Its US English name has no repeated letters. Spaces and hyphens are ignored.',x=>new Set(englishLetters(x)).size===englishLetters(x).length),
 B('','longname','Long Name','Its US English name has at least 54 letters. Spaces and hyphens are ignored.',x=>englishLetters(x).length>=54),
 B('primepermutations','primepermutations','Prime Permutations','Its digits can form at least 50 distinct primes without leading zeros. The roll can be one of them.',x=>primeSignatures.get(signature(x))>=50),
@@ -1536,10 +1536,19 @@ function rankedRolls(list,rolls,low=false){
 }
 // A zero-based scale; equal totals are always drawn at equal widths.
 const scoreBarWidth=(value,max)=>max>0?(100*value/max)+'%':'0%';
+function renderRecordList(list){
+ if(!list.length)return '<p class="sub">Your next Classic roll will start this list.</p>';
+ const maxEP=Math.max(...list.map(r=>r.ep));
+ return list.map((r,i)=>
+  `<div class="record-row score-bar" style="--bar-width:${scoreBarWidth(r.ep,maxEP)}">`+
+  `<b>#${i+1}</b><span><b>${r.n}</b><small>Roll ${formatQuantity(r.roll)}</small></span>`+
+  `<span><b>${formatQuantity(r.ep)} EP</b><small>${RN[r.tier]} · v${r.version}</small></span>`+
+  `<button class="mini record-lab" data-record-number="${r.n}">Inspect in Lab</button></div>`
+ ).join('');
+}
 function renderRecords(){
- const rows=list=>{const max=Math.max(0,...list.map(r=>r.ep));return list.map((r,i)=>'<div class="record-row score-bar" style="--bar-width:'+scoreBarWidth(r.ep,max)+'"><b>#'+(i+1)+'</b><span><b>'+r.n+'</b><small>Roll '+fmt(r.roll)+'</small></span><span><b>'+fmt(r.ep)+' EP</b><small>'+RN[r.tier]+' · v'+r.version+'</small></span><button class="mini record-lab" data-record-number="'+r.n+'">Inspect in Lab</button></div>').join('')||'<p class="sub">Your next Classic roll will start this list.</p>'};
- $('records').innerHTML=rows(st.top);
- $('lowRecords').innerHTML='<p class="sub">Tracking from roll #'+fmt(st.lowStart+1)+'.</p>'+rows(st.bottom);
+ $('records').innerHTML=renderRecordList(st.top);
+ $('lowRecords').innerHTML='<p class="sub">Tracking from roll #'+formatQuantity(st.lowStart+1)+'.</p>'+renderRecordList(st.bottom);
 }
 function recordPlacement(entry){
  // Only a lower bound on the previous tracking period survives in legacy top-ten saves.
@@ -1554,9 +1563,9 @@ function recordPlacement(entry){
   const ordinal=place+(['th','st','nd','rd'][place]||'th'),delta=entry.ep-prior[place-1].ep;
   const title=place===1?(low?'New personal worst!':'New personal best!'):ordinal+(low?' lowest EP':' best EP');
   const age=entry.roll-prior[0].roll;
-  const detail=place===1?'Previous record stood for '+fmt(age)+(age===1?' roll.':' rolls.'):(delta===0?'Tied with previous #'+place:(delta>0?'+':'−')+fmt(Math.abs(delta))+' EP vs previous #'+place);
+  const detail=place===1?'Previous record stood for '+formatQuantity(age)+(age===1?' roll.':' rolls.'):(delta===0?'Tied with previous #'+place:(delta>0?'+':'−')+formatQuantity(Math.abs(delta))+' EP vs previous #'+place);
   const oldEP=prior[place-1].ep,max=Math.max(entry.ep,oldEP);
-  const bars='<div class="placement-bars" aria-label="EP comparison"><span>Previous</span><i class="track" aria-hidden="true" style="--bar-width:'+scoreBarWidth(oldEP,max)+'"></i><span class="value">'+fmt(oldEP)+' EP</span><span>New</span><i class="track new-track" aria-hidden="true" style="--bar-width:'+scoreBarWidth(entry.ep,max)+'"></i><span class="value">'+fmt(entry.ep)+' EP</span></div>';
+  const bars='<div class="placement-bars" aria-label="EP comparison"><span>Previous</span><i class="track" aria-hidden="true" style="--bar-width:'+scoreBarWidth(oldEP,max)+'"></i><span class="value">'+formatQuantity(oldEP)+' EP</span><span>New</span><i class="track new-track" aria-hidden="true" style="--bar-width:'+scoreBarWidth(entry.ep,max)+'"></i><span class="value">'+formatQuantity(entry.ep)+' EP</span></div>';
   notice+='<div role="status" class="placement'+(low?' low':'')+'">'+title+'<small>'+detail+'</small>'+bars+'</div>';
  }
  return notice;
@@ -1604,15 +1613,68 @@ function refresh(){
 }
 refresh();
 const tierCol=i=>`var(--c${i})`;
-const fmt=x=>x.toLocaleString('en-US');
+// Numeric presentation: quantities follow the browser locale; roll identities,
+// digit strings, mathematical expressions, URLs and stored numbers do not.
+// Keep parsing separate from rendering so an ambiguous decimal is never
+// silently stripped into a different roll.
+function createNumberPresentation(locale){
+ const quantity=new Intl.NumberFormat(locale);
+ const exactPercent=new Intl.NumberFormat(locale,{style:'percent',maximumFractionDigits:4});
+ const significantPercent=new Intl.NumberFormat(locale,{style:'percent',minimumSignificantDigits:5,maximumSignificantDigits:5});
+ const digitFormatter=new Intl.NumberFormat(locale,{useGrouping:false});
+ const groupedInteger=new Intl.NumberFormat(locale,{useGrouping:'always',maximumFractionDigits:0});
+ const digitMap=new Map(Array.from({length:10},(_,n)=>[digitFormatter.format(n),String(n)]));
+ const normalizeSpacing=t=>t.replace(/[\u00a0\u202f]/g,' ');
+ const normalize=t=>normalizeSpacing([...String(t).trim()].map(c=>digitMap.get(c)??c).join(''));
+ const groupPart=groupedInteger.formatToParts(1234567).find(p=>p.type==='group');
+ const group=groupPart&&normalizeSpacing(groupPart.value);
+ const decimal=quantity.formatToParts(1.1).find(p=>p.type==='decimal').value;
+ const fixedFormatters=new Map();
+ function fixed(value,digits,style){
+  const key=style+':'+digits;
+  if(!fixedFormatters.has(key))fixedFormatters.set(key,new Intl.NumberFormat(locale,{style,useGrouping:false,minimumFractionDigits:digits,maximumFractionDigits:digits}));
+  // Preserve the previous fixed-point rounding of the displayed number.
+  const rounded=Number(value.toFixed(digits));
+  return fixedFormatters.get(key).format(style==='percent'?rounded/100:rounded);
+ }
+ function parseInteger(raw){
+  const text=normalize(raw),digits=/^[0-9]+$/;
+  if(digits.test(text))return Number(text);
+  if(group&&text.includes(group)){
+   const plain=text.split(group).join('');
+   if(digits.test(plain)&&normalize(groupedInteger.format(Number(plain)))===text)return Number(plain);
+   return null; // The locale's own separator must use its own grouping pattern.
+  }
+  // Preserve former comma/space grouping inputs only when unambiguous.
+  if(decimal!==','&&/^[0-9]{1,3}(?:,[0-9]{3})+$/.test(text))return Number(text.replaceAll(',',''));
+  if(/^[0-9]{1,3}(?: [0-9]{3})+$/.test(text))return Number(text.replaceAll(' ',''));
+  return null;
+ }
+ return {
+  formatQuantity:value=>quantity.format(value),
+  formatPercent:ratio=>exactPercent.format(ratio),
+  formatSignificantPercent:ratio=>significantPercent.format(ratio),
+  formatFixedDecimal:(value,digits)=>fixed(value,digits,'decimal'),
+  formatPercentPoints:(value,digits)=>fixed(value,digits,'percent'),
+  parseInteger
+ };
+}
+const {formatQuantity,formatPercent,formatSignificantPercent,formatFixedDecimal,formatPercentPoints,parseInteger}=createNumberPresentation();
 const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const chance=id=>counts[id]/N;
 const oddsKey=KEY+'-odds';
 let oddsFormat='ratio';
 try{if(localStorage.getItem(oddsKey)==='percent')oddsFormat='percent'}catch(e){}
 $('oddsFormat').value=oddsFormat;
-const exactPercent=count=>String(Number((count/10000).toFixed(4)))+'%';
-const oddsTxt=id=>{if(!counts[id])return'';if(oddsFormat==='percent')return exactPercent(counts[id]);const r=N/counts[id];return'1 in '+fmt(r>=10?Math.round(r):+r.toFixed(1))};
+const exactPercent=count=>formatPercent(count/N);
+function oddsTxt(id){
+ const count=counts[id];
+ if(!count)return '';
+ if(oddsFormat==='percent')return exactPercent(count);
+ const oneIn=N/count;
+ const rounded=oneIn>=10?Math.round(oneIn):Number(oneIn.toFixed(1));
+ return '1 in '+formatQuantity(rounded);
+}
 
 function badgeEvidence(b,x){
  const {s,d,L,cnt,run}=x,g=[];
@@ -1709,12 +1771,12 @@ function badgeDetail(b,x){
  else if(id==='collatzrecord'){
   const prev=previousCollatzRecord.get(n);
   line(collatzSteps[n]+(collatzSteps[n]===1?' step':' steps')+' · +'+(collatzSteps[n]-collatzSteps[prev])+' over '+prev+' ('+collatzSteps[prev]+')');
- }else if(id.startsWith('collatz')){line(collatzSteps[n]+' steps to reach 1');if(id.startsWith('collatzrank'))line(collatzPrefixRank[n]+' of '+n+' positive starting numbers have at least as many steps ('+(100*collatzPrefixRank[n]/n).toPrecision(5)+'%)')}
+ }else if(id.startsWith('collatz')){line(collatzSteps[n]+' steps to reach 1');if(id.startsWith('collatzrank'))line(collatzPrefixRank[n]+' of '+n+' positive starting numbers have at least as many steps ('+formatSignificantPercent(collatzPrefixRank[n]/n)+')')}
  if((id==='keypadopen'||id==='keypadopeniconic')||(id==='keypadclosed'||id==='keypadiconic'))line(keypadShape(d,(id==='keypadclosed'||id==='keypadiconic'))+' · '+d.join(' → ')+((id==='keypadopen'||id==='keypadopeniconic')?' (open cycle)':''));
  if(id==='centeredsquare'){const k=centeredSquareIndex.get(n);line(n+' = '+k+'² + '+(k-1)+'²')}
  if(id==='squarepyramidal'){const k=squarePyramidalIndex.get(n);line(k===0?'0 = empty sum':n+' = 1² + … + '+k+'² = '+k+' × '+(k+1)+' × '+(2*k+1)+' / 6')}
  if(id==='firstcubes'){const k=firstCubesIndex.get(n),t=k*(k+1)/2;line(k===0?'0 = empty sum':k===1?'1 = 1³ = 1²':n+' = '+(k===2?'1³ + 2³':'1³ + … + '+k+'³')+' = ('+k+' × '+(k+1)+' / 2)² = '+t+'²')}
- if(id==='census')for(const property of censusPopulations.get(n)||[])line('Exactly '+fmt(n)+' of the integers 0–999,999 '+property+'.');
+ if(id==='census')for(const property of censusPopulations.get(n)||[])line('Exactly '+n+' of the one million possible rolls '+property+'.');
  if(id==='threefactors'){const k=threeFactorIndex.get(n);line(n+' = '+k+' × '+(k+1)+' × '+(k+2))}
  if(id==='doublefactorial'){const k=doubleFactorialIndex.get(n);line(k+'!! = '+(Array.from({length:Math.ceil(k/2)},(_,i)=>k-2*i).join(' × ')||'1')+' = '+n)}
  if(id==='betrothed'){const q=betrothedPartner(n);if(q){line('Proper divisors of '+n+' sum to '+(q+1));line('Proper divisors of '+q+' sum to '+(n+1))}}
@@ -1742,7 +1804,7 @@ function badgeDetail(b,x){
  if(id==='harshad')line(n+' = '+sum+' × '+n/sum);
  if(['feather','blackjack','tenner','heavy','heavier','heaviest','spy','average','doubleidentity'].includes(id))line(d.join(' + ')+' = '+sum);
  if(['spy','sqprod','doubleidentity'].includes(id))line(d.join(' × ')+' = '+p+(id==='sqprod'?' = '+Math.sqrt(p)+'^2':''));
- if(id==='average')line('Population variance: '+(d.reduce((a,v)=>a+(v-sum/L)**2,0)/L).toFixed(4));
+ if(id==='average')line('Population variance: '+formatFixedDecimal(d.reduce((a,v)=>a+(v-sum/L)**2,0)/L,4));
  if(id==='digitsymphony')line('Absolute differences: '+d.slice(1).map((v,i)=>Math.abs(v-d[i])).join(', '));
 
 
@@ -2061,7 +2123,7 @@ function evidenceHTML(b,x,overrideGroups=null){
  if(b.id==='compositetriple'){const w=compositeTripleWitness(x.n);if(w)extra+='<div class="evdetail" style="overflow-wrap:anywhere" aria-label="Sorted divisors with witness highlighted">'+w.ds.map((v,i)=>i>=w.i&&i<w.i+3?'<strong style="color:'+colors[0]+'">'+v+'</strong>':v).join(' · ')+'</div>'}
  if(b.id.startsWith('collatz')&&x.n>1){const path=[x.n];while(path[path.length-1]!==1){const v=path[path.length-1];path.push(v%2?3*v+1:v/2)}const peak=Math.max(...path),scale=Math.log10(peak),pts=path.map((v,i)=>(12+276*i/(path.length-1)).toFixed(2)+','+(90-76*Math.log10(v)/scale).toFixed(2)).join(' ');const champion=b.id==='collatzchamp',mark=12+276*508/524;
  const finish=champion?'<rect x="'+mark+'" y="14" width="'+(288-mark)+'" height="76" fill="currentColor" opacity=".12"/><path d="M'+mark+' 14v76" stroke="currentColor" stroke-dasharray="3 3"/><text x="'+(mark-3)+'" y="11" text-anchor="end" font-size="10" fill="currentColor">Previous record · 508</text><circle cx="'+(12+276*path.indexOf(peak)/524)+'" cy="14" r="3" fill="currentColor"/>':'';
- extra+='<svg role="img" aria-label="Collatz trajectory on logarithmic vertical scale, peak '+peak+'" viewBox="0 0 300 106" width="300" style="max-width:100%"><line x1="12" y1="90" x2="288" y2="90" stroke="currentColor" opacity=".3"/>'+finish+'<polyline points="'+pts+'" stroke="'+colors[0]+'" stroke-width="1.4" fill="none"/><text x="12" y="103" font-size="9" fill="currentColor">0</text><text x="288" y="103" text-anchor="end" font-size="9" fill="currentColor">'+collatzSteps[x.n]+' steps</text></svg><div class="evdetail">Logarithmic scale · Peak '+fmt(peak)+(champion?' at step '+path.indexOf(peak):'')+'</div><details><summary>Show trajectory</summary><div class="evdetail" style="overflow-wrap:anywhere">'+path.join(' → ')+'</div></details>'}
+ extra+='<svg role="img" aria-label="Collatz trajectory on logarithmic vertical scale, peak '+peak+'" viewBox="0 0 300 106" width="300" style="max-width:100%"><line x1="12" y1="90" x2="288" y2="90" stroke="currentColor" opacity=".3"/>'+finish+'<polyline points="'+pts+'" stroke="'+colors[0]+'" stroke-width="1.4" fill="none"/><text x="12" y="103" font-size="9" fill="currentColor">0</text><text x="288" y="103" text-anchor="end" font-size="9" fill="currentColor">'+collatzSteps[x.n]+' steps</text></svg><div class="evdetail">Logarithmic scale · Peak '+peak+(champion?' at step '+path.indexOf(peak):'')+'</div><details><summary>Show trajectory</summary><div class="evdetail" style="overflow-wrap:anywhere">'+path.join(' → ')+'</div></details>'}
  if((b.id==='keypadopen'||b.id==='keypadopeniconic')||(b.id==='keypadclosed'||b.id==='keypadiconic')){const pts=x.d.map(d=>{const [a,c]=keypadPoint(d);return (25+40*a)+','+(22+38*c)}).join(' ');extra+='<svg role="img" aria-label="'+keypadShape(x.d,(b.id==='keypadclosed'||b.id==='keypadiconic'))+' phone keypad path" viewBox="0 0 130 160" width="150" style="max-width:100%">'+[1,2,3,4,5,6,7,8,9,0].map(d=>{const [a,c]=keypadPoint(d),px=25+40*a,py=22+38*c;return '<rect x="'+(px-17)+'" y="'+(py-15)+'" width="34" height="30" rx="5" fill="none" stroke="currentColor" opacity=".35"/>'}).join('')+'<polyline points="'+pts+'" stroke="'+colors[0]+'" stroke-width="3" fill="none" stroke-linejoin="round"/>'+[1,2,3,4,5,6,7,8,9,0].map(d=>{const [a,c]=keypadPoint(d);return '<text x="'+(25+40*a)+'" y="'+(26+38*c)+'" font-size="12" text-anchor="middle" fill="currentColor">'+d+'</text>'}).join('')+'</svg>'}
 
  const arithmeticIds=['narc','factorion','disarium','munchausen'];
@@ -2112,7 +2174,7 @@ function evidenceHTML(b,x,overrideGroups=null){
  let anagramMain=null;
  if(anagram){const k=b.id==='squareanagram'?2:b.id==='cubeanagram'?3:+b.id.slice(12),digits=[...new Set(x.s)].sort(),group=t=>digits.map(d=>[...t].flatMap((v,i)=>v===d?[i]:[]));for(let a=0;a**k<N;a++){const v=a**k;if(v!==x.n&&sortedDigits(String(v))===signature(x)){anagramMain=group(x.s);addRow(a+'^'+k+' =',String(v),group(String(v)),true);break}}}
  if(b.id==='kaprekarnumber'){const [a,c]=kaprekarSquare(x),t=String(x.n*x.n),cut=t.length-x.L,part=(v,i)=>'<span style="color:'+colors[i]+';font-weight:600">'+esc(String(v))+'</span>';extra+='<div class="evdetail">'+x.n+'² = '+part(t.slice(0,cut)||'0',0)+part(t.slice(cut),1)+'; '+part(a,0)+' + '+part(c,1)+' = '+x.n+'</div>'}
- if(b.id==='hcn'||b.id==='super'){const h=b.id==='hcn',n=x.n,prev=[...(h?HCN:SUPER)].filter(v=>v<n).pop(),value=v=>h?dc[v]:sig[v]/v,label=v=>h?dc[v]+' divisors':sig[v]+'/'+v+' ≈ '+value(v).toFixed(6),bar=(v,i)=>'<div class="evdetail">'+(i?'Current: ':'Previous record: ')+v+' · '+label(v)+'<div style="height:8px;border-radius:4px;background:'+colors[i?0:6]+';width:'+100*value(v)/value(n)+'%"></div></div>';extra+=(prev?bar(prev,0):'<div class="evdetail">First positive integer; no previous record.</div>')+bar(n,1)}
+ if(b.id==='hcn'||b.id==='super'){const h=b.id==='hcn',n=x.n,prev=[...(h?HCN:SUPER)].filter(v=>v<n).pop(),value=v=>h?dc[v]:sig[v]/v,label=v=>h?dc[v]+' divisors':sig[v]+'/'+v+' ≈ '+formatFixedDecimal(value(v),6),bar=(v,i)=>'<div class="evdetail">'+(i?'Current: ':'Previous record: ')+v+' · '+label(v)+'<div style="height:8px;border-radius:4px;background:'+colors[i?0:6]+';width:'+100*value(v)/value(n)+'%"></div></div>';extra+=(prev?bar(prev,0):'<div class="evdetail">First positive integer; no previous record.</div>')+bar(n,1)}
  const reverseIds=['mirrorsquare','mirrorcube','mirrorpower','revdiv','reverseengineer','emirp'];
  if(reverseIds.includes(b.id)){const t=[...x.s].reverse().join(''),g=[...t].map((_,i)=>[i]);rows.push({label:'Reversed',t,...mirrorRow(t,g)})}
  let alternateFangMain=null;
@@ -2134,10 +2196,10 @@ function evidenceHTML(b,x,overrideGroups=null){
  if(/^base01_\d+$/.test(b.id)){const k=+b.id.slice(7),t=x.n.toString(k);addRow('Base '+k,t,[...new Set(t)].map(v=>[...t].flatMap((c,i)=>c===v?[i]:[])),true)}
  if(colorBadgeIds.includes(b.id)){const h=badgeHexColor(x.n),t=x.s.padStart(6,'0');addRow('RGB pairs',t,[[0,1],[2,3],[4,5]],true);rows[rows.length-1].palette=rgbPalette;extra+='<div class="evline"><span class="evswatch" style="background:#'+h+'"></span><span class="evlabel">#'+h.toUpperCase()+'</span></div>'}
  if(colorBadgeIds.includes(b.id)&&!['namedcolor','purehue'].includes(b.id)){const rgb=badgeRGB(x.n),palette=rgbPalette;extra+='<div role="img" aria-label="RGB '+rgb.join(', ')+'" style="max-width:260px">'+rgb.map((v,i)=>'<div style="display:flex;align-items:center;gap:7px;margin:4px 0;font:12px monospace"><strong style="width:12px">'+['R','G','B'][i]+'</strong><div style="flex:1;height:12px;border:1px solid var(--line);border-radius:3px;background:var(--card)"><div style="width:'+v/255*100+'%;height:100%;background:'+palette[i]+';border-radius:2px"></div></div><span style="width:28px;text-align:right">'+v+'</span></div>').join('')+'</div>'}
- if(b.id==='purehue'){const [r,g,bl]=badgeRGB(x.n).map(v=>v/255),h=((r===1?(g-bl):g===1?2+bl-r:4+r-g)*60+360)%360,hex='#'+badgeHexColor(x.n),tracks=[['Hue',h/360*100,h.toFixed(1)+'°','linear-gradient(to right,red,yellow,lime,cyan,blue,magenta,red)'],['Saturation',100,'100%','linear-gradient(to right,#808080,'+hex+')'],['Lightness',50,'50%','linear-gradient(to right,#000,'+hex+',#fff)']];extra+='<div style="max-width:260px">'+tracks.map(([label,p,value,bg])=>'<div style="margin:5px 0"><div class="evdetail">'+label+' · '+value+'</div><div style="position:relative;height:12px;border:1px solid var(--line);border-radius:3px;background:'+bg+'"><span style="position:absolute;left:'+p+'%;top:-2px;bottom:-2px;width:3px;transform:translateX(-50%);background:white;border:1px solid #333"></span></div></div>').join('')+'</div>'}
+ if(b.id==='purehue'){const [r,g,bl]=badgeRGB(x.n).map(v=>v/255),h=((r===1?(g-bl):g===1?2+bl-r:4+r-g)*60+360)%360,hex='#'+badgeHexColor(x.n),tracks=[['Hue',h/360*100,formatFixedDecimal(h,1)+'°','linear-gradient(to right,red,yellow,lime,cyan,blue,magenta,red)'],['Saturation',100,formatPercent(1),'linear-gradient(to right,#808080,'+hex+')'],['Lightness',50,formatPercent(.5),'linear-gradient(to right,#000,'+hex+',#fff)']];extra+='<div style="max-width:260px">'+tracks.map(([label,p,value,bg])=>'<div style="margin:5px 0"><div class="evdetail">'+label+' · '+value+'</div><div style="position:relative;height:12px;border:1px solid var(--line);border-radius:3px;background:'+bg+'"><span style="position:absolute;left:'+p+'%;top:-2px;bottom:-2px;width:3px;transform:translateX(-50%);background:white;border:1px solid #333"></span></div></div>').join('')+'</div>'}
  if(b.id==='lightmode'||b.id==='darkmode'){
   const rgb=badgeRGB(x.n),l=(Math.min(...rgb)+Math.max(...rgb))/5.1,dark=b.id==='darkmode',cut=dark?16:88,h=badgeHexColor(x.n),gradient='linear-gradient(to right,#000 0%,#'+h+' '+l+'%,#fff 100%)';
-  extra+='<div class="lightness-evidence" role="img" aria-label="HSL lightness '+l.toFixed(2)+' percent; qualifying cutoff '+cut+' percent"><div class="lightness-caption">HSL lightness <strong>'+l.toFixed(2)+'%</strong> · cutoff '+(dark?'≤ ':'≥ ')+cut+'%</div><div class="lightness-track" style="background:'+gradient+'"><div class="lightness-zone" style="left:'+(dark?0:cut)+'%;width:'+(dark?cut:100-cut)+'%"></div><div class="lightness-cut" style="left:'+cut+'%"></div><div class="lightness-current" style="left:'+l+'%"></div></div><div class="lightness-labels"><span>0%</span><span>100%</span></div></div>';
+  extra+='<div class="lightness-evidence" role="img" aria-label="HSL lightness '+formatPercentPoints(l,2)+'; qualifying cutoff '+formatPercent(cut/100)+'"><div class="lightness-caption">HSL lightness <strong>'+formatPercentPoints(l,2)+'</strong> · cutoff '+(dark?'≤ ':'≥ ')+formatPercent(cut/100)+'</div><div class="lightness-track" style="background:'+gradient+'"><div class="lightness-zone" style="left:'+(dark?0:cut)+'%;width:'+(dark?cut:100-cut)+'%"></div><div class="lightness-cut" style="left:'+cut+'%"></div><div class="lightness-current" style="left:'+l+'%"></div></div><div class="lightness-labels"><span>'+formatPercent(0)+'</span><span>'+formatPercent(1)+'</span></div></div>';
  }
  if(/^basestep\d+$/.test(b.id)){const k=+b.id.slice(8),t=x.n.toString(k);rows.push({label:'Base '+k,t,...rankRow(t,[[...t].map((_,i)=>i)])})}
  if(b.id==='digitalfossil'){const t=String(x.n*x.n),g=[];for(let i=0;i+x.L<t.length;i++)if(t.startsWith(x.s,i))g.push(Array.from({length:x.L},(_,j)=>i+j));addRow('Square',t,g,false)}
@@ -2246,7 +2308,7 @@ function coverageWhy(b,hits,x){
  if(b.id==='rotdiv'&&has('returnaddress'))return 'Return Address gives the rotation using the last digit itself as multiplier.';
  if(b.id==='len6'){
   if(has('binaryrainbow'))return 'Binary Rainbow requires at least 16 three-bit windows, hence at least 18 bits and six decimal digits.';
-  if(has('multilingual'))return 'Pangram needs five distinct hexadecimal letters; the smallest such number is 0xABCDE = 703,710.';
+  if(has('multilingual'))return 'Pangram needs five distinct hexadecimal letters; the smallest such number is 0xABCDE = 703710.';
   if(has('primepermutations'))return 'Five-digit multisets can form at most 39 distinct primes, fewer than the required 50.';
   if(has('heavier'))return 'Five digits sum to at most 45, so a sum of at least 50 requires six digits.';
   if(has('refc07734'))return 'Hello contains 07734, and a decimal number cannot begin with zero.';
@@ -2287,7 +2349,7 @@ function coverageWhy(b,hits,x){
  if(b.id==='baserep'&&has('homog')&&x.L>1&&new Set(x.s).size===1&&Array.from({length:35},(_,i)=>i+2).every(k=>k===10||!((t=>t.length>1&&new Set(t).size===1)(x.n.toString(k)))))return 'Base-10 repdigit is Base-N repdigit.';
  if(b.id==='twopair'&&hits.some(a=>a.id==='pocket')&&pocketDistinctPairs(x))return 'Pocket Mirror: a mirrored pocket already contains two distinct digit pairs.';
  if(b.id==='twopair'&&hits.some(a=>a.id==='pal')&&!pocketDistinctPairs(x))return 'Palindrome: the full palindrome contains two distinct mirrored digit pairs, even though no pocket contains both.';
- if(b.id==='deficient'&&hits.some(a=>a.id==='rough'))return 'Rough Number: 101³ exceeds 999,999, so there are at most two prime factors (counting multiplicity). With prime factors at least 101, the proper divisors sum to less than the number.';
+ if(b.id==='deficient'&&hits.some(a=>a.id==='rough'))return 'Rough Number: 101³ exceeds 999999, so there are at most two prime factors (counting multiplicity). With prime factors at least 101, the proper divisors sum to less than the number.';
  return '';
 }
 // Generated examples: avoid Transcendent/hidden spoilers, then prefer a paying badge.
@@ -2303,7 +2365,7 @@ function row(b,extra,cls,x,why='',groups=null,example=false,classic=false){
   const secret=secretIds.has(b.id)&&(classic||!!st.found[b.id]);
   if(secret)cls=(cls||'')+' secret-hit'+(classic?' reveal-spark':'');
   const e=ep[b.id],t=rarity(chance(b.id));
-  const odds=`<div class="ep"><span>${e?(cls.startsWith('sup')?'+0':'+'+fmt(e))+' EP':'…'}</span><small>${secret?'✦ Transcendent':RNAME[t]} · <span data-odds="${b.id}">${oddsTxt(b.id)}</span></small></div>`;
+  const odds=`<div class="ep"><span>${e?(cls.startsWith('sup')?'+0':'+'+formatQuantity(e))+' EP':'…'}</span><small>${secret?'✦ Transcendent':RNAME[t]} · <span data-odds="${b.id}">${oddsTxt(b.id)}</span></small></div>`;
   const side=example?`<div class="collection-side">${odds}<button class="mini example-link" data-example="${b.id}">Example</button></div>`:odds;
   return `<div class="b ${cls||''}" data-badge="${b.id}" style="--col:${tierCol(t)}"><div class="t"><strong><span class="badge-name">${esc(b.name)}</span>${extra||''}</strong><small>${esc(b.desc)}</small></div>${side}${why?'<div class="evdetail coverage-why"><strong>Why:</strong> '+esc(why)+'</div>':''}${x?evidenceHTML(b,x,groups):''}${badgeMetadata(b,x)}</div>`;
 }
@@ -2355,8 +2417,8 @@ $('oddsFormat').onchange=()=>{
 };
 function renderRollStats(){
   const shown=pending?.shown||st;
-  $('sEp').textContent=fmt(shown.ep);$('sRolls').textContent=fmt(shown.rolls);
-  $('sFound').textContent=collected(shown.found)+' / '+ordinary.length;
+  $('sEp').textContent=formatQuantity(shown.ep);$('sRolls').textContent=formatQuantity(shown.rolls);
+  $('sFound').textContent=formatQuantity(collected(shown.found))+' / '+formatQuantity(ordinary.length);
 }
 let recordRenderSnapshot=null;
 function render(){
@@ -2375,7 +2437,7 @@ function renderCollection(){
  const focused=collectionFocus!==null;
  $('collectionFilters').hidden=focused;$('badgeSearch').hidden=focused;$('collectionSortLabel').hidden=focused;
  $('closeBadgeFocus').hidden=!focused;$('returnPuzzleFocus').hidden=!focused||!collectionFromPuzzle;
- const card=b=>row(b,found[b.id]?` <small>×${found[b.id]}</small>`:'',found[b.id]?'':'lock',null,'',null,true);
+ const card=b=>row(b,found[b.id]?` <small>×${formatQuantity(found[b.id])}</small>`:'',found[b.id]?'':'lock',null,'',null,true);
  if(focused){
   const b=BADGES.find(b=>b.id===collectionFocus&&(!secretIds.has(b.id)||found[b.id]));
   $('collectionCount').textContent='Badge reference';$('clearSearch').hidden=true;
@@ -2385,7 +2447,7 @@ function renderCollection(){
  const matches=b=>(filt==='all'||!!found[b.id]===(filt==='got'))&&(!searchText||[b.name,b.desc,b.fam,b.id].some(t=>t.toLowerCase().includes(searchText)));
  const matching=ordinary.filter(matches);
  const secrets=BADGES.filter(b=>secretIds.has(b.id)&&found[b.id]&&matches(b));
- $('collectionCount').textContent=got+' / '+ordinary.length+' discovered'+(searchText||filt!=='all'?' · '+(matching.length+secrets.length)+' matches':'');
+ $('collectionCount').textContent=formatQuantity(got)+' / '+formatQuantity(ordinary.length)+' discovered'+(searchText||filt!=='all'?' · '+formatQuantity(matching.length+secrets.length)+' matches':'');
  $('clearSearch').hidden=!$('badgeSearch').value;
  const order=(a,b)=>ep[a.id]-ep[b.id]||a.name.localeCompare(b.name);
  const shelf=secrets.length?'<h3 class="secret-title">✦ Transcendent discoveries</h3>'+secrets.map(card).join(''):'';
@@ -2481,11 +2543,23 @@ function percentileCounts(table,total){
  return {below,equal,above};
 }
 function percentileHTML({below,equal,above},n=null){
- const low=below+equal,high=above+equal,lower=low<=high,count=lower?low:high;
- const rank=(lower?'Bottom ':'Top ')+exactPercent(count)+' by EP';
- const name=below===0?(equal===1?'Lowest possible EP':'Tied for lowest possible EP')+' ('+rank+')':above===0?(equal===1?'Highest possible EP':'Tied for highest possible EP')+' ('+rank+')':rank;
- return '<strong>'+name+'</strong><details><summary>Exact score comparison</summary><table><thead><tr><th scope="col">Lower</th><th scope="col">Same</th><th scope="col">Higher</th></tr></thead><tbody><tr><td>'+fmt(below)+'</td><td>'+fmt(equal)+'</td><td>'+fmt(above)+'</td></tr></tbody></table><div class="ep-distribution" aria-hidden="true">'+[below,equal,above].map(v=>'<span style="flex:0 0 '+(100*v/N)+'%"></span>').join('')+'</div>'+
-  (equal>1&&natural(n)&&n<N?'<div class="tie-lookup" data-tie-bucket="'+Math.floor(below/100000)+'" data-tie-count="'+equal+'"><button type="button" class="mini" data-load-ties aria-expanded="false">Show '+fmt(equal-1)+' other tied '+(equal===2?'number':'numbers')+'</button><p>May reveal numbers with undiscovered badges.</p><div class="tie-list" data-many="'+(equal>25)+'" hidden></div></div>':'')+'</details>';
+ // Inclusive rank on the smaller side of the distribution, including ties.
+ const low=below+equal,high=above+equal,lower=low<=high;
+ const rank=(lower?'Bottom ':'Top ')+exactPercent(lower?low:high)+' by EP';
+ let name=rank;
+ if(below===0)name=(equal===1?'Lowest possible EP':'Tied for lowest possible EP')+' ('+rank+')';
+ else if(above===0)name=(equal===1?'Highest possible EP':'Tied for highest possible EP')+' ('+rank+')';
+ const frequencies=[below,equal,above];
+ const cells=frequencies.map(v=>'<td>'+formatQuantity(v)+'</td>').join('');
+ // CSS percentages and bucket IDs remain in machine-readable notation.
+ const bars=frequencies.map(v=>'<span style="flex:0 0 '+(100*v/N)+'%"></span>').join('');
+ const comparison='<table><thead><tr><th scope="col">Lower</th><th scope="col">Same</th><th scope="col">Higher</th></tr></thead><tbody><tr>'+cells+'</tr></tbody></table>';
+ const lookup=equal>1&&natural(n)&&n<N?
+  `<div class="tie-lookup" data-tie-bucket="${Math.floor(below/100000)}" data-tie-count="${equal}">`+
+  `<button type="button" class="mini" data-load-ties aria-expanded="false">Show ${formatQuantity(equal-1)} other tied ${equal===2?'number':'numbers'}</button>`+
+  `<p>May reveal numbers with undiscovered badges.</p><div class="tie-list" data-many="${equal>25}" hidden></div></div>`:'';
+ return '<strong>'+name+'</strong><details><summary>Exact score comparison</summary>'+comparison+
+  '<div class="ep-distribution" aria-hidden="true">'+bars+'</div>'+lookup+'</details>';
 }
 let percentileRequest=null;
 const tieRequests=new Map(),tiePageSize=24;
@@ -2516,7 +2590,7 @@ function decodeTieNumbers(data,bucket,total,count,n,histHash){
 function tiePageHTML(numbers,page){
  const lastPage=Math.ceil(numbers.length/tiePageSize)-1;page=Math.min(lastPage,Math.max(0,page));
  const start=page*tiePageSize,end=Math.min(start+tiePageSize,numbers.length);
- return '<div class="tie-grid">'+numbers.slice(start,end).map(n=>'<a href="#lab/'+n+'" aria-label="Inspect '+n+' in Lab">'+n+'</a>').join('')+'</div>'+(lastPage>0?'<div class="tie-page"><button type="button" class="mini" data-tie-page="'+(page-1)+'"'+(page===0?' disabled':'')+'>Previous</button><span>'+fmt(start+1)+'–'+fmt(end)+' of '+fmt(numbers.length)+'</span><button type="button" class="mini" data-tie-page="'+(page+1)+'"'+(page===lastPage?' disabled':'')+'>Next</button></div>':'');
+ return '<div class="tie-grid">'+numbers.slice(start,end).map(n=>'<a href="#lab/'+n+'" aria-label="Inspect '+n+' in Lab">'+n+'</a>').join('')+'</div>'+(lastPage>0?'<div class="tie-page"><button type="button" class="mini" data-tie-page="'+(page-1)+'"'+(page===0?' disabled':'')+'>Previous</button><span>'+formatQuantity(start+1)+'–'+formatQuantity(end)+' of '+formatQuantity(numbers.length)+'</span><button type="button" class="mini" data-tie-page="'+(page+1)+'"'+(page===lastPage?' disabled':'')+'>Next</button></div>':'');
 }
 function renderTiePage(box,numbers,page,focusDirection=null){
  box._ties=numbers;box.innerHTML=tiePageHTML(numbers,page);
@@ -2528,7 +2602,7 @@ function handleTieClick(e){
  const btn=e.target.closest('[data-load-ties]');if(!btn)return false;
  const lookup=btn.closest('.tie-lookup'),card=lookup.closest('[data-percentile]'),box=lookup.querySelector('.tie-list'),bucket=Number(lookup.dataset.tieBucket),count=Number(lookup.dataset.tieCount),n=Number(card.dataset.percentileNumber),total=Number(card.dataset.percentile);
  if(btn.disabled)return true;
- if(box._ties){box.hidden=!box.hidden;btn.textContent=(box.hidden?'Show ':'Hide ')+fmt(count-1)+' other tied '+(count===2?'number':'numbers');btn.setAttribute('aria-expanded',String(!box.hidden));return true}
+ if(box._ties){box.hidden=!box.hidden;btn.textContent=(box.hidden?'Show ':'Hide ')+formatQuantity(count-1)+' other tied '+(count===2?'number':'numbers');btn.setAttribute('aria-expanded',String(!box.hidden));return true}
  btn.disabled=true;btn.setAttribute('aria-expanded','true');box.hidden=false;box.setAttribute('aria-busy','true');box.innerHTML='<p role="status" class="tie-loading">Loading tied numbers…</p>';
  if(!tieRequests.has(bucket)){
   const request=fetch('ep-ties-v'+CALC_VERSION+'/'+bucket+'.json').then(r=>{if(!r.ok)throw Error('Tie data unavailable');return r.json()}).catch(e=>{tieRequests.delete(bucket);throw e});
@@ -2538,7 +2612,7 @@ function handleTieClick(e){
  Promise.all([tieRequests.get(bucket),tieHistogramHash()]).then(([data,histHash])=>{
   const numbers=decodeTieNumbers(data,bucket,total,count,n,histHash);
   if(!lookup.isConnected)return;
-  renderTiePage(box,numbers,0);btn.textContent='Hide '+fmt(count-1)+' other tied '+(count===2?'number':'numbers');
+  renderTiePage(box,numbers,0);btn.textContent='Hide '+formatQuantity(count-1)+' other tied '+(count===2?'number':'numbers');
  }).catch(()=>{tieRequests.delete(bucket);if(lookup.isConnected){box.innerHTML='<p role="status">Tied numbers unavailable. Try again.</p>';btn.setAttribute('aria-expanded','false')}}).finally(()=>{if(lookup.isConnected){btn.disabled=false;box.removeAttribute('aria-busy')}});
  return true;
 }
@@ -2590,8 +2664,8 @@ function rollPreview(n,record=false){
   const fold=bs=>bs.map(b=>'<details class="covered"><summary>Covers '+esc(b.name)+(via.has(b.id)?' via '+esc(via.get(b.id)):'')+'</summary>'+cards.get(b.id)+'</details>').join('');
   const html=roots.map(b=>'<div class="badge-group">'+cards.get(b.id)+fold(children.get(b.id))+'</div>').join('')+fold(orphan);
   let rar=DEFER_ROLL_CALIBRATION?' · rarity pending':'';if(cuts){let i=0;while(i<cuts.length&&total>cuts[i])i++;rar=` · <span style="${i===7?'color:var(--trans-label-ink);text-shadow:var(--trans-label-shadow);':i===0?'color:var(--trash-ink)':'color:'+tierCol(RC[i])}">${RN[i]}</span> roll`}
-  const capNotice=total<uncapped?`<p class="sub" style="text-align:center">EP cap for ${n}: −${fmt(uncapped-total)} EP. All badges still count toward your collection.</p>`:'';
-  return {total,fresh:record&&[...cards.values()].some(h=>h.includes('class="new"')),html:`<p class="sub" style="text-align:center">Roll total: <b>${fmt(total)} EP</b>${rar}</p>`+(bakedComplete&&!DEFER_ROLL_CALIBRATION?'<div class="percentile" data-percentile="'+total+'" data-percentile-number="'+n+'"><strong>Calculating exact EP comparison…</strong></div>':'')+capNotice+(html||'<p class="sub" style="text-align:center">No badges.</p>')+
+  const capNotice=total<uncapped?`<p class="sub" style="text-align:center">EP cap for ${n}: −${formatQuantity(uncapped-total)} EP. All badges still count toward your collection.</p>`:'';
+  return {total,fresh:record&&[...cards.values()].some(h=>h.includes('class="new"')),html:`<p class="sub" style="text-align:center">Roll total: <b>${formatQuantity(total)} EP</b>${rar}</p>`+(bakedComplete&&!DEFER_ROLL_CALIBRATION?'<div class="percentile" data-percentile="'+total+'" data-percentile-number="'+n+'"><strong>Calculating exact EP comparison…</strong></div>':'')+capNotice+(html||'<p class="sub" style="text-align:center">No badges.</p>')+
     (hits.some(b=>winners[b.fam]!==b.id)?'<p class="sub" style="text-align:center">Dimmed badges are covered through series and supersession chains; covered badges still count as discoveries.</p>':'')};
 }
 function reveal(n,mode){
@@ -2627,9 +2701,7 @@ function analyzeExample(id){
 }
 $('coll').onclick=e=>{const b=e.target.closest('[data-example]');if(b)analyzeExample(b.dataset.example)};
 function parseLabNumber(raw){
- const t=String(raw).trim();
- if(!/^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+|[0-9]{1,3}(?:[ \u00a0\u202f][0-9]{3})+)$/.test(t))return null;
- const n=Number(t.replace(/[, \u00a0\u202f]/g,''));
+ const n=parseInteger(raw);
  return natural(n)&&n<N?n:null;
 }
 function analyzeNumber(write=true){
@@ -2669,9 +2741,9 @@ const puzzleGroups=[['pal','strobo','mirrorbook','almostpal'],['seq4','evensp','
 // Deterministic offline samples of qualifying seeds; every legal completion is checked live.
 const puzzleSeeds={"pal":[908809,855558,937739,623326,881188,51415,14341,477774,92829,587785,70007,30903,75357,838838,731137,69496,132231,45554,70707,103301,138831,67376,55755,242,60506,969969,415514,92029,87078,93339,19191,51815,62726,322223,50905,18781,21512,40604,35953,64746,794497,71617,199991,558855,43034,212212,22622,31613,741147,77777,771177,36963,113311,545,497794,13231,62526,633336,155551,363363,53335,980089,550055,646,79597,56865,35553,92729,39893,260062,750057,517715,488884,67876,97179,67676,414414,140041,4334,904409,110011,84648,993399,977779,336633,857758,41714,439934,637736,57275,37973,97279,960069,882288,213312,64046,866668,78087,431134,786687,30003,921129,76267,4114,17571,62826,66166,51515,139931,69596,31213,934439,667766,2442,90009,618816,167761,405504,10601,77177,761167,22822,389983,5995,710017,41814,509905,19491],"strobo":[900006,69,88,96,889688,111,181,609,619,809608,808,818,888,666999,916,986,1001,1111,681189,686989,890068,6009,898868,618819,891168,6969,8008,691169,981186,8888,989686,9006,9116,919616,688889,9966,811118,10101,909606,990066,11111,998866,16091,866998,960096,18081,918816,18881,19061,896968,881188,60009,60109,899668,61019,61119,61819,616919,66199,66899,908806,68189,68889,69069,69169,69869,619619,80108,80808,81018,81118,81818,699669,689689,86898,88088,88188,660099,89068,89168,89868,90006,988886,90806,680089,880088,91816,96096,819618,96896,916916,98186,98886,906906,99166,888888,869698,101101,106901,108801,109601,661199,111111,116911,118811,119611,160091,161191,690069,986986,169691,180081,961196,991166,860098,189681,810018,191161,196961,198861,199661,996966,601109,606909,608809,966996,610019,611119],"mirrorbook":[321423,279772,93439,912319,276672,960669,246442,728127,287982,744647,795897,370173,867968,89698,728027,235632,863368,820128,270972,104801,660966,308303,392593,363263,428324,213712,885988,572975,764067,748547,221022,289282,514615,285582,896698,72427,913619,219812,674176,871278,442444,156151,431234,698796,787587,964369,978679,395993,739737,923129,335333,857458,96469,398593,267762,22522,813318,657756,378573,764367,90709,737937,293192,498194,456854,102201,528925,980589,662666,141341,70807,631236,455054,603506,253452,607206,300803,22822,913419,659156,461064,604406,697996,648746,443944,9559,849248,729927,858658,628226,39393,354653,639736,775877,201702,701007,67876,44644,706307,776877,918519,258952,11211,778277,505805,718317,371673,262062,698496,441044,96169,283382,77777,241242,515915,922229,551455,595595,72827,873378,757657,820728,332433,124621,642546,84548,519015,498294],"almostpal":[634,80901,980085,28888,179171,633636,242942,947719,606646,76562,96499,2447,29732,713310,84128,694456,79395,672266,92327,236692,37763,419994,21342,387983,26182,73530,431130,90606,519965,224429,844148,98299,735737,10831,948846,288832,623526,59293,782987,70902,205702,438234,147,335513,50925,48185,648841,63716,687781,896694,53536,210112,930032,37375,54625,196699,96764,690396,887188,77087,710011,761267,513815,847798,402208,931,258802,994599,407764,203312,17276,146681,58205,28402,780088,994399,48083,91117,52095,81611,312217,13235,78080,92024,899958,135532,73638,649966,627706,75097,409304,89190,824,134731,66096,85648,554405,86978,33738,82727,202206,691197,15958,973479,29042,74749,77007,175579,579976,207703,42144,34963,30908,25412,2115,862068,85150,519905,360763,574479,85528,625546,28285,351151,808868,431136,151551,41012],"seq4":[754567,509876,387658,340123,678938,456758,643213,932100,923451,234590,758765,787653,367892,678937,844567,454328,785678,678905,932109,754326,354320,234505,456779,754320,248765,321078,675432,432147,364567,234572,874567,432179,818765,432102,434561,765428,123406,567866,529876,765440,765404,398765,234569,456745,623452,698768,67899,765403,654343,267891,321018,534564,323456,233210,432135,732105,601233,432175,160123,676540,345614,265432,123210,938765,567874,345620,123440,598764,76544,832109,393210,843214,123442,367891,487658,769876,565435,765408,305432,34564,587654,778765,620123,34568,487651,954329,167894,76549,264321,37654,823455,643215,234532,145676,42345,534560,656783,854320,754324,401236,654319,90123,656781,443211,912346,765410,876586,345645,601231,375678,401239,765442,431234,467654,448765,654368,169876,325432,876569,234321,857654,567894,71234,766789,876551,51234,345685,787657],"evensp":[111,123,135,147,159,210,222,234,246,258,321,333,345,357,369,420,432,444,456,468,531,543,555,567,579,630,642,654,666,678,741,753,765,777,789,840,852,864,876,888,951,963,975,987,999,1111,1234,1357,2222,2345,2468,3210,3333,3456,3579,4321,4444,4567,5432,5555,5678,6420,6543,6666,6789,7531,7654,7777,8642,8765,8888,9630,9753,9876,9999,11111,12345,13579,22222,23456,33333,34567,43210,44444,45678,54321,55555,56789,65432,66666,76543,77777,86420,87654,88888,97531,98765,99999,111111,123456,222222,234567,333333,345678,444444,456789,543210,555555,654321,666666,765432,777777,876543,888888,987654,999999],"cshift":[521215,286628,658865,292229,465546,1661,663636,856568,299929,2002,278827,917791,956569,213132,431314,878887,816681,912291,166661,3113,131113,844448,539395,178817,135513,930309,168816,886868,4114,814481,332323,811181,977779,929992,378837,276762,5005,207720,996969,692926,143314,766676,189918,281128,271127,6006,476764,798879,247724,375537,831318,283832,6886,890908,187718,840084,605056,7337,448844,931319,718187,883388,186618,686866,472724,8228,620206,614146,913139,576657,181118,726672,861186,413341,769976,724472,424244,949499,9669,664466,955595,457745,387873,757577,876687,359935,762627,473347,727277,240402,169691,626662,382238,244424,971719,189891,440404,198981,745457,684468,756675,878788,581158,585558,250025,539953,160601,350503,639963,813381,868886,479947,620062,303330,887788,531315,969699,568685,577775,784478,228282,693936,181811,288828,502025,306063,690906,801018],"balancedpairs":[835692,261708,191928,934893,639009,535380,448008,956886,913755,286482,341634,516033,245124,626217,120312,914673,256116,563838,121212,188136,553764,615243,923874,448017,728172,947649,648273,658365,296556,669375,385647,271818,612525,182754,823773,193719,411414,512415,383883,372891,498549,503241,635418,357171,133104,253425,373737,597768,630909,404004,397548,476556,679458,674949,271845,649128,622608,916491,268053,354417,435216,819063,404040,823746,557346,488484,638127,441708,445326,412332,496794,948594,143205,198273,199191,172626,511524,345207,803580,266217,678594,958668,320541,814536,549018,181845,364536,387492,145041,904545,505032,334242,453627,273636,903654,403140,631827,193746,166170,424224,935793,967869,705252,653856,988989,234141,846648,526125,210312,786996,705234,722709,759339,559191,364509,196455,360927,815463,333351,586749,624471,476565,467391,705243,321441,729018,193773,828237],"norepeats":[10,40,46,60,61,64,80,84,5000],"equation":[24529,923656,301713,391554,553520,484694,144,82789,941183,203729,591247,965244,591455,365187,472168,122739,334275,852170,89594,745519,782574,11717,887612,124456,68365,11666,98692,804040,12336,96271,416528,604218,977679,712942,961284,21526,641747,14216,37307,789623,581642,23427,172138,217495,342410,226284,64631,15858,992101,330665,937651,40140,104977,563591,986236,47653,117182,42411,969864,15722,751792,981286,326597,49463,372934,156681,941084,831073,935934,35287,11718,75479,531959,460240,997227,118592,85679,86383,533122,16151,470945,613899,95869,731588,523082,508400,261440,33285,60512,272148,391958,521141,106272,20614,321418,81783,12526,84841,623032,822260,623131,944549,924844,60767,77707,772154,82735,743301,863155,998811,290585,443014,488384,45342,383674,705218,301949,61925,227154,513120,84791,186108,71273,681553,942272,812655,273397,821597],"pythtriple":[345,726597,3045,3405,4035,4305,6810,8610,12513,12915,15817,24725,30045,30405,34005,801517,40305,40941,43005,51213,60810,68010,72425,80610,81517,86010,91215,94041,806010,116061,120513,120915,121620,123537,901215,129015,803989,144850,800610,152025,153639,158017,765795,163034,166365,182430,188082,201525,202129,204852,212029,212835,217275,240725,241026,241830,724025,244551,247025,247074,256065,273645,282135,904041,300045,843591,301634,304005,304050,307278,322440,326068,334455,815017,340005,351237,358491,860010,362745,912015,367785,395265,398089,801882,400305,400941,403005,403050,404258,407585,409041,723078,425670,430005,443355,452451,773685,456075,481450,482052,483660,485573,486480,501213,512013,516885,523965,547290,554873,563365,564270,577695,600810,725490,602565,940041,604575,606387,608010,631665,636087,644880,657297,680010,685185,702425,702474,722175],"powerequation":[224,238,329,2416,2532,2664,3327,3481,4216,4364,5225,6236,7249,8264,9281,27128,28256,29512,35243,36729,44256,53125,54625,63216,73343,83512,93729,102100,112121,122144,132169,142196,152225,162256,172289,182324,192361,202400,212441,222484,232529,242576,252625,262676,272729,282784,292841,302900,312961,372187,386561,451024,464096,553125,641296,657776,742401,844096,946561],"binpal":[27803,73713,970935,270273,286769,4953,78105,45069,878187,21525,14535,573489,170085,661125,14631,270369,5805,798915,37929,553185,292209,30711,268993,714357,348053,95133,109483,493327,7855,446555,366797,483287,150345,22517,488823,876459,460039,397379,200739,888603,42021,496975,907707,404899,167973,19433,626841,219051,6419,503727,258879,215883,890523,86677,107851,738861,132993,720909,974775,101283,528129,27307,1193,847731,820755,989583,204819,497487,409059,213771,13611,886299,829011,302537,423795,117863,5113,46029,15063,90101,958551,5125,59991,1879,262657,554721,42597,2015,304425,995535,171237,399171,58791,66881,2409,5709,335301,370861,82821,299081,2805,411795,361741,419635,854283,80569,432843,133185,3315,123151,663621,57735,521599,401955,273057,10533,198723,364429,16929,3999,172053,825747,979191,23085,897243,106227,59799,115591],"fib":[13,21,34,55,89,144,233,377,610,987,1597,2584,4181,6765,10946,17711,28657,46368,75025,121393,196418,317811,514229,832040],"tri":[137550,757065,991936,329266,159895,122265,409965,66,635628,636756,808356,203841,158203,533028,481671,336610,522753,33153,708645,228826,265356,61425,96141,378,153735,232903,946000,146611,344035,165025,297606,291466,448878,14028,195000,399171,58653,19306,27028,731445,551775,539241,996166,397386,1176,280126,227475,459361,262450,524800,109746,526851,285390,48516,650370,440391,494515,86320,1953,138601,977901,31375,9730,286903,15225,685035,24310,38226,31878,832695,76245,168490,2926,3003,52003,798216,156520,615495,169071,897130,3570,54946,269745,181503,39903,115440,616605,932295,346528,596778,309291,4560,836571,395605,909226,714610,100128,819840,998991,601156,11325,5565,362526,149331,347361,840456,41328,10440,278631,167910,987715,622170,217470,434778,385003,42778,7260,489555,359128,299925,404550,591328,203203,57970,770661,70500,67528,377146]};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-function puzzleStats(){$('puzzleStats').textContent=$('puzzleMode').value==='max'?'Experimental · no Classic or puzzle achievement progress':'Solved: '+activity.solved+' · First try: '+activity.perfect}
+function puzzleStats(){$('puzzleStats').textContent=$('puzzleMode').value==='max'?'Experimental · no Classic or puzzle achievement progress':'Solved: '+formatQuantity(activity.solved)+' · First try: '+formatQuantity(activity.perfect)}
 function puzzleCompletions(str,pos){return Array.from({length:10},(_,d)=>d).filter(d=>pos!==0||d!==0).map(d=>({d,n:Number(str.slice(0,pos)+d+str.slice(pos+1))}))}
-function showMaxOptions(chosen=null){const box=$('puzzleOptions');box.hidden=false;box.replaceChildren();const heading=document.createElement('h3');heading.textContent='Compare completions in Lab';box.append(heading);const scale=document.createElement('p');scale.className='score-scale';scale.textContent='Bars show EP relative to the best completion.';box.append(scale);for(const v of [...puzzle.values].sort((a,b)=>b.ep-a.ep||a.d-b.d)){const row=document.createElement('p'),btn=document.createElement('button'),label=document.createElement('span');row.className='comparison-row score-bar';row.style.setProperty('--bar-width',scoreBarWidth(v.ep,puzzle.best));btn.className='mini';btn.textContent='Inspect '+v.n;btn.onclick=()=>{openLab(v.n)};label.textContent=fmt(v.ep)+' EP'+(v.ep===puzzle.best?' · Best':'')+(v.d===chosen?' · Your choice':'');row.append(btn,label);box.append(row)}}
+function showMaxOptions(chosen=null){const box=$('puzzleOptions');box.hidden=false;box.replaceChildren();const heading=document.createElement('h3');heading.textContent='Compare completions in Lab';box.append(heading);const scale=document.createElement('p');scale.className='score-scale';scale.textContent='Bars show EP relative to the best completion.';box.append(scale);for(const v of [...puzzle.values].sort((a,b)=>b.ep-a.ep||a.d-b.d)){const row=document.createElement('p'),btn=document.createElement('button'),label=document.createElement('span');row.className='comparison-row score-bar';row.style.setProperty('--bar-width',scoreBarWidth(v.ep,puzzle.best));btn.className='mini';btn.textContent='Inspect '+v.n;btn.onclick=()=>{openLab(v.n)};label.textContent=formatQuantity(v.ep)+' EP'+(v.ep===puzzle.best?' · Best':'')+(v.d===chosen?' · Your choice':'');row.append(btn,label);box.append(row)}}
 function showBadgeOptions(chosen=null){const box=$('puzzleOptions');box.hidden=false;box.replaceChildren();const heading=document.createElement('h3');heading.textContent='Why these completions work';box.append(heading);for(const d of puzzle.answers){const n=Number(puzzle.str.slice(0,puzzle.pos)+d+puzzle.str.slice(puzzle.pos+1));const row=document.createElement('div');row.className='level-witness';row.style.setProperty('--col',tierCol(rarity(chance(puzzle.b.id))));row.innerHTML='<b>'+n+(d===chosen?' · Your choice':'')+'</b>'+evidenceHTML(puzzle.b,ctx(n));box.append(row)}}
 function puzzleScore(n){const x=ctx(n);return cappedTotal(n,score(BADGES.filter(b=>b.fn(x)),ep,x).total,digitCap)}
 function newPuzzle(){
@@ -2688,9 +2760,9 @@ function newPuzzle(){
  }
  puzzle=p;$('puzzleBadgeReference').hidden=!!p.max;$('puzzleBadgeLink').href=p.max?'#collection':'#collection/'+p.b.id;$('puzzleOptions').hidden=true;$('puzzleOptions').replaceChildren();$('puzzleTarget').textContent=p.max?'Find the digit that maximizes total EP':p.b.name+' — '+p.b.desc;$('puzzleDigits').textContent=p.str.slice(0,p.pos)+'?'+p.str.slice(p.pos+1);$('puzzleFeedback').textContent='';$('puzzleKeys').innerHTML=Array.from({length:10},(_,d)=>'<button class="mini" data-digit="'+d+'"'+(p.pos===0&&d===0?' disabled':'')+'>'+d+'</button>').join('');puzzleStats()
 }
-$('puzzleKeys').onclick=e=>{const key=e.target.closest('[data-digit]');if(!key||!puzzle||puzzle.done||key.disabled)return;const d=Number(key.dataset.digit);puzzle.tries++;if(puzzle.max){puzzle.done=true;const v=puzzle.values.find(v=>v.d===d);$('puzzleDigits').textContent=String(v.n);$('puzzleFeedback').textContent='Your EP: '+fmt(v.ep)+' · Best: '+fmt(puzzle.best)+' · Best digits: '+puzzle.answers.join(', ');showMaxOptions(d);return}if(!puzzle.answers.includes(d)){$('puzzleFeedback').textContent='Not quite. Try another digit.';return}puzzle.done=true;activity.solved++;activity.attempted++;if(puzzle.tries===1)activity.perfect++;$('puzzleDigits').textContent=puzzle.str.slice(0,puzzle.pos)+d+puzzle.str.slice(puzzle.pos+1);$('puzzleFeedback').textContent='Correct! Valid digits: '+puzzle.answers.join(', ');showBadgeOptions(d);puzzleStats();checkAchievements()};
+$('puzzleKeys').onclick=e=>{const key=e.target.closest('[data-digit]');if(!key||!puzzle||puzzle.done||key.disabled)return;const d=Number(key.dataset.digit);puzzle.tries++;if(puzzle.max){puzzle.done=true;const v=puzzle.values.find(v=>v.d===d);$('puzzleDigits').textContent=String(v.n);$('puzzleFeedback').textContent='Your EP: '+formatQuantity(v.ep)+' · Best: '+formatQuantity(puzzle.best)+' · Best digits: '+puzzle.answers.join(', ');showMaxOptions(d);return}if(!puzzle.answers.includes(d)){$('puzzleFeedback').textContent='Not quite. Try another digit.';return}puzzle.done=true;activity.solved++;activity.attempted++;if(puzzle.tries===1)activity.perfect++;$('puzzleDigits').textContent=puzzle.str.slice(0,puzzle.pos)+d+puzzle.str.slice(puzzle.pos+1);$('puzzleFeedback').textContent='Correct! Valid digits: '+puzzle.answers.join(', ');showBadgeOptions(d);puzzleStats();checkAchievements()};
 $('puzzleMode').onchange=newPuzzle;
-$('puzzleNext').onclick=newPuzzle;$('puzzleReveal').onclick=()=>{if(!puzzle||puzzle.done)return;puzzle.done=true;if(!puzzle.max){activity.attempted++;saveActivity()}$('puzzleFeedback').textContent=(puzzle.max?'Best EP: '+fmt(puzzle.best)+' · Best digits: ':'Valid digits: ')+puzzle.answers.join(', ');if(puzzle.max)showMaxOptions();else showBadgeOptions();puzzleStats()};
+$('puzzleNext').onclick=newPuzzle;$('puzzleReveal').onclick=()=>{if(!puzzle||puzzle.done)return;puzzle.done=true;if(!puzzle.max){activity.attempted++;saveActivity()}$('puzzleFeedback').textContent=(puzzle.max?'Best EP: '+formatQuantity(puzzle.best)+' · Best digits: ':'Valid digits: ')+puzzle.answers.join(', ');if(puzzle.max)showMaxOptions();else showBadgeOptions();puzzleStats()};
 //=== AUTHORED_LEVELS_START ==========================================
 // Stable IDs belong to the separate chapter save, never to Classic or random puzzles.
 const levelChapters=[{title:'Relationships',description:'Build numbers and discover why rules fit together.'},{title:'Rearrangements',description:'Move digits instead of typing answers. Find short routes, keep a property intact and compare different endpoints.'}];

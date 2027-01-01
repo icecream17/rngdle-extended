@@ -9,7 +9,7 @@ const data=JSON.parse(fs.readFileSync(new URL('../percentiles-v'+version+'.json'
 const histogram=unpackHist(data.hist,0,Number.MAX_SAFE_INTEGER),histHash=rankDigest(data.hist);
 const buckets=Array.from({length:Math.ceil(N/100000)},(_,b)=>JSON.parse(fs.readFileSync(new URL('../ep-ties-v'+version+'/'+b+'.json',import.meta.url),'utf8')));
 const decode=new Function('CALC_VERSION','N','CUTS','record','natural',html.slice(html.indexOf('function decodeTieNumbers('),html.indexOf('function tiePageHTML('))+';return decodeTieNumbers')(version,N,CUTS,v=>v!==null&&typeof v==='object'&&!Array.isArray(v),v=>Number.isSafeInteger(v)&&v>=0);
-const pageHTML=new Function('fmt','tiePageSize',html.slice(html.indexOf('function tiePageHTML('),html.indexOf('function renderTiePage('))+';return tiePageHTML')(String,24);
+const pageHTML=new Function('formatQuantity','tiePageSize',html.slice(html.indexOf('function tiePageHTML('),html.indexOf('function renderTiePage('))+';return tiePageHTML')(String,24);
 const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 const seen=new Uint8Array(N);let below=0,groups=0,rolls=0,sampled=null,large=null;
 for(const [ep,count] of histogram){

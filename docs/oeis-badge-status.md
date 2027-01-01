@@ -87,7 +87,7 @@ The [third pass](rank-release-v53-7b6eb4715d8e.json) reviewed the remaining 253 
 | `collatzchamp` | The 524-athlon | no suitable match | — | No | Unique longest trajectory in a fixed range. |
 | `collatzrecord` | Collatz Record | exact | [A006877](https://oeis.org/A006877) | Yes | All 44 strict records including 1 agree. |
 | `collatzrank100` | Collatz Top 1% | linked | [A006577](https://oeis.org/A006577) | No | Stopping-time values, not membership. |
-| `collatzrank7000` | Collatz Top 1 in 7,000 | linked | [A006577](https://oeis.org/A006577) | No | Stopping-time values, not membership. |
+| `collatzrank7000` | Collatz Top 1 in 7000 | linked | [A006577](https://oeis.org/A006577) | No | Stopping-time values, not membership. |
 | `colorless` | Colorless | no suitable match | — | No | Game-specific construction, threshold, curated alphabet or presentation convention. No sufficiently specific mathematical entry identified in this pass; revisit if a matching sequence is found. |
 | `colossal` | Colossal | no suitable match | — | No | Small fixed set or endpoint defined by the game. Starts 999001, 999002, 999003, 999004, … |
 | `compdig` | Composite Digits | linked | [A046035](https://oeis.org/A046035) | No | Candidate digit alphabet; check title/terms. |

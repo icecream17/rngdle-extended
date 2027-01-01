@@ -171,3 +171,34 @@ save untouched; controlled Classic rolls of 750604 and 36 award exact
 EP and discoveries (including covered Square), persist after reload,
 and cause no page overflow or browser errors. This is automated
 integration validation, not human playtesting.
+
+## Locale-sensitive numeric presentation (2026-12-31)
+
+EP, roll counts, aggregate discovery counts, odds and inclusive score
+percentiles use the browser's locale and retain exact numeric precision.
+Presentation math (fixed decimal measurements such as HSL lightness) has
+explicit precision. The roll itself, digit-pattern evidence, mathematical
+operands, URL/DOM identifiers and serialized values remain plain ASCII
+decimal strings. Census evidence keeps the count visibly identical to the
+roll. Static badge bounds and Info example roll identities have no grouping.
+Info formats EP quantities when JavaScript is available; the no-script
+fallback is ungrouped decimal text, not a US-specific convention.
+
+Lab accepts plain ASCII integers in all locales, native decimal digits,
+and correctly grouped locale integers, including Indian grouping and
+French spaces. Former conventional comma/space groups are accepted where
+they do not conflict with the locale's own separator or decimal mark.
+Fractions, malformed grouping, scientific notation, signs and values
+outside the roll universe are rejected. English text remains English.
+
+`tools/test-number-formatting.mjs` verifies exact formatting and parsing in
+en-US, de-DE, fr-FR, hi-IN and ar-EG. The actual Chromium test
+`tools/test-number-formatting-browser.mjs` exercises all five browser locales
+at phone widths (plus desktop German), including the exact 0.0001-percent
+badge probability, Census evidence, percentile comparison, localized Info,
+ASCII URLs/rolls, valid and invalid Lab input, non-mutating preview, and
+exact Classic save updates. An eight-digit total and larger 11-digit total
+plus seven-digit roll count remain readable without mobile stats movement.
+Bidi text is evaluated by occupied lines, not merely by the number of
+text rectangles. No scoring, probability, qualification, coverage,
+version, histogram or score shard changes were made.
